@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>汽車記憶大考驗</title>
+  <!-- Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       核心樣式與童趣視覺設定 (Custom Toy-like Styles & 3D Card Mechanics)
+       ========================================================================= */
+    :root {
+      --sky-top: #93D5FF;
+      --sky-bottom: #E0F4FF;
+      --card-radius: 16px;
+      --gold: #FBBF24;
+      --gold-dark: #D97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden; /* 單頁零捲動，防止幼童誤滑頁面 */
+      font-family: 'Fredoka', 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 68%, #A7E384 68%, #82CC5C 100%);
+      touch-action: manipulation;
+    }
+
+    /* 背景雲朵漂浮動畫 */
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+    .cloud-float-slow { animation: cloudDrift 10s ease-in-out infinite; }
+    .cloud-float-fast { animation: cloudDrift 7s ease-in-out infinite reverse; }
+
+    /* 可愛三角錐吉祥物歡呼動畫 */
+    @keyframes coneCheer {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-14px) rotate(-6deg) scale(1.06); }
+      55% { transform: translateY(-18px) rotate(6deg) scale(1.08); }
+      80% { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+    }
+    .cone-cheering {
+      animation: coneCheer 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 果凍立體按鈕樣式 */
+    .toy-btn {
+      position: relative;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 3px solid #60A5FA;
+      box-shadow: 0 4px 0 #3B82F6, 0 6px 12px rgba(30, 58, 138, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toy-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #3B82F6, 0 2px 6px rgba(30, 58, 138, 0.12);
+    }
+    .toy-btn.active-gold {
+      background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
+      border-color: #D97706;
+      color: #78350F;
+      box-shadow: 0 4px 0 #B45309, 0 6px 12px rgba(180, 83, 9, 0.25);
+    }
+    .toy-btn.active-gold:active {
+      box-shadow: 0 1px 0 #B45309;
+    }
+    .toy-btn.btn-green {
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+      border-color: #15803D;
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #166534, 0 10px 20px rgba(22, 101, 52, 0.3);
+    }
+    .toy-btn.btn-green:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #166534;
+    }
+
+    /* 3D 翻牌容器 */
+    .card-slot {
+      perspective: 900px;
+      -webkit-perspective: 900px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
+      border-radius: var(--card-radius);
+    }
+
+    .card-slot.is-flipped .card-inner,
+    .card-slot.is-matched .card-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    /* 卡片正反面共用 */
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--card-radius);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 牌背設計：天空藍＋輪胎壓紋＋方向盤 */
+    .card-back {
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+      background: linear-gradient(145deg, #38BDF8 0%, #0284C7 100%);
+      border: 3.5px solid #FFFFFF;
+      box-shadow: 0 4px 0 rgba(3, 105, 161, 0.45), 0 6px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .card-slot:not(.is-flipped):not(.is-matched):active .card-back {
+      transform: scale(0.95);
+    }
+
+    /* 牌面設計：清爽白底＋高對比車輛 */
+    .card-front {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background: #FFFFFF;
+      border: 3.5px solid #60A5FA;
+      box-shadow: 0 4px 0 rgba(59, 130, 246, 0.35), 0 6px 14px rgba(15, 23, 42, 0.14);
+      padding: 6%;
+    }
+
+    /* 配對成功狀態：金框＋微發光＋保留位置 */
+    .card-slot.is-matched .card-front {
+      border-color: #F59E0B;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      box-shadow: 0 0 0 2px #FDE047, 0 4px 12px rgba(245, 158, 11, 0.38);
+    }
+
+    @keyframes matchBounce {
+      0% { transform: rotateY(180deg) scale(1); }
+      35% { transform: rotateY(180deg) scale(1.12); }
+      65% { transform: rotateY(180deg) scale(0.96); }
+      100% { transform: rotateY(180deg) scale(1); }
+    }
+    .card-slot.just-matched .card-inner {
+      animation: matchBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 配對成功右下角打勾徽章 */
+    .match-badge {
+      position: absolute;
+      right: 5%;
+      bottom: 5%;
+      width: 26%;
+      height: 26%;
+      min-width: 16px;
+      min-height: 16px;
+      max-width: 30px;
+      max-height: 30px;
+      background: #22C55E;
+      border: 2px solid #FFFFFF;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(21, 128, 61, 0.4);
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .card-slot.is-matched .match-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 溫柔防卡關提示動畫：輕微左右搖晃＋柔和金光 */
+    @keyframes gentleHint {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-5deg) scale(1.05); }
+      40% { transform: rotate(5deg) scale(1.06); }
+      60% { transform: rotate(-4deg) scale(1.05); }
+      80% { transform: rotate(3deg) scale(1.03); }
+    }
+    .card-slot.is-hinting .card-back {
+      border-color: #FDE047;
+      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.85), 0 0 18px rgba(250, 204, 21, 0.9);
+    }
+    .card-slot.is-hinting {
+      animation: gentleHint 0.9s ease-in-out infinite;
+      z-index: 15;
+    }
+
+    /* 灑落星星粒子動畫 */
+    @keyframes starBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.3) rotate(0deg);
+      }
+      65% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+      }
+    }
+    .burst-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: starBurst 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 過關飄升氣球動畫 */
+    @keyframes balloonFloatUp {
+      0% {
+        transform: translateY(115vh) translateX(0px) rotate(-3deg);
+      }
+      50% {
+        transform: translateY(48vh) translateX(var(--sway)) rotate(4deg);
+      }
+      100% {
+        transform: translateY(-25vh) translateX(calc(var(--sway) * -0.6)) rotate(-4deg);
+      }
+    }
+    .win-balloon {
+      position: absolute;
+      cursor: pointer;
+      touch-action: manipulation;
+      will-change: transform;
+      animation: balloonFloatUp var(--dur) linear infinite;
+      animation-delay: var(--delay);
+    }
+    .win-balloon:active {
+      transform: scale(1.15);
+    }
+
+    /* 過關重玩鈕呼吸彈跳 */
+    @keyframes pulsePlay {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .pulse-play {
+      animation: pulsePlay 1.5s ease-in-out infinite;
+    }
+
+    /* 預覽倒數進度條動畫 */
+    .preview-bar-fill {
+      transition: width linear;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col w-full h-[100dvh] overflow-hidden select-none">
+
+  <!-- =========================================================================
+       童趣風景背景層 (Scenic SVG Background Layer - Non-interactive)
+       ========================================================================= -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- 左上與右上飄浮雲朵 -->
+    <svg class="cloud-float-slow absolute top-[6%] left-[4%] w-24 sm:w-36 opacity-90" viewBox="0 0 140 70">
+      <path d="M25,58 C12,58 5,48 8,37 C10,28 19,23 28,25 C34,11 52,6 66,14 C75,8 92,10 98,22 C112,21 124,31 124,44 C124,53 116,58 106,58 Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3" />
+    </svg>
+    <svg class="cloud-float-fast absolute top-[12%] right-[6%] w-28 sm:w-44 opacity-95" viewBox="0 0 180 100">
+      <!-- 柔和彩虹 -->
+      <path d="M32,72 A58,58 0 0,1 148,72" fill="none" stroke="#FCA5A5" stroke-width="8" stroke-linecap="round" />
+      <path d="M40,72 A50,50 0 0,1 140,72" fill="none" stroke="#FDE047" stroke-width="8" stroke-linecap="round" />
+      <path d="M48,72 A42,42 0 0,1 132,72" fill="none" stroke="#86EFAC" stroke-width="8" stroke-linecap="round" />
+      <path d="M56,72 A34,34 0 0,1 124,72" fill="none" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" />
+      <!-- 彩虹底部白雲 -->
+      <path d="M18,80 C10,80 6,73 10,66 C14,60 22,59 27,63 C31,55 43,54 48,62 C55,61 61,67 60,74 C59,78 55,80 50,80 Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2.5" />
+      <path d="M122,80 C114,80 110,73 114,66 C118,60 126,59 131,63 C135,55 147,54 152,62 C159,61 165,67 164,74 C163,78 159,80 154,80 Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2.5" />
+    </svg>
+
+    <!-- 底部柔和綠丘與馬路 -->
+    <svg class="absolute bottom-0 left-0 w-full h-[36vh]" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <!-- 遠山 -->
+      <path d="M0,150 Q260,70 520,140 T1080,120 T1440,145 L1440,320 L0,320 Z" fill="#BCE89C" />
+      <!-- 近草地 -->
+      <path d="M0,185 Q360,125 740,180 T1440,165 L1440,320 L0,320 Z" fill="#8CD467" />
+      <!-- 簡潔馬路 -->
+      <rect x="0" y="210" width="1440" height="72" fill="#94A3B8" />
+      <rect x="0" y="210" width="1440" height="6" fill="#E2E8F0" />
+      <rect x="0" y="276" width="1440" height="6" fill="#E2E8F0" />
+      <line x1="0" y1="246" x2="1440" y2="246" stroke="#F8FAFC" stroke-width="6" stroke-dasharray="36 28" stroke-linecap="round" />
+      <!-- 路邊草皮 -->
+      <rect x="0" y="282" width="1440" height="38" fill="#77C153" />
+    </svg>
+
+    <!-- 左下角應援三角錐吉祥物（大螢幕顯示，配對成功會跳躍歡呼） -->
+    <div id="coneMascot" class="hidden md:block absolute bottom-3 left-4 w-20 lg:w-24 transition-transform">
+      <svg viewBox="0 0 100 115" class="w-full h-auto drop-shadow-md">
+        <!-- 底座 -->
+        <polygon points="16,96 84,96 92,108 8,108" fill="#F97316" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round" />
+        <!-- 身體 -->
+        <polygon points="41,22 59,22 76,96 24,96" fill="#FB923C" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round" />
+        <!-- 反光白條 -->
+        <polygon points="36,44 64,44 68,58 32,58" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5" />
+        <polygon points="30,72 70,72 73,84 27,84" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5" />
+        <!-- 可愛星星頂帽 -->
+        <circle cx="50" cy="18" r="10" fill="#FDE047" stroke="#1E293B" stroke-width="3" />
+        <!-- 揮手小臂 -->
+        <path d="M70,62 Q86,52 88,38" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round" />
+        <circle cx="88" cy="36" r="5" fill="#FDE047" stroke="#1E293B" stroke-width="2.5" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       頂部去文字化控制列 (Icon-First Top Control Bar)
+       ========================================================================= -->
+  <header class="relative z-20 w-full px-2 sm:px-4 pt-2 pb-1 flex flex-wrap items-center justify-between gap-2 max-w-6xl mx-auto shrink-0">
+
+    <!-- 左側：車輛圖示 + 張數選擇 (12 ~ 40) -->
+    <div class="flex items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-sm border-[3px] border-sky-400 rounded-full px-2 py-1 shadow-md overflow-x-auto max-w-full">
+      <!-- 迷你汽車標誌 -->
+      <div class="hidden sm:flex items-center justify-center w-8 h-8 rounded-full bg-red-100 border-2 border-red-400 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 36 28" class="w-6 h-5">
+          <path d="M4,18 L7,10 L13,6 L23,6 L28,11 L32,13 L32,20 L4,20 Z" fill="#EF4444" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="12" y="8" width="10" height="5" rx="1.5" fill="#BAE6FD" stroke="#1E293B" stroke-width="1.6"/>
+          <circle cx="10" cy="21" r="4" fill="#334155" stroke="#1E293B" stroke-width="1.8"/>
+          <circle cx="26" cy="21" r="4" fill="#334155" stroke="#1E293B" stroke-width="1.8"/>
+        </svg>
+      </div>
+
+      <!-- 卡牌數量選擇鈕：12, 16, 20, 24, 32, 40 -->
+      <div id="countSelector" class="flex items-center gap-1" role="group" aria-label="卡牌數量">
+        <!-- 由 JS 動態生成與更新狀態 -->
+      </div>
+    </div>
+
+    <!-- 右側：星星進度條 + 預覽/音效/重玩 圖示按鈕 -->
+    <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
+      <!-- 視覺進度槽（星星 + 數字 + 填色條） -->
+      <div class="flex items-center gap-2 bg-white/90 border-[3px] border-amber-400 rounded-full px-3 py-1.5 shadow-md">
+        <svg viewBox="0 0 32 32" class="w-6 h-6 shrink-0 drop-shadow-sm">
+          <polygon points="16,2 20.4,10.8 30,12.2 23,19 24.7,28.6 16,24 7.3,28.6 9,19 2,12.2 11.6,10.8" fill="#FACC15" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+        <div class="flex flex-col items-start min-w-[52px] sm:min-w-[74px]">
+          <span id="progressText" class="text-sm sm:text-base font-extrabold text-amber-800 leading-none">0 / 6</span>
+          <div class="w-full h-2 bg-amber-100 rounded-full overflow-hidden mt-1 border border-amber-300">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 to-green-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 偷看預覽按鈕（眼睛圖示） -->
+      <button id="peekBtn" type="button" class="toy-btn w-11 h-11 sm:w-12 sm:h-12 text-sky-700" title="預覽全部卡片" aria-label="預覽全部卡片">
+        <svg viewBox="0 0 28 28" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 14s4.2-7 11.5-7 11.5 7 11.5 7-4.2 7-11.5 7S2.5 14 2.5 14z"/>
+          <circle cx="14" cy="14" r="3.4" fill="#38BDF8"/>
+        </svg>
+      </button>
+
+      <!-- 音效開關按鈕 -->
+      <button id="soundBtn" type="button" class="toy-btn w-11 h-11 sm:w-12 sm:h-12 text-sky-700" title="開關音效" aria-label="開關音效">
+        <svg id="soundIconOn" viewBox="0 0 28 28" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5,10 11,10 17,5 17,23 11,18 5,18" fill="#60A5FA"/>
+          <path d="M21 9.5a6.5 6.5 0 0 1 0 9"/>
+          <path d="M24 6.5a10.5 10.5 0 0 1 0 15"/>
+        </svg>
+        <svg id="soundIconOff" viewBox="0 0 28 28" class="w-6 h-6 hidden text-rose-500" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5,10 11,10 17,5 17,23 11,18 5,18" fill="#FDA4AF"/>
+          <line x1="21" y1="10" x2="26" y2="18"/>
+          <line x1="26" y1="10" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- 重新開始按鈕 -->
+      <button id="restartBtn" type="button" class="toy-btn w-11 h-11 sm:w-12 sm:h-12 text-emerald-700" title="重新開始" aria-label="重新開始">
+        <svg viewBox="0 0 28 28" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 14a9 9 0 1 1-2.6-6.4L23 10"/>
+          <polyline points="23 4 23 10 17 10"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 開場預覽進度條（僅在開局記憶預覽 2.5 秒時顯示） -->
+  <div id="previewStrip" class="relative z-20 w-48 sm:w-64 h-2.5 mx-auto mt-1 rounded-full bg-white/80 border-2 border-amber-400 overflow-hidden shadow-sm opacity-0 transition-opacity duration-200 pointer-events-none shrink-0">
+    <div id="previewBarFill" class="preview-bar-fill h-full bg-gradient-to-r from-amber-400 to-orange-500 w-full"></div>
+  </div>
+
+  <!-- =========================================================================
+       主牌桌區域 (Responsive Auto-Fit Board Stage)
+       ========================================================================= -->
+  <main id="boardStage" class="relative z-10 flex-1 w-full flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+    <div id="cardGrid" class="grid place-items-center transition-opacity duration-200" aria-label="記憶卡牌區">
+      <!-- 動態生成的 SVG 卡片 -->
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       過關慶祝與戳氣球互動層 (Win Celebration Overlay with Poppable Balloons)
+       ========================================================================= -->
+  <div id="winOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-sky-900/35 backdrop-blur-[2px] overflow-hidden">
+    <!-- 飄升氣球層（可點擊戳破） -->
+    <div id="balloonLayer" class="absolute inset-0 overflow-hidden"></div>
+
+    <!-- 中央過關大獎盃與重玩鈕（完全去文字化） -->
+    <div class="relative z-20 flex flex-col items-center gap-5 bg-white/95 border-[5px] border-amber-400 rounded-[36px] px-10 py-8 shadow-2xl pointer-events-auto">
+      <!-- 三顆大金星 -->
+      <div class="flex items-end gap-2 -mt-2">
+        <svg viewBox="0 0 40 40" class="w-12 h-12 -rotate-12 drop-shadow">
+          <polygon points="20,3 25.5,14 37.5,15.8 28.8,24.2 30.8,36.2 20,30.5 9.2,36.2 11.2,24.2 2.5,15.8 14.5,14" fill="#FDE047" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <svg viewBox="0 0 40 40" class="w-16 h-16 -translate-y-2 drop-shadow-md">
+          <polygon points="20,3 25.5,14 37.5,15.8 28.8,24.2 30.8,36.2 20,30.5 9.2,36.2 11.2,24.2 2.5,15.8 14.5,14" fill="#FACC15" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <svg viewBox="0 0 40 40" class="w-12 h-12 rotate-12 drop-shadow">
+          <polygon points="20,3 25.5,14 37.5,15.8 28.8,24.2 30.8,36.2 20,30.5 9.2,36.2 11.2,24.2 2.5,15.8 14.5,14" fill="#FDE047" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- 過關小獎盃 -->
+      <svg viewBox="0 0 110 100" class="w-24 h-22 drop-shadow-md">
+        <path d="M25,18 L85,18 L80,52 C78,66 67,74 55,74 C43,74 32,66 30,52 Z" fill="#FBBF24" stroke="#92400E" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M26,26 C12,26 10,48 28,50" fill="none" stroke="#92400E" stroke-width="5" stroke-linecap="round"/>
+        <path d="M84,26 C98,26 100,48 82,50" fill="none" stroke="#92400E" stroke-width="5" stroke-linecap="round"/>
+        <rect x="48" y="72" width="14" height="14" fill="#F59E0B" stroke="#92400E" stroke-width="3.5"/>
+        <rect x="32" y="84" width="46" height="12" rx="6" fill="#D97706" stroke="#92400E" stroke-width="3.5"/>
+        <polygon points="55,30 58.8,37.5 67,38.8 61,44.6 62.5,52.8 55,48.8 47.5,52.8 49,44.6 43,38.8 51.2,37.5" fill="#FEF08A" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- 超大綠色再玩一次按鈕 -->
+      <button id="playAgainBtn" type="button" class="toy-btn btn-green pulse-play w-24 h-24 rounded-full" aria-label="再玩一次">
+        <svg viewBox="0 0 48 48" class="w-12 h-12 ml-1" fill="currentColor">
+          <path d="M15 10.5C15 8.6 17.1 7.4 18.7 8.4L38.3 20.9C39.8 21.8 39.8 24.2 38.3 25.1L18.7 37.6C17.1 38.6 15 37.4 15 35.5V10.5Z" stroke="#14532D" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       遊戲主程式邏輯 (Game Logic, 20 Inline SVGs, Web Audio & Self-Test)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. 20 款高辨識度、無五官、強輪廓 SVG 車輛資料庫
+            注意：所有 SVG 均不使用 <defs>/<id>，徹底避免複製成對時發生 ID 衝突
+         ----------------------------------------------------------------------- */
+      const VEHICLES = [
+        {
+          id: 'fire',
+          sound: 'siren',
+          // 1. 消防車：大紅車身 + 銀白斜雲梯 + 車頂警報燈
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <rect x="14" y="34" width="60" height="40" rx="6" fill="#EF4444" stroke="#1E293B" stroke-width="3.2"/>
+            <path d="M74,38 L96,38 C102,38 106,42 106,48 L106,74 L74,74 Z" fill="#DC2626" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="81" y="44" width="18" height="14" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6"/>
+            <!-- 銀白雲梯 -->
+            <g transform="rotate(-14 45 30)">
+              <rect x="14" y="21" width="68" height="11" rx="3" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+              <line x1="25" y1="21" x2="25" y2="32" stroke="#1E293B" stroke-width="2.5"/>
+              <line x1="38" y1="21" x2="38" y2="32" stroke="#1E293B" stroke-width="2.5"/>
+              <line x1="51" y1="21" x2="51" y2="32" stroke="#1E293B" stroke-width="2.5"/>
+              <line x1="64" y1="21" x2="64" y2="32" stroke="#1E293B" stroke-width="2.5"/>
+            </g>
+            <!-- 警報燈 -->
+            <rect x="82" y="29" width="12" height="9" rx="4" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="20" y="54" width="48" height="7" rx="2" fill="#FDE047" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="34" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="34" cy="75" r="4.5" fill="#E2E8F0"/>
+            <circle cx="88" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="75" r="4.5" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'police',
+          sound: 'siren',
+          // 2. 警車：深藍白雙色 + 紅藍雙色頂燈 + 金星徽章
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 紅藍雙色警報燈 -->
+            <rect x="46" y="21" width="14" height="9" rx="3" fill="#EF4444" stroke="#1E293B" stroke-width="2.6"/>
+            <rect x="60" y="21" width="14" height="9" rx="3" fill="#3B82F6" stroke="#1E293B" stroke-width="2.6"/>
+            <!-- 車體 -->
+            <path d="M12,56 L22,46 L34,30 L82,30 L94,46 L108,52 L108,73 L12,73 Z" fill="#1E3A8A" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- 白色中段車門 -->
+            <rect x="38" y="48" width="42" height="25" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
+            <!-- 車窗 -->
+            <path d="M37,34 L58,34 L58,47 L28,47 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M62,34 L79,34 L88,47 L62,47 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 門上金星 -->
+            <polygon points="59,52 61.5,57 67,57.8 63,61.6 64,67 59,64.4 54,67 55,61.6 51,57.8 56.5,57" fill="#FACC15" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="32" cy="74" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="32" cy="74" r="4.5" fill="#E2E8F0"/>
+            <circle cx="88" cy="74" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="74" r="4.5" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'excavator',
+          sound: 'rumble',
+          // 3. 挖土機：亮黃車身 + 履帶 + 巨大的彎曲挖斗手臂
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 機械臂 -->
+            <path d="M58,52 L34,20 L20,42" fill="none" stroke="#1E293B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58,52 L34,20 L20,42" fill="none" stroke="#FACC15" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 灰色挖斗 -->
+            <path d="M22,42 L10,56 C10,66 24,68 30,60 L26,48 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- 駕駛艙 -->
+            <path d="M54,32 L86,32 L98,46 L98,66 L54,66 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="61" y="38" width="21" height="16" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6"/>
+            <!-- 黑色履帶 -->
+            <rect x="44" y="65" width="62" height="18" rx="9" fill="#475569" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="55" cy="74" r="4.5" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="75" cy="74" r="4.5" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="95" cy="74" r="4.5" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+          </svg>`
+        },
+        {
+          id: 'mixer',
+          sound: 'rumble',
+          // 4. 水泥車：翠綠車身 + 大圓滾筒斜條紋
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 大滾筒 -->
+            <g transform="rotate(-14 48 44)">
+              <ellipse cx="48" cy="44" rx="32" ry="20" fill="#22C55E" stroke="#1E293B" stroke-width="3.2"/>
+              <rect x="34" y="25" width="11" height="38" fill="#FDE047" stroke="#1E293B" stroke-width="2.4"/>
+              <rect x="55" y="26" width="10" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.4"/>
+            </g>
+            <!-- 底盤與駕駛室 -->
+            <rect x="16" y="61" width="60" height="13" rx="3" fill="#15803D" stroke="#1E293B" stroke-width="3"/>
+            <path d="M74,38 L95,38 C101,38 106,43 106,49 L106,74 L74,74 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="81" y="44" width="18" height="14" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6"/>
+            <circle cx="32" cy="76" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="32" cy="76" r="4" fill="#E2E8F0"/>
+            <circle cx="56" cy="76" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="56" cy="76" r="4" fill="#E2E8F0"/>
+            <circle cx="90" cy="76" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="90" cy="76" r="4" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'bus',
+          sound: 'honk',
+          // 5. 校車：暖橘黃長方巴士 + 四扇整齊車窗 + 黑色飾條
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <rect x="12" y="28" width="96" height="46" rx="10" fill="#F59E0B" stroke="#1E293B" stroke-width="3.2"/>
+            <!-- 頂部警示燈 -->
+            <circle cx="24" cy="27" r="4.5" fill="#EF4444" stroke="#1E293B" stroke-width="2.2"/>
+            <circle cx="96" cy="27" r="4.5" fill="#EF4444" stroke="#1E293B" stroke-width="2.2"/>
+            <!-- 四扇車窗 -->
+            <rect x="19" y="36" width="16" height="16" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="40" y="36" width="16" height="16" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="61" y="36" width="16" height="16" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="82" y="36" width="19" height="16" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+            <!-- 黑條紋 -->
+            <rect x="12" y="58" width="96" height="6" fill="#1E293B"/>
+            <circle cx="33" cy="76" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="33" cy="76" r="4.5" fill="#FDE047"/>
+            <circle cx="87" cy="76" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="87" cy="76" r="4.5" fill="#FDE047"/>
+          </svg>`
+        },
+        {
+          id: 'ambulance',
+          sound: 'siren',
+          // 6. 救護車：純白方廂 + 顯眼紅十字 + 藍燈
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <rect x="64" y="21" width="14" height="9" rx="4" fill="#3B82F6" stroke="#1E293B" stroke-width="2.6"/>
+            <path d="M14,30 L78,30 L96,46 L108,52 L108,74 L14,74 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="14" y="61" width="94" height="7" fill="#EF4444"/>
+            <!-- 顯眼大紅十字 -->
+            <rect x="38" y="36" width="10" height="22" rx="2" fill="#EF4444"/>
+            <rect x="32" y="42" width="22" height="10" rx="2" fill="#EF4444"/>
+            <!-- 駕駛窗 -->
+            <path d="M74,36 L88,36 L98,48 L74,48 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="33" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="33" cy="75" r="4.5" fill="#E2E8F0"/>
+            <circle cx="88" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="75" r="4.5" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'dump',
+          sound: 'rumble',
+          // 7. 砂石車：鮮橘色大翻斗 + 滿載石頭堆
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 石頭堆 -->
+            <circle cx="32" cy="31" r="10" fill="#94A3B8" stroke="#1E293B" stroke-width="2.8"/>
+            <circle cx="48" cy="27" r="12" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.8"/>
+            <circle cx="62" cy="32" r="9" fill="#94A3B8" stroke="#1E293B" stroke-width="2.8"/>
+            <!-- 橘色梯形貨斗 -->
+            <polygon points="10,33 74,33 68,62 18,62" fill="#F97316" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <line x1="30" y1="33" x2="32" y2="62" stroke="#1E293B" stroke-width="2.5"/>
+            <line x1="52" y1="33" x2="50" y2="62" stroke="#1E293B" stroke-width="2.5"/>
+            <!-- 底盤與駕駛室 -->
+            <rect x="18" y="62" width="56" height="12" fill="#C2410C" stroke="#1E293B" stroke-width="3"/>
+            <path d="M74,40 L96,40 L106,52 L106,74 L74,74 Z" fill="#FB923C" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="80" y="45" width="16" height="13" rx="2.5" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+            <circle cx="34" cy="75" r="11.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="34" cy="75" r="4.5" fill="#FDE047"/>
+            <circle cx="88" cy="75" r="11.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="75" r="4.5" fill="#FDE047"/>
+          </svg>`
+        },
+        {
+          id: 'taxi',
+          sound: 'honk',
+          // 8. 計程車：亮檸檬黃 + 黑白棋盤格 + 車頂 TAXI 燈殼
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <rect x="49" y="20" width="22" height="10" rx="3" fill="#FDE047" stroke="#1E293B" stroke-width="2.8"/>
+            <path d="M12,56 L22,46 L34,30 L82,30 L94,46 L108,52 L108,73 L12,73 Z" fill="#FDE047" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M37,34 L58,34 L58,47 L28,47 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M62,34 L79,34 L88,47 L62,47 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 黑白棋盤格條 -->
+            <rect x="24" y="54" width="72" height="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+            <rect x="24" y="54" width="9" height="5" fill="#1E293B"/>
+            <rect x="42" y="54" width="9" height="5" fill="#1E293B"/>
+            <rect x="60" y="54" width="9" height="5" fill="#1E293B"/>
+            <rect x="78" y="54" width="9" height="5" fill="#1E293B"/>
+            <rect x="33" y="59" width="9" height="5" fill="#1E293B"/>
+            <rect x="51" y="59" width="9" height="5" fill="#1E293B"/>
+            <rect x="69" y="59" width="9" height="5" fill="#1E293B"/>
+            <rect x="87" y="59" width="9" height="5" fill="#1E293B"/>
+            <circle cx="32" cy="74" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="32" cy="74" r="4.5" fill="#E2E8F0"/>
+            <circle cx="88" cy="74" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="74" r="4.5" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'garbage',
+          sound: 'rumble',
+          // 9. 垃圾車：藍綠色 + 斜背壓縮艙 + 回收標誌圓牌
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 後方斜背壓縮艙 -->
+            <path d="M12,48 L24,28 L74,28 L74,73 L12,73 Z" fill="#10B981" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <polygon points="12,48 24,28 30,28 24,73 12,73" fill="#059669" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 圓形環保葉片標誌 -->
+            <circle cx="51" cy="50" r="13" fill="#ECFDF5" stroke="#1E293B" stroke-width="2.4"/>
+            <polygon points="51,41 59,55 43,55" fill="#10B981" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+            <!-- 車頭 -->
+            <path d="M74,38 L98,38 L108,52 L108,73 L74,73 Z" fill="#34D399" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="81" y="44" width="16" height="14" rx="2.5" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+            <circle cx="86" cy="34" r="4" fill="#F59E0B" stroke="#1E293B" stroke-width="2.2"/>
+            <circle cx="34" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="34" cy="75" r="4.5" fill="#E2E8F0"/>
+            <circle cx="88" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="75" r="4.5" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'crane',
+          sound: 'rumble',
+          // 10. 吊車：天藍車身 + 高聳黃色吊臂與大紅吊鉤
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 吊線與紅鉤 -->
+            <line x1="22" y1="20" x2="22" y2="43" stroke="#1E293B" stroke-width="2.8"/>
+            <path d="M22,43 C22,52 14,52 14,47" fill="none" stroke="#EF4444" stroke-width="4.2" stroke-linecap="round"/>
+            <!-- 高聳黃色吊臂 -->
+            <line x1="68" y1="54" x2="22" y2="18" stroke="#1E293B" stroke-width="12" stroke-linecap="round"/>
+            <line x1="68" y1="54" x2="22" y2="18" stroke="#FACC15" stroke-width="6.5" stroke-linecap="round"/>
+            <!-- 天藍卡車 -->
+            <rect x="28" y="56" width="46" height="18" rx="3" fill="#0284C7" stroke="#1E293B" stroke-width="3.2"/>
+            <path d="M74,40 L96,40 L106,52 L106,74 L74,74 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="81" y="45" width="16" height="13" rx="2.5" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.5"/>
+            <circle cx="42" cy="76" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="42" cy="76" r="4" fill="#FDE047"/>
+            <circle cx="88" cy="76" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="76" r="4" fill="#FDE047"/>
+          </svg>`
+        },
+        {
+          id: 'race',
+          sound: 'vroom',
+          // 11. 賽車：桃紅流線超低車身 + 大尾翼 + 閃電白條
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 大尾翼 -->
+            <polygon points="10,36 28,36 24,52 16,52" fill="#1E293B"/>
+            <rect x="8" y="34" width="24" height="6" rx="2" fill="#FDE047" stroke="#1E293B" stroke-width="2.4"/>
+            <!-- 低趴賽車流線車身 -->
+            <path d="M16,52 L44,50 L56,36 L74,36 L86,50 L110,56 L110,72 L16,72 Z" fill="#E11D48" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- 駕駛座罩 -->
+            <path d="M52,50 L58,39 L72,39 L80,50 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 黃色圓徽章與白條 -->
+            <rect x="18" y="59" width="88" height="5" fill="#FFFFFF"/>
+            <circle cx="62" cy="61" r="8" fill="#FDE047" stroke="#1E293B" stroke-width="2.2"/>
+            <circle cx="34" cy="73" r="11.5" fill="#1E293B" stroke="#1E293B" stroke-width="2.5"/>
+            <circle cx="34" cy="73" r="5" fill="#FDE047"/>
+            <circle cx="88" cy="73" r="11.5" fill="#1E293B" stroke="#1E293B" stroke-width="2.5"/>
+            <circle cx="88" cy="73" r="5" fill="#FDE047"/>
+          </svg>`
+        },
+        {
+          id: 'monster',
+          sound: 'vroom',
+          // 12. 大腳怪獸車：紫色高底盤皮卡 + 超巨大輪胎 + 黃閃電
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 避震彈簧 -->
+            <rect x="29" y="52" width="8" height="16" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="83" y="52" width="8" height="16" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+            <!-- 紫色高車身 -->
+            <path d="M16,38 L44,38 L52,22 L80,22 L88,38 L104,40 L104,55 L16,55 Z" fill="#8B5CF6" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M55,26 L77,26 L83,38 L49,38 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 黃色閃電 -->
+            <polygon points="32,42 46,42 40,47 48,47 34,53 38,48 30,48" fill="#FDE047" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- 超大巨輪 -->
+            <circle cx="33" cy="70" r="18" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="33" cy="70" r="8.5" fill="#A3E635" stroke="#1E293B" stroke-width="2.5"/>
+            <circle cx="87" cy="70" r="18" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="87" cy="70" r="8.5" fill="#A3E635" stroke="#1E293B" stroke-width="2.5"/>
+          </svg>`
+        },
+        {
+          id: 'icecream',
+          sound: 'jingle',
+          // 13. 冰淇淋車：粉紅白車身 + 車頂超大冰淇淋甜筒
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 車頂巨型冰淇淋 -->
+            <circle cx="49" cy="18" r="10" fill="#F472B6" stroke="#1E293B" stroke-width="2.8"/>
+            <circle cx="60" cy="20" r="8" fill="#6EE7B7" stroke="#1E293B" stroke-width="2.8"/>
+            <polygon points="42,24 65,24 53,36" fill="#F59E0B" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- 粉白廂型車 -->
+            <path d="M14,35 L86,35 C95,35 104,42 106,52 L106,74 L14,74 Z" fill="#FFF1F2" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="14" y="58" width="92" height="16" fill="#F472B6" stroke="#1E293B" stroke-width="3"/>
+            <!-- 販賣窗 + 條紋雨棚 -->
+            <rect x="24" y="42" width="38" height="16" rx="2" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="21" y="38" width="44" height="7" rx="3" fill="#FB7185" stroke="#1E293B" stroke-width="2.2"/>
+            <!-- 駕駛窗 -->
+            <path d="M74,41 L92,41 L99,54 L74,54 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="34" cy="75" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="34" cy="75" r="4.5" fill="#FBCFE8"/>
+            <circle cx="86" cy="75" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="86" cy="75" r="4.5" fill="#FBCFE8"/>
+          </svg>`
+        },
+        {
+          id: 'tractor',
+          sound: 'rumble',
+          // 14. 農用曳引機：萊姆綠 + 超大後輪與小前輪 + 直立煙囪
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 直立排氣煙囪 -->
+            <rect x="85" y="18" width="7" height="24" rx="3" fill="#475569" stroke="#1E293B" stroke-width="2.6"/>
+            <!-- 駕駛棚 -->
+            <path d="M24,22 L62,22 L62,48 L24,48 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="19" y="18" width="48" height="6" rx="3" fill="#65A30D" stroke="#1E293B" stroke-width="2.8"/>
+            <!-- 萊姆綠引擎蓋 -->
+            <path d="M24,44 L96,44 C101,44 104,48 104,54 L104,70 L24,70 Z" fill="#84CC16" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- 大後輪 -->
+            <circle cx="38" cy="67" r="19" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="38" cy="67" r="8.5" fill="#FACC15" stroke="#1E293B" stroke-width="2.6"/>
+            <!-- 小前輪 -->
+            <circle cx="92" cy="74" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="92" cy="74" r="4.5" fill="#FACC15" stroke="#1E293B" stroke-width="2.2"/>
+          </svg>`
+        },
+        {
+          id: 'tow',
+          sound: 'honk',
+          // 15. 拖吊車：寶藍色皮卡 + 後方紅色斜臂與大銀鉤
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 後方拖吊臂與銀鉤 -->
+            <line x1="56" y1="56" x2="22" y2="26" stroke="#1E293B" stroke-width="11" stroke-linecap="round"/>
+            <line x1="56" y1="56" x2="22" y2="26" stroke="#EF4444" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="22" y1="26" x2="22" y2="48" stroke="#1E293B" stroke-width="2.6"/>
+            <path d="M22,48 C22,57 12,57 12,51" fill="none" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- 寶藍車體 -->
+            <rect x="26" y="54" width="40" height="20" rx="3" fill="#2563EB" stroke="#1E293B" stroke-width="3.2"/>
+            <path d="M64,36 L90,36 L106,50 L106,74 L64,74 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M70,41 L87,41 L97,52 L70,52 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- 黃色旋轉燈 -->
+            <rect x="72" y="28" width="12" height="8" rx="3" fill="#FACC15" stroke="#1E293B" stroke-width="2.4"/>
+            <circle cx="38" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="38" cy="75" r="4.5" fill="#E2E8F0"/>
+            <circle cx="88" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="75" r="4.5" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'mail',
+          sound: 'honk',
+          // 16. 郵務車：淺藍白廂車 + 車側超大白色信封圖樣
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <path d="M14,28 L80,28 L96,46 L108,52 L108,74 L14,74 Z" fill="#60A5FA" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M76,34 L88,34 L98,48 L76,48 Z" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 超大白色信封 -->
+            <rect x="24" y="38" width="42" height="27" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
+            <polyline points="25,40 45,54 65,40" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="34" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="34" cy="75" r="4.5" fill="#E2E8F0"/>
+            <circle cx="88" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="75" r="4.5" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'bulldozer',
+          sound: 'rumble',
+          // 17. 推土機：芥末黃厚實履帶 + 左側巨大彎弧銀色推土鏟
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 推土連接臂 -->
+            <rect x="24" y="61" width="26" height="9" fill="#CA8A04" stroke="#1E293B" stroke-width="2.8"/>
+            <!-- 巨大銀色弧形推土鏟 -->
+            <path d="M12,42 C24,46 28,60 26,78 L12,78 C16,64 16,52 12,42 Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- 駕駛室與引擎 -->
+            <rect x="66" y="24" width="32" height="26" rx="4" fill="#EAB308" stroke="#1E293B" stroke-width="3.2"/>
+            <rect x="72" y="30" width="20" height="15" rx="2" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="38" y="42" width="64" height="24" rx="5" fill="#FACC15" stroke="#1E293B" stroke-width="3.2"/>
+            <!-- 排氣管 -->
+            <rect x="48" y="26" width="6" height="16" rx="2" fill="#475569" stroke="#1E293B" stroke-width="2.4"/>
+            <!-- 黑色厚履帶 -->
+            <rect x="36" y="65" width="68" height="18" rx="9" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="48" cy="74" r="4.5" fill="#FACC15"/>
+            <circle cx="70" cy="74" r="4.5" fill="#FACC15"/>
+            <circle cx="92" cy="74" r="4.5" fill="#FACC15"/>
+          </svg>`
+        },
+        {
+          id: 'camper',
+          sound: 'honk',
+          // 18. 露營車：薄荷蒂芬妮綠圓潤廂車 + 車頂橘色衝浪板
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 車頂橘色衝浪板 -->
+            <ellipse cx="56" cy="24" rx="34" ry="7" fill="#FB923C" stroke="#1E293B" stroke-width="2.8"/>
+            <line x1="25" y1="24" x2="87" y2="24" stroke="#FEF08A" stroke-width="2.8"/>
+            <!-- 復古圓潤露營車 -->
+            <path d="M16,52 C16,35 28,31 44,31 L84,31 C98,31 106,42 106,54 L106,74 L16,74 Z" fill="#14B8A6" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- 米白上半部 -->
+            <path d="M17,52 C17,36 28,32 44,32 L84,32 C96,32 104,41 105,52 Z" fill="#FEF9C3" stroke="#1E293B" stroke-width="2.8"/>
+            <!-- 三扇圓角窗 -->
+            <rect x="26" y="38" width="18" height="13" rx="3" fill="#7DD3FC" stroke="#1E293B" stroke-width="2.4"/>
+            <rect x="50" y="38" width="18" height="13" rx="3" fill="#7DD3FC" stroke="#1E293B" stroke-width="2.4"/>
+            <path d="M74,38 L91,38 L98,51 L74,51 Z" fill="#7DD3FC" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="34" cy="75" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="34" cy="75" r="4.5" fill="#FEF9C3"/>
+            <circle cx="86" cy="75" r="10.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="86" cy="75" r="4.5" fill="#FEF9C3"/>
+          </svg>`
+        },
+        {
+          id: 'convertible',
+          sound: 'honk',
+          // 19. 敞篷跑車：珊瑚紅無車頂開放式座艙 + 明顯座椅與斜擋風玻璃
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 敞篷座椅與方向盤 -->
+            <rect x="44" y="38" width="11" height="18" rx="4" fill="#FDE68A" stroke="#1E293B" stroke-width="2.8"/>
+            <line x1="72" y1="45" x2="66" y2="55" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- 斜擋風玻璃 -->
+            <line x1="80" y1="52" x2="68" y2="34" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="80" y1="52" x2="68" y2="34" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+            <!-- 珊瑚紅流線無頂車身 -->
+            <path d="M12,53 L40,51 L78,51 L106,55 C110,56 111,62 110,72 L12,72 Z" fill="#FB7185" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="20" y="60" width="80" height="4" rx="2" fill="#FFF1F2"/>
+            <circle cx="33" cy="73" r="11.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="33" cy="73" r="5" fill="#E2E8F0"/>
+            <circle cx="88" cy="73" r="11.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="88" cy="73" r="5" fill="#E2E8F0"/>
+          </svg>`
+        },
+        {
+          id: 'forklift',
+          sound: 'rumble',
+          // 20. 堆高機：濃橘色小車身 + 黑色防滾架 + 左側直立貨叉舉著藍木箱
+          svg: `<svg viewBox="0 0 120 96" class="w-full h-full">
+            <!-- 藍色貨箱 -->
+            <rect x="10" y="34" width="26" height="26" rx="3" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+            <line x1="10" y1="47" x2="36" y2="47" stroke="#0284C7" stroke-width="2.5"/>
+            <line x1="23" y1="34" x2="23" y2="60" stroke="#0284C7" stroke-width="2.5"/>
+            <!-- L 型貨叉與直立滑軌 -->
+            <polyline points="10,63 40,63 40,20" fill="none" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 開放防滾籠 -->
+            <path d="M52,52 L58,24 L88,24 L94,52" fill="none" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+            <!-- 橘色車身 -->
+            <path d="M44,52 L98,52 C104,52 106,57 106,63 L106,74 L44,74 Z" fill="#EA580C" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- 座椅 -->
+            <rect x="74" y="40" width="9" height="12" rx="2" fill="#334155"/>
+            <circle cx="57" cy="75" r="11" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="57" cy="75" r="4.5" fill="#FDE047"/>
+            <circle cx="94" cy="76" r="9.5" fill="#334155" stroke="#1E293B" stroke-width="3.2"/>
+            <circle cx="94" cy="76" r="4" fill="#FDE047"/>
+          </svg>`
+        }
+      ];
+
+      /* 牌背共用的方向盤 SVG（極簡高識別） */
+      const CARD_BACK_SVG = `
+        <svg viewBox="0 0 100 100" class="w-[78%] h-[78%] drop-shadow-sm">
+          <!-- 淡淡胎紋斜線 -->
+          <g stroke="rgba(255,255,255,0.22)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round">
+            <line x1="6" y1="26" x2="26" y2="6"/>
+            <line x1="74" y1="94" x2="94" y2="74"/>
+          </g>
+          <!-- 亮黃方向盤外圈 -->
+          <circle cx="50" cy="50" r="34" fill="none" stroke="#1E293B" stroke-width="13"/>
+          <circle cx="50" cy="50" r="34" fill="none" stroke="#FDE047" stroke-width="7.5"/>
+          <!-- 方向盤支架 -->
+          <line x1="20" y1="48" x2="80" y2="48" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+          <line x1="20" y1="48" x2="80" y2="48" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+          <line x1="50" y1="50" x2="50" y2="80" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+          <line x1="50" y1="50" x2="50" y2="80" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+          <!-- 中央大星星 -->
+          <polygon points="50,35 54.5,44 64.5,45.5 57.2,52.5 59,62.5 50,57.8 41,62.5 42.8,52.5 35.5,45.5 45.5,44" fill="#FEF08A" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>
+      `;
+
+      /* -----------------------------------------------------------------------
+         2. 零依賴 Web Audio API 合成音效引擎（童趣車聲、配對和弦、氣球破聲）
+         ----------------------------------------------------------------------- */
+      const SoundFX = (() => {
+        let ctx = null;
+        let muted = false;
+
+        function ensureContext() {
+          if (muted) return null;
+          try {
+            if (!ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return null;
+              ctx = new AudioCtx();
+            }
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+            return ctx;
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function playTone(freq, startOffset, duration, type = 'sine', gainPeak = 0.16, endFreq = null) {
+          const c = ensureContext();
+          if (!c) return;
+          try {
+            const now = c.currentTime + startOffset;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (endFreq !== null) {
+              osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+            }
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(gainPeak, now + Math.min(0.02, duration * 0.25));
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (err) {
+            /* 靜默忽略不支援環境 */
+          }
+        }
+
+        return {
+          unlock() { ensureContext(); },
+          isMuted() { return muted; },
+          toggleMute() {
+            muted = !muted;
+            if (!muted) {
+              ensureContext();
+              playTone(587.33, 0, 0.1, 'sine', 0.14);
+            }
+            return muted;
+          },
+          // 翻牌輕快泡泡聲
+          flip() {
+            playTone(360, 0, 0.09, 'sine', 0.12, 560);
+          },
+          // 依車種播放可愛短音效（多感官記憶強化）
+          vehicle(soundType) {
+            if (muted) return;
+            switch (soundType) {
+              case 'siren': // 嗚-咿！
+                playTone(680, 0.04, 0.14, 'triangle', 0.11, 880);
+                playTone(880, 0.18, 0.14, 'triangle', 0.11, 660);
+                break;
+              case 'honk': // 叭-叭！
+                playTone(440, 0.04, 0.10, 'triangle', 0.12);
+                playTone(554, 0.04, 0.10, 'triangle', 0.08);
+                playTone(440, 0.17, 0.11, 'triangle', 0.12);
+                playTone(554, 0.17, 0.11, 'triangle', 0.08);
+                break;
+              case 'vroom': // 咻-嗡！
+                playTone(170, 0.03, 0.24, 'sawtooth', 0.06, 460);
+                break;
+              case 'jingle': // 冰淇淋車叮咚叮！
+                playTone(659, 0.03, 0.10, 'sine', 0.13);
+                playTone(784, 0.12, 0.10, 'sine', 0.13);
+                playTone(1046, 0.21, 0.14, 'sine', 0.13);
+                break;
+              case 'rumble': // 工程車噗噗！
+              default:
+                playTone(185, 0.04, 0.09, 'triangle', 0.14, 130);
+                playTone(215, 0.14, 0.11, 'triangle', 0.14, 160);
+                break;
+            }
+          },
+          // 配對成功：愉悅上升大三和弦
+          match() {
+            playTone(523.25, 0.00, 0.16, 'triangle', 0.16);
+            playTone(659.25, 0.09, 0.16, 'triangle', 0.16);
+            playTone(783.99, 0.18, 0.18, 'triangle', 0.17);
+            playTone(1046.5, 0.27, 0.30, 'sine', 0.18);
+          },
+          // 配對失敗：超溫柔低沉短音（絕不使用刺耳錯誤聲）
+          mismatch() {
+            playTone(300, 0.0, 0.14, 'sine', 0.10, 230);
+          },
+          // 戳破氣球啵一聲
+          pop() {
+            playTone(260, 0, 0.07, 'sine', 0.20, 740);
+          },
+          // 全數過關快樂慶祝曲
+          win() {
+            const notes = [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5];
+            const times = [0, 0.12, 0.24, 0.36, 0.48, 0.62];
+            const durs  = [0.12, 0.12, 0.12, 0.12, 0.14, 0.42];
+            notes.forEach((f, i) => playTone(f, times[i], durs[i], 'triangle', 0.17));
+          }
+        };
+      })();
+
+      /* -----------------------------------------------------------------------
+         3. 遊戲狀態管理 (State Machine & Configuration)
+         ----------------------------------------------------------------------- */
+      const CARD_COUNTS = [12, 16, 20, 24, 32, 40];
+      const MISMATCH_DELAY_MS = 1200;  // 3 歲適齡：停留 1.2 秒讓小孩記位置
+      const PREVIEW_DURATION_MS = 2600; // 開場預覽時間
+      const IDLE_HINT_MS = 8000;        // 發呆 8 秒給予溫柔晃動提示
+
+      const gameState = {
+        phase: 'IDLE', // 'PREVIEW' | 'IDLE' | 'ONE_FLIPPED' | 'CHECKING' | 'WIN'
+        cardCount: 12,
+        deck: [],
+        flippedIndices: [],
+        matchedPairs: 0,
+        totalPairs: 6,
+        mismatchStreak: 0,
+        timers: {
+          preview: null,
+          mismatch: null,
+          hint: null
+        }
+      };
+
+      /* DOM 參照 */
+      const els = {
+        countSelector: document.getElementById('countSelector'),
+        progressText: document.getElementById('progressText'),
+        progressBar: document.getElementById('progressBar'),
+        peekBtn: document.getElementById('peekBtn'),
+        soundBtn: document.getElementById('soundBtn'),
+        soundIconOn: document.getElementById('soundIconOn'),
+        soundIconOff: document.getElementById('soundIconOff'),
+        restartBtn: document.getElementById('restartBtn'),
+        previewStrip: document.getElementById('previewStrip'),
+        previewBarFill: document.getElementById('previewBarFill'),
+        boardStage: document.getElementById('boardStage'),
+        cardGrid: document.getElementById('cardGrid'),
+        coneMascot: document.getElementById('coneMascot'),
+        winOverlay: document.getElementById('winOverlay'),
+        balloonLayer: document.getElementById('balloonLayer'),
+        playAgainBtn: document.getElementById('playAgainBtn')
+      };
+
+      /* -----------------------------------------------------------------------
+         4. 工具函式（洗牌、清除計時器、網格最佳化計算）
+         ----------------------------------------------------------------------- */
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function clearAllTimers() {
+        Object.keys(gameState.timers).forEach((key) => {
+          if (gameState.timers[key] !== null) {
+            clearTimeout(gameState.timers[key]);
+            gameState.timers[key] = null;
+          }
+        });
+      }
+
+      function clearHints() {
+        const hinted = els.cardGrid.querySelectorAll('.is-hinting');
+        hinted.forEach((node) => node.classList.remove('is-hinting'));
+      }
+
+      /* 依據卡片數量與螢幕長寬比，自動切換直向/橫向最佳欄列並最大化單卡點擊熱區 */
+      function getBestGrid(count, stageW, stageH) {
+        const isLandscape = stageW >= stageH;
+        const map = {
+          12: isLandscape ? [4, 3] : [3, 4],
+          16: [4, 4],
+          20: isLandscape ? [5, 4] : [4, 5],
+          24: isLandscape ? [6, 4] : [4, 6],
+          32: isLandscape ? [8, 4] : [4, 8],
+          40: isLandscape ? [8, 5] : [5, 8]
+        };
+        return map[count] || [4, 3];
+      }
+
+      function layoutBoard() {
+        try {
+          const rect = els.boardStage.getBoundingClientRect();
+          const pad = rect.width < 520 ? 12 : 24;
+          const availW = Math.max(200, rect.width - pad);
+          const availH = Math.max(200, rect.height - pad);
+          const [cols, rows] = getBestGrid(gameState.cardCount, availW, availH);
+
+          // 依張數微調間距，確保 40 張也能輕鬆點擊不擠壓
+          const gap = gameState.cardCount >= 32
+            ? (rect.width < 520 ? 6 : 9)
+            : (rect.width < 520 ? 8 : 13);
+
+          const maxCardW = Math.floor((availW - gap * (cols - 1)) / cols);
+          const maxCardH = Math.floor((availH - gap * (rows - 1)) / rows);
+          const cardSize = Math.max(40, Math.min(maxCardW, maxCardH, 155));
+
+          // 動態圓角比例
+          const radius = Math.max(10, Math.min(20, Math.round(cardSize * 0.16)));
+          document.documentElement.style.setProperty('--card-radius', `${radius}px`);
+
+          els.cardGrid.style.gridTemplateColumns = `repeat(${cols}, ${cardSize}px)`;
+          els.cardGrid.style.gridTemplateRows = `repeat(${rows}, ${cardSize}px)`;
+          els.cardGrid.style.gap = `${gap}px`;
+
+          const slots = els.cardGrid.children;
+          for (let i = 0; i < slots.length; i++) {
+            slots[i].style.width = `${cardSize}px`;
+            slots[i].style.height = `${cardSize}px`;
+          }
+        } catch (err) {
+          console.error('Layout calculation error:', err);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         5. 介面繪製與特效 (UI Renderers, Star Burst, Mascot & Balloons)
+         ----------------------------------------------------------------------- */
+      function renderCountSelector() {
+        els.countSelector.innerHTML = '';
+        CARD_COUNTS.forEach((cnt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(cnt);
+          btn.setAttribute('aria-label', `${cnt}張卡牌`);
+          btn.className = `toy-btn h-9 sm:h-10 min-w-[38px] sm:min-w-[44px] px-2 text-sm sm:text-base font-extrabold ${
+            cnt === gameState.cardCount ? 'active-gold' : 'text-sky-800'
+          }`;
+          btn.addEventListener('click', () => {
+            SoundFX.unlock();
+            if (gameState.cardCount !== cnt) {
+              gameState.cardCount = cnt;
+              renderCountSelector();
+              startNewGame();
+            }
+          });
+          els.countSelector.appendChild(btn);
+        });
+      }
+
+      function updateProgressUI() {
+        els.progressText.textContent = `${gameState.matchedPairs} / ${gameState.totalPairs}`;
+        const pct = gameState.totalPairs > 0
+          ? Math.round((gameState.matchedPairs / gameState.totalPairs) * 100)
+          : 0;
+        els.progressBar.style.width = `${pct}%`;
+      }
+
+      /* 配對成功灑落 SVG 星星粒子 */
+      function spawnStarBurst(clientX, clientY, count = 8) {
+        const colors = ['#FACC15', '#FB923C', '#4ADE80', '#38BDF8', '#F472B6'];
+        for (let i = 0; i < count; i++) {
+          const star = document.createElement('div');
+          star.className = 'burst-star';
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const dist = 42 + Math.random() * 52;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist - 14;
+          const rot = Math.round((Math.random() - 0.5) * 260);
+          const size = 16 + Math.round(Math.random() * 14);
+          const color = colors[i % colors.length];
+
+          star.style.left = `${clientX - size / 2}px`;
+          star.style.top = `${clientY - size / 2}px`;
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.setProperty('--tx', `${tx}px`);
+          star.style.setProperty('--ty', `${ty}px`);
+          star.style.setProperty('--rot', `${rot}deg`);
+          star.innerHTML = `<svg viewBox="0 0 24 24" class="w-full h-full"><polygon points="12,1 15.2,8.2 23,9.2 17.2,14.6 18.8,22.4 12,18.5 5.2,22.4 6.8,14.6 1,9.2 8.8,8.2" fill="${color}" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+          document.body.appendChild(star);
+          setTimeout(() => star.remove(), 850);
+        }
+      }
+
+      /* 讓左下角三角錐跳起來歡呼 */
+      function cheerMascot() {
+        if (!els.coneMascot) return;
+        els.coneMascot.classList.remove('cone-cheering');
+        void els.coneMascot.offsetWidth;
+        els.coneMascot.classList.add('cone-cheering');
+      }
+
+      /* -----------------------------------------------------------------------
+         6. 溫柔防卡關提示系統 (Gentle Anti-Frustration Hint System)
+         ----------------------------------------------------------------------- */
+      function scheduleIdleHint() {
+        if (gameState.timers.hint) {
+          clearTimeout(gameState.timers.hint);
+          gameState.timers.hint = null;
+        }
+        if (gameState.phase !== 'IDLE' && gameState.phase !== 'ONE_FLIPPED') return;
+
+        gameState.timers.hint = setTimeout(() => {
+          triggerGentleHint();
+        }, IDLE_HINT_MS);
+      }
+
+      function triggerGentleHint() {
+        clearHints();
+        if (gameState.phase === 'ONE_FLIPPED' && gameState.flippedIndices.length === 1) {
+          // 如果已經翻開一張，輕輕晃動「它的另一半」引導孩子自己點開
+          const firstIdx = gameState.flippedIndices[0];
+          const targetId = gameState.deck[firstIdx].vehicle.id;
+          const partnerIdx = gameState.deck.findIndex(
+            (card, idx) => idx !== firstIdx && !card.matched && card.vehicle.id === targetId
+          );
+          if (partnerIdx !== -1) {
+            const slot = els.cardGrid.children[partnerIdx];
+            if (slot) slot.classList.add('is-hinting');
+          }
+        } else if (gameState.phase === 'IDLE') {
+          // 待命狀態：挑選一張尚未配對的卡片輕微晃動，邀請孩子開始翻牌
+          const unmatchedIndices = [];
+          gameState.deck.forEach((c, idx) => {
+            if (!c.matched && !c.flipped) unmatchedIndices.push(idx);
+          });
+          if (unmatchedIndices.length > 0) {
+            const pick = unmatchedIndices[Math.floor(Math.random() * unmatchedIndices.length)];
+            const slot = els.cardGrid.children[pick];
+            if (slot) slot.classList.add('is-hinting');
+          }
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         7. 開場與手動預覽流程 (Preview Reveal with Visual Countdown Bar)
+         ----------------------------------------------------------------------- */
+      function runPreviewReveal(durationMs) {
+        clearAllTimers();
+        clearHints();
+        gameState.phase = 'PREVIEW';
+        gameState.flippedIndices = [];
+
+        // 翻開所有尚未配對的卡片
+        const slots = els.cardGrid.children;
+        for (let i = 0; i < gameState.deck.length; i++) {
+          if (!gameState.deck[i].matched) {
+            gameState.deck[i].flipped = true;
+            if (slots[i]) slots[i].classList.add('is-flipped');
+          }
+        }
+
+        // 顯示上方倒數視覺條
+        els.previewStrip.style.opacity = '1';
+        els.previewBarFill.style.transitionDuration = '0ms';
+        els.previewBarFill.style.width = '100%';
+        void els.previewBarFill.offsetWidth;
+        els.previewBarFill.style.transitionDuration = `${durationMs}ms`;
+        els.previewBarFill.style.width = '0%';
+
+        gameState.timers.preview = setTimeout(() => {
+          for (let i = 0; i < gameState.deck.length; i++) {
+            if (!gameState.deck[i].matched) {
+              gameState.deck[i].flipped = false;
+              if (slots[i]) slots[i].classList.remove('is-flipped');
+            }
+          }
+          els.previewStrip.style.opacity = '0';
+          gameState.phase = 'IDLE';
+          scheduleIdleHint();
+        }, durationMs);
+      }
+
+      /* -----------------------------------------------------------------------
+         8. 核心翻牌與配對狀態機 (Core Card Flip & Match Logic)
+         ----------------------------------------------------------------------- */
+      function handleCardTap(index) {
+        SoundFX.unlock();
+
+        // 僅在 IDLE 或 ONE_FLIPPED 允許點擊；CHECKING 或 PREVIEW 期間忽略連點
+        if (gameState.phase !== 'IDLE' && gameState.phase !== 'ONE_FLIPPED') return;
+
+        const card = gameState.deck[index];
+        if (!card || card.matched || card.flipped) return;
+        if (gameState.flippedIndices.includes(index)) return;
+
+        clearHints();
+
+        // 翻開卡片並播放專屬車種音效
+        card.flipped = true;
+        gameState.flippedIndices.push(index);
+        const slot = els.cardGrid.children[index];
+        if (slot) slot.classList.add('is-flipped');
+
+        SoundFX.flip();
+        SoundFX.vehicle(card.vehicle.sound);
+
+        if (gameState.flippedIndices.length === 1) {
+          gameState.phase = 'ONE_FLIPPED';
+          // 若先前已經連錯 2 次，翻第一張時立即溫柔晃動配對夥伴降低挫折感
+          if (gameState.mismatchStreak >= 2) {
+            setTimeout(() => {
+              if (gameState.phase === 'ONE_FLIPPED') triggerGentleHint();
+            }, 650);
+          } else {
+            scheduleIdleHint();
+          }
+          return;
+        }
+
+        // 已翻開兩張，進入鎖定比對階段
+        gameState.phase = 'CHECKING';
+        if (gameState.timers.hint) {
+          clearTimeout(gameState.timers.hint);
+          gameState.timers.hint = null;
+        }
+
+        const [idxA, idxB] = gameState.flippedIndices;
+        const cardA = gameState.deck[idxA];
+        const cardB = gameState.deck[idxB];
+
+        if (cardA.vehicle.id === cardB.vehicle.id) {
+          // ===== 配對成功 =====
+          cardA.matched = true;
+          cardB.matched = true;
+          gameState.matchedPairs += 1;
+          gameState.mismatchStreak = 0;
+
+          const slotA = els.cardGrid.children[idxA];
+          const slotB = els.cardGrid.children[idxB];
+
+          // 延遲 180ms 等待翻牌到位後給予慶祝回饋
+          setTimeout(() => {
+            if (slotA) slotA.classList.add('is-matched', 'just-matched');
+            if (slotB) slotB.classList.add('is-matched', 'just-matched');
+
+            SoundFX.match();
+            cheerMascot();
+            updateProgressUI();
+
+            // 在兩張卡片中心灑落星星
+            if (slotA) {
+              const rA = slotA.getBoundingClientRect();
+              spawnStarBurst(rA.left + rA.width / 2, rA.top + rA.height / 2, 7);
+            }
+            if (slotB) {
+              const rB = slotB.getBoundingClientRect();
+              spawnStarBurst(rB.left + rB.width / 2, rB.top + rB.height / 2, 7);
+            }
+
+            gameState.flippedIndices = [];
+
+            if (gameState.matchedPairs >= gameState.totalPairs) {
+              gameState.phase = 'WIN';
+              setTimeout(showWinCelebration, 650);
+            } else {
+              gameState.phase = 'IDLE';
+              scheduleIdleHint();
+            }
+          }, 200);
+        } else {
+          // ===== 配對失敗：停留 1.2 秒再蓋回，幫助記位置 =====
+          gameState.mismatchStreak += 1;
+          setTimeout(() => SoundFX.mismatch(), 260);
+
+          gameState.timers.mismatch = setTimeout(() => {
+            cardA.flipped = false;
+            cardB.flipped = false;
+            const slotA = els.cardGrid.children[idxA];
+            const slotB = els.cardGrid.children[idxB];
+            if (slotA) slotA.classList.remove('is-flipped');
+            if (slotB) slotB.classList.remove('is-flipped');
+
+            gameState.flippedIndices = [];
+            gameState.phase = 'IDLE';
+            scheduleIdleHint();
+          }, MISMATCH_DELAY_MS);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         9. 過關氣球互動慶祝 (Poppable SVG Balloons Celebration)
+         ----------------------------------------------------------------------- */
+      function hideWinCelebration() {
+        els.winOverlay.classList.add('hidden');
+        els.winOverlay.classList.remove('flex');
+        els.balloonLayer.innerHTML = '';
+      }
+
+      function createPoppableBalloon(index) {
+        const palette = [
+          { fill: '#FB7185', shine: '#FECDD3' },
+          { fill: '#FACC15', shine: '#FEF08A' },
+          { fill: '#38BDF8', shine: '#BAE6FD' },
+          { fill: '#4ADE80', shine: '#BBF7D0' },
+          { fill: '#C084FC', shine: '#E9D5FF' },
+          { fill: '#FB923C', shine: '#FED7AA' }
+        ];
+        const color = palette[index % palette.length];
+        const leftPct = 5 + Math.random() * 84;
+        const size = 64 + Math.round(Math.random() * 28);
+        const dur = (5.2 + Math.random() * 3.8).toFixed(2);
+        const delay = (-Math.random() * 5).toFixed(2);
+        const sway = `${Math.round((Math.random() - 0.5) * 60)}px`;
+
+        const el = document.createElement('div');
+        el.className = 'win-balloon';
+        el.style.left = `${leftPct}%`;
+        el.style.width = `${size}px`;
+        el.style.setProperty('--dur', `${dur}s`);
+        el.style.setProperty('--delay', `${delay}s`);
+        el.style.setProperty('--sway', sway);
+
+        el.innerHTML = `
+          <svg viewBox="0 0 70 105" class="w-full h-auto drop-shadow-md">
+            <path d="M35,72 Q30,86 38,100" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="35,69 30,76 40,76" fill="${color.fill}" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="35" cy="38" rx="28" ry="33" fill="${color.fill}" stroke="#1E293B" stroke-width="3"/>
+            <ellipse cx="24" cy="24" rx="6" ry="11" transform="rotate(-22 24 24)" fill="${color.shine}" opacity="0.85"/>
+          </svg>
+        `;
+
+        const popHandler = (ev) => {
+          ev.stopPropagation();
+          SoundFX.unlock();
+          SoundFX.pop();
+          const r = el.getBoundingClientRect();
+          spawnStarBurst(r.left + r.width / 2, r.top + r.height * 0.4, 9);
+          el.remove();
+          // 補一顆新氣球，讓小孩可以一直開心戳！
+          if (gameState.phase === 'WIN') {
+            setTimeout(() => {
+              if (gameState.phase === 'WIN') {
+                els.balloonLayer.appendChild(createPoppableBalloon(Math.floor(Math.random() * 100)));
+              }
+            }, 600);
+          }
+        };
+
+        el.addEventListener('pointerdown', popHandler);
+        return el;
+      }
+
+      function showWinCelebration() {
+        SoundFX.win();
+        els.balloonLayer.innerHTML = '';
+        for (let i = 0; i < 14; i++) {
+          els.balloonLayer.appendChild(createPoppableBalloon(i));
+        }
+        els.winOverlay.classList.remove('hidden');
+        els.winOverlay.classList.add('flex');
+      }
+
+      /* -----------------------------------------------------------------------
+         10. 建立牌組與開始新局 (Build Deck & Start Game)
+         ----------------------------------------------------------------------- */
+      function buildDeck(cardCount) {
+        const pairCount = Math.min(VEHICLES.length, Math.floor(cardCount / 2));
+        const selected = shuffle(VEHICLES).slice(0, pairCount);
+        const doubled = [];
+        selected.forEach((vehicle, idx) => {
+          doubled.push({ uid: `${vehicle.id}-a-${idx}`, vehicle, flipped: false, matched: false });
+          doubled.push({ uid: `${vehicle.id}-b-${idx}`, vehicle, flipped: false, matched: false });
+        });
+        return shuffle(doubled);
+      }
+
+      function renderDeck() {
+        els.cardGrid.innerHTML = '';
+        const frag = document.createDocumentFragment();
+
+        gameState.deck.forEach((card, index) => {
+          const slot = document.createElement('div');
+          slot.className = 'card-slot';
+          slot.setAttribute('role', 'button');
+          slot.setAttribute('tabindex', '0');
+          slot.setAttribute('aria-label', `第 ${index + 1} 張卡`);
+          slot.dataset.index = String(index);
+
+          slot.innerHTML = `
+            <div class="card-inner">
+              <div class="card-face card-back">${CARD_BACK_SVG}</div>
+              <div class="card-face card-front">
+                ${card.vehicle.svg}
+                <div class="match-badge" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" class="w-[72%] h-[72%]" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4,10.5 8.2,14.8 16,6"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          `;
+
+          slot.addEventListener('click', () => handleCardTap(index));
+          slot.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleCardTap(index);
+            }
+          });
+
+          frag.appendChild(slot);
+        });
+
+        els.cardGrid.appendChild(frag);
+        layoutBoard();
+      }
+
+      function startNewGame() {
+        clearAllTimers();
+        hideWinCelebration();
+
+        gameState.totalPairs = gameState.cardCount / 2;
+        gameState.matchedPairs = 0;
+        gameState.flippedIndices = [];
+        gameState.mismatchStreak = 0;
+        gameState.deck = buildDeck(gameState.cardCount);
+
+        updateProgressUI();
+        renderDeck();
+
+        // 依牌數給予友善的開場記憶預覽時間（12張 2.4秒 ~ 40張 3.6秒）
+        const previewMs = gameState.cardCount <= 16 ? PREVIEW_DURATION_MS : 3400;
+        runPreviewReveal(previewMs);
+      }
+
+      /* -----------------------------------------------------------------------
+         11. 互動按鈕事件綁定與視窗自適應監聽
+         ----------------------------------------------------------------------- */
+      els.soundBtn.addEventListener('click', () => {
+        const isMuted = SoundFX.toggleMute();
+        els.soundIconOn.classList.toggle('hidden', isMuted);
+        els.soundIconOff.classList.toggle('hidden', !isMuted);
+      });
+
+      els.peekBtn.addEventListener('click', () => {
+        SoundFX.unlock();
+        // 僅在待命狀態可再次偷看，避免干擾比對中狀態
+        if (gameState.phase === 'IDLE') {
+          SoundFX.flip();
+          runPreviewReveal(2000);
+        }
+      });
+
+      els.restartBtn.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.flip();
+        startNewGame();
+      });
+
+      els.playAgainBtn.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.flip();
+        startNewGame();
+      });
+
+      window.addEventListener('resize', layoutBoard);
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(layoutBoard);
+        ro.observe(els.boardStage);
+      }
+
+      /* -----------------------------------------------------------------------
+         12. 內建自動化健檢 (Self-Test Suite for Verification)
+         ----------------------------------------------------------------------- */
+      function runSelfTests() {
+        const checks = [];
+        const assert = (name, cond) => checks.push({ name, pass: Boolean(cond) });
+
+        // 1. 驗證車輛數量達 20 款且 ID 不重複（滿足最高 40 張卡）
+        const uniqueIds = new Set(VEHICLES.map((v) => v.id));
+        assert('20 distinct vehicle SVGs available', VEHICLES.length === 20 && uniqueIds.size === 20);
+
+        // 2. 驗證所有 SVG 皆無內部 id/defs，防範成對渲染衝突
+        const hasDuplicateProneId = VEHICLES.some((v) => /\sid=|<defs/i.test(v.svg));
+        assert('No SVG id/defs collision risk', !hasDuplicateProneId);
+
+        // 3. 驗證 12~40 各種張數組牌皆精準成對
+        CARD_COUNTS.forEach((cnt) => {
+          const testDeck = buildDeck(cnt);
+          const countsById = {};
+          testDeck.forEach((c) => { countsById[c.vehicle.id] = (countsById[c.vehicle.id] || 0) + 1; });
+          const allPairs = testDeck.length === cnt && Object.values(countsById).every((n) => n === 2);
+          assert(`Deck integrity for ${cnt} cards`, allPairs);
+        });
+
+        // 4. 驗證直式與橫式網格乘積皆等於張數
+        CARD_COUNTS.forEach((cnt) => {
+          const [cL, rL] = getBestGrid(cnt, 1024, 768);
+          const [cP, rP] = getBestGrid(cnt, 390, 844);
+          assert(`Grid layout math for ${cnt} cards`, cL * rL === cnt && cP * rP === cnt);
+        });
+
+        const failed = checks.filter((c) => !c.pass);
+        if (failed.length > 0) {
+          console.error('[SelfTest FAILED]', failed);
+        } else {
+          console.info(`[SelfTest PASSED] All ${checks.length} integrity checks passed.`);
+        }
+      }
+
+      /* 啟動遊戲 */
+      window.addEventListener('load', () => {
+        runSelfTests();
+        renderCountSelector();
+        startNewGame();
+      });
+    })();
+  </script>
+</body>
+</html>
