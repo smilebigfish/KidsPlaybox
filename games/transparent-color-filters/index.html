@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F5F3EE">
+<title>透明色片變變樂</title>
+<style>
+  * { box-sizing:border-box; touch-action:none; user-select:none; -webkit-user-select:none;
+      -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent }
+  html,body { margin:0; height:100%; width:100%; background:#F5F3EE; overflow:hidden; overscroll-behavior:none }
+  body { font-family:"Rounded Mplus 1c","PingFang TC","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif }
+  #game { display:block; width:100%; height:100%; position:fixed; inset:0; outline:none }
+  [data-action] { cursor:pointer; outline:none }
+  [data-action] .surface { transform-origin:0 0; transition:transform .14s ease-out }
+  @media (hover:hover) {
+    [data-action]:hover>.surface { transform:translateY(-2px) scale(1.035) }
+    [data-action="tray"]:hover>.surface { transform:translateY(-5px) scale(1.04) }
+  }
+  [data-action].pressed>.surface { transform:translateY(2px) scale(.94) }
+  [data-action]:focus-visible>.hit { stroke:#F2997A; stroke-width:4; stroke-dasharray:7 7; stroke-linecap:round }
+  [aria-disabled="true"] { cursor:default }
+  [data-action="tray"],[data-action="chip"],[data-action="board"] { cursor:grab }
+  #game.dragging,#game.dragging * { cursor:grabbing }
+  .pass { pointer-events:none }
+  .hidden { display:none }
+  .pop { animation:pop .35s cubic-bezier(.2,.7,.33,1) }
+  .nudge { animation:nudge .44s ease-in-out }
+  .pulse { animation:pulse .72s ease-in-out infinite }
+  .wiggle { animation:nudge .6s ease-in-out 3 }
+  .breathe { animation:breathe .85s ease-in-out infinite alternate }
+  .hint { animation:hint .65s ease-in-out alternate infinite }
+  .bloom { animation:bloom 1.7s ease-in-out infinite alternate }
+  .blink { animation:blink .65s ease-out }
+  .reveal { transform-origin:800px 450px; animation:reveal .24s ease-out }
+  .switch-slide { transition:transform .26s cubic-bezier(.2,.8,.28,1.15) }
+  @keyframes pop { 0%{ transform:scale(.76);opacity:.55 } 64%{ transform:scale(1.06) } 100%{ transform:scale(1);opacity:1 } }
+  @keyframes nudge { 0%,100%{ transform:rotate(0) } 24%,65%{ transform:rotate(-9deg) } 43%,83%{ transform:rotate(9deg) } }
+  @keyframes pulse { 0%,100%{ transform:scale(1) } 50%{ transform:scale(1.14) } }
+  @keyframes breathe { 0%{ opacity:.4 } 100%{ opacity:1 } }
+  @keyframes hint { 0%{ opacity:.64 } 100%{ opacity:1 } }
+  @keyframes bloom { 0%{ opacity:.66 } 100%{ opacity:1 } }
+  @keyframes blink { 0%,100%{ opacity:0 } 24%{ opacity:.54 } }
+  @keyframes reveal { from{ opacity:0;transform:scale(.95) } to{ opacity:1; transform:scale(1) } }
+  @media (prefers-reduced-motion:reduce) {
+    * { animation-duration:.001s!important; animation-iteration-count:1!important; transition:none!important }
+  }
+</style>
+</head>
+<body>
+<svg id="game" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="application" aria-labelledby="name" tabindex="-1">
+  <title id="name">透明色片變變樂</title>
+  <defs>
+    <linearGradient id="ivory" x1=".2" x2=".7" y2="1">
+      <stop stop-color="#FFFCF3"/><stop offset="1" stop-color="#F8F4EC"/>
+    </linearGradient>
+    <linearGradient id="cream" x1=".14" x2=".67" y2="1">
+      <stop stop-color="#FFFCF6"/><stop offset=".55" stop-color="#F8F4EC"/><stop offset="1" stop-color="#FCF3E1"/>
+    </linearGradient>
+    <linearGradient id="cardEdge" x1=".1" x2=".65" y2="1">
+      <stop stop-color="#FFFFFC"/><stop offset="1" stop-color="#F4F1E9"/>
+    </linearGradient>
+    <linearGradient id="coral" x2=".22" y2="1">
+      <stop stop-color="#F7A687"/><stop offset=".78" stop-color="#F2997A"/><stop offset="1" stop-color="#F09174"/>
+    </linearGradient>
+    <linearGradient id="glassBed" gradientUnits="userSpaceOnUse" x1="-95" y1="-100" x2="54" y2="115">
+      <stop stop-color="#FFF9EB"/><stop offset="1" stop-color="#FBF2DB"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1=".45" x2=".52" y2="1">
+      <stop stop-color="#C6BBAF"/><stop offset=".055" stop-color="#E5DCCC"/>
+      <stop offset=".48" stop-color="#D8CFC2"/><stop offset=".93" stop-color="#E8DFD1"/><stop offset="1" stop-color="#D8CFC2"/>
+    </linearGradient>
+    <linearGradient id="recess" x2="0" y2="1">
+      <stop stop-color="#C6BBAF"/><stop offset=".13" stop-color="#D8CFC2"/><stop offset=".85" stop-color="#DDD3C6"/><stop offset="1" stop-color="#CEC2B3"/>
+    </linearGradient>
+    <linearGradient id="trayFill" x2="0" y2="1">
+      <stop stop-color="#D8CFC2"/><stop offset=".2" stop-color="#E6DECF"/><stop offset=".9" stop-color="#E8E0D2"/><stop offset="1" stop-color="#E2D9CB"/>
+    </linearGradient>
+    <linearGradient id="trayEdge" x2=".04" y2="1">
+      <stop stop-color="#C6BBAF"/><stop offset=".37" stop-color="#D8CFC2"/><stop offset="1" stop-color="#FAF8F2"/>
+    </linearGradient>
+    <linearGradient id="channel" x2="0" y2="1">
+      <stop stop-color="#DCD3C6"/><stop offset=".22" stop-color="#EDE7DC"/><stop offset="1" stop-color="#EAE3D8"/>
+    </linearGradient>
+    <linearGradient id="clear" x2=".4" y2="1">
+      <stop stop-color="#FFFDF1" stop-opacity=".32"/><stop offset=".58" stop-color="#FFFFFB" stop-opacity=".1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".23"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".12" y1="0" x2=".85" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".79"/><stop offset=".33" stop-color="#FFFFFF" stop-opacity=".35"/>
+      <stop offset=".62" stop-color="#FFFDF5" stop-opacity=".22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".14" y1=".19" x2=".71" y2=".83">
+      <stop stop-color="#FFF" stop-opacity=".24"/><stop offset="1" stop-color="#FFFCF6" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="specular" x2=".86" y2=".6">
+      <stop stop-color="#FFF" stop-opacity=".62"/><stop offset=".87" stop-color="#FFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x2="1" y2=".2">
+      <stop stop-color="#E85A5A"/><stop offset=".18" stop-color="#F58B34"/><stop offset=".37" stop-color="#F5D23D"/>
+      <stop offset=".55" stop-color="#3DB868"/><stop offset=".78" stop-color="#3496DC"/><stop offset="1" stop-color="#8E5BC9"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#FFCE53" stop-opacity=".58"/><stop offset=".52" stop-color="#FFDC71" stop-opacity=".29"/><stop offset="1" stop-color="#FFDC71" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-55%" y="-55%" width="210%" height="235%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="7" stdDeviation="5.5" flood-color="#826844" flood-opacity=".20"/>
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.5" flood-color="#AB8762" flood-opacity=".11"/>
+    </filter>
+    <filter id="cardShadow" x="-12%" y="-10%" width="124%" height="128%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#827053" flood-opacity=".19"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#AB9479" flood-opacity=".13"/>
+    </filter>
+    <filter id="tileShadow" x="-50%" y="-52%" width="210%" height="238%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#71583D" flood-opacity=".26"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#9E8C74" flood-opacity=".13"/>
+    </filter>
+    <filter id="boardShadow" x="-16%" y="-18%" width="132%" height="145%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#806749" flood-opacity=".36"/>
+      <feDropShadow dx="0" dy="-2" stdDeviation="4" flood-color="#FFEDB8" flood-opacity=".4"/>
+    </filter>
+    <filter id="glow" x="-90%" y="-90%" width="280%" height="280%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="blur" x="-30%" y="-28%" width="160%" height="156%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="smallClip"><rect x="-100" y="-100" width="200" height="200" rx="14"/></clipPath>
+    <clipPath id="artClip"><rect x="-100" y="-100" width="200" height="200"/></clipPath>
+    <clipPath id="wellClip"><rect x="-100" y="-100" width="200" height="200" rx="7"/></clipPath>
+    <clipPath id="spinClip"><path id="spinPath"/></clipPath>
+    <clipPath id="rackClip"><rect x="616" y="662" width="920" height="170" rx="24"/></clipPath>
+    <clipPath id="ringClip"><rect x="-211" y="-211" width="422" height="422" rx="15"/></clipPath>
+
+    <g id="acrylic" fill="none" pointer-events="none">
+      <path d="M-100 -100H66L-100 63Z" fill="url(#shine)"/>
+      <rect x="-98" y="-98" width="196" height="196" rx="13" stroke="url(#rim)" stroke-width="5"/>
+      <path d="M-87 42V-75Q-87-87-75-87H46" stroke="url(#specular)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-87 42V-75Q-87-87-75-87H46" transform="rotate(180)" stroke="url(#specular)" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+    </g>
+    <g id="glass" fill="none" pointer-events="none">
+      <path d="M-100 -100H59L-100 61Z" fill="url(#shine)"/>
+      <rect x="-99.1" y="-99.1" width="198.2" height="198.2" rx="6.5" stroke="url(#rim)" stroke-width="2.4"/>
+      <path d="M-93 4V-88Q-93-93-88-93H31" stroke="url(#specular)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-93 4V-88Q-93-93-88-93H31" transform="rotate(180)" stroke="url(#specular)" stroke-width="2.5" stroke-linecap="round" opacity=".78"/>
+    </g>
+    <g id="disc">
+      <circle r="38" fill="url(#ivory)" filter="url(#soft)"/>
+      <circle cy="-.5" r="37.6" fill="url(#cream)"/>
+      <path d="M-32-17A36.3 36.3 0 0 1 32-17" fill="none" stroke="white" stroke-width="1.5" opacity=".72"/>
+    </g>
+    <g id="chevron" fill="currentColor">
+      <path d="M-9-16Q-6-19-3-16L10-3Q13 0 10 3L-3 16Q-6 19-9 16Q-12 13-9 10L1 0L-9-10Q-12-13-9-16Z"/>
+    </g>
+    <g id="bulb" fill="currentColor">
+      <path fill-rule="evenodd" d="M-6 13C-6 6-13 5-13-4A13 13 0 1 1 13-4C13 5 6 6 6 13ZM-10-4C-10-9-6-13-1-13A1.4 1.4 0 0 1-1-10.2Q-7-9.5-7.3-4A1.35 1.35 0 0 1-10-4Z"/>
+      <path d="M-6 16H6V18Q6 20 3.5 20.5Q3 23 0 23T-3.5 20.5Q-6 20-6 18Z"/>
+      <rect x="-1.6" y="-27" width="3.2" height="7" rx="1.6"/>
+      <rect x="-24.5" y="-5.6" width="7" height="3.2" rx="1.6"/>
+      <rect x="17.5" y="-5.6" width="7" height="3.2" rx="1.6"/>
+      <rect x="-1.6" y="-28" width="3.2" height="7" rx="1.6" transform="rotate(45 0 -4)"/>
+      <rect x="-1.6" y="-28" width="3.2" height="7" rx="1.6" transform="rotate(-45 0 -4)"/>
+    </g>
+    <g id="horn" fill="currentColor">
+      <path d="M-21-8H-15L-4-17Q-1-19-1-15V15Q-1 19-4 17L-15 8H-21Q-24 8-24 5V-5Q-24-8-21-8Z"/>
+    </g>
+    <g id="soundWaves" fill="currentColor">
+      <path d="M5-10.8Q6.6-12.2 8.6-10.4A15 15 0 0 1 8.6 10.4Q6.6 12.2 5 10.8Q3.2 9.1 5.3 7A10.3 10.3 0 0 0 5.3-7Q3.2-9.1 5-10.8Z"/>
+      <path d="M12-16.8Q13.7-18.3 15.6-16.6A23.7 23.7 0 0 1 15.6 16.6Q13.7 18.3 12 16.8Q10.3 15 12.3 13A18.8 18.8 0 0 0 12.3-13Q10.3-15 12-16.8Z"/>
+    </g>
+    <g id="cross" fill="currentColor">
+      <rect x="-3" y="-17" width="6" height="34" rx="3" transform="rotate(45)"/>
+      <rect x="-3" y="-17" width="6" height="34" rx="3" transform="rotate(-45)"/>
+    </g>
+    <g id="resetIcon" fill="currentColor">
+      <path d="M18-18Q21-20 21-16V-5Q21-2 18-2H7Q3-2 5-5L9-9A14.7 14.7 0 1 0 14.2 4Q15 1.2 18 1.6Q21.1 2.1 20.3 5.3A21 21 0 1 1 13.5-13.5Z"/>
+    </g>
+    <g id="rotateIcon" fill="currentColor">
+      <path d="M-1-20.8V-24Q-1-27 2-25L11-19Q13.5-17 11-15L2-9Q-1-7-1-10V-14.4A14.5 14.5 0 1 0 14.4 2Q14.9-1 18-.8Q21.2-.6 20.9 2.6A21 21 0 1 1-1-20.8Z"/>
+    </g>
+    <g id="question" fill="currentColor">
+      <path d="M-14-10Q-13-21 0-21C9-21 14-16 14-10C14 0 4 1 3.4 7Q3.2 10 0 10C-7 10-4 1 1-3C8-9 7-14 0-14Q-5.6-14-6.5-9Q-7-6-10-6Q-14-6-14-10Z"/>
+      <circle cy="17" r="4.5"/>
+    </g>
+    <g id="shuffle" fill="currentColor">
+      <path d="M-22-12Q-22-15-19-15H-15C-1-15 2 9 12 9H14V5Q14 2 17 4L25 11Q26 12 25 13L17 20Q14 22 14 19V15H12C-3 15-5-9-15-9H-19Q-22-9-22-12ZM-22 12Q-22 9-19 9H-16Q-11 9-7 3L-3 8Q-8 15-16 15H-19Q-22 15-22 12ZM2-8Q7-15 12-15H14V-19Q14-22 17-20L25-13Q26-12 25-11L17-4Q14-2 14-5V-9H12Q9-9 6-3Z"/>
+    </g>
+    <g id="stars" fill="currentColor">
+      <path id="star" d="M-2-17Q0-23 2-17C5-6 6-5 17-2Q23 0 17 2C6 5 5 6 2 17Q0 23-2 17C-5 6-6 5-17 2Q-23 0-17-2C-6-5-5-6-2-17Z"/>
+      <use href="#star" transform="translate(18 -17) scale(.44)"/>
+      <use href="#star" transform="translate(-17 17) scale(.33)"/>
+    </g>
+    <clipPath id="blueDisc"><circle cx="-10" cy="7" r="14"/></clipPath>
+    <clipPath id="yellowDisc"><circle cx="10" cy="7" r="14"/></clipPath>
+    <g id="easyIcon" transform="translate(0 -7)">
+      <circle cx="-10" cy="7" r="14" fill="#3496DC"/><circle cx="10" cy="7" r="14" fill="#F5D23D"/>
+      <circle cx="-10" cy="7" r="14" fill="#3DB868" clip-path="url(#yellowDisc)"/>
+    </g>
+    <g id="hardIcon">
+      <use href="#easyIcon" y="7"/>
+      <circle cy="-9" r="14" fill="#E85A5A"/>
+      <circle cy="-9" r="14" fill="#8E5BC9" clip-path="url(#blueDisc)"/>
+      <g clip-path="url(#yellowDisc)">
+        <circle cy="-9" r="14" fill="#F58B34"/>
+        <circle cy="-9" r="14" fill="#8C5A3C" clip-path="url(#blueDisc)"/>
+      </g>
+    </g>
+  </defs>
+
+  <g id="play">
+    <g id="switch" transform="translate(64 32)">
+      <rect y="1.5" width="260" height="80" rx="40" fill="#FFFDF7"/>
+      <rect width="260" height="80" rx="40" fill="url(#channel)"/>
+      <g id="knob" class="switch-slide" style="transform:translate(192px,40px)">
+        <rect x="-60" y="-32" width="120" height="64" rx="32" fill="url(#cream)" filter="url(#soft)"/>
+        <ellipse rx="53" ry="36" fill="url(#sun)" opacity=".72"/>
+      </g>
+      <g id="modes"></g>
+    </g>
+    <g transform="translate(453 72)">
+      <rect x="-99" y="-39" width="198" height="78" rx="23" fill="url(#coral)"/>
+      <circle r="39" fill="#F2997A"/>
+      <g id="badge" color="#FFFEF7" class="pass"></g>
+      <g id="nav"></g>
+    </g>
+    <g id="tools"></g>
+    <g transform="translate(312 492)">
+      <rect x="-248" y="-344" width="496" height="688" rx="28" filter="url(#cardShadow)" fill="url(#cardEdge)"/>
+      <rect x="-246.5" y="-342.5" width="493" height="685" rx="27" fill="#FAF8F3"/>
+      <rect id="targetBed" x="-200" y="-199" width="400" height="400" fill="#9A886B" filter="url(#blur)" opacity="0"/>
+      <g id="target" transform="scale(2)" clip-path="url(#artClip)"></g>
+      <g id="dots" transform="translate(0 272)"></g>
+    </g>
+    <g id="rack" class="pass">
+      <rect x="616" y="662" width="920" height="172" rx="24" fill="url(#trayEdge)"/>
+      <rect x="618" y="664" width="916" height="168" rx="22" fill="url(#trayFill)"/>
+      <path d="M600 644H1552V849H600ZM623 695V811Q623 830 642 830H1510Q1532 830 1532 811V695Q1532 672 1511 672H643Q623 672 623 695Z" fill-rule="evenodd" fill="#967E62" opacity=".18" filter="url(#blur)" clip-path="url(#rackClip)"/>
+    </g>
+    <g id="tray"></g>
+    <g transform="translate(1076 376)">
+      <g id="winLight" class="hidden pass">
+        <rect x="-231" y="-231" width="462" height="462" rx="32" fill="#FFD565" opacity=".76" filter="url(#glow)" class="bloom"/>
+      </g>
+      <g class="pass">
+        <rect x="-226" y="-224" width="452" height="452" rx="27" fill="#FFFCF5"/>
+        <rect x="-226" y="-226" width="452" height="452" rx="27" fill="url(#bezel)"/>
+        <rect x="-211" y="-211" width="422" height="422" rx="15" fill="url(#recess)"/>
+        <g clip-path="url(#ringClip)">
+          <path d="M-233-229H233V228H-233ZM-204-186V186Q-204 205-186 205H186Q206 205 206 186V-186Q206-202 186-202H-186Q-204-202-204-186Z" fill="#866E56" opacity=".2" fill-rule="evenodd" filter="url(#blur)"/>
+        </g>
+        <rect x="-192" y="-192" width="384" height="384" rx="13.5" fill="url(#glassBed)" filter="url(#boardShadow)"/>
+        <g transform="scale(1.92)" clip-path="url(#wellClip)">
+          <g id="mosaic"></g>
+          <g id="demo"></g>
+          <use href="#glass"/>
+          <rect id="shimmer" x="-100" y="-100" width="200" height="200" opacity="0" fill="url(#rainbow)"/>
+        </g>
+        <g id="wellCue"></g>
+      </g>
+      <g id="board" data-action="board" role="button" tabindex="0" aria-label="燈箱">
+        <rect class="hit" x="-222" y="-222" width="444" height="444" rx="23" fill="transparent"/>
+      </g>
+    </g>
+    <g id="chips"></g>
+    <g id="turn"></g>
+    <g id="victory" class="hidden"></g>
+    <g id="effects" class="pass"></g>
+    <g id="moving" class="pass"></g>
+  </g>
+  <g id="guide" class="hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="guideTitle"></g>
+</svg>
+<script>
+'use strict';
+// Square and circle share the same eight clockwise sectors in each byte.
+const R = 82, HALF = 100;
+const P = ['#FFF9EB','#E85A5A','#F5D23D','#F58B34','#3496DC','#8E5BC9','#3DB868','#8C5A3C'];
+const primary = {R:1, Y:2, B:4};
+const channel = {R:'r', Y:'y', B:'b'};
+const rot8 = (b,k) => ((b << k) | (b >>> (8-k))) & 255;
+const rot90 = m => (rot8(m >>> 8,2) << 8) | rot8(m & 255,2);
+function rotDeg(m,steps) {
+  for (let i=0; i<(steps & 3); i++) m=rot90(m);
+  return m;
+}
+const TILES = [
+  ['R1',0xF0F0,'紅色左半片'], ['R2',0x00C3,'紅色半圓'], ['R3',0x00FF,'紅色圓形'],
+  ['Y1',0x7878,'黃色三角形'], ['Y2',0xC300,'黃色拱門'], ['Y3',0xFF00,'黃色圓孔框'],
+  ['B1',0x3C3C,'藍色下半片'], ['B2',0x3030,'藍色小方塊'], ['B3',0xCCCC,'藍色對角方塊']
+].map(([id,baseMask,label]) => {
+  const uniqueSteps=[], rots=[];
+  for(let s=0;s<4;s++) {
+    const m=rotDeg(baseMask,s);
+    if(!rots.includes(m)){rots.push(m); uniqueSteps.push(s)}
+  }
+  return {id,baseMask,label,color:id[0],uniqueSteps,rots};
+});
+const tile = Object.fromEntries(TILES.map(t=>[t.id,t]));
+const sets = { easy:TILES.filter(t=>t.id[1]!=='3'), hard:TILES };
+const quota = { easy:2, hard:3 };
+const maskOf = p => rotDeg(tile[p.id].baseMask,p.step);
+function buildTarget(solution) {
+  const out={r:0,y:0,b:0};
+  for (const p of solution) out[channel[p.id[0]]] |= maskOf(p);
+  return out;
+}
+function key({r,y,b}) {return r+','+y+','+b}
+function equal(a,b) {return a.r===b.r && a.y===b.y && a.b===b.b}
+function pigment({r,y,b},i) {return ((r>>>i)&1) | (((y>>>i)&1)<<1) | (((b>>>i)&1)<<2)}
+function signature(state) {
+  const sig=Array(8).fill(0);
+  for(let i=0;i<16;i++) sig[pigment(state,i)] |= 1<<i;
+  return sig;
+}
+
+// Enumerate tile subsets once per query. Only distinct rotations are branches.
+function search(tiles,target,maxPick,limit) {
+  let count=0, solution=null;
+  const path=[];
+  function dfs(i,n,r,y,b) {
+    if(count>=limit) return;
+    if(n===maxPick) {
+      if(r===target.r && y===target.y && b===target.b) {
+        ++count;
+        if(!solution) solution=path.slice();
+      }
+      return;
+    }
+    if(tiles.length-i < maxPick-n) return;
+    dfs(i+1,n,r,y,b);
+    const t=tiles[i];
+    for(let s=0;s<t.rots.length && count<limit;s++) {
+      const m=t.rots[s];
+      const nr=t.color==='R' ? r|m : r;
+      const ny=t.color==='Y' ? y|m : y;
+      const nb=t.color==='B' ? b|m : b;
+      if((nr & ~target.r) || (ny & ~target.y) || (nb & ~target.b)) continue;
+      path.push({id:t.id,step:t.uniqueSteps[s]});
+      dfs(i+1,n+1,nr,ny,nb);
+      path.pop();
+    }
+  }
+  dfs(0,0,0,0,0);
+  return {count,solution};
+}
+function countSolutions(tiles,target,maxPick,stopAt=2) {
+  return search(tiles,target,maxPick,stopAt).count;
+}
+function solvePuzzle(tiles,target,maxPick) {
+  return search(tiles,target,maxPick,1).solution;
+}
+
+const PRESET_LEVELS = {
+  easy: [
+    { id: '01', sol: [{ id: 'R1', step: 0 }, { id: 'B1', step: 2 }] },
+    { id: '02', sol: [{ id: 'Y2', step: 0 }, { id: 'B1', step: 2 }] },
+    { id: '03', sol: [{ id: 'R2', step: 0 }, { id: 'Y2', step: 0 }] },
+    { id: '04', sol: [{ id: 'R1', step: 3 }, { id: 'Y1', step: 0 }] },
+    { id: '05', sol: [{ id: 'Y1', step: 0 }, { id: 'B2', step: 0 }] },
+    { id: '06', sol: [{ id: 'R2', step: 1 }, { id: 'B2', step: 3 }] },
+    { id: '07', sol: [{ id: 'Y2', step: 2 }, { id: 'B2', step: 0 }] },
+    { id: '08', sol: [{ id: 'R1', step: 2 }, { id: 'Y1', step: 3 }] }
+  ],
+  hard: [
+    { id: '01', sol: [{ id: 'R2', step: 0 }, { id: 'Y2', step: 0 }, { id: 'B1', step: 0 }] },
+    { id: '02', sol: [{ id: 'R2', step: 0 }, { id: 'Y2', step: 2 }, { id: 'B3', step: 0 }] },
+    { id: '03', sol: [{ id: 'R3', step: 0 }, { id: 'Y3', step: 0 }, { id: 'B2', step: 0 }] },
+    { id: '04', sol: [{ id: 'R1', step: 0 }, { id: 'Y2', step: 2 }, { id: 'B2', step: 2 }] },
+    { id: '05', sol: [{ id: 'R3', step: 0 }, { id: 'Y3', step: 0 }, { id: 'B1', step: 0 }] },
+    { id: '06', sol: [{ id: 'R2', step: 2 }, { id: 'Y3', step: 0 }, { id: 'B3', step: 1 }] },
+    { id: '07', sol: [{ id: 'R3', step: 0 }, { id: 'Y2', step: 1 }, { id: 'B1', step: 1 }] },
+    { id: '08', sol: [{ id: 'R1', step: 1 }, { id: 'Y2', step: 2 }, { id: 'B3', step: 0 }] },
+    { id: '09', sol: [{ id: 'R3', step: 0 }, { id: 'Y1', step: 0 }, { id: 'B1', step: 0 }] },
+    { id: '10', sol: [{ id: 'R1', step: 0 }, { id: 'Y1', step: 2 }, { id: 'B3', step: 0 }] }
+  ]
+};
+
+function variants(mode,c) {
+  return sets[mode].filter(t=>t.color===c).flatMap(t=>t.uniqueSteps.map(step=>({id:t.id,step})));
+}
+const catalog={easy:[],hard:[]};
+function validateCatalog() {
+  for (const [c,n] of [['R',9],['Y',9],['B',10]]) {
+    const masks=variants('hard',c).map(maskOf);
+    console.assert(masks.length===n && new Set(masks).size===n,'Rotation count',c);
+    for (const m of masks) console.assert(rotDeg(m,4)===m && rot90(rot90(rot90(rot90(m))))===m,'Full turn');
+  }
+  for (const mode of ['easy','hard']) {
+    const unique=new Set();
+    let overlaps=0;
+    const [red,yellow,blue]=['R','Y','B'].map(c=>variants(mode,c));
+    function include(sol) {
+      const t=buildTarget(sol);
+      if((t.r&t.b)|(t.b&t.y)|(t.r&t.y)) overlaps++;
+      unique.add(key(t));
+      console.assert(countSolutions(sets[mode],t,quota[mode],2)===1,'Catalog',mode,key(t));
+      catalog[mode].push(t);
+    }
+    if(mode==='easy') {
+      for(const [a,b] of [[red,yellow],[red,blue],[yellow,blue]]) {
+        for(const x of a) for(const y of b) include([x,y]);
+      }
+      console.assert(unique.size===192 && overlaps===132 && unique.size-overlaps===60,'Easy totals');
+    } else {
+      for(const r of red) for(const y of yellow) for(const b of blue) include([r,y,b]);
+      console.assert(unique.size===810,'Hard totals');
+    }
+    for(const l of PRESET_LEVELS[mode]) {
+      const t=buildTarget(l.sol);
+      console.assert(unique.has(key(t)) && countSolutions(sets[mode],t,quota[mode],2)===1,'Level',mode,l.id);
+    }
+  }
+  const sig=signature(buildTarget(PRESET_LEVELS.hard[4].sol));
+  console.assert(sig[2]===0xC300 && sig[1]===0x00C3 && sig[6]===0x3C00 &&
+                 sig[5]===0x003C && sig[7]===0,'Reference art');
+}
+validateCatalog();
+
+// Each edge starts at a circle vertex (0..7), square vertex (8..15), or the centre (16).
+// Cancelling opposite edges yields a clean silhouette for any subset, including holes.
+const vertices=[];
+const round6=n=>Number(n.toFixed(6));
+for(let ring=0;ring<2;ring++) {
+  for(let i=0;i<8;i++) {
+    const a=i*Math.PI/4, x=Math.sin(a), y=-Math.cos(a);
+    const q=ring ? HALF/Math.max(Math.abs(x),Math.abs(y)) : R;
+    vertices.push(round6(q*x)+' '+round6(q*y));
+  }
+}
+vertices.push('0 0');
+const edges=Array.from({length:16},(_,i)=>{
+  const a=i%8, b=(a+1)%8;
+  return i<8 ? [[16,a],[a,b,1],[b,16]] : [[a,a+8],[a+8,b+8],[b+8,b],[b,a,0]];
+});
+function boundary(mask) {
+  const pending=new Map();
+  for(let i=0;i<16;i++) {
+    if(!(mask & (1<<i))) continue;
+    for(const e of edges[i]) {
+      const [a,b]=e;
+      if(!pending.delete(b*17+a)) pending.set(a*17+b,e);
+    }
+  }
+  let d='';
+  while(pending.size) {
+    const start=pending.values().next().value[0];
+    let at=start;
+    d+='M'+vertices[start];
+    do {
+      const [a,b,sweep]=Array.from(pending.values()).find(e=>e[0]===at);
+      pending.delete(a*17+b);
+      d+=(sweep==null ? 'L' : 'A'+R+' '+R+' 0 0 '+sweep+' ')+vertices[b];
+      at=b;
+    } while(at!==start);
+    d+='Z';
+  }
+  return d;
+}
+const sectors=edges.map((_,i)=>boundary(1<<i));
+for(const t of TILES) t.d=boundary(t.baseMask);
+// Match the draw order on both sides of every diameter. Each sector's own
+// colour seals subpixel gaps. The union fills above it keep the edges at the
+// mathematical radius and centre, unaffected by the width of the underpaint.
+const octantOrder=[6,7,5,0,4,1,3,2];
+const paintOrder=[...octantOrder.map(i=>i+8),...octantOrder];
+const outlines=new Map();
+function mosaic(state,empty='url(#glassBed)') {
+  const color=k=>k?P[k]:empty;
+  const base=paintOrder.map(i=>{
+    const col=color(pigment(state,i));
+    return `<path d="${sectors[i]}" fill="${col}" stroke="${col}" stroke-width="0.9" stroke-linejoin="round"/>`;
+  }).join('');
+  const top=signature(state).map((mask,k)=>{
+    if(!mask) return '';
+    if(!outlines.has(mask)) outlines.set(mask,boundary(mask));
+    return `<path d="${outlines.get(mask)}" fill="${color(k)}" fill-rule="evenodd"/>`;
+  }).join('');
+  return base+top;
+}
+function shape(id,step=0,fill=P[primary[id[0]]],extra='') {
+  return `<path d="${tile[id].d}" fill="${fill}" transform="rotate(${90*step})" ${extra}/>`;
+}
+function pane(id,step=0) {
+  return `<g clip-path="url(#smallClip)">
+    <rect x="-100" y="-100" width="200" height="200" fill="url(#clear)"/>
+    ${shape(id,step)}<use href="#acrylic"/></g>`;
+}
+
+// All sound is synthesized on the first user gesture and can be muted immediately.
+const audio=(()=>{
+  let ctx=null, volume=null, enabled=true;
+  const keys={R1:523.25,R2:587.33,R3:659.25,Y1:698.46,Y2:739.99,Y3:783.99,B1:880,B2:987.77,B3:1046.5};
+  const dots=[0,523.25,698.46,659.25,880,987.77,783.99,392];
+  function unlock() {
+    if(!enabled) return;
+    try {
+      if(!ctx) {
+        const Audio=window.AudioContext || window.webkitAudioContext;
+        if(!Audio) return;
+        ctx=new Audio();
+        volume=ctx.createGain();
+        volume.gain.value=.56;
+        volume.connect(ctx.destination);
+      }
+      if(ctx.state==='suspended'||ctx.state==='interrupted') ctx.resume().catch(()=>{});
+    } catch {}
+  }
+  function tone(f,delay=0,dur=.28,gain=.105,type='sine',to=0) {
+    if(!enabled || !ctx || !volume) return;
+    const start=ctx.currentTime+delay, o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type;
+    o.frequency.setValueAtTime(f,start);
+    if(to) o.frequency.exponentialRampToValueAtTime(to,start+dur*.84);
+    g.gain.setValueAtTime(.0001,start);
+    g.gain.exponentialRampToValueAtTime(gain,start+.008);
+    g.gain.exponentialRampToValueAtTime(.0001,start+dur);
+    o.connect(g); g.connect(volume);
+    o.start(start); o.stop(start+dur+.02);
+    o.onended=()=>{o.disconnect();g.disconnect()};
+  }
+  function bell(f,delay=0,d=.48,v=.13) {
+    tone(f,delay,d,v); tone(f*2.003,delay,d*.55,v*.21,'triangle');
+    tone(f*3.01,delay,d*.32,v*.07);
+  }
+  function sequence(notes,interval=.085,d=.55,v=.095) {
+    notes.forEach((f,i)=>bell(f,i*interval,d,v));
+  }
+  function sparkle() {bell(1318.51,.045,.38,.057);bell(1760,.115,.46,.04)}
+  return {
+    unlock, get enabled(){return enabled},
+    toggle(){
+      enabled=!enabled;
+      if(enabled) unlock();
+      if(volume) volume.gain.setTargetAtTime(enabled ? .56:0,ctx.currentTime,.008);
+      if(enabled) sequence([659,880],.085,.36);
+    },
+    pickup:id=>bell(keys[id],0,.32,.09),
+    placed(id) {bell(keys[id]*1.5,0,.33,.067);tone(keys[id]*.5,.016,.43,.12);tone(keys[id]*.75,.018,.38,.066)},
+    click:()=>bell(587.33,0,.22,.065),
+    turn(s) {tone(330+25*s,0,.105,.075,'triangle',800+45*s);bell(800+60*s,.042,.21,.06)},
+    bounce:()=>tone(386,0,.24,.13,'sine',180),
+    win:()=>sequence([523.25,659.25,783.99,987.77,1174.66,1567.98],.092,.96,.118),
+    reset:()=>sequence([1174.66,987.77,783.99,659.25,523.25],.062,.52),
+    hint:()=>sequence([783.99,1046.5],.115,.44),
+    dot:n=>bell(dots[n],0,.72,.16), sparkle
+  };
+})();
+
+const $=id=>document.getElementById(id);
+const svg=$('game');
+const cx=1076,cy=376,well=384;
+const coral='#F2997A',ink='#5E544C';
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+const group=(x,y,body,attrs='')=>`<g transform="translate(${x} ${y})" ${attrs}>${body}</g>`;
+const use=(id,scale=1,col=ink)=>`<use href="#${id}" transform="scale(${scale})" color="${col}"/>`;
+const rect=(size,r,fill,more='')=>`<rect x="${-size/2}" y="${-size/2}" width="${size}" height="${size}" rx="${r}" fill="${fill}" ${more}/>`;
+const hit=(w,h,r)=>`<rect class="hit" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${r}" fill="transparent"/>`;
+function button(action,label,x,y,body,area=hit(98,112,42),value='',extra='') {
+  return group(x,y,area+`<g class="surface pass"><g id="face-${action}${value}">${body}</g></g>`,
+    `role="button" tabindex="0" id="btn-${action}${value}" data-action="${action}" data-value="${value}" aria-label="${label}" ${extra}`);
+}
+function retrigger(node,cls) {
+  if(!node) return;
+  node.classList.remove(cls);
+  node.getBoundingClientRect();
+  node.classList.add(cls);
+}
+const digits=[
+  'M0-15C-8-15-11-9-11 0S-8 15 0 15S11 9 11 0S8-15 0-15Z',
+  'M-7-9L2-15V15',
+  'M-10-9C-8-18 10-17 10-7C10 0-1 6-10 14H11',
+  'M-9-14H9L-1-2C14-4 15 15 1 15Q-6 15-10 11',
+  'M6 15V-15H3L-12 5H12',
+  'M9-14H-7L-9-1C-3-5 10-5 10 6C10 16-2 17-10 12',
+  'M8-13C-3-20-13-7-10 7C-8 18 10 18 10 6C10-4-3-6-9 2',
+  'M-10-14H10L-4 15',
+  'M0 0C-13-1-12-15 0-15S13-1 0 0C-14 1-14 15 0 15S14 1 0 0Z',
+  'M-8 13C3 20 13 7 10-7C8-18-10-18-10-6C-10 4 3 6 9-2'
+];
+function numeral(s) {
+  return s.split('').map((n,i)=>group(i*35-17.5,0,`<path d="${digits[+n]}" stroke="#FFFEF8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`)).join('');
+}
+
+// Each mode keeps its own shuffled bag. History makes the previous arrow reversible.
+let mode='hard',levelIndex=4,target=buildTarget(PRESET_LEVELS.hard[4].sol);
+let placed=[{id:'Y3',step:0},{id:'B1',step:0}],active='B1',won=false,help=false;
+let slots={},hintTimer=0,celebrateTimer=0,gesture=null,resetDelay=0,resetFrame=0;
+const historyByMode={easy:[],hard:[]},bags={easy:[],hard:[]};
+const maxPick=()=>quota[mode];
+const presets=()=>PRESET_LEVELS[mode];
+const findPlaced=id=>placed.find(p=>p.id===id);
+const currentArt=()=>buildTarget(placed);
+const inside=p=>Math.abs(p.x-cx)<=228 && Math.abs(p.y-cy)<=228;
+function nextRandom() {
+  const bag=bags[mode];
+  if(!bag.length) {
+    bag.push(...catalog[mode]);
+    for(let i=bag.length-1;i>0;--i) {
+      const j=Math.floor(Math.random()*(i+1));
+      [bag[i],bag[j]]=[bag[j],bag[i]];
+    }
+    if(equal(bag[bag.length-1],target)) [bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];
+  }
+  const t=bag.pop();
+  console.assert(countSolutions(sets[mode],t,maxPick())===1,'Random');
+  return t;
+}
+function drawTools() {
+  $('modes').innerHTML=['easy','hard'].map((m,i)=>button('mode',i?'困難，九片選三片':'簡單，六片選兩片',
+    i?192:68,40,use(m+'Icon'),hit(128,110,34),m)).join('');
+  $('nav').innerHTML=button('prev','上一關',-70,0,use('chevron',-0.88,'#FFFAEF'),hit(72,110,22))+
+    button('next','下一關',70,0,use('chevron',.88,'#FFFAEF'),hit(72,110,22));
+  const disc=use('disc');
+  $('tools').innerHTML=button('hint','提示',1204,72,disc+use('bulb',.97),undefined)+
+    button('sound','音效',1302,72,disc+use('horn',.95)+`<g id="speaker"></g>`)+
+    button('reset','長按 0.8 秒清空燈箱',1400,72,disc+use('resetIcon',1,coral)+
+      `<circle id="progress" r="42" pathLength="100" fill="none" stroke="${coral}" stroke-linecap="round" stroke-width="5" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)" opacity="0"/>`)+
+    button('help','遊戲說明',1498,72,disc+use('question'));
+  $('turn').innerHTML=button('rotate','順時針旋轉 90 度',1367,564,`<g id="turnHalo"></g>`+disc+use('rotateIcon',1.04),hit(114,114,52));
+  $('victory').innerHTML=button('advance','過關，前往下一關',705,323,
+    `<circle r="59" fill="url(#coral)" filter="url(#soft)"/>${use('chevron',1.6,'#FFFDF8')}`,hit(158,146,64))+
+    button('shuffle','隨機挑戰',705,456,disc+use('shuffle',.94,coral),hit(116,112,48));
+  drawSound();
+}
+function drawSound() {
+  $('speaker').innerHTML=audio.enabled ? use('soundWaves',.95):group(11,0,use('cross',.62,coral));
+  $('btn-sound').setAttribute('aria-pressed',audio.enabled);
+  $('btn-sound').setAttribute('aria-label',audio.enabled?'關閉音效':'開啟音效');
+}
+function drawLevel() {
+  const label=presets()[levelIndex]?.id;
+  $('badge').innerHTML=label?numeral(label):use('stars',1.07,'#FFFEF7');
+  $('badge').setAttribute('aria-label',label?'第 '+label+' 關':'隨機挑戰');
+  $('knob').style.transform=`translate(${mode==='easy'?68:192}px,40px)`;
+  ['easy','hard'].forEach(m=>{
+    $('face-mode'+m).setAttribute('opacity',m===mode?1:.46);
+    $('btn-mode'+m).setAttribute('aria-pressed',mode===m);
+  });
+  $('target').innerHTML=mosaic(target,'#FAF8F3');
+  $('targetBed').setAttribute('opacity',(target.r|target.y|target.b)===65535 ? 0 : .09);
+  slots={};
+  const hard=mode==='hard', size=hard?84:118, step=hard?98:148;
+  sets[mode].forEach(({id},i)=>{
+    slots[id]={x:cx+(i-(sets[mode].length-1)/2)*step,y:747,size,step};
+  });
+}
+function glow(size) {
+  return `<g class="breathe">${rect(size+19,19,'#FFC344','opacity=".85" filter="url(#glow)"')}
+    ${rect(size+9,14,'none','stroke="#FFCA62" stroke-width="5"')}</g>`;
+}
+function drawTray(floating='') {
+  $('tray').innerHTML=sets[mode].map(({id,label})=>{
+    const {x,y,size,step}=slots[id], k=size/200;
+    if(findPlaced(id) || floating===id) {
+      return group(x,y,
+        rect(size+2,8,'url(#trayEdge)')+rect(size-1,7,'url(#channel)','opacity=".64"')+
+        `<g transform="scale(${k})" clip-path="url(#smallClip)" opacity=".23">${shape(id)}</g>`,'class="pass"');
+    }
+    const content=`<g id="halo-${id}"></g>`+
+      rect(size,8,'#EEE7D9','filter="url(#tileShadow)"')+
+      `<g transform="scale(${k})">${pane(id)}</g>`;
+    return button('tray',label,x,y,content,hit(step,size+40,10),id);
+  }).join('');
+}
+const chipPosition=i=>({x:744,y:cy+(i-(maxPick()-1)/2)*113,size:78});
+function drawChips() {
+  let html='';
+  for(let i=0;i<maxPick();i++) {
+    const {x,y,size}=chipPosition(i), p=placed[i];
+    if(!p) {
+      html+=group(x,y,rect(size+1,12,'#FFFEF9','transform="translate(0 1.8)"')+
+        rect(size,12,'url(#channel)')+rect(size-5,10,'#EFEAE1','opacity=".69"'),'class="pass"');
+      continue;
+    }
+    const selected=p.id===active;
+    const art=`<g id="cue-${p.id}"></g>`+(selected?rect(size+12,14,'none','stroke="#F2997A" stroke-width="4.5"'):'')+
+      rect(size,7,'#F5EDE2','filter="url(#tileShadow)"')+
+      `<g id="chipSpin-${p.id}"><g transform="scale(${size/200})">${pane(p.id,p.step)}</g></g>`;
+    html+=button('chip',tile[p.id].label+'，'+(selected?'再點一下旋轉':'選取')+'，拖出可取回',x,y,art,
+      hit(size+34,size+34,17),p.id,`aria-pressed="${selected}"`);
+    if(selected) html+=button('remove','取出'+tile[p.id].label,x+42,y-42,
+      `<circle r="16.5" fill="url(#ivory)" filter="url(#tileShadow)"/>`+use('cross',.55,ink),hit(56,56,25),p.id);
+  }
+  $('chips').innerHTML=html;
+  $('chips').classList.toggle('hidden',won);
+  $('chips').setAttribute('aria-hidden',won);
+}
+function drawIndicators() {
+  $('dots').innerHTML=Array.from({length:maxPick()},(_,i)=>{
+    const used=i<placed.length;
+    return group((i-(maxPick()-1)/2)*32,0,
+      `<circle r="8" cy="1.2" fill="#FFF"/><circle r="8" fill="${used?'url(#coral)':'#E6DED2'}"/>`);
+  }).join('');
+  const disabled=!placed.length;
+  $('btn-rotate').setAttribute('opacity',disabled ? .52:1);
+  $('btn-rotate').setAttribute('aria-disabled',disabled);
+  $('btn-rotate').setAttribute('tabindex',disabled?-1:0);
+  $('board').setAttribute('aria-label',won?'完成了！點一下放彩紙':active?'燈箱，旋轉'+tile[active].label:'空燈箱');
+  $('turn').classList.toggle('hidden',won);
+  $('victory').classList.toggle('hidden',!won);
+  $('victory').setAttribute('aria-hidden',!won);
+  $('turn').setAttribute('aria-hidden',won);
+  $('winLight').classList.toggle('hidden',!won);
+}
+function drawPosition() {
+  $('mosaic').innerHTML=mosaic(currentArt());
+  drawTray(); drawChips(); drawIndicators();
+}
+
+// The diagrams are interactive. Every coloured circle can be played like a key.
+function colorFormula(x,y,colors,out) {
+  const all=[...colors,out], spacing=66;
+  return group(x,y,all.map((n,i)=>{
+    const dx=i*spacing;
+    const op=!i?'':i===all.length-1?
+      '<rect x="-9" y="-5" width="18" height="3.4" rx="1.7"/><rect x="-9" y="2" width="18" height="3.4" rx="1.7"/>':
+      '<rect x="-9" y="-1.7" width="18" height="3.4" rx="1.7"/><rect x="-1.7" y="-9" width="3.4" height="18" rx="1.7"/>';
+    const names=['','紅色','黃色','橘色','藍色','紫色','綠色','可可棕色'];
+    const uid=n+'-'+x+'-'+i;
+    return group(dx-33,0,op,'fill="#B4A796"')+
+      button('note',names[n],dx,0,`<circle r="19" fill="${P[n]}"/>`,hit(64,68,26),uid);
+  }).join(''));
+}
+function buildGuide() {
+  const line=(y,str)=>`<text x="437" y="${y}" font-size="27" font-weight="600" fill="${ink}">${str}</text>`;
+  const rule=y=>`<rect x="213" y="${y}" width="1174" height="2" rx="1" fill="#EFE9DD"/>`;
+  $('guide').innerHTML=`
+    <rect x="-5000" y="-5000" width="11600" height="10900" fill="rgba(94,84,76,0.28)" data-action="close"/>
+    <g class="reveal">
+      <rect x="165" y="47" width="1270" height="806" rx="40" fill="#FFFCF6" filter="url(#cardShadow)"/>
+      <text id="guideTitle" x="800" y="134" font-size="48" font-weight="800" text-anchor="middle" fill="${ink}">透明色片變變樂</text>
+      ${button('close','關閉說明',1364,114,`<circle r="33" fill="#F2EBE0"/>`+use('cross',1.05),hit(100,100,50))}
+      ${group(300,225,'<rect x="-88" y="-36" width="176" height="72" rx="36" fill="url(#channel)"/>'+group(-40,0,use('easyIcon',1.07))+group(40,0,use('hardIcon',1.05)))}
+      ${line(234,'左上切換難度：簡單 6 片選 2 片；困難 9 片選 3 片。')}
+      ${rule(288)}
+      ${group(300,378,use('hardIcon',1.89))}
+      ${line(342,'混色魔法：紅＋黃＝橘、黃＋藍＝綠、紅＋藍＝紫、三色疊合＝可可棕。')}
+      ${colorFormula(466,410,[1,2],3)}${colorFormula(692,410,[2,4],6)}
+      ${colorFormula(918,410,[1,4],5)}${colorFormula(1144,410,[1,2,4],7)}
+      ${rule(465)}
+      ${group(266,529,rect(68,6,'#EEE7D9')+'<g transform="scale(.34)">'+pane('B2')+'</g>')}
+      ${group(353,529,use('rotateIcon',1.35,coral))}
+      ${line(538,'點或拖曳色片放進燈箱，再點色片或右下旋轉鈕順時針轉 90°。')}
+      ${rule(591)}
+      ${group(300,651,'<circle r="42" fill="#FFF1D2"/>'+use('bulb',1.25,'#E7AB3F'))}
+      ${line(661,'點燈泡提示，會提醒該移走、旋轉或放入哪一片色片。')}
+      ${rule(715)}
+      ${group(300,776,'<circle r="41" fill="#F7F0E6"/><circle r="42" fill="none" stroke="#F2997A" stroke-width="6" stroke-dasharray="205 70" stroke-linecap="round" transform="rotate(-90)"/>'+use('resetIcon',1.15,coral))}
+      ${line(785,'長按重置鈕 0.8 秒清空燈箱；點左側已放小卡可單獨取出或旋轉。')}
+    </g>`;
+}
+function showHelp(open) {
+  help=open;
+  clearHint();
+  $('guide').classList.toggle('hidden',!help);
+  $('guide').setAttribute('aria-hidden',!help);
+  $('play').setAttribute('aria-hidden',help);
+  if(help) {
+    if(document.activeElement!==document.body) document.activeElement.blur();
+  } else {
+    svg.focus({preventScroll:true});
+  }
+}
+
+const motions=new Map();
+function stopMotion(name,finish=false) {
+  const task=motions.get(name);
+  if(!task) return;
+  cancelAnimationFrame(task.frame);
+  motions.delete(name);
+  if(finish) task.done();
+}
+function animate(name,duration,draw,done=()=>{}) {
+  stopMotion(name);
+  if(reduce.matches) {draw(1);done();return}
+  const start=performance.now(), task={done,frame:0};
+  motions.set(name,task);
+  function tick(now) {
+    const p=Math.min(1,Math.max(0,(now-start)/duration));
+    draw(p);
+    if(p<1) task.frame=requestAnimationFrame(tick);
+    else {motions.delete(name);done()}
+  }
+  draw(0);
+  task.frame=requestAnimationFrame(tick);
+}
+function clearHint() {
+  clearTimeout(hintTimer);
+  $('demo').innerHTML='';
+  $('wellCue').innerHTML='';
+  $('turnHalo').innerHTML='';
+  for(const n of document.querySelectorAll('[id^="halo-"],[id^="cue-"]')) n.innerHTML='';
+  for(const n of document.querySelectorAll('#play .wiggle,#play .pulse')) n.classList.remove('wiggle','pulse');
+}
+function hint() {
+  clearHint();
+  if(won) {celebrate();return}
+  const sol=solvePuzzle(sets[mode],target,maxPick());
+  if(!sol) return;
+  audio.hint();
+  const extra=placed.find(p=>!sol.some(s=>s.id===p.id));
+  const wrong=placed.find(p=>sol.some(s=>s.id===p.id && maskOf(s)!==maskOf(p)));
+  if(extra || wrong) {
+    active=(extra||wrong).id;
+    drawChips();drawIndicators();
+    $('cue-'+active).innerHTML=glow(83);
+    if(extra) {
+      $('face-chip'+active).classList.add('wiggle');
+      $('face-remove'+active).classList.add('pulse');
+    } else {
+      $('face-rotate').classList.add('pulse');
+      $('turnHalo').innerHTML='<circle r="46" fill="#FFCA62" filter="url(#glow)" class="breathe"/>';
+      $('wellCue').innerHTML=`<g class="hint">
+        <path d="M-204-247H166Q248-247 248-165V76" fill="none" stroke="#F2997A" stroke-width="8"
+          stroke-linecap="round" stroke-dasharray="10 19"/>
+        <path d="M229 67Q230 63 235 65L248 73L261 65Q266 63 267 67L252 94Q248 99 244 94Z" fill="#F2997A"/>
+      </g>`;
+    }
+  } else {
+    const next=sol.find(s=>!findPlaced(s.id));
+    if(!next) return;
+    const {id,step}=next;
+    $('halo-'+id).innerHTML=glow(slots[id].size);
+    $('face-tray'+id).classList.add('pulse');
+    const stroke=`stroke-width="2.6" stroke-dasharray="5.1 4.1" stroke-linejoin="round" stroke-linecap="round"`;
+    $('demo').innerHTML=`<g class="hint">
+       <g opacity=".4">${mosaic(buildTarget([...placed,next]))}</g>
+       ${shape(id,step,'none',`stroke="white" ${stroke}`)}
+       ${shape(id,step,'none',`stroke="${P[primary[id[0]]]}" stroke-width="1.4" stroke-dasharray="5.1 4.1" stroke-linejoin="round"`)}
+    </g>`;
+  }
+  hintTimer=setTimeout(clearHint,2000);
+}
+function fullCue() {
+  for(const p of placed) retrigger($('face-chip'+p.id),'pop');
+  audio.bounce();
+}
+
+function confetti(x,y) {
+  if(reduce.matches) return;
+  const pieces=[];
+  const total=34;
+  let html='';
+  for(let i=0;i<total;i++) {
+    const a=(i+Math.random())/total*Math.PI*2, v=185+Math.random()*217;
+    const s=.6+Math.random()*.76;
+    pieces.push({vx:Math.cos(a)*v,vy:Math.sin(a)*v,spin:Math.random()*520-260,s});
+    const shape=['<circle r="7"/>','<path d="M-8 8L0-9L9 8Z"/>','<rect x="-7" y="-7" width="14" height="14" rx="3" transform="rotate(45)"/>'][i%3];
+    html+=`<g fill="${P[1+i%6]}">${shape}</g>`;
+  }
+  $('effects').innerHTML=html;
+  const nodes=Array.from($('effects').children);
+  animate('confetti',1120,t=>{
+    const dist=1-Math.pow(1-t,3);
+    pieces.forEach(({vx,vy,spin,s},i)=>{
+      const px=x+vx*dist,py=y+vy*dist-135*t+280*t*t;
+      nodes[i].setAttribute('transform',`translate(${px} ${py}) rotate(${spin*t}) scale(${s*(1-.26*t)})`);
+    });
+    $('effects').setAttribute('opacity',Math.min(1,(1-t)*3.7));
+  },()=>{$('effects').innerHTML=''});
+}
+function celebrate(first=false,point={x:cx,y:cy}) {
+  if(first) {
+    audio.win();
+    retrigger($('face-advance'),'pop');
+  } else audio.sparkle();
+  retrigger($('shimmer'),'blink');
+  confetti(point.x,point.y);
+}
+function checkResult(before) {
+  const now=currentArt(), oldColors=signature(before), newColors=signature(now);
+  if([3,5,6,7].some(n=>newColors[n]&&!oldColors[n])) audio.sparkle();
+  won=placed.length===maxPick() && equal(now,target);
+  if(won) {
+    clearTimeout(celebrateTimer);
+    celebrateTimer=setTimeout(()=>{if(won) celebrate(true)},225);
+  }
+}
+function finishMotion() {
+  stopMotion('flight',true);
+  stopMotion('spin',true);
+}
+function clearRound() {
+  clearHint(); finishMotion();
+  clearTimeout(celebrateTimer);
+  stopMotion('confetti',true);
+  $('shimmer').classList.remove('blink');
+  placed=[]; active=null; won=false;
+  drawPosition();
+}
+function changeLevel(index,newMode=mode,forceRandom=false) {
+  mode=newMode;
+  const n=presets().length, history=historyByMode[mode];
+  if(index<0) index=n-1;
+  if(forceRandom) {
+    if(levelIndex>=n) history.length=levelIndex-n+1;
+    else history.length=0;
+    index=n+history.length;
+  }
+  if(index<n) target=buildTarget(presets()[index].sol);
+  else {
+    if(!history[index-n]) history.push(nextRandom());
+    target=history[index-n];
+  }
+  levelIndex=index;
+  drawLevel();
+  clearRound();
+  retrigger($('badge'),'pop');
+  audio.click();
+}
+
+// A single overlay carries a tile between its fixed home slot and the well.
+const center={x:cx,y:cy,size:well};
+function moveShape({id,step}) {
+  $('moving').innerHTML=rect(200,14,'#FFFAEA','opacity=".58"')+pane(id,step);
+}
+function positionMoving({x,y,size},opacity=.89,tilt=0) {
+  $('moving').setAttribute('transform',`translate(${x} ${y}) rotate(${tilt}) scale(${size/200})`);
+  $('moving').setAttribute('opacity',opacity);
+}
+function fly(p,from,to,into,done) {
+  moveShape(p);
+  animate('flight',into?226:274,t=>{
+    const k=into ? 1-(1-t)**3 : 1+2.42*(t-1)**3+1.42*(t-1)**2;
+    positionMoving({
+      x:from.x+(to.x-from.x)*k,
+      y:from.y+(to.y-from.y)*k-24*Math.sin(t*Math.PI),
+      size:from.size+(to.size-from.size)*k
+    },into ? .9-.38*t:.88,-2.5*Math.sin(Math.PI*t));
+  },()=>{
+    $('moving').innerHTML='';
+    if(done) done();
+  });
+}
+function place(id,from) {
+  if(placed.length>=maxPick() || findPlaced(id) || won) {fullCue(); return}
+  const before=currentArt(), p={id,step:0};
+  placed.push(p);
+  active=id;
+  audio.placed(id);
+  checkResult(before);
+  drawChips(); drawTray(); drawIndicators();
+  fly(p,from,center,true,()=>{
+    $('mosaic').innerHTML=mosaic(currentArt());
+  });
+}
+function remove(id,from) {
+  const p=findPlaced(id);
+  if(!p || won) return;
+  placed=placed.filter(q=>q!==p);
+  if(active===id) active=placed.length?placed[placed.length-1].id:null;
+  $('mosaic').innerHTML=mosaic(currentArt());
+  drawChips(); drawTray(id); drawIndicators();
+  audio.bounce();
+  fly(p,from,slots[id],false,()=>drawTray());
+}
+// Rotate a clip over two precomputed RYB mosaics, preserving true pigment colours
+// even halfway through a turn. The finished frame always uses the exact bitmask.
+function rotate(id) {
+  const p=findPlaced(id);
+  if(!p || won) return;
+  active=id;
+  const before=currentArt(), angle=90*p.step;
+  p.step=(p.step+1)%4;
+  audio.turn(p.step);
+  checkResult(before);
+  drawChips();drawIndicators();
+  const lower=buildTarget(placed.filter(q=>q!==p));
+  const upper={...lower,[channel[id[0]]]:65535};
+  const clip=$('spinPath'), chip=$('chipSpin-'+id);
+  clip.setAttribute('d',tile[id].d);
+  $('mosaic').innerHTML=mosaic(lower)+`<g clip-path="url(#spinClip)">${mosaic(upper)}</g>`;
+  animate('spin',290,t=>{
+    const v=1+2.22*(t-1)**3+1.22*(t-1)**2;
+    clip.setAttribute('transform',`rotate(${angle+90*v})`);
+    chip?.setAttribute('transform',`rotate(${90*(v-1)})`);
+  },()=>{
+    $('mosaic').innerHTML=mosaic(currentArt());
+    chip?.removeAttribute('transform');
+  });
+}
+// Hit the pigment under a finger when it is unambiguous. A selected layer wins a tie.
+function boardTile(point) {
+  const x=(point.x-cx)*200/well, y=(point.y-cy)*200/well;
+  if(Math.abs(x)>100 || Math.abs(y)>100 || x*x+y*y<5) return active;
+  const oct=Math.floor((Math.atan2(x,-y)+2*Math.PI)*4/Math.PI)%8;
+  const bit=1<<(oct+(x*x+y*y>=R*R?8:0));
+  const hits=placed.filter(p=>maskOf(p)&bit);
+  if(hits.some(p=>p.id===active) || !hits.length) return active;
+  return hits[hits.length-1].id;
+}
+function startDrag(g) {
+  g.drag=true;
+  svg.classList.add('dragging');
+  const loose=g.action==='tray';
+  if(!loose) {
+    active=g.id;
+    drawChips();
+    $('face-chip'+g.id).setAttribute('opacity',.35);
+    audio.pickup(g.id);
+  } else drawTray(g.id);
+  moveShape(findPlaced(g.id)||{id:g.id,step:0});
+}
+function dragTo(g,point) {
+  const over=inside(point);
+  const loose=g.action==='tray';
+  const canDrop=!loose || placed.length<maxPick();
+  const snap=over && canDrop;
+  g.floating={x:point.x,y:point.y,size:snap?205:163};
+  positionMoving(g.floating,snap ? .34:.87);
+  if(g.over===over) return;
+  g.over=over;
+  let preview=placed;
+  if(loose && snap) preview=[...placed,{id:g.id,step:0}];
+  if(!loose && !over) preview=placed.filter(p=>p.id!==g.id);
+  $('mosaic').innerHTML=mosaic(buildTarget(preview));
+  $('wellCue').innerHTML=snap?rect(408,17,'none','stroke="#FFFBE6" stroke-width="6" opacity=".94"'):'';
+}
+function endDrag(g,point,cancel) {
+  $('wellCue').innerHTML='';
+  svg.classList.remove('dragging');
+  if(cancel) {
+    $('moving').innerHTML='';
+    drawPosition();return;
+  }
+  const loose=g.action==='tray', over=inside(point);
+  if(loose) {
+    if(over && placed.length<maxPick()) place(g.id,g.floating);
+    else {
+      if(over) fullCue(); else audio.bounce();
+      $('mosaic').innerHTML=mosaic(currentArt());
+      fly({id:g.id,step:0},g.floating,slots[g.id],false,()=>drawTray());
+    }
+  } else if(!over) remove(g.id,g.floating);
+  else {
+    audio.placed(g.id);drawPosition();
+    fly(findPlaced(g.id),g.floating,center,true);
+  }
+}
+
+function beginReset(g) {
+  const bar=$('progress');
+  g.begin=performance.now();
+  g.completed=false;
+  bar.setAttribute('opacity',1);
+  function update(now) {
+    if(gesture!==g || g.completed || g.stopped) return;
+    const p=Math.min(1,Math.max(0,(now-g.begin)/800));
+    bar.setAttribute('stroke-dashoffset',100*(1-p));
+    if(p<1) resetFrame=requestAnimationFrame(update);
+  }
+  resetFrame=requestAnimationFrame(update);
+  resetDelay=setTimeout(()=>completeReset(g),800);
+}
+function completeReset(g) {
+  if(gesture!==g || g.stopped || g.completed) return;
+  g.completed=true;
+  clearTimeout(resetDelay);
+  cancelAnimationFrame(resetFrame);
+  $('progress').setAttribute('stroke-dashoffset',0);
+  clearRound();audio.reset();retrigger($('face-reset'),'pop');
+}
+function stopReset(g,cancel=false) {
+  if(!cancel && performance.now()-g.begin>=800) completeReset(g);
+  g.stopped=true;
+  clearTimeout(resetDelay);cancelAnimationFrame(resetFrame);
+  $('progress').setAttribute('opacity',0);
+  $('progress').setAttribute('stroke-dashoffset',100);
+  if(!g.completed && !cancel) {
+    retrigger($('face-reset'),'nudge');
+    audio.click();
+  }
+}
+function activate(g) {
+  const {action,value,id,point}=g;
+  switch(action) {
+    case 'mode':
+      if(value!==mode) changeLevel(0,value);
+      else {audio.click();retrigger($('face-mode'+mode),'pop')}
+      break;
+    case 'prev': changeLevel(levelIndex-1); break;
+    case 'next': case 'advance': changeLevel(levelIndex+1); break;
+    case 'shuffle': changeLevel(presets().length,mode,true); break;
+    case 'sound': audio.toggle();drawSound();break;
+    case 'hint': hint();break;
+    case 'help': case 'close': audio.click();showHelp(action==='help');break;
+    case 'note': audio.dot(parseInt(value,10));retrigger($('face-note'+value),'pop');break;
+    case 'tray': place(id,slots[id]);break;
+    case 'rotate': rotate(active);break;
+    case 'board':
+      if(won) celebrate(false,point);
+      else if(id) rotate(id);
+      else {audio.click();for(const t of sets[mode]) retrigger($('face-tray'+t.id),'pop')}
+      break;
+    case 'chip':
+      if(active===id) rotate(id);
+      else {active=id;drawChips();drawIndicators();audio.pickup(id)}
+      break;
+    case 'remove': remove(id,chipPosition(placed.findIndex(p=>p.id===id)));break;
+  }
+}
+function toSVG(e) {
+  const point=svg.createSVGPoint();
+  point.x=e.clientX; point.y=e.clientY;
+  return point.matrixTransform(svg.getScreenCTM().inverse());
+}
+function prepare(btn,point,pointer) {
+  const {action,value=''}=btn.dataset;
+  if(help!==$('guide').contains(btn) || btn.getAttribute('aria-disabled')==='true') return null;
+  finishMotion();
+  if(action!=='note') clearHint();
+  const id=action==='board'?(pointer==='key'?active:boardTile(point)):value;
+  const movable=!won && !!id && (action==='tray'||action==='board'||action==='chip');
+  const g={button:btn,action,value,id,point,pointer,movable,drag:false,distance:0};
+  gesture=g;
+  btn.classList.add('pressed');
+  audio.unlock();
+  if(action==='tray' && placed.length<maxPick()) audio.pickup(id);
+  if(action==='reset') beginReset(g);
+  return g;
+}
+svg.addEventListener('pointerdown',e=>{
+  if(gesture || !e.isPrimary || e.button!==0) return;
+  audio.unlock();
+  const btn=e.target.closest('[data-action]');
+  if(!btn) return;
+  e.preventDefault();
+  const g=prepare(btn,toSVG(e),e.pointerId);
+  if(g) svg.setPointerCapture(e.pointerId);
+});
+function track(e) {
+  const g=gesture;
+  if(!g || e.pointerId!==g.pointer) return;
+  const point=toSVG(e);
+  g.distance=Math.max(g.distance,Math.hypot(point.x-g.point.x,point.y-g.point.y));
+  if(g.action==='reset' && Math.hypot(point.x-1400,point.y-72)>63 && !g.stopped) {
+    stopReset(g,true); g.button.classList.remove('pressed');
+  }
+  if(g.movable && g.distance>=8) {
+    if(!g.drag) startDrag(g);
+    dragTo(g,point);
+  }
+  return point;
+}
+svg.addEventListener('pointermove',track);
+function endGesture(e,cancel) {
+  const g=gesture;
+  if(!g || (e && e.pointerId!==g.pointer)) return;
+  const point=cancel || !e ? g.point : track(e);
+  if(g.action==='reset' && !g.stopped) stopReset(g,cancel);
+  gesture=null;
+  g.button.classList.remove('pressed');
+  if(g.pointer!=='key' && svg.hasPointerCapture(g.pointer)) svg.releasePointerCapture(g.pointer);
+  if(g.drag) endDrag(g,point,cancel);
+  else if(!cancel && g.action!=='reset' && (g.movable ? g.distance<8 : g.distance<36)) activate(g);
+}
+svg.addEventListener('pointerup',e=>endGesture(e,false));
+svg.addEventListener('pointercancel',e=>endGesture(e,true));
+svg.addEventListener('lostpointercapture',e=>endGesture(e,true));
+svg.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('blur',()=>endGesture(null,true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden) endGesture(null,true)});
+
+// Keyboard equivalents for switch access and desktop play.
+function keyboardPress(btn) {
+  if(!btn || gesture) return;
+  const g=prepare(btn,center,'key');
+  if(!g || g.action==='reset') return;
+  endGesture(null,false);
+  const focus=help?($('guide').contains(btn)?btn:$('btn-close')):
+    won?$('btn-advance'):g.action==='close'?$('btn-help'):
+    g.action==='tray'||g.action==='chip'?$('btn-chip'+g.id):g.action==='remove'?$('btn-tray'+g.id):btn;
+  if(focus?.isConnected) focus.focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==='Escape') {
+    if(gesture) endGesture(null,true);
+    else if(help) {showHelp(false);$('btn-help').focus()}
+    else clearHint();
+    return;
+  }
+  if(e.key==='Tab' && help) {
+    e.preventDefault();
+    const keys=[...$('guide').querySelectorAll('[tabindex="0"]')];
+    const i=keys.indexOf(document.activeElement);
+    keys[(i+(e.shiftKey?-1:1)+keys.length)%keys.length].focus();
+    return;
+  }
+  if(e.repeat || gesture) return;
+  if(e.key==='Enter'||e.key===' ') {
+    const btn=document.activeElement?.closest('[data-action]');
+    if(btn) {e.preventDefault();keyboardPress(btn)}
+    return;
+  }
+  if(help) return;
+  const actions={ArrowLeft:'prev',ArrowRight:'next',r:'rotate',h:'hint','?':'help',Delete:'remove'+active,Backspace:'remove'+active};
+  if(actions[e.key]) {e.preventDefault();keyboardPress($('btn-'+actions[e.key]))}
+});
+document.addEventListener('keyup',e=>{
+  if(gesture?.pointer==='key' && (e.key==='Enter'||e.key===' ')) endGesture(null,false);
+});
+drawTools();
+buildGuide();
+drawLevel();
+drawPosition();
+</script>
+</body>
+</html>
