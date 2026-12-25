@@ -21,7 +21,7 @@
       <p class="mt-2 text-sm text-stone-500">給孩子的互動遊戲與教材</p>
     </header>
 
-    <div class="sticky top-0 z-10 -mx-6 mt-10 border-b border-stone-200 bg-stone-50/90 px-6 pb-4 pt-4 backdrop-blur">
+    <div class="sticky top-0 z-10 -mx-6 mt-10 border-b border-stone-200 bg-stone-50/90 px-6 pb-3 pt-4 backdrop-blur">
       <label for="search-input" class="sr-only">搜尋遊戲</label>
       <input
         id="search-input"
@@ -30,59 +30,109 @@
         autocomplete="off"
         class="w-full rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm placeholder:text-stone-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
       />
-      <div id="theme-tabs" role="group" aria-label="遊戲分類" class="scrollbar-none -mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1"></div>
+      <div id="theme-tabs" role="group" aria-label="主題分類" class="mt-3 flex flex-wrap gap-2"></div>
+      <div class="mt-2 flex items-center justify-between gap-4">
+        <div id="quadrant-tabs" role="group" aria-label="玩法分類" class="scrollbar-none -mx-1 flex gap-4 overflow-x-auto px-1"></div>
+        <label class="flex shrink-0 cursor-pointer items-center gap-2 text-sm text-stone-600">
+          <input id="printable-toggle" type="checkbox" class="h-4 w-4 rounded border-stone-300 accent-stone-800" />
+          只看可列印
+        </label>
+      </div>
     </div>
 
     <section aria-live="polite" class="mt-6">
       <p id="result-count" class="text-xs tracking-wide text-stone-400"></p>
       <ul id="game-list" class="mt-2 divide-y divide-stone-200 border-y border-stone-200" aria-label="遊戲列表"></ul>
-      <p id="empty-message" class="hidden py-16 text-center text-sm text-stone-400">找不到符合的遊戲，換個關鍵字試試。</p>
+      <p id="empty-message" class="hidden py-16 text-center text-sm text-stone-400">找不到符合的遊戲，換個關鍵字或篩選條件試試。</p>
     </section>
   </main>
 
   <script>
-    /* 分類清單。新增分類只需在此加一筆，並在內容中使用對應的 theme。 */
+    /* 主題分類：看遊戲的內容是什麼。新增主題在此加一筆。 */
     const THEME_LIST = [
       { id: 'all', label: '全部' },
       { id: 'vehicle', label: '車輛與工程車' },
-      { id: 'animal', label: '動物與故事' },
-      { id: 'memory', label: '配對與記憶' },
+      { id: 'animal', label: '動物與自然' },
+      { id: 'puzzle', label: '益智解謎' },
       { id: 'create', label: '創作與探索' },
+      { id: 'literacy', label: '識字與語文' },
       { id: 'action', label: '動作闖關' },
-      { id: 'logic', label: '邏輯推理' },
     ];
 
-    /* 內容資料來源。新增遊戲或教材只需在此加一筆。 */
+    /* 四象限：橫軸為動手操作／動腦思考，縱軸為玩樂／學習。 */
+    const QUADRANT_LIST = [
+      { id: 'all', label: '全部玩法', hint: '' },
+      { id: 'play', label: '玩一玩', hint: '動手操作 × 玩樂' },
+      { id: 'puzzle', label: '解謎題', hint: '動腦思考 × 玩樂' },
+      { id: 'craft', label: '做中學', hint: '動手操作 × 學習' },
+      { id: 'knowledge', label: '學知識', hint: '動腦思考 × 學習' },
+    ];
+
+    /* 內容資料來源。新增遊戲或教材只需在此加一筆。printable 表示含 A4 學習單列印。 */
     const CONTENT_ITEMS = [
-      { id: 'fire-truck', category: 'game', theme: 'vehicle', title: '消防車救火大冒險', description: '開消防車去滅火', ageRange: '3 歲以上', href: 'games/fire-truck/index.html' },
-      { id: 'traffic-light', category: 'game', theme: 'vehicle', title: '工程車紅綠燈大冒險', description: '認識紅綠燈，和工程車一起出發', ageRange: '3 歲以上', href: 'games/traffic-light/index.html' },
-      { id: 'fire-truck-adventure', category: 'game', theme: 'vehicle', title: '消防車冒險', description: '駕駛消防車展開冒險', ageRange: '3 歲以上', href: 'games/fire-truck-adventure/index.html' },
-      { id: 'starlight-zoo', category: 'game', theme: 'animal', title: '星光動物園', description: '走進動物園，觀察可愛的動物', ageRange: '3 歲以上', href: 'games/starlight-zoo/index.html' },
-      { id: 'starlight-fire-truck', category: 'game', theme: 'vehicle', title: '星光消防車滅火', description: '駕駛消防車，把火撲滅', ageRange: '3 歲以上', href: 'games/starlight-fire-truck/index.html' },
-      { id: 'starlight-motor-town', category: 'game', theme: 'vehicle', title: '星光汽車小鎮', description: '在小鎮裡開車探索', ageRange: '3 歲以上', href: 'games/starlight-motor-town/index.html' },
-      { id: 'brick-chase', category: 'game', theme: 'action', title: '積木追逐', description: '在積木世界裡追逐冒險', ageRange: '3 歲以上', href: 'games/brick-chase/index.html' },
-      { id: 'vehicle-game', category: 'game', theme: 'memory', title: '車輛配對', description: '找出兩個托盤裡相同的車', ageRange: '4 歲以上', href: 'games/vehicle-game/index.html' },
-      { id: 'excavator-loading', category: 'game', theme: 'vehicle', title: '挖土機裝石頭', description: '操作挖土機，把石頭裝上車', ageRange: '3 歲以上', href: 'games/excavator-loading/index.html' },
-      { id: 'prism-tiles', category: 'game', theme: 'create', title: '稜鏡拼板', description: '用彩色拼板拼出漂亮圖案', ageRange: '3 歲以上', href: 'games/prism-tiles/index.html' },
-      { id: 'car-memory', category: 'game', theme: 'memory', title: '汽車記憶大考驗', description: '翻牌找出相同的汽車', ageRange: '3 歲以上', href: 'games/car-memory/index.html' },
-      { id: 'night-market-pinball-v1', category: 'game', theme: 'action', title: '台灣夜市彈珠台 v1', description: '夜市主題的彈珠台遊戲', ageRange: '3 歲以上', href: 'games/night-market-pinball-v1/index.html' },
-      { id: 'night-market-pinball-v2', category: 'game', theme: 'action', title: '台灣夜市彈珠台 v2', description: '夜市主題的彈珠台遊戲，規則不同', ageRange: '3 歲以上', href: 'games/night-market-pinball-v2/index.html' },
-      { id: 'bubble-fish', category: 'game', theme: 'animal', title: '泡泡魚', description: '和小魚一起戳泡泡', ageRange: '3 歲以上', href: 'games/bubble-fish/index.html' },
-      { id: 'ambulance-rescue', category: 'game', theme: 'vehicle', title: '救護車救援', description: '駕駛救護車，趕去幫助大家', ageRange: '3 歲以上', href: 'games/ambulance-rescue/index.html' },
-      { id: 'crow-orchard', category: 'game', theme: 'animal', title: '烏鴉果園採果', description: '幫烏鴉在果園裡採水果', ageRange: '3 歲以上', href: 'games/crow-orchard/index.html' },
-      { id: 'animal-bus', category: 'game', theme: 'animal', title: '動物公車', description: '載著動物上車下車', ageRange: '3 歲以上', href: 'games/animal-bus/index.html' },
-      { id: 'three-little-pigs', category: 'game', theme: 'animal', title: '三隻小豬躲大野狼', description: '幫小豬躲開大野狼', ageRange: '3 歲以上', href: 'games/three-little-pigs/index.html' },
-      { id: 'day-night-silhouette-house', category: 'game', theme: 'create', title: '日夜積木剪影屋', description: '用積木蓋房子，看日夜剪影變化', ageRange: '3 歲以上', href: 'games/day-night-silhouette-house/index.html' },
-      { id: 'transparent-color-filters', category: 'game', theme: 'create', title: '透明色片變變樂', description: '疊上透明色片，看顏色變化', ageRange: '3 歲以上', href: 'games/transparent-color-filters/index.html' },
-      { id: 'gear-music-box', category: 'game', theme: 'create', title: '齒輪轉轉音樂盒', description: '轉動齒輪，奏出音樂', ageRange: '3 歲以上', href: 'games/gear-music-box/index.html' },
-      { id: 'balance-hamster-cheese', category: 'game', theme: 'logic', title: '天平小倉鼠吃起司', description: '用天平比一比，幫小倉鼠找到起司', ageRange: '4 歲以上', href: 'games/balance-hamster-cheese/index.html' },
-      { id: 'dessert-grid-logic', category: 'game', theme: 'logic', title: '甜點九宮格推理', description: '依線索把甜點放進九宮格', ageRange: '4 歲以上', href: 'games/dessert-grid-logic/index.html' },
+      /* 車輛與工程車 */
+      { id: 'fire-truck', category: 'game', theme: 'vehicle', quadrant: 'play', title: '消防車救火大冒險', description: '開紅色雲梯車，瞄準後噴水滅火', ageRange: '3 歲以上', href: 'games/fire-truck/index.html' },
+      { id: 'fire-truck-adventure', category: 'game', theme: 'vehicle', quadrant: 'play', title: '消防車冒險', description: '駕駛消防車展開冒險', ageRange: '3 歲以上', href: 'games/fire-truck-adventure/index.html' },
+      { id: 'starlight-fire-truck', category: 'game', theme: 'vehicle', quadrant: 'play', title: '星光一號・泡泡消防隊', description: '一波一波滅火，連擊得高分', ageRange: '3 歲以上', href: 'games/starlight-fire-truck/index.html' },
+      { id: 'traffic-light', category: 'game', theme: 'vehicle', quadrant: 'play', title: '工程車紅綠燈大冒險', description: '看燈號開工程車，收集五顆星星', ageRange: '3 歲以上', href: 'games/traffic-light/index.html' },
+      { id: 'brick-chase', category: 'game', theme: 'vehicle', quadrant: 'play', title: '積木樂園：警車追逐賽', description: '開警車在積木樂園裡追逐闖關', ageRange: '3 歲以上', href: 'games/brick-chase/index.html' },
+      { id: 'starlight-motor-town', category: 'game', theme: 'vehicle', quadrant: 'play', title: '星光汽車小鎮', description: '觀察小鎮裡的車輛、號誌與充電站', ageRange: '3 歲以上', href: 'games/starlight-motor-town/index.html' },
+      { id: 'ambulance-rescue', category: 'game', theme: 'vehicle', quadrant: 'puzzle', title: '救護車救援任務', description: '轉動道路，鋪出救護車的路線', ageRange: '3 歲以上', href: 'games/ambulance-rescue/index.html' },
+      { id: 'excavator-loading', category: 'game', theme: 'vehicle', quadrant: 'knowledge', title: '挖土機裝石頭', description: '開挖土機，把石頭數一數裝上車', ageRange: '3 歲以上', href: 'games/excavator-loading/index.html' },
+      { id: 'vehicle-game', category: 'game', theme: 'vehicle', quadrant: 'puzzle', title: '車輛配對', description: '找出兩個托盤裡相同的車', ageRange: '4 歲以上', href: 'games/vehicle-game/index.html' },
+
+      /* 動物與自然 */
+      { id: 'starlight-zoo', category: 'game', theme: 'animal', quadrant: 'play', title: '星光歡樂動物園', description: '觀察動物園從早到晚的生活', ageRange: '3 歲以上', href: 'games/starlight-zoo/index.html' },
+      { id: 'bubble-fish', category: 'game', theme: 'animal', quadrant: 'play', title: '泡泡釣魚', description: '轉轉盤、戳泡泡，收集六隻魚', ageRange: '3 歲以上', href: 'games/bubble-fish/index.html' },
+      { id: 'crow-orchard', category: 'game', theme: 'animal', quadrant: 'knowledge', title: '果園採果趣', description: '大家同一隊，在烏鴉走到第 6 塊石頭前採完 16 顆水果', ageRange: '3 歲以上', href: 'games/crow-orchard/index.html' },
+      { id: 'animal-bus', category: 'game', theme: 'animal', quadrant: 'knowledge', title: '十格框動物公車', description: '用十格框數 1 到 10，載動物上車', ageRange: '3 歲以上', href: 'games/animal-bus/index.html' },
+      { id: 'penguin-ice-morph', category: 'game', theme: 'animal', quadrant: 'puzzle', title: '企鵝浮冰變形記', description: '拖曳浮冰拼滿棋盤，帶企鵝回家', ageRange: '4 歲以上', href: 'games/penguin-ice-morph/index.html' },
+      { id: 'three-little-pigs', category: 'game', theme: 'animal', quadrant: 'puzzle', title: '三隻小豬躲大野狼', description: '把房屋拼圖蓋在小豬身上，保護小豬', ageRange: '4 歲以上', href: 'games/three-little-pigs/index.html' },
+      { id: 'leaf-neighbors', category: 'game', theme: 'animal', quadrant: 'puzzle', title: '葉片下的小鄰居', description: '記住葉片下藏著誰，依數字線索找瓢蟲', ageRange: '4 歲以上', href: 'games/leaf-neighbors/index.html' },
+      { id: 'seed-growth-time-lapse', category: 'game', theme: 'animal', quadrant: 'craft', printable: true, title: '小種子長大了：植物生長縮時屋', description: '觀察種子一步步長大，附植物學習卡', ageRange: '3 歲以上', href: 'games/seed-growth-time-lapse/index.html' },
+      { id: 'lion-nutrition-plate', category: 'game', theme: 'animal', quadrant: 'craft', printable: true, title: '小獅子乖乖吃飯', description: '幫小獅子搭配營養餐盤，附食物剪貼單', ageRange: '3 歲以上', href: 'games/lion-nutrition-plate/index.html' },
+
+      /* 益智解謎 */
+      { id: 'balance-hamster-cheese', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '天平小倉鼠吃起司', description: '用食物把天平放平，餵飽小倉鼠', ageRange: '4 歲以上', href: 'games/balance-hamster-cheese/index.html' },
+      { id: 'bird-untangle-string', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '小鳥解紅線', description: '交換小鳥位置，把紅線解成金線', ageRange: '4 歲以上', href: 'games/bird-untangle-string/index.html' },
+      { id: 'cake-slicing', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '切塊分蛋糕', description: '依草莓上的數字，把蛋糕切成長方形', ageRange: '4 歲以上', href: 'games/cake-slicing/index.html' },
+      { id: 'dessert-grid-logic', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '甜點九宮格推理', description: '依線索把甜點放進九宮格', ageRange: '4 歲以上', href: 'games/dessert-grid-logic/index.html' },
+      { id: 'day-night-silhouette-house', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '日夜積木剪影屋', description: '白天照圖堆積木，夜晚看剪影推理順序', ageRange: '4 歲以上', href: 'games/day-night-silhouette-house/index.html' },
+      { id: 'gear-music-box', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '齒輪轉轉音樂盒', description: '拼好齒輪，帶動小鳥音樂盒', ageRange: '4 歲以上', href: 'games/gear-music-box/index.html' },
+      { id: 'transparent-color-filters', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '透明色片變變樂', description: '疊上透明色片，混出目標顏色', ageRange: '4 歲以上', href: 'games/transparent-color-filters/index.html' },
+      { id: 'neon-spinner', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '霓虹小轉盤', description: '轉動彩色轉盤，拼出目標圖案', ageRange: '4 歲以上', href: 'games/neon-spinner/index.html' },
+      { id: 'car-memory', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '汽車記憶大考驗', description: '翻牌找出相同的汽車', ageRange: '3 歲以上', href: 'games/car-memory/index.html' },
+      { id: 'rainbow-slide-catch', category: 'game', theme: 'puzzle', quadrant: 'play', title: '彩虹滑梯接接樂', description: '撥動動物，讓牠滑到同色軟墊', ageRange: '3 歲以上', href: 'games/rainbow-slide-catch/index.html' },
+      { id: 'eye-gap-finder', category: 'game', theme: 'puzzle', quadrant: 'knowledge', title: '小眼動動看缺口', description: '看缺口朝哪個方向（視力檢查前的練習）', ageRange: '3 歲以上', href: 'games/eye-gap-finder/index.html' },
+      { id: 'snack-fraction-plate', category: 'game', theme: 'puzzle', quadrant: 'knowledge', printable: true, title: '點心切切等分盤', description: '把點心切成等分，附剪紙學習卡', ageRange: '4 歲以上', href: 'games/snack-fraction-plate/index.html' },
+      { id: 'magic-postman-maze', category: 'game', theme: 'puzzle', quadrant: 'knowledge', printable: true, title: '魔法郵差：寄信與地圖迷宮', description: '走過街區迷宮把信寄出去，附迷宮列印', ageRange: '4 歲以上', href: 'games/magic-postman-maze/index.html' },
+
+      /* 創作與探索 */
+      { id: 'prism-tiles', category: 'game', theme: 'create', quadrant: 'play', title: '磁力片積木', description: '用彩色磁力片拼出立體造型', ageRange: '3 歲以上', href: 'games/prism-tiles/index.html' },
+      { id: 'chase-monsters-away', category: 'game', theme: 'create', quadrant: 'play', title: '趕走小怪獸', description: '移動家具、切換燈光，把小怪獸送到窗邊', ageRange: '3 歲以上', href: 'games/chase-monsters-away/index.html' },
+      { id: 'color-mixing-lab', category: 'game', theme: 'create', quadrant: 'craft', printable: true, title: '三色混色實驗室', description: '混合三原色，附混色配方與連連看學習單', ageRange: '3 歲以上', href: 'games/color-mixing-lab/index.html' },
+      { id: 'weather-wizard-dress-up', category: 'game', theme: 'create', quadrant: 'craft', printable: true, title: '天氣魔法師：穿衣與四季轉盤', description: '依天氣與季節穿衣，附紙娃娃與四季轉盤', ageRange: '3 歲以上', href: 'games/weather-wizard-dress-up/index.html' },
+      { id: 'melody-scale-tapping', category: 'game', theme: 'create', quadrant: 'craft', printable: true, title: '敲敲看！旋律小音階', description: '敲一敲認識音階，附圓點兒歌樂譜卡', ageRange: '3 歲以上', href: 'games/melody-scale-tapping/index.html' },
+      { id: 'expression-theater', category: 'game', theme: 'create', quadrant: 'craft', printable: true, title: '百變表情小劇場', description: '認識並玩出各種表情，附學習卡', ageRange: '3 歲以上', href: 'games/expression-theater/index.html' },
+      { id: 'mirror-butterfly', category: 'game', theme: 'create', quadrant: 'craft', printable: true, title: '鏡像對稱小蝴蝶', description: '完成左右對稱的蝴蝶，附運筆與著色學習單', ageRange: '3 歲以上', href: 'games/mirror-butterfly/index.html' },
+      { id: 'gear-linkage-machine', category: 'game', theme: 'create', quadrant: 'craft', printable: true, title: '齒輪轉轉連動機', description: '組合齒輪看連動，附 A4 紙板 DIY 版型', ageRange: '4 歲以上', href: 'games/gear-linkage-machine/index.html' },
+
+      /* 識字與語文 */
+      { id: 'abc-tracing-letter-house', category: 'game', theme: 'literacy', quadrant: 'craft', printable: true, title: 'ABC 運筆軌道與字母變身屋', description: '沿軌道運筆認字母，附 A4 學習卡', ageRange: '4 歲以上', href: 'games/abc-tracing-letter-house/index.html' },
+      { id: 'zhuyin-tracing-house', category: 'game', theme: 'literacy', quadrant: 'craft', printable: true, title: 'ㄅㄆㄇ 運筆軌道與注音變身屋', description: '沿軌道運筆認注音，附 A4 學習卡', ageRange: '4 歲以上', href: 'games/zhuyin-tracing-house/index.html' },
+
+      /* 動作闖關 */
+      { id: 'night-market-pinball-v1', category: 'game', theme: 'action', quadrant: 'play', title: '歡樂夜市彈珠台 v1', description: '夜市主題的彈珠台遊戲', ageRange: '3 歲以上', href: 'games/night-market-pinball-v1/index.html' },
+      { id: 'night-market-pinball-v2', category: 'game', theme: 'action', quadrant: 'play', title: '歡樂夜市彈珠台 v2', description: '夜市主題的彈珠台遊戲，規則不同', ageRange: '3 歲以上', href: 'games/night-market-pinball-v2/index.html' },
+      { id: 'balloon-puff', category: 'game', theme: 'action', quadrant: 'play', title: '氣球吹多大', description: '控制吹氣，把氣球吹到剛剛好', ageRange: '3 歲以上', href: 'games/balloon-puff/index.html' },
     ];
 
     const TAB_CLASS_ACTIVE = 'bg-stone-800 text-white border-stone-800';
     const TAB_CLASS_INACTIVE = 'bg-white text-stone-600 border-stone-300 hover:border-stone-500';
+    const QUADRANT_CLASS_ACTIVE = 'border-stone-800 text-stone-800 font-medium';
+    const QUADRANT_CLASS_INACTIVE = 'border-transparent text-stone-400 hover:text-stone-600';
 
-    const filterState = { themeId: 'all', keyword: '' };
+    const filterState = { themeId: 'all', quadrantId: 'all', printableOnly: false, keyword: '' };
 
     /* 建立單一內容列表項目 */
     const createContentItem = (item) => {
@@ -104,8 +154,18 @@
       description.className = 'mt-1 text-sm text-stone-500';
       description.textContent = item.description;
 
+      const metaBox = document.createElement('div');
+      metaBox.className = 'flex shrink-0 items-center gap-2';
+
+      if (item.printable) {
+        const printLabel = document.createElement('span');
+        printLabel.className = 'rounded border border-stone-300 px-1.5 py-0.5 text-xs text-stone-500';
+        printLabel.textContent = '可列印';
+        metaBox.append(printLabel);
+      }
+
       const ageLabel = document.createElement('span');
-      ageLabel.className = 'shrink-0 text-sm text-stone-400';
+      ageLabel.className = 'text-sm text-stone-400';
       ageLabel.textContent = item.ageRange;
 
       const arrow = document.createElement('span');
@@ -114,17 +174,20 @@
       arrow.textContent = '→';
 
       textBox.append(title, description);
-      link.append(textBox, ageLabel, arrow);
+      metaBox.append(ageLabel, arrow);
+      link.append(textBox, metaBox);
       listItem.append(link);
       return listItem;
     };
 
-    /* 判斷內容是否符合目前的分類與搜尋關鍵字 */
+    /* 判斷內容是否符合目前的所有篩選條件 */
     const isItemMatched = (item) => {
       const isThemeMatched = filterState.themeId === 'all' || item.theme === filterState.themeId;
+      const isQuadrantMatched = filterState.quadrantId === 'all' || item.quadrant === filterState.quadrantId;
+      const isPrintableMatched = !filterState.printableOnly || item.printable === true;
       const keyword = filterState.keyword.trim().toLowerCase();
       const isKeywordMatched = !keyword || `${item.title} ${item.description}`.toLowerCase().includes(keyword);
-      return item.category === 'game' && isThemeMatched && isKeywordMatched;
+      return item.category === 'game' && isThemeMatched && isQuadrantMatched && isPrintableMatched && isKeywordMatched;
     };
 
     /* 依目前篩選條件渲染列表 */
@@ -139,18 +202,34 @@
       countElement.textContent = `共 ${matchedItems.length} 個遊戲`;
     };
 
-    /* 更新分類按鈕的選取樣式 */
+    /* 更新主題按鈕與象限按鈕的選取樣式 */
     const updateTabStyle = () => {
       document.querySelectorAll('#theme-tabs button').forEach((button) => {
         const isActive = button.dataset.themeId === filterState.themeId;
         button.className = `shrink-0 rounded-full border px-4 py-1.5 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${isActive ? TAB_CLASS_ACTIVE : TAB_CLASS_INACTIVE}`;
         button.setAttribute('aria-pressed', String(isActive));
       });
+      document.querySelectorAll('#quadrant-tabs button').forEach((button) => {
+        const isActive = button.dataset.quadrantId === filterState.quadrantId;
+        button.className = `shrink-0 border-b-2 py-1 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${isActive ? QUADRANT_CLASS_ACTIVE : QUADRANT_CLASS_INACTIVE}`;
+        button.setAttribute('aria-pressed', String(isActive));
+      });
     };
 
-    const handleTabClick = (themeId) => {
+    const handleThemeClick = (themeId) => {
       filterState.themeId = themeId;
       updateTabStyle();
+      renderContentList();
+    };
+
+    const handleQuadrantClick = (quadrantId) => {
+      filterState.quadrantId = quadrantId;
+      updateTabStyle();
+      renderContentList();
+    };
+
+    const handlePrintableChange = (event) => {
+      filterState.printableOnly = event.target.checked;
       renderContentList();
     };
 
@@ -159,9 +238,8 @@
       renderContentList();
     };
 
-    /* 建立分類按鈕，並在標籤後顯示該分類的數量 */
+    /* 建立主題按鈕，標籤後顯示該主題的遊戲數量 */
     const renderThemeTabs = () => {
-      const tabContainer = document.getElementById('theme-tabs');
       const buttons = THEME_LIST.map((theme) => {
         const count = theme.id === 'all'
           ? CONTENT_ITEMS.length
@@ -170,17 +248,33 @@
         button.type = 'button';
         button.dataset.themeId = theme.id;
         button.textContent = `${theme.label} ${count}`;
-        button.addEventListener('click', () => handleTabClick(theme.id));
+        button.addEventListener('click', () => handleThemeClick(theme.id));
         return button;
       });
-      tabContainer.replaceChildren(...buttons);
-      updateTabStyle();
+      document.getElementById('theme-tabs').replaceChildren(...buttons);
+    };
+
+    /* 建立四象限按鈕，滑過時以 title 顯示兩軸說明 */
+    const renderQuadrantTabs = () => {
+      const buttons = QUADRANT_LIST.map((quadrant) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.quadrantId = quadrant.id;
+        button.textContent = quadrant.label;
+        if (quadrant.hint) button.title = quadrant.hint;
+        button.addEventListener('click', () => handleQuadrantClick(quadrant.id));
+        return button;
+      });
+      document.getElementById('quadrant-tabs').replaceChildren(...buttons);
     };
 
     const handleDomReady = () => {
       renderThemeTabs();
+      renderQuadrantTabs();
+      updateTabStyle();
       renderContentList();
       document.getElementById('search-input').addEventListener('input', handleSearchInput);
+      document.getElementById('printable-toggle').addEventListener('change', handlePrintableChange);
     };
 
     document.addEventListener('DOMContentLoaded', handleDomReady);
