@@ -1,40 +1,60 @@
 # 小小遊樂箱 (KidsPlaybox)
 
-給孩子的互動遊戲與教材集合。首頁 `index.html` 統一列出所有內容。
+給孩子的遊戲、故事與教材。首頁 `index.html` 統一列出所有內容。
 
 ## 目前結構
 
 ```
 KidsPlaybox/
-├── index.html                  # 首頁（內容列表由 CONTENT_ITEMS 產生）
-├── README.md                   # 專案說明與規劃
-├── games/                      # 互動遊戲（每個遊戲一個資料夾）
-│   ├── fire-truck/
-│   │   └── index.html          # 消防車救火大冒險
-│   └── traffic-light/
-│       └── index.html          # 工程車紅綠燈大冒險
-├── lessons/                    # 教材（未來新增）
-├── assets/                     # 共用資源：圖片、音效、字體（未來新增）
-└── (.gitkeep 讓空資料夾可被 git 追蹤)
+├── index.html                      # 首頁（內容由 CONTENT_ITEMS 產生）
+├── README.md
+├── games/                          # 互動遊戲，一個遊戲一個資料夾
+│   └── <game-slug>/index.html
+├── stories/                        # 故事，一個故事一個資料夾，內含各種呈現形式
+│   └── <story-slug>/
+│       ├── scroll/index.html       # 立體長卷
+│       └── book/index.html         # 故事書（之後補上）
+├── tools/                          # 工具（未來新增）
+│   └── <tool-slug>/index.html
+├── lessons/                        # 教材（未來新增）
+└── assets/                         # 共用圖片、音效、字體（未來新增）
 ```
 
-## 規劃原則
+## 分類設計
 
-- **一個內容一個資料夾**：遊戲或教材都放在 `分類/內容名稱/index.html`，之後若要加入圖片或音效，可放在該資料夾內，避免檔案混在一起。
-- **分類資料夾**：`games/` 放遊戲、`lessons/` 放教材。新分類就新增一個同級資料夾。
-- **共用資源集中**：多個內容共用的素材放在 `assets/`，路徑統一用相對路徑引用。
-- **資料集中管理**：首頁的 `CONTENT_ITEMS` 陣列是唯一的內容清單，新增內容只要：
-  1. 把檔案放進對應分類資料夾
-  2. 在 `CONTENT_ITEMS` 加一筆資料（`category`、`href`、`emoji` 等欄位）
+首頁分兩層。第一層是內容類型，第二層是該類型自己的篩選條件。
+
+| 類型 (`category`) | 資料夾 | 篩選條件 |
+|---|---|---|
+| 遊戲 `game` | `games/` | 主題 `theme`、四象限 `quadrant`、可列印 `printable` |
+| 故事 `story` | `stories/` | 形式 `format`（`scroll` 立體長卷 / `book` 故事書）、來源 `kind`（`world` 世界童話 / `folk` 民間故事與寓言 / `myth` 創世神話） |
+| 工具 `tool`（未來） | `tools/` | 待定，依工具類型再決定 |
+
+### 遊戲的四象限
+
+橫軸是動手操作／動腦思考，縱軸是玩樂／學習。
+
+| | 玩樂 | 學習 |
+|---|---|---|
+| 動手操作 | 玩一玩 `play` | 做中學 `craft` |
+| 動腦思考 | 解謎題 `puzzle` | 學知識 `knowledge` |
+
+### 故事的設計
+
+- 同一個故事放同一個資料夾，不同呈現形式放在子資料夾（`scroll/`、`book/`）。
+- 首頁每個「故事 × 形式」是一筆資料，用 `storyId` 串起同一個故事。
+- 故事書完成後，新增 `format: 'book'` 的項目即可，首頁的「故事書」篩選會自動出現內容。
+
+## 新增內容的步驟
+
+1. 把檔案放進對應資料夾，入口檔名固定為 `index.html`。
+2. 在 `index.html` 的 `CONTENT_ITEMS` 加一筆資料。
+   - 遊戲：`id`、`category: 'game'`、`theme`、`quadrant`、`title`、`description`、`ageRange`、`href`，含列印功能再加 `printable: true`。
+   - 故事：`id`（故事名-形式）、`category: 'story'`、`format`、`kind`、`storyId`、`title`、`description`、`ageRange`、`href`。
+3. 新增類型時，在 `CATEGORY_LIST` 加一筆，並在 `FILTER_ROW_LIST` 設定該類型的篩選列。
 
 ## 命名慣例
 
 - 資料夾與檔名使用小寫英文加連字號，例如 `traffic-light`。
-- 顯示用的中文名稱只寫在首頁資料與各頁面的 `<title>` 中。
-- 每個內容資料夾的入口一律是 `index.html`，方便直接以資料夾路徑連結。
-
-## 未來可能的調整
-
-- 教材頁若數量變多，可在 `CONTENT_ITEMS` 加上 `ageRange` 篩選或分類頁。
-- 若遊戲數量與共用程式碼增加，可再考慮抽出共用的 CSS／JS 到 `assets/`。
-- 若改用框架（如 Next.js），再依當時需求重新規劃目錄，目前維持純 HTML 最簡單。
+- 中文名稱只寫在首頁資料與各頁面的 `<title>`。
+- `id` 全站唯一。

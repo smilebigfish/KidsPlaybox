@@ -18,36 +18,66 @@
   <main class="mx-auto max-w-3xl px-6 pb-24 pt-14">
     <header>
       <h1 class="text-4xl font-bold tracking-tight">小小遊樂箱</h1>
-      <p class="mt-2 text-sm text-stone-500">給孩子的互動遊戲與教材</p>
+      <p class="mt-2 text-sm text-stone-500">給孩子的遊戲、故事與教材</p>
     </header>
 
-    <div class="sticky top-0 z-10 -mx-6 mt-10 border-b border-stone-200 bg-stone-50/90 px-6 pb-3 pt-4 backdrop-blur">
-      <label for="search-input" class="sr-only">搜尋遊戲</label>
+    <div class="z-10 -mx-6 mt-10 border-b border-stone-200 bg-stone-50/90 px-6 pb-3 pt-4 backdrop-blur md:sticky md:top-0">
+      <div id="category-tabs" role="group" aria-label="內容類型" class="mb-4 flex gap-6"></div>
+      <label for="search-input" class="sr-only">搜尋</label>
       <input
         id="search-input"
         type="search"
-        placeholder="搜尋遊戲名稱或關鍵字"
+        placeholder="搜尋名稱或關鍵字"
         autocomplete="off"
         class="w-full rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm placeholder:text-stone-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
       />
-      <div id="theme-tabs" role="group" aria-label="主題分類" class="mt-3 flex flex-wrap gap-2"></div>
-      <div class="mt-2 flex items-center justify-between gap-4">
-        <div id="quadrant-tabs" role="group" aria-label="玩法分類" class="scrollbar-none -mx-1 flex gap-4 overflow-x-auto px-1"></div>
-        <label class="flex shrink-0 cursor-pointer items-center gap-2 text-sm text-stone-600">
-          <input id="printable-toggle" type="checkbox" class="h-4 w-4 rounded border-stone-300 accent-stone-800" />
-          只看可列印
-        </label>
+
+      <div id="game-filters">
+        <div id="theme-tabs" role="group" aria-label="主題分類" class="mt-3 flex flex-wrap gap-2"></div>
+        <div class="mt-2 flex items-center justify-between gap-4">
+          <div id="quadrant-tabs" role="group" aria-label="玩法分類" class="scrollbar-none -mx-1 flex gap-4 overflow-x-auto px-1"></div>
+          <label class="flex shrink-0 cursor-pointer items-center gap-2 text-sm text-stone-600">
+            <input id="printable-toggle" type="checkbox" class="h-4 w-4 rounded border-stone-300 accent-stone-800" />
+            只看可列印
+          </label>
+        </div>
+      </div>
+
+      <div id="story-filters" class="hidden">
+        <div id="format-tabs" role="group" aria-label="故事形式" class="mt-3 flex flex-wrap gap-2"></div>
+        <div id="kind-tabs" role="group" aria-label="故事來源" class="scrollbar-none -mx-1 mt-2 flex gap-4 overflow-x-auto px-1"></div>
       </div>
     </div>
 
     <section aria-live="polite" class="mt-6">
       <p id="result-count" class="text-xs tracking-wide text-stone-400"></p>
-      <ul id="game-list" class="mt-2 divide-y divide-stone-200 border-y border-stone-200" aria-label="遊戲列表"></ul>
-      <p id="empty-message" class="hidden py-16 text-center text-sm text-stone-400">找不到符合的遊戲，換個關鍵字或篩選條件試試。</p>
+      <ul id="game-list" class="mt-2 divide-y divide-stone-200 border-y border-stone-200" aria-label="內容列表"></ul>
+      <p id="empty-message" class="hidden py-16 text-center text-sm text-stone-400">找不到符合的內容，換個關鍵字或篩選條件試試。</p>
     </section>
   </main>
 
   <script>
+    /* 內容類型（第一層）。之後新增「工具」類別，在此加一筆並設定 unit、filterGroup 即可。 */
+    const CATEGORY_LIST = [
+      { id: 'game', label: '遊戲', unit: '個遊戲', filterGroupId: 'game-filters' },
+      { id: 'story', label: '故事', unit: '個故事', filterGroupId: 'story-filters' },
+    ];
+
+    /* 故事形式：同一個故事可以有不同的呈現方式。故事書完成後，新增 format 為 'book' 的項目即可。 */
+    const STORY_FORMAT_LIST = [
+      { id: 'all', label: '全部形式' },
+      { id: 'scroll', label: '立體長卷' },
+      { id: 'book', label: '故事書', emptyMessage: '故事書製作中，敬請期待。' },
+    ];
+
+    /* 故事來源 */
+    const STORY_KIND_LIST = [
+      { id: 'all', label: '全部來源' },
+      { id: 'world', label: '世界童話' },
+      { id: 'folk', label: '民間故事與寓言' },
+      { id: 'myth', label: '創世神話' },
+    ];
+
     /* 主題分類：看遊戲的內容是什麼。新增主題在此加一筆。 */
     const THEME_LIST = [
       { id: 'all', label: '全部' },
@@ -125,14 +155,39 @@
       { id: 'night-market-pinball-v1', category: 'game', theme: 'action', quadrant: 'play', title: '歡樂夜市彈珠台 v1', description: '夜市主題的彈珠台遊戲', ageRange: '3 歲以上', href: 'games/night-market-pinball-v1/index.html' },
       { id: 'night-market-pinball-v2', category: 'game', theme: 'action', quadrant: 'play', title: '歡樂夜市彈珠台 v2', description: '夜市主題的彈珠台遊戲，規則不同', ageRange: '3 歲以上', href: 'games/night-market-pinball-v2/index.html' },
       { id: 'balloon-puff', category: 'game', theme: 'action', quadrant: 'play', title: '氣球吹多大', description: '控制吹氣，把氣球吹到剛剛好', ageRange: '3 歲以上', href: 'games/balloon-puff/index.html' },
+
+      /* 故事：id 格式為「故事名-形式」，storyId 用來把同一個故事的不同形式串起來 */
+      { id: 'three-little-pigs-scroll', category: 'story', format: 'scroll', kind: 'world', storyId: 'three-little-pigs', title: '三隻小豬', description: '用立體長卷繪本，聽三隻小豬蓋房子的故事', ageRange: '3 歲以上', href: 'stories/three-little-pigs/scroll/index.html' },
+      { id: 'bremen-town-musicians-scroll', category: 'story', format: 'scroll', kind: 'world', storyId: 'bremen-town-musicians', title: '布萊梅樂隊', description: '用立體長卷繪本，聽四隻動物組樂隊的故事', ageRange: '3 歲以上', href: 'stories/bremen-town-musicians/scroll/index.html' },
+      { id: 'thumbelina-scroll', category: 'story', format: 'scroll', kind: 'world', storyId: 'thumbelina', title: '拇指姑娘', description: '用立體長卷繪本，跟著拇指姑娘展開旅程', ageRange: '3 歲以上', href: 'stories/thumbelina/scroll/index.html' },
+      { id: 'mouse-bride-scroll', category: 'story', format: 'scroll', kind: 'folk', storyId: 'mouse-bride', title: '老鼠娶新娘', description: '用立體長卷繪本，聽老鼠找新娘的故事', ageRange: '3 歲以上', href: 'stories/mouse-bride/scroll/index.html' },
+      { id: 'foolish-old-man-moves-mountains-scroll', category: 'story', format: 'scroll', kind: 'folk', storyId: 'foolish-old-man-moves-mountains', title: '愚公移山', description: '用立體長卷繪本，看愚公一家挖山不放棄', ageRange: '4 歲以上', href: 'stories/foolish-old-man-moves-mountains/scroll/index.html' },
+      { id: 'creation-scroll', category: 'story', format: 'scroll', kind: 'myth', storyId: 'creation', title: '創造天地', description: '用立體長卷繪本，聽天地如何一步步被創造', ageRange: '4 歲以上', href: 'stories/creation/scroll/index.html' },
     ];
 
+    const DEFAULT_EMPTY_MESSAGE = '找不到符合的內容，換個關鍵字或篩選條件試試。';
     const TAB_CLASS_ACTIVE = 'bg-stone-800 text-white border-stone-800';
     const TAB_CLASS_INACTIVE = 'bg-white text-stone-600 border-stone-300 hover:border-stone-500';
     const QUADRANT_CLASS_ACTIVE = 'border-stone-800 text-stone-800 font-medium';
     const QUADRANT_CLASS_INACTIVE = 'border-transparent text-stone-400 hover:text-stone-600';
 
-    const filterState = { themeId: 'all', quadrantId: 'all', printableOnly: false, keyword: '' };
+    const filterState = {
+      categoryId: 'game',
+      themeId: 'all',
+      quadrantId: 'all',
+      printableOnly: false,
+      formatId: 'all',
+      kindId: 'all',
+      keyword: '',
+    };
+
+    /* 列表右側的小標籤：遊戲顯示「可列印」，故事顯示呈現形式 */
+    const getItemTagList = (item) => {
+      if (item.category === 'story') {
+        return [STORY_FORMAT_LIST.find((format) => format.id === item.format)?.label].filter(Boolean);
+      }
+      return item.printable ? ['可列印'] : [];
+    };
 
     /* 建立單一內容列表項目 */
     const createContentItem = (item) => {
@@ -157,12 +212,12 @@
       const metaBox = document.createElement('div');
       metaBox.className = 'flex shrink-0 items-center gap-2';
 
-      if (item.printable) {
-        const printLabel = document.createElement('span');
-        printLabel.className = 'rounded border border-stone-300 px-1.5 py-0.5 text-xs text-stone-500';
-        printLabel.textContent = '可列印';
-        metaBox.append(printLabel);
-      }
+      getItemTagList(item).forEach((tagText) => {
+        const tagLabel = document.createElement('span');
+        tagLabel.className = 'rounded border border-stone-300 px-1.5 py-0.5 text-xs text-stone-500';
+        tagLabel.textContent = tagText;
+        metaBox.append(tagLabel);
+      });
 
       const ageLabel = document.createElement('span');
       ageLabel.className = 'text-sm text-stone-400';
@@ -182,12 +237,22 @@
 
     /* 判斷內容是否符合目前的所有篩選條件 */
     const isItemMatched = (item) => {
+      if (item.category !== filterState.categoryId) return false;
+
+      const keyword = filterState.keyword.trim().toLowerCase();
+      const isKeywordMatched = !keyword || `${item.title} ${item.description}`.toLowerCase().includes(keyword);
+      if (!isKeywordMatched) return false;
+
+      if (item.category === 'story') {
+        const isFormatMatched = filterState.formatId === 'all' || item.format === filterState.formatId;
+        const isKindMatched = filterState.kindId === 'all' || item.kind === filterState.kindId;
+        return isFormatMatched && isKindMatched;
+      }
+
       const isThemeMatched = filterState.themeId === 'all' || item.theme === filterState.themeId;
       const isQuadrantMatched = filterState.quadrantId === 'all' || item.quadrant === filterState.quadrantId;
       const isPrintableMatched = !filterState.printableOnly || item.printable === true;
-      const keyword = filterState.keyword.trim().toLowerCase();
-      const isKeywordMatched = !keyword || `${item.title} ${item.description}`.toLowerCase().includes(keyword);
-      return item.category === 'game' && isThemeMatched && isQuadrantMatched && isPrintableMatched && isKeywordMatched;
+      return isThemeMatched && isQuadrantMatched && isPrintableMatched;
     };
 
     /* 依目前篩選條件渲染列表 */
@@ -198,32 +263,59 @@
       const matchedItems = CONTENT_ITEMS.filter(isItemMatched);
 
       listElement.replaceChildren(...matchedItems.map(createContentItem));
+      const activeFormat = STORY_FORMAT_LIST.find((format) => format.id === filterState.formatId);
+      const isBookPending = filterState.categoryId === 'story' && activeFormat?.emptyMessage && !filterState.keyword.trim();
+      emptyElement.textContent = isBookPending ? activeFormat.emptyMessage : DEFAULT_EMPTY_MESSAGE;
       emptyElement.classList.toggle('hidden', matchedItems.length > 0);
-      countElement.textContent = `共 ${matchedItems.length} 個遊戲`;
+      const currentCategory = CATEGORY_LIST.find((category) => category.id === filterState.categoryId);
+      countElement.textContent = `共 ${matchedItems.length} ${currentCategory.unit}`;
     };
 
-    /* 更新主題按鈕與象限按鈕的選取樣式 */
+    const CATEGORY_CLASS_ACTIVE = 'border-stone-800 text-stone-800';
+    const CATEGORY_CLASS_INACTIVE = 'border-transparent text-stone-400 hover:text-stone-600';
+
+    /* 每個篩選列：容器、資料清單、狀態欄位、樣式。新增篩選列只需在此加一筆。 */
+    const FILTER_ROW_LIST = [
+      { containerId: 'theme-tabs', list: THEME_LIST, stateKey: 'themeId', style: 'pill', categoryId: 'game', itemKey: 'theme' },
+      { containerId: 'quadrant-tabs', list: QUADRANT_LIST, stateKey: 'quadrantId', style: 'underline' },
+      { containerId: 'format-tabs', list: STORY_FORMAT_LIST, stateKey: 'formatId', style: 'pill', categoryId: 'story', itemKey: 'format' },
+      { containerId: 'kind-tabs', list: STORY_KIND_LIST, stateKey: 'kindId', style: 'underline' },
+    ];
+
+    const getButtonClass = (style, isActive) => {
+      if (style === 'pill') {
+        return `shrink-0 rounded-full border px-4 py-1.5 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${isActive ? TAB_CLASS_ACTIVE : TAB_CLASS_INACTIVE}`;
+      }
+      return `shrink-0 border-b-2 py-1 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${isActive ? QUADRANT_CLASS_ACTIVE : QUADRANT_CLASS_INACTIVE}`;
+    };
+
+    /* 更新所有按鈕的選取樣式，並依類型切換篩選區 */
     const updateTabStyle = () => {
-      document.querySelectorAll('#theme-tabs button').forEach((button) => {
-        const isActive = button.dataset.themeId === filterState.themeId;
-        button.className = `shrink-0 rounded-full border px-4 py-1.5 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${isActive ? TAB_CLASS_ACTIVE : TAB_CLASS_INACTIVE}`;
+      FILTER_ROW_LIST.forEach((row) => {
+        document.querySelectorAll(`#${row.containerId} button`).forEach((button) => {
+          const isActive = button.dataset.optionId === filterState[row.stateKey];
+          button.className = getButtonClass(row.style, isActive);
+          button.setAttribute('aria-pressed', String(isActive));
+        });
+      });
+      document.querySelectorAll('#category-tabs button').forEach((button) => {
+        const isActive = button.dataset.optionId === filterState.categoryId;
+        button.className = `border-b-2 pb-1 text-lg font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${isActive ? CATEGORY_CLASS_ACTIVE : CATEGORY_CLASS_INACTIVE}`;
         button.setAttribute('aria-pressed', String(isActive));
       });
-      document.querySelectorAll('#quadrant-tabs button').forEach((button) => {
-        const isActive = button.dataset.quadrantId === filterState.quadrantId;
-        button.className = `shrink-0 border-b-2 py-1 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${isActive ? QUADRANT_CLASS_ACTIVE : QUADRANT_CLASS_INACTIVE}`;
-        button.setAttribute('aria-pressed', String(isActive));
+      CATEGORY_LIST.forEach((category) => {
+        document.getElementById(category.filterGroupId).classList.toggle('hidden', category.id !== filterState.categoryId);
       });
     };
 
-    const handleThemeClick = (themeId) => {
-      filterState.themeId = themeId;
+    const handleCategoryClick = (categoryId) => {
+      filterState.categoryId = categoryId;
       updateTabStyle();
       renderContentList();
     };
 
-    const handleQuadrantClick = (quadrantId) => {
-      filterState.quadrantId = quadrantId;
+    const handleFilterClick = (stateKey, optionId) => {
+      filterState[stateKey] = optionId;
       updateTabStyle();
       renderContentList();
     };
@@ -238,39 +330,45 @@
       renderContentList();
     };
 
-    /* 建立主題按鈕，標籤後顯示該主題的遊戲數量 */
-    const renderThemeTabs = () => {
-      const buttons = THEME_LIST.map((theme) => {
-        const count = theme.id === 'all'
-          ? CONTENT_ITEMS.length
-          : CONTENT_ITEMS.filter((item) => item.theme === theme.id).length;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.dataset.themeId = theme.id;
-        button.textContent = `${theme.label} ${count}`;
-        button.addEventListener('click', () => handleThemeClick(theme.id));
-        return button;
+    /* 建立一排按鈕。count 為該選項下的內容數量，有提供時顯示在標籤後。 */
+    const createButtonList = (optionList, onClick, getCount) => optionList.map((option) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.optionId = option.id;
+      const count = getCount ? getCount(option) : null;
+      button.textContent = count === null ? option.label : `${option.label} ${count}`;
+      if (option.hint) button.title = option.hint;
+      button.addEventListener('click', () => onClick(option.id));
+      return button;
+    });
+
+    /* 計算某個篩選選項在指定類型下的內容數量 */
+    const countItems = (categoryId, itemKey, optionId) => CONTENT_ITEMS.filter(
+      (item) => item.category === categoryId && (optionId === 'all' || item[itemKey] === optionId),
+    ).length;
+
+    const renderFilterRows = () => {
+      FILTER_ROW_LIST.forEach((row) => {
+        const getCount = row.categoryId
+          ? (option) => countItems(row.categoryId, row.itemKey, option.id)
+          : null;
+        const buttons = createButtonList(row.list, (optionId) => handleFilterClick(row.stateKey, optionId), getCount);
+        document.getElementById(row.containerId).replaceChildren(...buttons);
       });
-      document.getElementById('theme-tabs').replaceChildren(...buttons);
     };
 
-    /* 建立四象限按鈕，滑過時以 title 顯示兩軸說明 */
-    const renderQuadrantTabs = () => {
-      const buttons = QUADRANT_LIST.map((quadrant) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.dataset.quadrantId = quadrant.id;
-        button.textContent = quadrant.label;
-        if (quadrant.hint) button.title = quadrant.hint;
-        button.addEventListener('click', () => handleQuadrantClick(quadrant.id));
-        return button;
-      });
-      document.getElementById('quadrant-tabs').replaceChildren(...buttons);
+    const renderCategoryTabs = () => {
+      const buttons = createButtonList(
+        CATEGORY_LIST,
+        handleCategoryClick,
+        (category) => CONTENT_ITEMS.filter((item) => item.category === category.id).length,
+      );
+      document.getElementById('category-tabs').replaceChildren(...buttons);
     };
 
     const handleDomReady = () => {
-      renderThemeTabs();
-      renderQuadrantTabs();
+      renderCategoryTabs();
+      renderFilterRows();
       updateTabStyle();
       renderContentList();
       document.getElementById('search-input').addEventListener('input', handleSearchInput);
