@@ -63,19 +63,20 @@
       { id: 'story', label: '故事', unit: '個故事', filterGroupId: 'story-filters' },
     ];
 
-    /* 故事形式：同一個故事可以有不同的呈現方式。故事書完成後，新增 format 為 'book' 的項目即可。 */
+    /* 故事形式：同一個故事可以有不同的呈現方式。新增形式在此加一筆，並在故事資料夾下新增對應子資料夾。 */
     const STORY_FORMAT_LIST = [
       { id: 'all', label: '全部形式' },
       { id: 'scroll', label: '立體長卷' },
-      { id: 'book', label: '故事書', emptyMessage: '故事書製作中，敬請期待。' },
+      { id: 'sticker', label: '貼紙書' },
     ];
 
     /* 故事來源 */
     const STORY_KIND_LIST = [
       { id: 'all', label: '全部來源' },
       { id: 'world', label: '世界童話' },
-      { id: 'folk', label: '民間故事與寓言' },
-      { id: 'myth', label: '創世神話' },
+      { id: 'fable', label: '伊索寓言' },
+      { id: 'folk', label: '民間故事' },
+      { id: 'bible', label: '聖經故事' },
     ];
 
     /* 主題分類：看遊戲的內容是什麼。新增主題在此加一筆。 */
@@ -162,10 +163,30 @@
       { id: 'thumbelina-scroll', category: 'story', format: 'scroll', kind: 'world', storyId: 'thumbelina', title: '拇指姑娘', description: '用立體長卷繪本，跟著拇指姑娘展開旅程', ageRange: '3 歲以上', href: 'stories/thumbelina/scroll/index.html' },
       { id: 'mouse-bride-scroll', category: 'story', format: 'scroll', kind: 'folk', storyId: 'mouse-bride', title: '老鼠娶新娘', description: '用立體長卷繪本，聽老鼠找新娘的故事', ageRange: '3 歲以上', href: 'stories/mouse-bride/scroll/index.html' },
       { id: 'foolish-old-man-moves-mountains-scroll', category: 'story', format: 'scroll', kind: 'folk', storyId: 'foolish-old-man-moves-mountains', title: '愚公移山', description: '用立體長卷繪本，看愚公一家挖山不放棄', ageRange: '4 歲以上', href: 'stories/foolish-old-man-moves-mountains/scroll/index.html' },
-      { id: 'creation-scroll', category: 'story', format: 'scroll', kind: 'myth', storyId: 'creation', title: '創造天地', description: '用立體長卷繪本，聽天地如何一步步被創造', ageRange: '4 歲以上', href: 'stories/creation/scroll/index.html' },
+      { id: 'creation-scroll', category: 'story', format: 'scroll', kind: 'bible', storyId: 'creation', title: '創造天地', description: '用立體長卷繪本，聽天地如何一步步被創造', ageRange: '4 歲以上', href: 'stories/creation/scroll/index.html' },
+
+      { id: 'sweet-porridge-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'sweet-porridge', title: '甜粥', description: '一個會煮甜粥的小鍋子，和一句很重要的話', ageRange: '3 歲以上', href: 'stories/sweet-porridge/sticker/index.html' },
+      { id: 'the-mitten-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'the-mitten', title: '手套', description: '天好冷，誰住在手套裡呀？', ageRange: '3 歲以上', href: 'stories/the-mitten/sticker/index.html' },
+      { id: 'five-loaves-two-fish-sticker', category: 'story', format: 'sticker', kind: 'bible', storyId: 'five-loaves-two-fish', title: '五餅二魚', description: '五個餅、兩條魚，夠不夠大家吃？', ageRange: '3 歲以上', href: 'stories/five-loaves-two-fish/sticker/index.html' },
+      { id: 'three-little-pigs-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'three-little-pigs', title: '三隻小豬', description: '稻草、樹枝、紅磚，野狼吹得倒哪一間？', ageRange: '3 歲以上', href: 'stories/three-little-pigs/sticker/index.html' },
+      { id: 'pulling-the-turnip-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'pulling-the-turnip', title: '拔蘿蔔', description: '爺爺拔不動，誰要來幫忙？', ageRange: '3 歲以上', href: 'stories/pulling-the-turnip/sticker/index.html' },
+      { id: 'little-red-hen-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'little-red-hen', title: '小紅母雞', description: '一顆麥子，怎麼變成熱熱的麵包？', ageRange: '3 歲以上', href: 'stories/little-red-hen/sticker/index.html' },
+      { id: 'jonah-and-the-big-fish-sticker', category: 'story', format: 'sticker', kind: 'bible', storyId: 'jonah-and-the-big-fish', title: '約拿和大魚', description: '拖貼紙，聽約拿和大魚的故事', ageRange: '3 歲以上', href: 'stories/jonah-and-the-big-fish/sticker/index.html' },
+      { id: 'three-billy-goats-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'three-billy-goats', title: '三隻山羊', description: '拖貼紙，幫三隻山羊過橋', ageRange: '3 歲以上', href: 'stories/three-billy-goats/sticker/index.html' },
+      { id: 'tortoise-and-hare-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'tortoise-and-hare', title: '龜兔賽跑', description: '跑得快的兔子，一定會贏嗎？', ageRange: '3 歲以上', href: 'stories/tortoise-and-hare/sticker/index.html' },
+      { id: 'wolf-and-seven-kids-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'wolf-and-seven-kids', title: '狼和七隻小羊', description: '拖貼紙，幫小羊躲好大野狼', ageRange: '3 歲以上', href: 'stories/wolf-and-seven-kids/sticker/index.html' },
+      { id: 'lucky-hans-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'lucky-hans', title: '幸運的漢斯', description: '換來換去，漢斯還是好開心', ageRange: '3 歲以上', href: 'stories/lucky-hans/sticker/index.html' },
+      { id: 'little-red-riding-hood-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'little-red-riding-hood', title: '小紅帽', description: '戴紅帽子的小女孩，走進森林看外婆', ageRange: '3 歲以上', href: 'stories/little-red-riding-hood/sticker/index.html' },
+      { id: 'straw-coal-and-bean-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'straw-coal-and-bean', title: '麥稈、煤炭和豆子', description: '拖貼紙，陪三個好朋友去旅行', ageRange: '3 歲以上', href: 'stories/straw-coal-and-bean/sticker/index.html' },
+      { id: 'city-mouse-country-mouse-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'city-mouse-country-mouse', title: '城市老鼠和鄉下老鼠', description: '拖貼紙，陪兩隻老鼠去作客', ageRange: '3 歲以上', href: 'stories/city-mouse-country-mouse/sticker/index.html' },
+      { id: 'three-bears-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'three-bears', title: '三隻小熊', description: '拖貼紙，分分看大中小', ageRange: '3 歲以上', href: 'stories/three-bears/sticker/index.html' },
+      { id: 'boy-who-cried-wolf-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'boy-who-cried-wolf', title: '狼來了', description: '小牧童在山上看羊，想到一個壞點子', ageRange: '3 歲以上', href: 'stories/boy-who-cried-wolf/sticker/index.html' },
+      { id: 'bremen-town-musicians-sticker', category: 'story', format: 'sticker', kind: 'world', storyId: 'bremen-town-musicians', title: '布萊梅樂隊', description: '四個老朋友，一起去當樂隊', ageRange: '3 歲以上', href: 'stories/bremen-town-musicians/sticker/index.html' },
+      { id: 'lion-and-mouse-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'lion-and-mouse', title: '獅子和老鼠', description: '小小的朋友，也能幫大忙', ageRange: '3 歲以上', href: 'stories/lion-and-mouse/sticker/index.html' },
+      { id: 'crow-and-pitcher-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'crow-and-pitcher', title: '烏鴉喝水', description: '好渴的烏鴉，想到一個好辦法', ageRange: '3 歲以上', href: 'stories/crow-and-pitcher/sticker/index.html' },
+      { id: 'ant-and-grasshopper-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'ant-and-grasshopper', title: '螞蟻和蚱蜢', description: '拖一拖、貼一貼，故事就往下走', ageRange: '3 歲以上', href: 'stories/ant-and-grasshopper/sticker/index.html' },
     ];
 
-    const DEFAULT_EMPTY_MESSAGE = '找不到符合的內容，換個關鍵字或篩選條件試試。';
     const TAB_CLASS_ACTIVE = 'bg-stone-800 text-white border-stone-800';
     const TAB_CLASS_INACTIVE = 'bg-white text-stone-600 border-stone-300 hover:border-stone-500';
     const QUADRANT_CLASS_ACTIVE = 'border-stone-800 text-stone-800 font-medium';
@@ -263,9 +284,6 @@
       const matchedItems = CONTENT_ITEMS.filter(isItemMatched);
 
       listElement.replaceChildren(...matchedItems.map(createContentItem));
-      const activeFormat = STORY_FORMAT_LIST.find((format) => format.id === filterState.formatId);
-      const isBookPending = filterState.categoryId === 'story' && activeFormat?.emptyMessage && !filterState.keyword.trim();
-      emptyElement.textContent = isBookPending ? activeFormat.emptyMessage : DEFAULT_EMPTY_MESSAGE;
       emptyElement.classList.toggle('hidden', matchedItems.length > 0);
       const currentCategory = CATEGORY_LIST.find((category) => category.id === filterState.categoryId);
       countElement.textContent = `共 ${matchedItems.length} ${currentCategory.unit}`;

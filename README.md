@@ -13,7 +13,7 @@ KidsPlaybox/
 ├── stories/                        # 故事，一個故事一個資料夾，內含各種呈現形式
 │   └── <story-slug>/
 │       ├── scroll/index.html       # 立體長卷
-│       └── book/index.html         # 故事書（之後補上）
+│       └── sticker/index.html      # 貼紙書
 ├── tools/                          # 工具（未來新增）
 │   └── <tool-slug>/index.html
 ├── lessons/                        # 教材（未來新增）
@@ -27,7 +27,7 @@ KidsPlaybox/
 | 類型 (`category`) | 資料夾 | 篩選條件 |
 |---|---|---|
 | 遊戲 `game` | `games/` | 主題 `theme`、四象限 `quadrant`、可列印 `printable` |
-| 故事 `story` | `stories/` | 形式 `format`（`scroll` 立體長卷 / `book` 故事書）、來源 `kind`（`world` 世界童話 / `folk` 民間故事與寓言 / `myth` 創世神話） |
+| 故事 `story` | `stories/` | 形式 `format`（`scroll` 立體長卷 / `sticker` 貼紙書）、來源 `kind`（`world` 世界童話 / `fable` 伊索寓言 / `folk` 民間故事 / `bible` 聖經故事） |
 | 工具 `tool`（未來） | `tools/` | 待定，依工具類型再決定 |
 
 ### 遊戲的四象限
@@ -41,9 +41,9 @@ KidsPlaybox/
 
 ### 故事的設計
 
-- 同一個故事放同一個資料夾，不同呈現形式放在子資料夾（`scroll/`、`book/`）。
+- 同一個故事放同一個資料夾，不同呈現形式放在子資料夾（`scroll/`、`sticker/`）。
 - 首頁每個「故事 × 形式」是一筆資料，用 `storyId` 串起同一個故事。
-- 故事書完成後，新增 `format: 'book'` 的項目即可，首頁的「故事書」篩選會自動出現內容。
+- 目前有「立體長卷」和「貼紙書」兩種形式。新增形式時，在 `STORY_FORMAT_LIST` 加一筆，並新增對應子資料夾。
 
 ## 新增內容的步驟
 
