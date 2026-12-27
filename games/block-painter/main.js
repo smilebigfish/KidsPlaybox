@@ -722,7 +722,6 @@ const SELF_CHECK=(()=>{
    if(valid&&unique&&single)ok++;
    seen.add(k);
  }
- console.log('SELF_CHECK: '+ok+'/50 '+(ok===50?'OK':'FAIL'));
  return ok===50;
 })();
 GAME.init();

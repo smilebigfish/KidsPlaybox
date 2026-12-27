@@ -38,6 +38,7 @@ export const QUADRANT_LIST = [
 export const CATEGORY_LIST = [
   {
     id: 'game',
+    dir: 'games',
     label: '遊戲',
     unit: '個遊戲',
     filters: [
@@ -50,6 +51,7 @@ export const CATEGORY_LIST = [
   },
   {
     id: 'story',
+    dir: 'stories',
     label: '故事',
     unit: '個故事',
     requireStoryId: true,
@@ -62,6 +64,7 @@ export const CATEGORY_LIST = [
   },
   {
     id: 'sticker-book',
+    dir: 'sticker-books',
     label: '貼紙書',
     unit: '本貼紙書',
     filters: [],

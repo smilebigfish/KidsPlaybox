@@ -125,7 +125,6 @@ function runSelfCheck() {
     const key=canonicalPuzzle(L);
     check(!layouts.has(key),'棋盤重複'); layouts.add(key);
   }
-  console.log("SELF_CHECK PASSED: 30/30 levels verified");
 }
 // Audio begins only after a user gesture. Each note has a soft attack and a
 // finite envelope so repeated taps cannot leave a running oscillator behind.

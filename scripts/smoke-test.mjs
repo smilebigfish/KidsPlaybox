@@ -197,6 +197,22 @@ async function main() {
 
       await new Promise((r) => setTimeout(r, 250));
 
+      // Verify the page actually rendered visible content (catch silent blank-page regressions)
+      const renderCheck = await sendSession('Runtime.evaluate', {
+        expression: `(() => {
+          const hasText = (document.body?.innerText || '').trim().length > 0;
+          const visual = [...document.querySelectorAll('canvas, svg')].some((el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0;
+          });
+          return hasText || visual;
+        })()`,
+        returnByValue: true,
+      });
+      if (!renderCheck?.result?.value) {
+        pageErrors.push('Blank page: no visible text or non-zero canvas/svg');
+      }
+
       if (screenshotArg && hrefs.length === 1) {
         const { data } = await sendSession('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
         fs.mkdirSync(path.dirname(path.resolve(ROOT, screenshotArg)), { recursive: true });

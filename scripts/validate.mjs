@@ -91,11 +91,10 @@ async function main() {
     }
   }
 
-  const diskPages = [
-    ...walkIndexHtml(path.join(ROOT, 'games')),
-    ...walkIndexHtml(path.join(ROOT, 'stories')),
-    ...walkIndexHtml(path.join(ROOT, 'sticker-books')),
-  ];
+  const diskPages = categories
+    .map((c) => c.dir)
+    .filter(Boolean)
+    .flatMap((dir) => walkIndexHtml(path.join(ROOT, dir)));
   for (const page of diskPages) {
     if (!seenHrefs.has(page)) {
       warnings.push(`Unlisted sub-page on disk: ${page}`);

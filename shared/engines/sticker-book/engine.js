@@ -3,7 +3,6 @@ const DATA=window.STICKER_BOOK_DATA;
 const allStickers=Object.freeze(DATA.stickers);
 const pages=Object.freeze(Array.from({length:DATA.pageCount},(_,i)=>allStickers.filter(s=>s.page===i)));
 const stickerMap=new Map(allStickers.map(s=>[s.id,s]));
-const defs="",shadowDefs="";function contactShadow(){return ""}function outline(){return ""}
 const SYMBOLS=DATA.symbols;function symbolDefs(){return SYMBOLS}
 const BACKGROUNDS=DATA.backgrounds;function background(){return BACKGROUNDS.map((bg,i)=>`<image href="${bg}" x="${i*2048}" y="0" width="2048" height="1152" preserveAspectRatio="none" pointer-events="none"/>`).join("")}
 function sticker(id,w,h,kind="normal"){const key=id+(kind==="ghost"?"-photo-ghost":"-photo");return `<g class="sticker-geometry"><use href="#${key}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/></g>`}
@@ -20,14 +19,14 @@ const pageTotal=()=>state.mode==='tablet'?DATA.spreadCount:DATA.pageCount;
 function current(){return state.mode==='tablet'?[...pages[viewPage()],...pages[viewPage()+1]]:pages[state.page]}
 const visible=id=>current().some(s=>s.id===id);
 function updateView(){scene.setAttribute('viewBox',`${(viewPage()*1024).toFixed(2)} 0 ${span()} 1152`)}
-$('art-library').innerHTML=defs+shadowDefs+symbolDefs();
+$('art-library').innerHTML=symbolDefs();
 function nameMarkup(s){return `<text class="object-label" data-name-id="${s.id}" x="${s.labelX}" y="${s.labelY}" font-family="StickerLabelTC, Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="${s.labelSize}" font-weight="700" text-anchor="middle" fill="#30271e" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round" paint-order="stroke" pointer-events="none">${s.name}</text>`}
 scene.innerHTML=background()+`<g id="placement-layer"></g><g id="name-layer" pointer-events="none">${allStickers.map(nameMarkup).join('')}</g><g id="sparkles" pointer-events="none"></g>`;
 function placedMarkup(s){
- return `<g class="placed" data-id="${s.id}" transform="translate(${s.cx} ${s.cy})">${contactShadow(s)}${sticker(s.id,s.w,s.h)}</g>`;
+ return `<g class="placed" data-id="${s.id}" transform="translate(${s.cx} ${s.cy})">${sticker(s.id,s.w,s.h)}</g>`;
 }
 function slotMarkup(s){
- return `<g class="slot" data-id="${s.id}" role="button" aria-label="${s.name}的灰色輪廓" tabindex="${visible(s.id)?0:-1}" transform="translate(${s.cx} ${s.cy})"><g class="slot-art">${sticker(s.id,s.w,s.h,'ghost')}${outline(s.id,s.w,s.h)}</g></g>`;
+ return `<g class="slot" data-id="${s.id}" role="button" aria-label="${s.name}的灰色輪廓" tabindex="${visible(s.id)?0:-1}" transform="translate(${s.cx} ${s.cy})"><g class="slot-art">${sticker(s.id,s.w,s.h,'ghost')}</g></g>`;
 }
 function renderPlacements(){
  $('placement-layer').innerHTML=allStickers.map(s=>state.placedIds.has(s.id)?placedMarkup(s):slotMarkup(s)).join('');
@@ -35,7 +34,6 @@ function renderPlacements(){
 function completionArt(){return `<div class="completion" aria-label="完成"><svg viewBox="0 0 100 82" aria-hidden="true"><path d="m50 4 11 23 27 4-19 18 4 26-23-12-23 12 4-26-19-18 27-4Z" fill="#edc36d" stroke="#b88e44" stroke-width="2.5" stroke-linejoin="round"/><path d="m37 41 9 10 17-21" fill="none" stroke="#fff3d0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`}
 function thumb(s){return `<button class="tray-sticker" type="button" data-id="${s.id}" aria-label="${s.name}"><svg viewBox="${-s.w/2-9} ${-s.h/2-9} ${s.w+18} ${s.h+18}" aria-hidden="true" preserveAspectRatio="xMidYMid meet">${sticker(s.id,s.w,s.h)}</svg></button>`}
 function updateControls(){
- const phone=state.mode==='phone';
  $('prev').disabled=cursor()===0||state.transitioning;
  $('next').disabled=cursor()===pageTotal()-1||state.transitioning;
  $('reset').disabled=state.transitioning;
@@ -63,7 +61,6 @@ function place(id){
  return true;
 }
 function toScene(x,y){const m=scene.getScreenCTM();if(!m)return{x:Infinity,y:Infinity};const p=scene.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(m.inverse())}
-function sceneScale(){return Math.abs(scene.getScreenCTM()?.a||1)}
 let drag=null,selected=null;
 function clearSelected(){if(selected)highlight(selected,false);selected=null;tray.querySelectorAll('.selected').forEach(el=>el.classList.remove('selected'))}
 function targetBox(s){
