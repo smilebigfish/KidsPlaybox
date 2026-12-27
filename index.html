@@ -245,6 +245,12 @@
       link.setAttribute('aria-label', `${item.title}：${item.description}`);
       link.className = 'group flex items-center justify-between gap-4 py-5 transition hover:text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-4';
 
+      const thumb = document.createElement('img');
+      thumb.src = `assets/thumbs/${item.id}.jpg`;
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      thumb.className = 'aspect-[8/5] w-24 shrink-0 rounded border border-stone-200 bg-stone-100 object-cover sm:w-32';
+
       const textBox = document.createElement('div');
       textBox.className = 'min-w-0 flex-1';
 
@@ -277,7 +283,7 @@
 
       textBox.append(title, description);
       metaBox.append(ageLabel, arrow);
-      link.append(textBox, metaBox);
+      link.append(thumb, textBox, metaBox);
       listItem.append(link);
       return listItem;
     };
