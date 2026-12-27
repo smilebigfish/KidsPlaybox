@@ -616,7 +616,7 @@ const GAME=(()=>{
  function save(){
    cache.index=g.levelIndex;cache.muted=AUDIO.muted;cache.wins=Array.from(g.cleared);
    cache.boards[g.levelIndex]=[g.playerMask,g.markMask];
-   try{localStorage.setItem(key,JSON.stringify(cache))}catch{}
+   try{KPBStorage('block-painter').set(key,JSON.stringify(cache))}catch{}
  }
  function stats(){
    g.stats=E.inspect(g.playerMask,g.p,g.clues);
@@ -699,7 +699,7 @@ const GAME=(()=>{
    }
  }
  function init(){
-   try{cache=JSON.parse(localStorage.getItem(key))||{}}catch{}
+   try{cache=JSON.parse(KPBStorage('block-painter').get(key))||{}}catch{}
    if(typeof cache!=='object'||Array.isArray(cache))cache={};
    if(!Array.isArray(cache.boards))cache.boards=[];
    if(Array.isArray(cache.wins))g.cleared=new Set(cache.wins.filter(v=>Number.isInteger(v)&&v>=0&&v<50));

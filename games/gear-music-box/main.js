@@ -480,7 +480,7 @@ const slots=[
 const rackY=ty+98,kx=bx+132;
 let ax=1600-bx-130;
 const completed=new Set(),remember=[0,0,0],saved=new Map();
-try{for(const k of JSON.parse(localStorage.getItem('gearbox-stars-v1')||'[]'))completed.add(k)}catch{}
+try{for(const k of JSON.parse(KPBStorage('gear-music-box').get('gearbox-stars-v1')||'[]'))completed.add(k)}catch{}
 const address=()=>mode+'-'+num;
 const isFixed=i=>L.fixed[i]!==undefined;
 function count(t){
@@ -845,7 +845,7 @@ function refresh(id,quietly=false){
   }
   if(won&&!lastWin){
     completed.add(address());
-    try{localStorage.setItem('gearbox-stars-v1',JSON.stringify([...completed]))}catch{}
+    try{KPBStorage('gear-music-box').set('gearbox-stars-v1',JSON.stringify([...completed]))}catch{}
     melodyTime=.08;melodyIndex=0;
     if(!quietly)celebrate();
   }

@@ -1128,12 +1128,12 @@ function restore(s){
 function scheduleSave(){saveSoon=performance.now()+330}
 function save(){
  saveSoon=false;
- try{localStorage.setItem(storageKey,JSON.stringify({model:snapshot(),lamp,day,beam,warm,aim,muted,defaults}))}catch{}
+ try{KPBStorage('prism-tiles').set(storageKey,JSON.stringify({model:snapshot(),lamp,day,beam,warm,aim,muted,defaults}))}catch{}
 }
 function load(){
  makeModel(0);
  try{
- let r=JSON.parse(localStorage.getItem(storageKey));if(!r)return;
+ let r=JSON.parse(KPBStorage('prism-tiles').get(storageKey));if(!r)return;
  restore(r.model);lamp=r.lamp;day=r.day;beam=r.beam;warm=r.warm;aim=r.aim||0;muted=r.muted;r.defaults?.forEach((c,i)=>defaults[i]=c);
  $('beam').value=100*beam;$('warm').value=100*warm
  }catch{preset=0;makeModel(0)}

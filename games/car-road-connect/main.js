@@ -843,7 +843,7 @@ function celebrate(){
 const SAVE='car-road-fill.4';
 function save(){
   try{
-    localStorage.setItem(SAVE,JSON.stringify({mode,history,muted,p:board.p,paths:board.paths,completed:board.solved,demo}));
+    KPBStorage('car-road-connect').set(SAVE,JSON.stringify({mode,history,muted,p:board.p,paths:board.paths,completed:board.solved,demo}));
   }catch(e){}
 }
 function remember(){
@@ -864,7 +864,7 @@ function newPuzzle(newMode=mode){
 function load(){
   let intro=true;
   try{
-    let s=JSON.parse(localStorage.getItem(SAVE));
+    let s=JSON.parse(KPBStorage('car-road-connect').get(SAVE));
     if(s&&Number.isInteger(s.mode)&&PRESETS[s.mode]&&valid(s.p)&&PRESETS[s.mode].sizes.some(([r,c,k])=>r===s.p.rows&&c===s.p.cols&&k===s.p.pairs.length)){
       history=Array.isArray(s.history)?s.history.slice(-15):[];
       mode=s.mode;muted=!!s.muted;

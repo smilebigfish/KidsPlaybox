@@ -1121,7 +1121,7 @@ const options=[
 ];
 let draft;
 function savePreferences(){
- try{localStorage.setItem('rainbow-truck.v1',JSON.stringify({audioOn,mode,cfg}));}catch(_){}
+ try{KPBStorage('rainbow-ice-cream-truck').set('rainbow-truck.v1',JSON.stringify({audioOn,mode,cfg}));}catch(_){}
 }
 function selectMode(k,chosen){
  start(k,chosen);savePreferences();sound('land');
@@ -1129,7 +1129,7 @@ function selectMode(k,chosen){
 function init(){
  buildVan();
  let saved;
- try{saved=JSON.parse(localStorage.getItem('rainbow-truck.v1'));}catch(_){}
+ try{saved=JSON.parse(KPBStorage('rainbow-ice-cream-truck').get('rainbow-truck.v1'));}catch(_){}
  if(saved?.audioOn===false)audioOn=false;
  if(saved?.mode==='custom'&&options.every(([key,,values])=>values.includes(saved.cfg?.[key]))&&saved.cfg.min<=saved.cfg.max){
   const custom=Object.fromEntries(options.map(([key])=>[key,saved.cfg[key]]));

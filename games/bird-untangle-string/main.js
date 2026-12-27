@@ -1070,8 +1070,8 @@ const GAME=(()=>{
   const clearHint=()=>{$('hints').innerHTML=''};
   // Save each unfinished board separately so changing chapters never erases a puzzle.
   const trailKey='little-birds-last',boardKey=p=>`little-birds-board-${p.key}`;
-  function recall(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
-  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+  function recall(k){try{return JSON.parse(KPBStorage('bird-untangle-string').get(k))}catch{return null}}
+  function save(k,v){try{KPBStorage('bird-untangle-string').set(k,JSON.stringify(v))}catch{}}
   function level(i,restart=false){
     const preset=PRESETS[i];if(!preset)return;
     cancelAnimationFrame(raf);animating=false;commit=null;state.modal=null;

@@ -189,9 +189,9 @@ function layout(){
  if(panel)overlay()
 }
 let b,state,level,finished=false,moves=[],selected=-1,hint=-1,timeout,hold=0,pointer,locked=false,panel='',audio,noise,save={},key='rainbow.sea.v1';
-try{save=JSON.parse(localStorage.getItem(key))||{}}catch{}
+try{save=JSON.parse(KPBStorage('rainbow-slide-catch').get(key))||{}}catch{}
 if(typeof save!='object'||Array.isArray(save))save={};
-let muted=!!save.muted,record=()=>{try{localStorage.setItem(key,JSON.stringify(save))}catch{}},
+let muted=!!save.muted,record=()=>{try{KPBStorage('rainbow-slide-catch').set(key,JSON.stringify(save))}catch{}},
  done=i=>save.badges&1<<i-1,pos=(i,k=state)=>k>>i*5&31,dx=[1,0,-1,0],dy=[0,1,0,-1],
  X=p=>pad+(p%b.n+.5)*unit,Y=p=>pad+((p/b.n|0)+.5)*unit,
  at=(p,s,body)=>F(X(p),Y(p),unit/100*s,body);
