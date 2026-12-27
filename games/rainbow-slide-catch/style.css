@@ -1,0 +1,21 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#FFFDF7;overflow:hidden;touch-action:none;overscroll-behavior:none}
+svg{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;-webkit-touch-callout:none;overflow:hidden}
+text{font:900 22px "PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;fill:#684632;stroke:currentColor;stroke-width:.45;stroke-linejoin:round;color:#684632;text-anchor:middle;pointer-events:none}
+[data-a]{cursor:pointer;outline:none}
+[data-a]:focus-visible{outline:4px dashed #397ea2;outline-offset:3px}
+.shadow{filter:drop-shadow(0 4px 4px #81573328)}
+.depth{filter:drop-shadow(0 5px 4px #40648a36)}
+.buoy{animation:float 4.8s ease-in-out infinite}
+.blink{animation:shine 2.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes shine{50%{opacity:.37}}
+@keyframes point{50%{transform:scale(1.16)}}
+@keyframes land{35%{transform:translateY(-10px) scale(.94,1.06)}70%{transform:scale(1.06,.94)}}
+@keyframes rise{from{transform:translateY(22px) scale(.85);opacity:0}}
+@keyframes fall{to{transform:translate(var(--x),var(--y)) rotate(560deg);opacity:0}}
+.pulse{animation:point .6s ease-in-out 3}
+.fall{animation:fall 1.7s cubic-bezier(.1,.5,.48,1) forwards}
+.press{transition:transform .14s}
+[data-a]:active>.press{transform:translateY(3px)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}

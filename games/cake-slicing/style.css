@@ -1,0 +1,39 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body,html{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#FFF9EE}
+body{color:#743e2e;font-family:ui-rounded,"Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+#game{display:block;width:100%;height:100%;position:fixed;inset:0;isolation:isolate}
+text{font-weight:800;fill:#743e2e;pointer-events:none;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill}
+.numeral{font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS","Arial",sans-serif;font-weight:900;font-variant-numeric:tabular-nums}
+[data-action],[data-egg]{cursor:pointer}
+[data-action=cell],#cells{cursor:grab}
+#game.dragging,#game.dragging *{cursor:grabbing}
+[role=button]:focus{outline:none}
+.focusRing{opacity:0;pointer-events:none;stroke:#8871be;stroke-width:5;stroke-dasharray:8 9;fill:none}
+[role=button]:focus-visible>.focusRing,#surface:focus-visible>.focusRing{opacity:1}
+.press,.wobble,.pop,.shine,.blink,.pulse,.drift,.glint,.sway,.nod,.ease{transform-box:fill-box;transform-origin:center}
+.press{transition:transform .16s ease}
+@media(hover:hover){[data-action]:hover>.press{transform:translateY(-3px) scale(1.025)}}
+[data-action]:active>.press{transform:translateY(3px) scale(.96)}
+#reset:active>.press{transform:scale(.985)}
+.pop{animation:pop .38s cubic-bezier(.21,.86,.28,1.2) both}
+.wobble{animation:wobble .33s ease-out}
+.shine{animation:shining 1.05s ease-in-out infinite}
+.blink{animation:blink 5.25s infinite}
+.pulse{animation:soft .95s ease-in-out infinite alternate}
+.glint{animation:glint 3.9s infinite ease-in-out}
+.sway{animation:sway 5s infinite ease-in-out}
+.drift{animation:drift 3.4s infinite ease-in-out}
+.nod{animation:nod 3.9s infinite ease-in-out}
+.ease{animation:appear .23s both ease-out}
+@keyframes nod{0%,100%,45%{transform:rotate(0)}20%{transform:rotate(-5deg)}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes glint{0%,80%,100%{transform:scale(.75);opacity:.6}36%{transform:scale(1.15);opacity:1}}
+@keyframes blink{0%,44%,48%,91%,95%,100%{transform:scaleY(1)}46%,93%{transform:scaleY(.09)}}
+@keyframes soft{from{opacity:.68}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.76);opacity:.1}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wobble{0%,100%{transform:translateX(0)}20%,62%{transform:translateX(-5px)}42%,83%{transform:translateX(5px)}}
+@keyframes shining{0%,100%{opacity:.62}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

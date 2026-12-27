@@ -1,0 +1,20 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf5ea;overscroll-behavior:none;color:#5a402d;font-family:"Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",sans-serif}
+svg{stroke-linejoin:round;stroke-linecap:round}
+#scene,#matte{position:fixed;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#matte{pointer-events:none}
+#scene{isolation:isolate}
+.hit{fill:transparent;stroke:none;pointer-events:all}
+[data-act]{cursor:pointer;outline:none}
+[data-act]:focus-visible{filter:drop-shadow(0 0 5px #ce7f1c) drop-shadow(0 0 1px #fbad22)}
+[data-act=piece]{cursor:grab}
+[data-act=piece][data-locked=true]{cursor:pointer}
+.dragging,.dragging [data-act]{cursor:grabbing}
+.noevents{pointer-events:none}
+#stage text{pointer-events:none}
+#stage{outline:none}
+.digits{font:900 51px 'Trebuchet MS','Arial Rounded MT Bold',sans-serif;fill:#65442f;stroke:#65442f;stroke-width:1.2px;letter-spacing:1.3px;text-anchor:middle}
+.newnum{font-size:32px;letter-spacing:0}
+.shimmer{animation:shimmer 1.25s ease-in-out infinite alternate}
+@keyframes shimmer{0%{opacity:.6}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.shimmer{animation:none}}

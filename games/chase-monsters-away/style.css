@@ -1,0 +1,78 @@
+*{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#0F172A}
+body{display:grid;place-items:center}
+#room{display:block;width:100vw;height:100vh;overflow:hidden}
+text{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-weight:800;letter-spacing:1.7px}
+[data-action]{cursor:pointer;outline:none}
+[data-action]:focus-visible{outline:3px solid #ffdf8d;outline-offset:3px;border-radius:32px}
+.control{transform-box:fill-box;transform-origin:center;transition:transform .18s,filter .18s}
+@media(hover:hover){[data-action]:hover>.control{transform:scale(1.055);filter:brightness(1.12)}}
+[data-action]:active>.control{transform:scale(.955)}
+#stage [data-action]{cursor:grab}
+#room.held,#room.held *{cursor:grabbing}
+#lampGlow,#night,#softPool,#bonusStars,.lightPart,#bagGlow{transition:opacity 1.1s ease-in-out}
+#room.dark #lampGlow,#room.dark #softPool{opacity:.08}
+#room.dark .lightPart{opacity:.2}
+
+#room.resting #night{opacity:.34}
+#bonusStars{opacity:0}
+#room.resting #bonusStars{opacity:1}
+#room.busy #bagGlow{opacity:.14}
+#room.busy .bagBreath,#room.resting .bagBreath{animation:none}
+#room.busy #peek,#room.resting #peek{opacity:0;transform:translateY(66px) scale(.65)}
+#peek{transition:opacity .28s ease,transform .4s ease}
+#night,#handHint,#zCloud,#fx,#lampGlow,#softPool,#welcome{pointer-events:none}
+.bagBreath{animation:breathe 2.6s ease-in-out infinite;transform-origin:0px 74px}
+.shimmer{animation:shimmer 2.8s ease-in-out infinite}
+.twinkle{animation:shine var(--t,3.3s) ease-in-out var(--d,0s) infinite}
+.dreaming .twinkle{animation-duration:.52s}
+.swing{animation:swing 6.3s ease-in-out infinite}
+.hop{animation:hop .66s cubic-bezier(.2,.68,.23,1)}
+.blink{transform-origin:center;transform-box:fill-box;animation:blink 5.1s infinite}
+.wave{animation:wave 1.65s ease-in-out infinite;transform-origin:57px 8px}
+.excited .wave{animation-duration:.33s}
+.drift{animation:drift 21s ease-in-out infinite alternate}
+.firefly{animation:fly 8s ease-in-out infinite alternate}
+.beam{animation:beam 9s ease-in-out infinite;transform-origin:1289px 336px}
+.landing{animation:land .52s cubic-bezier(.2,.7,.3,1)}
+#stage .float{animation:float 2.7s ease-in-out infinite}
+#room.held .float{animation:none}
+#moonWink,#moonMouth,#sleepGrin{opacity:0}
+#room.resting #moonWink,.dreaming #moonWink,#room.resting #sleepGrin{opacity:1}
+.dreaming #moonOpen,#room.resting #moonOpen,.dreaming #moonSmile,#room.resting #moonSmile,#room.dreaming #sleepGrin{opacity:0}
+.dreaming #moonMouth{animation:yawn 1.85s ease-in-out;transform-box:fill-box;transform-origin:center}
+.dreaming #moonBody{animation:snooze 1.85s ease-in-out}
+#targets .match{animation:match 1.5s ease-in-out infinite}
+#targets .mutedSlot{opacity:.53}
+#targets>g{transition:opacity .32s}
+#halo,#replay{opacity:0}
+#room.again #replay{animation:replay 1.6s ease-in-out infinite}
+#room.again #halo{animation:shimmer 1.6s ease-in-out infinite}
+#progress{transform:rotate(-90deg)}
+.ripple{animation:ripple 2.6s ease-out infinite}
+.tapHand{animation:tap 2.6s ease-in-out infinite;transform-origin:0px 0px}
+.fall{animation:fall 11s linear infinite}
+.comet{animation:comet 10.3s linear infinite}
+@keyframes fall{0%{opacity:0;transform:translate(-22px,-10px)}16%,65%{opacity:.72}50%{transform:translate(26px,100px) rotate(105deg)}100%{opacity:0;transform:translate(-7px,210px) rotate(205deg)}}
+@keyframes comet{0%,26%,100%{opacity:0}5%,12%{opacity:1}0%{transform:translate(0,0)}26%,100%{transform:translate(-310px,124px)}}
+.sleepZ{animation:sleep 5s ease-in-out infinite;opacity:0}
+@keyframes shine{0%,100%{opacity:.96}50%{opacity:.31}}
+@keyframes shimmer{0%,100%{opacity:.58}50%{opacity:1}}
+@keyframes breathe{0%,100%{transform:scale(.99)}50%{transform:scale(1.045,1.065)}}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}32%{transform:translateY(-33px)}65%{transform:translateY(0)}80%{transform:translateY(-9px)}}
+@keyframes blink{0%,47%,51%,80%,84%,100%{transform:scaleY(1)}49%,82%{transform:scaleY(.07)}}
+@keyframes wave{0%,100%{transform:rotate(4deg)}22%,64%{transform:rotate(-20deg)}42%,85%{transform:rotate(12deg)}}
+@keyframes drift{from{transform:translateX(-44px)}to{transform:translateX(44px)}}
+@keyframes fly{0%{transform:translate(0,0);opacity:.42}47%{transform:translate(27px,-36px);opacity:1}100%{transform:translate(-17px,-14px);opacity:.28}}
+@keyframes beam{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(18deg)}}
+@keyframes land{0%{transform:scale(.99)}25%{transform:scale(1.12)}55%{transform:scale(.97)}80%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(1px) rotate(-1.8deg)}50%{transform:translateY(-9px) rotate(1.8deg)}}
+@keyframes yawn{0%,100%{opacity:0;transform:scale(.12)}20%,80%{opacity:1}47%,61%{opacity:1;transform:scale(1.12)}}
+@keyframes snooze{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg) translateY(-3px)}}
+@keyframes match{0%,100%{stroke-opacity:.56;fill-opacity:.12}50%{stroke-opacity:1;fill-opacity:.42;stroke-width:6}}
+@keyframes replay{0%{opacity:.95;transform:scale(.9)}95%,100%{opacity:0;transform:scale(1.29)}}
+@keyframes ripple{0%,15%{transform:scale(.65);opacity:0}25%{opacity:.8}67%,100%{transform:scale(1.19);opacity:0}}
+@keyframes tap{0%,87%,100%{transform:translate(12px,10px) rotate(-4deg);opacity:.87}20%,54%{transform:scale(.84);opacity:.98}36%,73%{transform:translate(8px,7px);opacity:.93} }
+@keyframes sleep{0%{transform:translate(0,0) scale(.36);opacity:0}22%,65%{opacity:.95}42%{transform:translate(-20px,-55px) rotate(-9deg) scale(.9)}100%{transform:translate(10px,-151px) rotate(8deg) scale(1.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.twinkle,.shimmer,.swing,.float,.firefly,.drift,.beam,.bagBreath,.fall,.comet{animation:none!important}}

@@ -1,0 +1,39 @@
+* { box-sizing:border-box; touch-action:none; user-select:none; -webkit-user-select:none;
+      -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent }
+  html,body { margin:0; height:100%; width:100%; background:#F5F3EE; overflow:hidden; overscroll-behavior:none }
+  body { font-family:"Rounded Mplus 1c","PingFang TC","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif }
+  #game { display:block; width:100%; height:100%; position:fixed; inset:0; outline:none }
+  [data-action] { cursor:pointer; outline:none }
+  [data-action] .surface { transform-origin:0 0; transition:transform .14s ease-out }
+  @media (hover:hover) {
+    [data-action]:hover>.surface { transform:translateY(-2px) scale(1.035) }
+    [data-action="tray"]:hover>.surface { transform:translateY(-5px) scale(1.04) }
+  }
+  [data-action].pressed>.surface { transform:translateY(2px) scale(.94) }
+  [data-action]:focus-visible>.hit { stroke:#F2997A; stroke-width:4; stroke-dasharray:7 7; stroke-linecap:round }
+  [aria-disabled="true"] { cursor:default }
+  [data-action="tray"],[data-action="chip"],[data-action="board"] { cursor:grab }
+  #game.dragging,#game.dragging * { cursor:grabbing }
+  .pass { pointer-events:none }
+  .hidden { display:none }
+  .pop { animation:pop .35s cubic-bezier(.2,.7,.33,1) }
+  .nudge { animation:nudge .44s ease-in-out }
+  .pulse { animation:pulse .72s ease-in-out infinite }
+  .wiggle { animation:nudge .6s ease-in-out 3 }
+  .breathe { animation:breathe .85s ease-in-out infinite alternate }
+  .hint { animation:hint .65s ease-in-out alternate infinite }
+  .bloom { animation:bloom 1.7s ease-in-out infinite alternate }
+  .blink { animation:blink .65s ease-out }
+  .reveal { transform-origin:800px 450px; animation:reveal .24s ease-out }
+  .switch-slide { transition:transform .26s cubic-bezier(.2,.8,.28,1.15) }
+  @keyframes pop { 0%{ transform:scale(.76);opacity:.55 } 64%{ transform:scale(1.06) } 100%{ transform:scale(1);opacity:1 } }
+  @keyframes nudge { 0%,100%{ transform:rotate(0) } 24%,65%{ transform:rotate(-9deg) } 43%,83%{ transform:rotate(9deg) } }
+  @keyframes pulse { 0%,100%{ transform:scale(1) } 50%{ transform:scale(1.14) } }
+  @keyframes breathe { 0%{ opacity:.4 } 100%{ opacity:1 } }
+  @keyframes hint { 0%{ opacity:.64 } 100%{ opacity:1 } }
+  @keyframes bloom { 0%{ opacity:.66 } 100%{ opacity:1 } }
+  @keyframes blink { 0%,100%{ opacity:0 } 24%{ opacity:.54 } }
+  @keyframes reveal { from{ opacity:0;transform:scale(.95) } to{ opacity:1; transform:scale(1) } }
+  @media (prefers-reduced-motion:reduce) {
+    * { animation-duration:.001s!important; animation-iteration-count:1!important; transition:none!important }
+  }

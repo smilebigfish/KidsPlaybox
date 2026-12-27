@@ -1,0 +1,1 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}body{margin:0;overflow:hidden;background:#e5c39e}canvas{display:block}svg{position:fixed;top:12px;width:64px;height:64px;cursor:pointer;filter:drop-shadow(0 3px 3px #7654)}svg:active{transform:scale(.92)}#progress{left:12px}#eye{right:164px}#sound{right:88px}#reset{right:12px}

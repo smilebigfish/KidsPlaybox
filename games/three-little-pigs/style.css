@@ -1,0 +1,40 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#faf4e6;overscroll-behavior:none}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+svg{width:100%;height:100%;display:block;overflow:hidden;fill:#5a402d;stroke-linejoin:round;stroke-linecap:round;-webkit-touch-callout:none}
+text{stroke:none;pointer-events:none;font-weight:800;letter-spacing:.2px}
+[role=button]{cursor:pointer;outline:none}
+svg.keyboard [role=button]:focus-visible{outline:4px solid #276b93;outline-offset:4px;border-radius:14px}
+[role=button] .press{transition:transform .14s;transform-box:fill-box;transform-origin:center}
+@media(hover:hover){[role=button]:hover .press{transform:translateY(-2px)}}
+[role=button]:active .press{transform:translateY(2px) scale(.98)}
+.tile{cursor:grab}.moving,.moving *{cursor:grabbing!important}
+.pass{pointer-events:none}
+#tint,#glow{transition:opacity .75s}
+.pivot{transform-box:fill-box;transform-origin:50% 50%}
+.feet{transform-box:fill-box;transform-origin:50% 94%}
+.target{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.78;transform:scale(.97)}50%{opacity:1;transform:scale(1.025)}}
+.twinkle{animation:twinkle 1.9s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.44}}
+.pulse{animation:pulse 1.25s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.065)}}
+.ghost{animation:ghost 1.2s ease-in-out infinite}
+@keyframes ghost{50%{opacity:.64}}
+.hintLine{animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-104}}
+.enter{animation:arrive .36s cubic-bezier(.2,.8,.35,1.4)}
+@keyframes arrive{from{opacity:.2;transform:scale(.84) translateY(9px)}to{opacity:1;transform:none}}
+.peek{animation:peek .5s ease-out}
+@keyframes peek{0%{transform:translateY(6px) scale(.1)}65%{transform:translateY(-2px) scale(1.14)}100%{transform:none}}
+#overlay:empty{pointer-events:none}
+body.source{display:flex;flex-direction:column;padding:16px;gap:14px;color:#5a402d}
+body.source,body.source *{touch-action:auto}
+body.source header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+body.source strong{margin-right:auto;font-size:1.2rem}
+body.source button,body.source a{font:inherit;border:2px solid #976a42;border-radius:22px;padding:8px 18px;background:#fff8e7;color:#62412b;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 3px #d2ab7d}
+body.source button{background:#cee395}
+body.source pre{overflow:auto;margin:0;flex:1;background:#fffcf5;padding:16px;border-radius:14px;border:1px solid #dab98c}
+body.source pre,body.source code{user-select:text;-webkit-user-select:text;font:15px/1.5 monospace}
+#live{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}

@@ -1,0 +1,26 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff9ee}
+svg{display:block;width:100%;height:100%;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;color:#2f3542;font-weight:800;overflow:hidden}
+text{pointer-events:none;fill:currentColor;text-anchor:middle}
+.n{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-weight:800}
+[role=button],.tile{cursor:pointer;outline:none}
+[role=button]:focus-visible .hit,.tile:focus-visible .hit{stroke:#3177bc;stroke-width:4;stroke-dasharray:6 7}
+@media(hover:hover){[role=button]:hover>.face{filter:brightness(1.04)}.tile:hover .square{stroke:#e9b05e;stroke-width:4}}
+[role=button]:active>.face{transform:translateY(2px)}
+.soft{filter:drop-shadow(0 6px 6px #77533220)}
+.square{transition:fill .15s}
+.pop,.bounce,.bloom,.pulse,.guide,.show,.wiggle,.blink,.bob,.twinkle{transform-box:fill-box;transform-origin:center}
+.pop{animation:pop .24s both}.bounce{animation:bounce .48s both}.pulse{animation:pulse 1.18s infinite}.guide{animation:guide 1.7s infinite;pointer-events:none}
+.show{animation:show .24s both}.bloom{animation:show .56s both}.bob{animation:bob 3s ease-in-out infinite}
+.wiggle{transform-origin:52% 72%;animation:wiggle .55s}.blink{animation:blink .21s}
+.twinkle{animation:twinkle 1.9s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.46;transform:scale(.7) rotate(12deg)}}
+@keyframes wiggle{25%,75%{transform:rotate(14deg)}50%{transform:rotate(-13deg)}}
+@keyframes blink{50%{transform:scaleY(.08)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes pop{0%{transform:scale(.84)}55%{transform:scale(1.07)}}
+@keyframes bounce{42%{transform:translateY(-16px) scale(1.05)}76%{transform:translateY(3px) scale(.96)}}
+@keyframes pulse{50%{opacity:.5;transform:scale(.94)}}
+@keyframes guide{0%,100%{opacity:0;transform:translate(13px,20px)}25%,75%{opacity:1;transform:none}46%{transform:scale(.92)}}
+@keyframes show{0%{transform:translateY(18px) scale(.74);opacity:0}70%{transform:scale(1.035)}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

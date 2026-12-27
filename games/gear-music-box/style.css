@@ -1,0 +1,37 @@
+:root{color-scheme:light;font-family:"Rounded Mplus 1c","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:#FAF5EA;color:#5A402D}
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#FAF5EA;overscroll-behavior:none}
+body{position:fixed;inset:0}
+#game{display:block;width:100%;height:100%;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-family:inherit;fill:#67452c;font-weight:700}
+[hidden]{display:none!important}
+.art,.art *{pointer-events:none}
+.hit{pointer-events:all;fill:transparent;stroke:transparent;stroke-width:3}
+[role=button]{cursor:pointer;outline:none}
+[role=button]:focus-visible .hit{stroke:#886631;stroke-width:4;stroke-dasharray:4 7;fill:#ffea8220}
+.press{transition:transform .1s ease-out}
+.down>.press{transform:translateY(3.5px)}
+.pick{cursor:grab}
+#game.dragging,#game.dragging *{cursor:grabbing}
+.pulse{animation:breathe 1.55s ease-in-out infinite}
+.hint{animation:breathe 1s ease-in-out infinite}
+.dash{animation:dash 4s linear infinite}
+.shake{animation:shake .48s ease-in-out}
+.jam{animation:jam 1.7s ease-in-out infinite}
+.hop{animation:hop .46s cubic-bezier(.26,.8,.41,.98)}
+.pop{animation:pop .29s ease-out}
+.slide{animation:slide .28s ease-out}
+.wound{animation:wind .44s ease-out}
+.next{animation:next 1.45s ease-in-out infinite}
+.blink{animation:blink 6.4s linear infinite;transform-origin:0 0}
+@keyframes breathe{0%,100%{opacity:.52}50%{opacity:1}}
+@keyframes dash{to{stroke-dashoffset:-80}}
+@keyframes shake{0%,100%{transform:rotate(0)}22%,65%{transform:rotate(-9deg)}44%,82%{transform:rotate(9deg)}}
+@keyframes jam{0%,35%,100%{transform:none}6%,18%,30%{transform:translateX(1.6px) rotate(2.8deg)}12%,24%{transform:translateX(-1.6px) rotate(-2.8deg)}}
+@keyframes pop{0%{transform:scale(.83)}50%{transform:scale(1.055)}100%{transform:scale(1)}}
+@keyframes slide{0%{transform:translateY(5px)}100%{transform:none}}
+@keyframes hop{0%,100%{transform:none}38%{transform:translateY(-21px) rotate(-6deg)}80%{transform:translateY(2px) scale(1.03,.96)}}
+@keyframes wind{0%,100%{transform:none}35%{transform:scaleY(.22)}72%{transform:scaleY(1.09)}}
+@keyframes next{0%,75%,100%{transform:none}40%{transform:translateX(6px)}}
+@keyframes blink{0%,72%,75%,100%{transform:none}73.5%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){.pop,.slide,.next,.jam,.blink,.dash{animation:none}}
