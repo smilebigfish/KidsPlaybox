@@ -21,9 +21,11 @@ games/<slug>/
 1. **Classic Script vs ES Module**：
    - 若遊戲依賴全域變數（如 `THREE`、`OrbitControls`）或 HTML inline 事件屬性（如 `onclick="startGame()"`），**優先保留 `<script src="main.js" defer></script>`**（或在 `main.js` 明確掛回 `window`），避免 `type="module"` 造成 ReferenceError。
 2. **Three.js 本地離線化**：
-   - 外部 `cdnjs`/`jsdelivr` 的 `three.min.js` r128 統一改指 `../../shared/vendor/three.min.js`。
-   - 外部 `OrbitControls.js` 統一改指 `../../shared/vendor/OrbitControls.js`。
-   - 內嵌 ~600KB 的 minified Three.js 單行必須移除，改引本地 `../../shared/vendor/three.min.js`（先確認版本相容）。
+   - 外部 `cdnjs`/`jsdelivr` 的 `three.min.js` r128 統一改指 `../../shared/vendor/three.r128.min.js`。
+   - 外部 `OrbitControls.js` r128 統一改指 `../../shared/vendor/OrbitControls.r128.js`。
+   - `prism-tiles` 專屬版本改指 `../../shared/vendor/three.prism.min.js`。
+   - ESM `three@0.170.0` importmap 統一改指 `../../shared/vendor/three-0.170/`。
+   - 內嵌 ~600KB 的 minified Three.js 單行必須移除，改引本地 `shared/vendor/` 對應版本。
 3. **返回首頁導覽**：
    - 在 `</body>` 前插入 `<script src="../../shared/shell/back-pill.js" defer></script>`。
 4. **不可破壞原本行為與列印樣式**：

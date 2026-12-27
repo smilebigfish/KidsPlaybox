@@ -10,7 +10,7 @@
 - `assets/css/home.css`：首頁靜態樣式；`assets/thumbs/<id>.jpg`：首頁封面縮圖（960×600）。
 - `shared/shell/back-pill.js`：全站統一左上角半透明「← 回遊樂箱」返回膠囊（保留首頁篩選參數）。
 - `shared/utils/storage.js`：`localStorage` 命名空間與無痕模式防護封裝（`kpb:<slug>:` 前綴）。
-- `shared/vendor/`：本地離線版第三方函式庫（`three.min.js`、`OrbitControls.js`），禁止重複內嵌或混用外部 CDN。
+- `shared/vendor/`：本地離線版第三方函式庫（`three.r128.min.js`、`OrbitControls.r128.js`、`three.prism.min.js`、`three-0.170/`），禁止重複內嵌或混用外部 CDN。
 - `shared/engines/`：
   - `sticker-book/`：14 本主題貼紙書共用引擎。
   - `story-sticker/`：60 篇互動貼紙故事共用引擎。
