@@ -120,6 +120,9 @@ function injectBackPillIntoScrolls() {
 const args = process.argv.slice(2);
 if (args.length === 2) {
   const [srcPath, slug] = args;
+  if (!/^[a-z0-9-]+$/.test(slug)) {
+    throw new Error(`Invalid slug "${slug}": only lowercase letters, digits, and hyphens allowed`);
+  }
   ensureSharedEngine(fs.readFileSync(srcPath, 'utf-8'));
   const res = splitStoryFile(srcPath, slug);
   console.log(`Split single story: ${res.slug} (sprites ${(res.sprBytes / 1024).toFixed(1)}KB, story ${(res.storyBytes / 1024).toFixed(1)}KB)`);

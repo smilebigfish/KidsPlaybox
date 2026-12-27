@@ -30,33 +30,64 @@ const MIME_TYPES = {
 };
 
 export function startStaticServer({ port = 0, root = ROOT } = {}) {
+  const realRoot = fs.realpathSync(root);
+  const rootPrefix = realRoot.endsWith(path.sep) ? realRoot : realRoot + path.sep;
+
   const server = http.createServer((req, res) => {
     try {
       const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
-      let relPath = decodeURIComponent(reqUrl.pathname);
+      let relPath;
+      try {
+        relPath = decodeURIComponent(reqUrl.pathname);
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('400 Bad Request');
+        return;
+      }
+
+      if (relPath.includes('\0')) {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('400 Bad Request');
+        return;
+      }
+
+      const segments = relPath.split('/').filter(Boolean);
+      if (segments.some((s) => s.startsWith('.') || s === '..')) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('403 Forbidden');
+        return;
+      }
+
       if (relPath.endsWith('/')) relPath += 'index.html';
-      const safePath = path.normalize(relPath).replace(/^(\.\.(\/|\\|$))+/, '');
-      let filePath = path.join(root, safePath);
+      let filePath = path.resolve(realRoot, '.' + relPath);
 
       if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
         filePath = path.join(filePath, 'index.html');
       }
 
-      if (!filePath.startsWith(root) || !fs.existsSync(filePath)) {
+      if (!fs.existsSync(filePath)) {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('404 Not Found');
         return;
       }
 
-      const ext = path.extname(filePath).toLowerCase();
+      const realFile = fs.realpathSync(filePath);
+      if (realFile !== realRoot && !realFile.startsWith(rootPrefix)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('403 Forbidden');
+        return;
+      }
+
+      const ext = path.extname(realFile).toLowerCase();
       res.writeHead(200, {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
         'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
       });
-      fs.createReadStream(filePath).pipe(res);
-    } catch (err) {
+      fs.createReadStream(realFile).pipe(res);
+    } catch {
       res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end(String(err));
+      res.end('500 Internal Server Error');
     }
   });
 

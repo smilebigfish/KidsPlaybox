@@ -102,6 +102,9 @@ function splitGame(srcHtmlPath, slug) {
 const args = process.argv.slice(2);
 if (args.length === 2) {
   const [srcPath, slug] = args;
+  if (!/^[a-z0-9-]+$/.test(slug)) {
+    throw new Error(`Invalid slug "${slug}": only lowercase letters, digits, and hyphens allowed`);
+  }
   const res = splitGame(path.resolve(srcPath), slug);
   console.log(`Split single game: ${res.slug} -> ${res.status} (${(res.created || []).join(', ')})`);
 } else {

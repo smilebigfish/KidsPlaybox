@@ -27,11 +27,17 @@
   let targetHref = fallbackHref;
   try {
     const saved = sessionStorage.getItem('kpb:lastHomeUrl');
-    if (saved && saved.startsWith(window.location.origin)) {
-      targetHref = saved;
+    if (saved) {
+      const parsed = new URL(saved, window.location.origin);
+      if (
+        parsed.origin === window.location.origin &&
+        (parsed.protocol === 'http:' || parsed.protocol === 'https:')
+      ) {
+        targetHref = parsed.href;
+      }
     }
   } catch {
-    // Ignore storage access errors in private browsing
+    // Ignore invalid URL or storage access errors in private browsing
   }
 
   const mount = () => {
