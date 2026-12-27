@@ -14,7 +14,7 @@ const SCENARIOS=[
 const SCENARIO_MAP=Object.freeze(Object.fromEntries(SCENARIOS.map(s=>[s.id,Object.freeze(s)])));
 const scenarioBy=id=>Object.hasOwn(SCENARIO_MAP,id)?SCENARIO_MAP[id]:undefined;
 const PALETTES={happy:['#f5d59b','#d39b61','#ffe7ad'],angry:['#e8b0a7','#c8847e','#f2c9b9'],sad:['#b4d4e4','#82b0c8','#cee4ef'],surprised:['#b7dcd0','#85bbae','#d1ece0']};
-let recent=[];try{const r=JSON.parse(localStorage.getItem('faceTheater.history.v1')||'[]');if(Array.isArray(r))recent=r.map(v=>typeof v==='string'?v:v?.id).filter((v,i,a)=>scenarioBy(v)&&a.indexOf(v)===i).slice(0,30)}catch(e){}
+let recent=[];try{const r=JSON.parse(KPBStorage('expression-theater').get('faceTheater.history.v1')||'[]');if(Array.isArray(r))recent=r.map(v=>typeof v==='string'?v:v?.id).filter((v,i,a)=>scenarioBy(v)&&a.indexOf(v)===i).slice(0,30)}catch(e){}
 window.recentScenarios=recent;
 let state={mode:'free',base:'bear',parts:{brow:'happy',eyes:'happy',mouth:'happy'},sound:true,deck:[],position:0,completed:0,scenario:null,phase:'ready',hint:false,taps:0,token:0,feedback:'',bounce:false,review:null};
 let nextTimer=null,ctx=null,previewData=null;
@@ -26,7 +26,7 @@ function announce(s){$('live').textContent=s}
 function shownParts(){return state.review?preset(scenarioBy(state.review).emotion):state.parts}
 function currentEmotion(){const parts=shownParts(),a=Object.values(parts);return a.find(e=>a.filter(x=>x===e).length>=2)||parts.eyes}
 function uniform(){return PARTS.every(p=>state.parts[p]===state.parts.brow)}
-function record(id){const at=recent.indexOf(id);if(at>=0)recent.splice(at,1);recent.unshift(id);recent.splice(30);try{localStorage.setItem('faceTheater.history.v1',JSON.stringify(recent))}catch(e){}}
+function record(id){const at=recent.indexOf(id);if(at>=0)recent.splice(at,1);recent.unshift(id);recent.splice(30);try{KPBStorage('expression-theater').set('faceTheater.history.v1',JSON.stringify(recent))}catch(e){}}
 function stopTimer(){state.token++;if(nextTimer!=null){clearTimeout(nextTimer);nextTimer=null}}
 function newDeck(){let ids=shuffle(SCENARIOS.map(s=>s.id)),last=recent[0];if(ids[0]===last&&ids.length>1)[ids[0],ids[1]]=[ids[1],ids[0]];state.deck=ids;state.position=0}
 function setScenario(){state.review=null;state.phase='ready';state.hint=false;state.taps=0;state.feedback='';state.scenario=scenarioBy(state.deck[state.position]);const e=state.scenario.emotion,others=EMO.filter(v=>v!==e);state.parts={brow:others[0],eyes:others[1],mouth:others[2]};state.bounce=false}

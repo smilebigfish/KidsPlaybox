@@ -999,13 +999,13 @@ function save(){
  try{
   const b=flight();
   const flying=b?{height:H,ball:{...b,trail:[]}}:null;
-  localStorage.setItem(stateKey,JSON.stringify({wallet,owned,showAlt,roundData,flying}))
+  KPBStorage('night-market-pinball-v2').set(stateKey,JSON.stringify({wallet,owned,showAlt,roundData,flying}))
  }catch{}
 }
 function load(){
  try{
-  const data=JSON.parse(localStorage.getItem(stateKey)||'null');
-  const pair=data?[data.owned,data.showAlt]:JSON.parse(localStorage.getItem('wan.pinball.prizes.v1')||'null');
+  const data=JSON.parse(KPBStorage('night-market-pinball-v2').get(stateKey)||'null');
+  const pair=data?[data.owned,data.showAlt]:JSON.parse(KPBStorage('night-market-pinball-v2').get('wan.pinball.prizes.v1')||'null');
   if(pair?.[0]?.length===3&&pair?.[1]?.length===3){
    owned=owned.map((_,i)=>!!pair[0][i]);showAlt=showAlt.map((_,i)=>owned[i]&&!!pair[1][i])
   }

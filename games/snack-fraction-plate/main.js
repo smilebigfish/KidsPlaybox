@@ -13,7 +13,7 @@ const setupArt=()=>{
 };
 setupArt();
 let state={food:'pizza',mode:'none',orientation:'v',cut:null,placements:[],selected:null,drag:null,swipe:null,sound:true,outline:true,complete:false,freeTool:'cut'};
-let history=[];try{let h=JSON.parse(localStorage.getItem('snackSlices.v1')||'[]');if(Array.isArray(h))history=h.filter(x=>foodBy(x.food)&&typeof x.shape==='string').slice(0,48)}catch(e){}
+let history=[];try{let h=JSON.parse(KPBStorage('snack-fraction-plate').get('snackSlices.v1')||'[]');if(Array.isArray(h))history=h.filter(x=>foodBy(x.food)&&typeof x.shape==='string').slice(0,48)}catch(e){}
 window.recentSlices=history;
 const board={x:175,y:165,s:1.175};
 const palette=[{color:'#a7d6e9',rim:'#78a9bd',animal:'koala'},{color:'#f9d995',rim:'#d9b46c',animal:'cat'},{color:'#cbe2b0',rim:'#8db27b',animal:'rabbit'},{color:'#f3bdc8',rim:'#ce8f9d',animal:'bear'}];
@@ -66,7 +66,7 @@ function drawPlates(n){
 }
 function chooseFood(id){cancelGesture();state.food=id;state.mode='none';state.freeTool='cut';state.cut=null;state.complete=false;state.selected=null;state.placements=[];render();play('tap')}
 function cancelGesture(){if(state.drag){try{SVG.releasePointerCapture(state.drag.pointer)}catch(e){}}if(state.swipe){try{SVG.releasePointerCapture(state.swipe.pointer)}catch(e){}}state.drag=null;state.swipe=null}
-function saveHistory(d){let idx=history.findIndex(h=>h.food===d.food&&h.count===d.count&&h.orientation===d.orientation);if(idx>=0)history.splice(idx,1);history.unshift({food:d.food,count:d.count,orientation:d.orientation,shape:d.shape});history.splice(48);try{localStorage.setItem('snackSlices.v1',JSON.stringify(history))}catch(e){}}
+function saveHistory(d){let idx=history.findIndex(h=>h.food===d.food&&h.count===d.count&&h.orientation===d.orientation);if(idx>=0)history.splice(idx,1);history.unshift({food:d.food,count:d.count,orientation:d.orientation,shape:d.shape});history.splice(48);try{KPBStorage('snack-fraction-plate').set('snackSlices.v1',JSON.stringify(history))}catch(e){}}
 function cut(count,ori,mode,record=true){cancelGesture();let f=foodBy(state.food);state.mode=mode;state.orientation=ori;state.cut=cutData(f,count,ori);state.placements=Array(count).fill(null);state.selected=null;state.complete=false;if(record)saveHistory(state.cut);render(record);if(record)play('chop')}
 function chooseMode(id){audioUnlock();if(id==='free'){cancelGesture();state.mode='free';state.freeTool='cut';state.cut=null;state.placements=[];state.complete=false;state.selected=null;render();play('tap');return}
  const count=id==='half'?2:4,opts=modeOptions(foodBy(state.food),count);cut(count,opts.includes(state.orientation)?state.orientation:opts[0],id)}

@@ -712,7 +712,7 @@ function allShutters(amount){
 }
 const storeKey='lift-stop-32:difficulty';
 function saved(){
- try{const mode=localStorage.getItem(storeKey);if(modes.includes(mode))return mode}catch(_){}
+ try{const mode=KPBStorage('animal-elevator').get(storeKey);if(modes.includes(mode))return mode}catch(_){}
  return 'easy';
 }
 function nextRound(mode=level.mode){
@@ -724,7 +724,7 @@ function start(spec){
  $('modal').style.display='none';$('modal').setAttribute('aria-hidden','true');$('modal').removeAttribute('aria-label');put('dialog','');put('fx','');put('passenger','');put('confetti','');
  $('help').classList.remove('down');
  build(spec);
- try{localStorage.setItem(storeKey,spec.mode)}catch(_){}
+ try{KPBStorage('animal-elevator').set(storeKey,spec.mode)}catch(_){}
  change('memory');
  if(keyboardUsed)$('call').focus({preventScroll:true});
  audio.whoosh();

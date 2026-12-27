@@ -28,7 +28,7 @@ const nights=[
  {motif:'planet',a:'#91cbff',b:'#7780de',c:'#f791b7',sky:'#76adff',trim:'#fbf4c1',weather:'orbit'},
  {motif:'crown',a:'#ffe88a',b:'#ef964e',c:'#c18afa',sky:'#ffce85',trim:'#fff4cd',weather:'festival'}
 ];
-const getSave=()=>{try{return JSON.parse(localStorage.getItem('moonrooms-v1'))||{}}catch{return {}}};
+const getSave=()=>{try{return JSON.parse(KPBStorage('chase-monsters-away').get('moonrooms-v1'))||{}}catch{return {}}};
 const saved=getSave();
 const state={
   themeId:themeNames.includes(saved.room)?saved.room:'bedroom',
@@ -39,7 +39,7 @@ const state={
   activeItem:null,lampOn:true,idleTimer:0,epoch:0,press:null,hold:null,
   get theme(){return rooms[this.themeId]},get themeNum(){return themeNames.indexOf(this.themeId)},get design(){return nights[this.level]}
 };
-function persist(){try{localStorage.setItem('moonrooms-v1',JSON.stringify({count:state.monsterCount,muted:state.muted,room:state.themeId,level:state.level,cleared:state.completed}))}catch{}}
+function persist(){try{KPBStorage('chase-monsters-away').set('moonrooms-v1',JSON.stringify({count:state.monsterCount,muted:state.muted,room:state.themeId,level:state.level,cleared:state.completed}))}catch{}}
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const g=(attr,inside)=>`<g ${attr}>${inside}</g>`;
 const at=(x,y,inside,scale=1,angle=0,attr='')=>g(`transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})" ${attr}`,inside);

@@ -31,7 +31,7 @@ function geometry(d){if(cache.has(d))return cache.get(d);let path=null,source;tr
 function geoms(letter){return LETTERS[letter].map(geometry)}
 function sampleAngle(g,i){let p=g.points[Math.max(0,i-2)],q=g.points[Math.min(g.count,i+2)];return Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI}
 const started=new Set();let completed=new Set(),recent=[];
-try{const a=JSON.parse(localStorage.getItem('zhuyinTrace.completed.v1')||'[]');if(Array.isArray(a))completed=new Set(a.filter(x=>Object.hasOwn(LETTERS,x)));const r=JSON.parse(localStorage.getItem('zhuyinTrace.recent.v1')||'[]');if(Array.isArray(r))recent=r.filter((x,i,a)=>Object.hasOwn(LETTERS,x)&&a.indexOf(x)===i).slice(0,37)}catch(e){}
+try{const a=JSON.parse(KPBStorage('zhuyin-tracing-house').get('zhuyinTrace.completed.v1')||'[]');if(Array.isArray(a))completed=new Set(a.filter(x=>Object.hasOwn(LETTERS,x)));const r=JSON.parse(KPBStorage('zhuyin-tracing-house').get('zhuyinTrace.recent.v1')||'[]');if(Array.isArray(r))recent=r.filter((x,i,a)=>Object.hasOwn(LETTERS,x)&&a.indexOf(x)===i).slice(0,37)}catch(e){}
 window.completedSymbols=completed;window.recentSymbols=recent;
 let state={letter:'ㄅ',category:'initial',stroke:0,step:0,owner:null,finished:false,sound:true,hint:'',tracing:false,lastTone:0,celebrate:false,progressBy:{}};
 let audio=null;
@@ -39,8 +39,8 @@ function unlock(){if(!state.sound)return;try{if(!audio){const A=window.AudioCont
 function tone(f,g,t=.14,v=.031,delay=0){if(!state.sound||!audio)return;try{let at=audio.currentTime+delay,o=audio.createOscillator(),a=audio.createGain();o.type='sine';o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(g,at+t);a.gain.setValueAtTime(.001,at);a.gain.exponentialRampToValueAtTime(v,at+.022);a.gain.exponentialRampToValueAtTime(.001,at+t);o.connect(a).connect(audio.destination);o.start(at);o.stop(at+t+.02)}catch(e){}}
 function bell(){tone(520,570,.15,.027)}
 function rewardSound(){tone(523,560,.18,.029);tone(660,700,.18,.026,.13)}
-function markRecent(l){const i=recent.indexOf(l);if(i>=0)recent.splice(i,1);recent.unshift(l);recent.splice(37);try{localStorage.setItem('zhuyinTrace.recent.v1',JSON.stringify(recent))}catch(e){}}
-function markComplete(l){completed.add(l);markRecent(l);try{localStorage.setItem('zhuyinTrace.completed.v1',JSON.stringify([...completed]))}catch(e){}}
+function markRecent(l){const i=recent.indexOf(l);if(i>=0)recent.splice(i,1);recent.unshift(l);recent.splice(37);try{KPBStorage('zhuyin-tracing-house').set('zhuyinTrace.recent.v1',JSON.stringify(recent))}catch(e){}}
+function markComplete(l){completed.add(l);markRecent(l);try{KPBStorage('zhuyin-tracing-house').set('zhuyinTrace.completed.v1',JSON.stringify([...completed]))}catch(e){}}
 function announce(s){$('live').textContent=s}
 function cancelPointer(){if(state.owner!=null){try{$('game').releasePointerCapture(state.owner)}catch(e){}}state.owner=null;state.tracing=false}
 function openLetter(l,reset=false){if(!Object.hasOwn(SYMBOLS,l))return;if(l===state.letter&&!reset){state.category=categoryOf(l);render();return}cancelPointer();if(!reset&&state.letter!==l)state.progressBy[state.letter]={stroke:state.stroke,step:state.step,finished:state.finished};if(reset)delete state.progressBy[l];state.letter=l;state.category=categoryOf(l);const saved=reset?null:state.progressBy[l];state.stroke=saved?.stroke||0;state.step=saved?.step||0;state.finished=saved?.finished||false;state.celebrate=false;state.hint='';markRecent(l);started.add(l);announce('正在練習 '+l);render()}

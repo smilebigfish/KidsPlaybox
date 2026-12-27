@@ -213,11 +213,11 @@ const root=$('game'),big=$('spinner'),mini=$('mini'),tutorial=$('tutorial');
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const SAVE_KEY='neon-little-spinner.v1';
 let stored={};
-try{stored=JSON.parse(localStorage.getItem(SAVE_KEY))||{}}catch{}
+try{stored=JSON.parse(KPBStorage('neon-spinner').get(SAVE_KEY))||{}}catch{}
 const cleared=new Set(Array.isArray(stored.done)?stored.done.filter(n=>Number.isInteger(n)&&n>=1&&n<=30):[]);
 let muted=!!stored.muted, audio=null;
 function save(){
- try{localStorage.setItem(SAVE_KEY,JSON.stringify({level:level.id,done:Array.from(cleared),muted}))}catch{}
+ try{KPBStorage('neon-spinner').set(SAVE_KEY,JSON.stringify({level:level.id,done:Array.from(cleared),muted}))}catch{}
 }
 function wake(){
  if(muted)return;

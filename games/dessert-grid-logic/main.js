@@ -572,14 +572,14 @@ function buildScene(){
 }
 const svg=$('scene'),stage=$('stage');
 const saved=(()=>{
-  try{return JSON.parse(localStorage.getItem('sweet-cups-v1')) || {}}catch{return {}}
+  try{return JSON.parse(KPBStorage('dessert-grid-logic').get('sweet-cups-v1')) || {}}catch{return {}}
 })();
 const completed=new Set(Array.isArray(saved.done)?saved.done:[]);
 let sound=saved.sound!==false;
 const current={2:clamp(parseInt(saved.easy)||1,1,10),3:clamp(parseInt(saved.hard)||5,1,12)};
 let size=saved.mode===2?2:3,level,board,won=false,picked=null,modal=null;
 let layout,modeSnapshot={},modalFocus,liveHint=null,input=null;
-const save=()=>{try{localStorage.setItem('sweet-cups-v1',JSON.stringify({easy:current[2],hard:current[3],mode:size,done:[...completed],sound}))}catch{}};
+const save=()=>{try{KPBStorage('dessert-grid-logic').set('sweet-cups-v1',JSON.stringify({easy:current[2],hard:current[3],mode:size,done:[...completed],sound}))}catch{}};
 const idKey=(n,no)=>n+'-'+no;
 const pos=(x,y,s=1)=>({x,y,s});
 const place=(node,p)=>put(node,p.x,p.y,p.s);

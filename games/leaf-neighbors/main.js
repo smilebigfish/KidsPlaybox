@@ -199,7 +199,7 @@ const storageKey='under-the-leaves.27.v1';
 const prefs={current:0,solved:[],muted:false};
 function readPrefs(){
   try{
-    const saved=JSON.parse(localStorage.getItem(storageKey));
+    const saved=JSON.parse(KPBStorage('leaf-neighbors').get(storageKey));
     if(!saved) return;
     if(Number.isInteger(saved.current)&&LEVELS[saved.current]) prefs.current=saved.current;
     if(Array.isArray(saved.solved)) prefs.solved=[...new Set(saved.solved.filter(n=>Number.isInteger(n)&&LEVELS[n]))];
@@ -207,7 +207,7 @@ function readPrefs(){
   }catch{}
 }
 function persist(){
-  try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}
+  try{KPBStorage('leaf-neighbors').set(storageKey,JSON.stringify(prefs))}catch{}
 }
 let level,phase,found=0,seen=0,tiles=[],lines=[],tries=0,previousHint=-1;
 const jobs=new Map();

@@ -1091,7 +1091,7 @@ const GAME = (() => {
   function say(s){R.$('status').textContent=s;}
   function load(){
     try {
-      const data=JSON.parse(localStorage.getItem(CONFIG.store)||'{}');
+      const data=JSON.parse(KPBStorage('cake-slicing').get(CONFIG.store)||'{}');
       if(data.audio===false)AUDIO.set(false);
       if(Number.isInteger(data.index)&&BOARDS[data.index])state.index=data.index;
       BOARDS.forEach((p,i)=>{
@@ -1108,7 +1108,7 @@ const GAME = (() => {
   }
   function save(){
     state.book[state.index]=state.slices.slice();
-    try{localStorage.setItem(CONFIG.store,JSON.stringify({index:state.index,done:state.done,book:state.book,audio:AUDIO.enabled}));}catch{}
+    try{KPBStorage('cake-slicing').set(CONFIG.store,JSON.stringify({index:state.index,done:state.done,book:state.book,audio:AUDIO.enabled}));}catch{}
   }
   function clearGuide(){clearTimeout(clearHint);R.showGuide(null);}
   function tutorial(){

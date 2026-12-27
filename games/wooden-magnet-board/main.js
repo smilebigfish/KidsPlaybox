@@ -481,7 +481,7 @@ function changeButton(){
 
 
 let audio,master,noise,muted=false;
-try{muted=localStorage.getItem('wood-magnets.mute')==='1'}catch{}
+try{muted=KPBStorage('wooden-magnet-board').get('wood-magnets.mute')==='1'}catch{}
 function wakeSound(){
  if(muted)return;
  try{
@@ -759,7 +759,7 @@ function action(el){
  if(id==='reset')return;
  if(id==='sound'){
    muted=!muted;
-   try{localStorage.setItem('wood-magnets.mute',muted?'1':'0')}catch{}
+   try{KPBStorage('wooden-magnet-board').set('wood-magnets.mute',muted?'1':'0')}catch{}
    wakeSound();renderSound();if(!muted)playSound('shape');return;
  }
  if(id==='hint')return showHint();

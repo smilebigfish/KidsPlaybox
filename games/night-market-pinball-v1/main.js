@@ -922,10 +922,10 @@ let holding=null,pressed=null,keyFlash={},gearAngle=0,gearSpeed=0,toyAge=[99,99,
 const costs=[10,30,60],prizeNames=['熊貓','招財貓','小飛機'],toyNames=['柴犬','小恐龍','賽車'];
 let owned=[false,false,false],showAlt=[false,false,false];
 try{
- const q=JSON.parse(localStorage.getItem('wan.pinball.prizes.v1')||'null');
+ const q=JSON.parse(KPBStorage('night-market-pinball-v1').get('wan.pinball.prizes.v1')||'null');
  if(q&&q[0].length===3&&q[1].length===3){owned=owned.map((_,i)=>!!q[0][i]);showAlt=showAlt.map((_,i)=>owned[i]&&!!q[1][i])}
 }catch{}
-function saveToys(){try{localStorage.setItem('wan.pinball.prizes.v1',JSON.stringify([owned,showAlt]))}catch{}}
+function saveToys(){try{KPBStorage('night-market-pinball-v1').set('wan.pinball.prizes.v1',JSON.stringify([owned,showAlt]))}catch{}}
 function say(s){$('live').textContent=s}
 function canBuy(){return costs.some((v,i)=>!owned[i]&&earned>=v)}
 function bits(x,y,n=6,kind='spark',speed=120){
