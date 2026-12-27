@@ -3,6 +3,14 @@
   if (document.getElementById('kpb-back-pill')) return;
 
   const scriptEl = document.currentScript;
+  const pos = scriptEl?.dataset?.pos || 'top-left';
+  const posMap = {
+    'top-left': 'top: var(--kpb-pill-top, max(10px, env(safe-area-inset-top, 10px))); left: var(--kpb-pill-left, max(10px, env(safe-area-inset-left, 10px)));',
+    'top-right': 'top: var(--kpb-pill-top, max(10px, env(safe-area-inset-top, 10px))); right: var(--kpb-pill-right, max(10px, env(safe-area-inset-right, 10px)));',
+    'bottom-left': 'bottom: var(--kpb-pill-bottom, max(10px, env(safe-area-inset-bottom, 10px))); left: var(--kpb-pill-left, max(10px, env(safe-area-inset-left, 10px)));',
+    'bottom-right': 'bottom: var(--kpb-pill-bottom, max(10px, env(safe-area-inset-bottom, 10px))); right: var(--kpb-pill-right, max(10px, env(safe-area-inset-right, 10px)));',
+  };
+  const posCss = posMap[pos] || posMap['top-left'];
   const fallbackHref = (() => {
     if (scriptEl && scriptEl.src) {
       return new URL('../../index.html', scriptEl.src).href;
@@ -33,8 +41,7 @@
     style.textContent = `
       #kpb-back-pill {
         position: fixed;
-        top: max(10px, env(safe-area-inset-top, 10px));
-        left: max(10px, env(safe-area-inset-left, 10px));
+        ${posCss}
         z-index: 99999;
         display: inline-flex;
         align-items: center;

@@ -8,7 +8,7 @@
 - `src/data/`：首頁目錄單一真實來源（`taxonomy.js`、`games.js`、`stories.js`、`sticker-books.js`、`index.js`）。
 - `src/home/app.js`：首頁篩選狀態機與 URL Query 同步。
 - `assets/css/home.css`：首頁靜態樣式；`assets/thumbs/<id>.jpg`：首頁封面縮圖（960×600）。
-- `shared/shell/back-pill.js`：全站統一左上角半透明「← 回遊樂箱」返回膠囊（保留首頁篩選參數）。
+- `shared/shell/back-pill.js`：全站統一「← 回遊樂箱」半透明返回膠囊（保留首頁篩選參數；預設左上角，可加 `data-pos="top-right|bottom-left|bottom-right"` 避開遊戲 HUD）。
 - `shared/utils/storage.js`：`localStorage` 命名空間與無痕模式防護封裝（`kpb:<slug>:` 前綴）。
 - `shared/vendor/`：本地離線版第三方函式庫（`three.r128.min.js`、`OrbitControls.r128.js`、`three.prism.min.js`、`three-0.170/`），禁止重複內嵌或混用外部 CDN。
 - `shared/engines/`：
