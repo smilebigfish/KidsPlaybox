@@ -1,0 +1,35 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body,svg#forest{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#faf5ea;overscroll-behavior:none}
+body{position:fixed;inset:0;font-family:"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;color:#4a3525}
+svg#forest{display:block;position:absolute;inset:0;stroke-linejoin:round;stroke-linecap:round}
+text{font:inherit;font-weight:900;fill:#512f19;text-anchor:middle;paint-order:stroke;pointer-events:none}
+[role=button]{cursor:pointer;outline:none}[role=dialog]{outline:none}
+[role=button]:focus-visible>.hit{stroke:#26727d;stroke-width:5;stroke-dasharray:10 8;fill:#ffefac;fill-opacity:.12}
+.hit{fill:transparent;pointer-events:all}
+.pass,.pass *{pointer-events:none}
+#status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.bird{cursor:grab}.carrying,.carrying *{cursor:grabbing!important}
+.sway{transform-origin:0 0;animation:wind 5.8s ease-in-out infinite alternate}
+.starShine{animation:shine 3s ease-in-out infinite}
+.glimmer{animation:light 2.6s ease-in-out infinite}
+.flowerDrift{animation:float 4.4s ease-in-out infinite}
+.pulse{animation:pulse 1.9s ease-in-out infinite}
+.ready{animation:ready 1.4s ease-in-out infinite}
+.chosen{animation:bob 1.25s ease-in-out infinite}
+.knotMotion{animation:knot 2.2s ease-in-out infinite}
+.guidePath{animation:guide 1.65s linear infinite}
+.reveal{animation:appear .32s cubic-bezier(.18,.87,.31,1.18)}
+.glowing .rimLight{opacity:1}
+.rimLight{opacity:0;transition:opacity .15s}
+@media(hover:hover){.woodButton:hover .rimLight{opacity:.9}.bird:not(.moving):hover .birdPose{transform:translateY(-5px)}.birdPose{transition:transform .16s ease-out}}
+@keyframes wind{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+@keyframes shine{0%,100%{opacity:.38;transform:scale(.68)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes light{0%,100%{opacity:.15}50%{opacity:.8}}
+@keyframes float{0%,100%{transform:translate(0,2px)}50%{transform:translate(6px,-9px)}}
+@keyframes pulse{0%,100%{opacity:.36}50%{opacity:1}}
+@keyframes ready{0%,100%{transform:scale(.98)}50%{transform:scale(1.065)}}
+@keyframes bob{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-22px)}}
+@keyframes knot{0%,100%{transform:scale(.97) rotate(-2deg)}50%{transform:scale(1.045) rotate(3deg)}}
+@keyframes guide{to{stroke-dashoffset:-80}}
+@keyframes appear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,267 @@
+/* =========================================================================
+       核心樣式與童趣視覺設定 (Custom Toy-like Styles & 3D Card Mechanics)
+       ========================================================================= */
+    :root {
+      --sky-top: #93D5FF;
+      --sky-bottom: #E0F4FF;
+      --card-radius: 16px;
+      --gold: #FBBF24;
+      --gold-dark: #D97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden; /* 單頁零捲動，防止幼童誤滑頁面 */
+      font-family: 'Fredoka', 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 68%, #A7E384 68%, #82CC5C 100%);
+      touch-action: manipulation;
+    }
+
+    /* 背景雲朵漂浮動畫 */
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+    .cloud-float-slow { animation: cloudDrift 10s ease-in-out infinite; }
+    .cloud-float-fast { animation: cloudDrift 7s ease-in-out infinite reverse; }
+
+    /* 可愛三角錐吉祥物歡呼動畫 */
+    @keyframes coneCheer {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-14px) rotate(-6deg) scale(1.06); }
+      55% { transform: translateY(-18px) rotate(6deg) scale(1.08); }
+      80% { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+    }
+    .cone-cheering {
+      animation: coneCheer 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 果凍立體按鈕樣式 */
+    .toy-btn {
+      position: relative;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 3px solid #60A5FA;
+      box-shadow: 0 4px 0 #3B82F6, 0 6px 12px rgba(30, 58, 138, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toy-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #3B82F6, 0 2px 6px rgba(30, 58, 138, 0.12);
+    }
+    .toy-btn.active-gold {
+      background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
+      border-color: #D97706;
+      color: #78350F;
+      box-shadow: 0 4px 0 #B45309, 0 6px 12px rgba(180, 83, 9, 0.25);
+    }
+    .toy-btn.active-gold:active {
+      box-shadow: 0 1px 0 #B45309;
+    }
+    .toy-btn.btn-green {
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+      border-color: #15803D;
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #166534, 0 10px 20px rgba(22, 101, 52, 0.3);
+    }
+    .toy-btn.btn-green:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #166534;
+    }
+
+    /* 3D 翻牌容器 */
+    .card-slot {
+      perspective: 900px;
+      -webkit-perspective: 900px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
+      border-radius: var(--card-radius);
+    }
+
+    .card-slot.is-flipped .card-inner,
+    .card-slot.is-matched .card-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    /* 卡片正反面共用 */
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--card-radius);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 牌背設計：天空藍＋輪胎壓紋＋方向盤 */
+    .card-back {
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+      background: linear-gradient(145deg, #38BDF8 0%, #0284C7 100%);
+      border: 3.5px solid #FFFFFF;
+      box-shadow: 0 4px 0 rgba(3, 105, 161, 0.45), 0 6px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .card-slot:not(.is-flipped):not(.is-matched):active .card-back {
+      transform: scale(0.95);
+    }
+
+    /* 牌面設計：清爽白底＋高對比車輛 */
+    .card-front {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background: #FFFFFF;
+      border: 3.5px solid #60A5FA;
+      box-shadow: 0 4px 0 rgba(59, 130, 246, 0.35), 0 6px 14px rgba(15, 23, 42, 0.14);
+      padding: 6%;
+    }
+
+    /* 配對成功狀態：金框＋微發光＋保留位置 */
+    .card-slot.is-matched .card-front {
+      border-color: #F59E0B;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      box-shadow: 0 0 0 2px #FDE047, 0 4px 12px rgba(245, 158, 11, 0.38);
+    }
+
+    @keyframes matchBounce {
+      0% { transform: rotateY(180deg) scale(1); }
+      35% { transform: rotateY(180deg) scale(1.12); }
+      65% { transform: rotateY(180deg) scale(0.96); }
+      100% { transform: rotateY(180deg) scale(1); }
+    }
+    .card-slot.just-matched .card-inner {
+      animation: matchBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 配對成功右下角打勾徽章 */
+    .match-badge {
+      position: absolute;
+      right: 5%;
+      bottom: 5%;
+      width: 26%;
+      height: 26%;
+      min-width: 16px;
+      min-height: 16px;
+      max-width: 30px;
+      max-height: 30px;
+      background: #22C55E;
+      border: 2px solid #FFFFFF;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(21, 128, 61, 0.4);
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .card-slot.is-matched .match-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 溫柔防卡關提示動畫：輕微左右搖晃＋柔和金光 */
+    @keyframes gentleHint {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-5deg) scale(1.05); }
+      40% { transform: rotate(5deg) scale(1.06); }
+      60% { transform: rotate(-4deg) scale(1.05); }
+      80% { transform: rotate(3deg) scale(1.03); }
+    }
+    .card-slot.is-hinting .card-back {
+      border-color: #FDE047;
+      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.85), 0 0 18px rgba(250, 204, 21, 0.9);
+    }
+    .card-slot.is-hinting {
+      animation: gentleHint 0.9s ease-in-out infinite;
+      z-index: 15;
+    }
+
+    /* 灑落星星粒子動畫 */
+    @keyframes starBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.3) rotate(0deg);
+      }
+      65% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+      }
+    }
+    .burst-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: starBurst 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 過關飄升氣球動畫 */
+    @keyframes balloonFloatUp {
+      0% {
+        transform: translateY(115vh) translateX(0px) rotate(-3deg);
+      }
+      50% {
+        transform: translateY(48vh) translateX(var(--sway)) rotate(4deg);
+      }
+      100% {
+        transform: translateY(-25vh) translateX(calc(var(--sway) * -0.6)) rotate(-4deg);
+      }
+    }
+    .win-balloon {
+      position: absolute;
+      cursor: pointer;
+      touch-action: manipulation;
+      will-change: transform;
+      animation: balloonFloatUp var(--dur) linear infinite;
+      animation-delay: var(--delay);
+    }
+    .win-balloon:active {
+      transform: scale(1.15);
+    }
+
+    /* 過關重玩鈕呼吸彈跳 */
+    @keyframes pulsePlay {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .pulse-play {
+      animation: pulsePlay 1.5s ease-in-out infinite;
+    }
+
+    /* 預覽倒數進度條動畫 */
+    .preview-bar-fill {
+      transition: width linear;
+    }

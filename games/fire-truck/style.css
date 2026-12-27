@@ -1,0 +1,493 @@
+/* ==========================================================================
+       全域鎖定與三歲幼兒友善觸控設定
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #87CEEB;
+      font-family: 'Fredoka', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      touch-action: none;
+    }
+
+    /* 3D 畫布容器 */
+    #game-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* ==========================================================================
+       頂部精簡狀態列（計分、警鈴、靜音）
+       ========================================================================== */
+    #top-bar {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(14px, env(safe-area-inset-left));
+      right: max(14px, env(safe-area-inset-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .score-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid #fbbf24;
+      border-radius: 999px;
+      padding: 8px 20px;
+      box-shadow: 0 6px 0 rgba(217, 119, 6, 0.35), 0 10px 20px rgba(0, 0, 0, 0.14);
+      font-size: clamp(20px, 3.2vw, 28px);
+      font-weight: 900;
+      color: #b45309;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .score-pill.bump {
+      transform: scale(1.2);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .top-btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 900;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      touch-action: none;
+    }
+
+    .top-btn:active, .top-btn.pressed {
+      transform: translateY(4px) scale(0.95);
+    }
+
+    #btn-siren {
+      background: linear-gradient(180deg, #ff5e57 0%, #e11d48 100%);
+      color: #ffffff;
+      border: 4px solid #ffffff;
+      padding: 10px 20px;
+      font-size: clamp(18px, 2.8vw, 24px);
+      box-shadow: 0 6px 0 #9f1239, 0 10px 20px rgba(225, 29, 72, 0.35);
+    }
+
+    #btn-siren.siren-active {
+      animation: sirenPulse 0.45s infinite alternate;
+    }
+
+    @keyframes sirenPulse {
+      0% {
+        background: linear-gradient(180deg, #ff5e57 0%, #e11d48 100%);
+        box-shadow: 0 6px 0 #9f1239, 0 0 22px rgba(239, 68, 68, 0.85);
+        transform: scale(1.03);
+      }
+      100% {
+        background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+        box-shadow: 0 6px 0 #1e40af, 0 0 22px rgba(59, 130, 246, 0.85);
+        transform: scale(1.08);
+      }
+    }
+
+    #btn-mute {
+      width: clamp(52px, 7vw, 64px);
+      height: clamp(52px, 7vw, 64px);
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid #cbd5e1;
+      font-size: clamp(22px, 3vw, 28px);
+      box-shadow: 0 6px 0 #94a3b8, 0 8px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    /* ==========================================================================
+       頂部歡樂提示橫幅（滅火成功 / 火警提示）
+       ========================================================================== */
+    #toast-banner {
+      position: fixed;
+      top: max(84px, calc(env(safe-area-inset-top) + 74px));
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #854d0e;
+      border: 5px solid #ffffff;
+      border-radius: 999px;
+      padding: 10px 28px;
+      font-size: clamp(20px, 3.6vw, 32px);
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 8px 0 rgba(202, 138, 4, 0.4), 0 14px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+    }
+
+    #toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    #toast-banner.alert-style {
+      background: linear-gradient(180deg, #fca5a5 0%, #ef4444 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 0 rgba(153, 27, 27, 0.4), 0 14px 30px rgba(239, 68, 68, 0.35);
+    }
+
+    /* ==========================================================================
+       滅火進度條（當車子停在光圈中或噴到火時顯示）
+       ========================================================================== */
+    #water-progress-wrap {
+      position: fixed;
+      top: max(82px, calc(env(safe-area-inset-top) + 72px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(280px, 60vw);
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid #38bdf8;
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.3);
+      z-index: 18;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #water-progress-wrap.visible {
+      opacity: 1;
+    }
+
+    .progress-icon {
+      font-size: 22px;
+      line-height: 1;
+      margin-left: 4px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 18px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #water-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8 0%, #0284c7 60%, #22c55e 100%);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       左下角：超大幼兒十字方向鍵 (D-Pad)
+       ========================================================================== */
+    #dpad-zone {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: max(18px, env(safe-area-inset-left));
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, clamp(64px, 11vw, 88px));
+      grid-template-rows: repeat(3, clamp(64px, 11vw, 88px));
+      gap: clamp(6px, 1.2vw, 10px);
+      pointer-events: none;
+    }
+
+    .dpad-btn {
+      pointer-events: auto;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), rgba(241, 245, 249, 0.65));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 7px 0 rgba(71, 85, 105, 0.35), 0 12px 24px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.09s ease, background 0.12s ease, box-shadow 0.09s ease;
+      touch-action: none;
+    }
+
+    .dpad-btn svg {
+      width: 58%;
+      height: 58%;
+      fill: #334155;
+      filter: drop-shadow(0 2px 0 rgba(255,255,255,0.8));
+      transition: fill 0.1s ease;
+    }
+
+    .dpad-btn.active {
+      transform: translateY(5px) scale(0.92);
+      background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b);
+      border-color: #ffffff;
+      box-shadow: 0 2px 0 rgba(180, 83, 9, 0.5), 0 0 24px rgba(250, 204, 21, 0.9);
+    }
+
+    .dpad-btn.active svg {
+      fill: #ffffff;
+    }
+
+    #btn-up    { grid-column: 2; grid-row: 1; }
+    #btn-left  { grid-column: 1; grid-row: 2; }
+    #btn-right { grid-column: 3; grid-row: 2; }
+    #btn-down  { grid-column: 2; grid-row: 3; }
+
+    /* ==========================================================================
+       右下角：瞄準鍵 + 超大噴水鍵
+       ========================================================================== */
+    #action-zone {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      right: max(18px, env(safe-area-inset-right));
+      z-index: 20;
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(14px, 2.5vw, 24px);
+      pointer-events: none;
+    }
+
+    .action-btn {
+      pointer-events: auto;
+      border-radius: 50%;
+      border: 5px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      touch-action: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      position: relative;
+    }
+
+    .action-btn .icon {
+      line-height: 1;
+      filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.2));
+    }
+
+    .action-btn .label {
+      margin-top: 2px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    /* 瞄準鍵（黃橘色） */
+    #btn-aim {
+      width: clamp(88px, 14vw, 114px);
+      height: clamp(88px, 14vw, 114px);
+      background: linear-gradient(180deg, #fde047 0%, #f97316 100%);
+      box-shadow: 0 9px 0 #c2410c, 0 14px 26px rgba(249, 115, 22, 0.4);
+    }
+
+    #btn-aim .icon { font-size: clamp(32px, 5vw, 44px); }
+    #btn-aim .label { font-size: clamp(16px, 2.4vw, 22px); }
+
+    #btn-aim.active {
+      transform: translateY(6px) scale(0.93);
+      box-shadow: 0 3px 0 #c2410c, 0 0 28px rgba(253, 224, 71, 0.95);
+    }
+
+    /* 進入停車區時，瞄準鍵發光跳動提示寶貝按下 */
+    #btn-aim.invite-pulse {
+      animation: aimInvite 0.75s ease-in-out infinite;
+    }
+
+    @keyframes aimInvite {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 9px 0 #c2410c, 0 0 18px rgba(253, 224, 71, 0.75);
+      }
+      50% {
+        transform: scale(1.13) translateY(-6px);
+        box-shadow: 0 14px 0 #c2410c, 0 0 38px rgba(253, 224, 71, 1);
+      }
+    }
+
+    /* 噴水鍵（藍色，畫面最大顆） */
+    #btn-spray {
+      width: clamp(112px, 17vw, 146px);
+      height: clamp(112px, 17vw, 146px);
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 11px 0 #0369a1, 0 16px 32px rgba(2, 132, 199, 0.45);
+    }
+
+    #btn-spray .icon { font-size: clamp(42px, 6.4vw, 58px); }
+    #btn-spray .label { font-size: clamp(20px, 2.8vw, 26px); }
+
+    #btn-spray.active {
+      transform: translateY(7px) scale(0.94);
+      background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 100%);
+      box-shadow: 0 4px 0 #0369a1, 0 0 36px rgba(56, 189, 248, 1);
+    }
+
+    #btn-spray.ready-glow {
+      animation: sprayReady 0.9s ease-in-out infinite;
+    }
+
+    @keyframes sprayReady {
+      0%, 100% {
+        box-shadow: 0 11px 0 #0369a1, 0 0 16px rgba(56, 189, 248, 0.65);
+      }
+      50% {
+        box-shadow: 0 11px 0 #0369a1, 0 0 38px rgba(125, 211, 252, 1);
+      }
+    }
+
+    /* ==========================================================================
+       開始出動歡迎遮罩（解鎖 iOS / 手機 Web Audio 音效）
+       ========================================================================== */
+    #start-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(14, 165, 233, 0.35), rgba(15, 23, 42, 0.55));
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      padding: 20px;
+      transition: opacity 0.35s ease;
+    }
+
+    #start-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .start-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fef9c3 100%);
+      border: 7px solid #ef4444;
+      border-radius: 36px;
+      padding: clamp(24px, 4vw, 40px) clamp(26px, 5vw, 52px);
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 14px 0 #b91c1c, 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .start-hero {
+      font-size: clamp(60px, 11vw, 92px);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      animation: heroBounce 1.4s ease-in-out infinite;
+    }
+
+    @keyframes heroBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .start-title {
+      margin: 0 0 10px 0;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 900;
+      color: #dc2626;
+      text-shadow: 0 3px 0 #fecaca;
+    }
+
+    .start-sub {
+      margin: 0 0 24px 0;
+      font-size: clamp(15px, 2.3vw, 19px);
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    #btn-start {
+      border: 5px solid #ffffff;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff5e57 0%, #dc2626 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 900;
+      padding: 16px 42px;
+      cursor: pointer;
+      box-shadow: 0 9px 0 #991b1b, 0 16px 30px rgba(220, 38, 38, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      animation: startBtnPulse 1.5s ease-in-out infinite;
+      touch-action: none;
+    }
+
+    #btn-start:active {
+      transform: translateY(6px) scale(0.96);
+      box-shadow: 0 3px 0 #991b1b;
+    }
+
+    @keyframes startBtnPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .pc-hint {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    /* 手機直向微調，避免左右按鈕太擁擠 */
+    @media (max-width: 520px) {
+      #dpad-zone {
+        left: 10px;
+        bottom: 14px;
+        grid-template-columns: repeat(3, 56px);
+        grid-template-rows: repeat(3, 56px);
+        gap: 5px;
+      }
+      #action-zone {
+        right: 10px;
+        bottom: 14px;
+        gap: 10px;
+      }
+      #btn-aim {
+        width: 74px;
+        height: 74px;
+      }
+      #btn-spray {
+        width: 96px;
+        height: 96px;
+      }
+    }

@@ -1,0 +1,55 @@
+* {box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body {margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#398ba6;font-family:"Arial Rounded MT Bold","Nunito","PingFang TC","Microsoft JhengHei",Arial,sans-serif}
+#game {display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+[hidden] {display:none!important}
+text {pointer-events:none}
+.hit {fill:transparent;stroke:none;pointer-events:all}
+.control,.secret,.floe {cursor:pointer;outline:none}
+.floe.free {cursor:grab}
+.floe.drag {cursor:grabbing}
+.control .face {transform-box:fill-box;transform-origin:center;transition:transform .13s ease-out}
+@media (hover:hover){.control:hover .face{transform:translateY(-2px) scale(1.045)}}
+.control.pressed .face {transform:translateY(2px) scale(.935)}
+.control:focus-visible .focus,.floe:focus-visible .focus {stroke:#ffce62;stroke-width:5;stroke-dasharray:8 6;fill:none}
+@keyframes blink {0%,43%,47%,100%{transform:scaleY(1)} 45%{transform:scaleY(.07)}}
+@keyframes flapL {0%,100%{transform:rotate(0)} 45%{transform:rotate(61deg)}}
+@keyframes flapR {0%,100%{transform:rotate(0)} 45%{transform:rotate(-61deg)}}
+@keyframes hop {0%,100%{transform:translateY(0) rotate(0)} 15%{transform:translateY(2px) scaleY(.95)} 46%{transform:translateY(-20px) rotate(-7deg)} 75%{transform:translateY(-3px) rotate(5deg)}}
+@keyframes sea {0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@keyframes glide {0%,100%{transform:translate(-21px,1px)}47%{transform:translate(18px,-6px)}60%{transform:translate(20px,-5px)}}
+@keyframes dart {0%,100%{transform:translate(0)}34%{transform:translate(60px,-12px) rotate(-6deg)}}
+@keyframes rise {from{transform:translate(0,14px);opacity:0}24%,67%{opacity:.68}to{transform:translate(9px,-60px);opacity:0}}
+@keyframes starspin {0%{transform:rotate(0)}40%{transform:rotate(98deg) scale(1.45);opacity:1}100%{transform:rotate(180deg)}}
+@keyframes glint {0%,100%{opacity:.48}50%{opacity:.91}}
+@keyframes breathe {0%,100%{opacity:.87}50%{opacity:.98}}
+@keyframes beckon {0%,65%,100%{transform:translateX(0)}74%{transform:translateX(5px)}85%{transform:translateX(0)}93%{transform:translateX(3px)}}
+@keyframes gullwing {30%,70%{transform:rotate(-52deg)}}
+@keyframes curtain {from{opacity:0}to{opacity:1}}
+@keyframes glow {from{opacity:1}to{opacity:0}}
+@keyframes floatIn {0%{transform:translateY(36px) scale(.3);opacity:0}68%{transform:translateY(-6px) scale(1.05)}100%{transform:translateY(0) scale(1);opacity:1}}
+.secret .rest {animation:sea 5s ease-in-out infinite}
+.secret .spark {animation:glint 4.9s ease-in-out infinite}
+.secret .swim {animation:glide 9.8s ease-in-out infinite}
+.secret .bubble {animation:rise 5s ease-in-out infinite}
+.secret.play .swivel {animation:starspin .85s ease-in-out}
+.secret.play .splash {animation:dart 1.05s ease-in-out}
+.secret.play .gullwing {transform-origin:-5px -6px;animation:gullwing .6s ease-out 2}
+.eyes {transform-origin:0 -20px;animation:blink 5.65s var(--delay,0s) infinite}
+.happy .flapL,.dance .flapL {transform-origin:-18px -6px;animation:flapL .32s ease-in-out 3}
+.happy .flapR,.dance .flapR {transform-origin:18px -6px;animation:flapR .32s ease-in-out 3}
+.happy .jumper,.dance .jumper,.secret.play .jumper {animation:hop .53s ease-in-out 2}
+.dance .jumper {animation-iteration-count:5}
+.dance .flapL,.dance .flapR {animation-iteration-count:9}
+.goal {animation:breathe 2.7s ease-in-out infinite;pointer-events:none}
+.arrowMotion {animation:beckon 3.2s ease-in-out infinite}
+#modal:not([hidden]) {animation:curtain .21s ease-out}
+#next:not([hidden]) .pop,#modal:not([hidden]) .pop {animation:floatIn .42s ease-out both}
+#pieces,#guides,#fx,#dock,#iceboard,#scenery {pointer-events:none}
+#pieces .floe,#emptyDock .control {pointer-events:visiblePainted}
+#pieces .art,#pieces .token {pointer-events:none}
+#scenery .secret {pointer-events:visiblePainted}
+#fx * {pointer-events:none}
+#live {position:absolute;margin:-1px;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+@media (prefers-reduced-motion:reduce) {
+  .secret .rest,.secret .swim,.secret .bubble,.secret .spark,.goal,.eyes,.arrowMotion {animation:none}
+}

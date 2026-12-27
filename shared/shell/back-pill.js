@@ -1,0 +1,89 @@
+/* 全站共用左上角「← 回遊樂箱」極簡半透明導覽膠囊 */
+(() => {
+  if (document.getElementById('kpb-back-pill')) return;
+
+  const scriptEl = document.currentScript;
+  const fallbackHref = (() => {
+    if (scriptEl && scriptEl.src) {
+      return new URL('../../index.html', scriptEl.src).href;
+    }
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const markerIdx = parts.findIndex((p) => p === 'games' || p === 'stories' || p === 'sticker-books');
+    if (markerIdx >= 0) {
+      const depth = parts.length - markerIdx - (parts[parts.length - 1].endsWith('.html') ? 1 : 0);
+      return '../'.repeat(Math.max(1, depth)) + 'index.html';
+    }
+    return '../../index.html';
+  })();
+
+  let targetHref = fallbackHref;
+  try {
+    const saved = sessionStorage.getItem('kpb:lastHomeUrl');
+    if (saved && saved.startsWith(window.location.origin)) {
+      targetHref = saved;
+    }
+  } catch {
+    // Ignore storage access errors in private browsing
+  }
+
+  const mount = () => {
+    if (document.getElementById('kpb-back-pill')) return;
+
+    const style = document.createElement('style');
+    style.textContent = `
+      #kpb-back-pill {
+        position: fixed;
+        top: max(10px, env(safe-area-inset-top, 10px));
+        left: max(10px, env(safe-area-inset-left, 10px));
+        z-index: 99999;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        background: rgba(28, 25, 23, 0.48);
+        color: #fff;
+        font: 600 13px/1.1 'Noto Sans TC', 'PingFang TC', system-ui, sans-serif;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+        opacity: 0.78;
+        transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #kpb-back-pill:hover,
+      #kpb-back-pill:focus-visible {
+        opacity: 1;
+        background: rgba(28, 25, 23, 0.82);
+        transform: translateY(-1px);
+      }
+      #kpb-back-pill:focus-visible {
+        outline: 2px solid #38bdf8;
+        outline-offset: 2px;
+      }
+      @media print {
+        #kpb-back-pill {
+          display: none !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const link = document.createElement('a');
+    link.id = 'kpb-back-pill';
+    link.href = targetHref;
+    link.textContent = '← 回遊樂箱';
+    link.setAttribute('aria-label', '返回小小遊樂箱首頁');
+    document.body.appendChild(link);
+  };
+
+  if (document.body) {
+    mount();
+  } else {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  }
+})();
