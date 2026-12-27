@@ -102,7 +102,7 @@ async function main() {
     }
   }
 
-  // Guardrail: forbid runtime Tailwind Play CDN and external Three.js CDNs
+  // Guardrail: forbid runtime Tailwind Play CDN, external Three.js CDNs, missing back-pill, raw localStorage, and >300KB game JS
   for (const page of ['index.html', ...diskPages]) {
     const content = fs.readFileSync(path.join(ROOT, page), 'utf-8');
     if (content.includes('cdn.tailwindcss.com')) {
@@ -110,6 +110,25 @@ async function main() {
     }
     if (/https?:\/\/(?:cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\/[^\s"'<>]*three/i.test(content)) {
       errors.push(`[${page}] External Three.js CDN detected; use shared/vendor/ instead`);
+    }
+    if (page !== 'index.html' && !content.includes('shared/shell/back-pill.js')) {
+      errors.push(`[${page}] Missing shared/shell/back-pill.js`);
+    }
+  }
+  const gamesDir = path.join(ROOT, 'games');
+  for (const entry of fs.readdirSync(gamesDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const gd = path.join(gamesDir, entry.name);
+    for (const file of fs.readdirSync(gd)) {
+      if (!file.endsWith('.js')) continue;
+      const fp = path.join(gd, file);
+      const stat = fs.statSync(fp);
+      if (stat.size > 300 * 1024) {
+        errors.push(`[games/${entry.name}/${file}] Oversized JS (${(stat.size / 1024).toFixed(0)} KB > 300 KB); move vendor bundle to shared/vendor/`);
+      }
+      if (fs.readFileSync(fp, 'utf-8').includes('localStorage')) {
+        errors.push(`[games/${entry.name}/${file}] Raw localStorage detected; use KPBStorage('${entry.name}')`);
+      }
     }
   }
 
