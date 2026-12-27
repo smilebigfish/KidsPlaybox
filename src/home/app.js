@@ -165,21 +165,31 @@ const countItems = (categoryId, itemKey, optionId) => CONTENT_ITEMS.filter(
   (item) => item.category === categoryId && (optionId === 'all' || item[itemKey] === optionId),
 ).length;
 
+const updateButtonGroupActive = (container, activeId, baseClass) => {
+  container.querySelectorAll('button').forEach((button) => {
+    const isActive = button.dataset.optionId === activeId;
+    button.className = isActive ? `${baseClass} is-active` : baseClass;
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+};
+
 const renderCategoryTabs = () => {
+  const container = document.getElementById('category-tabs');
   const buttons = createButtonList(
     CATEGORY_LIST,
     filterState.categoryId,
     'category-btn',
     (categoryId) => {
+      if (filterState.categoryId === categoryId) return;
       filterState.categoryId = categoryId;
       syncUrlQuery();
-      renderCategoryTabs();
+      updateButtonGroupActive(container, categoryId, 'category-btn');
       renderDynamicFilters();
       renderContentList();
     },
     (cat) => CONTENT_ITEMS.filter((item) => item.category === cat.id).length,
   );
-  document.getElementById('category-tabs').replaceChildren(...buttons);
+  container.replaceChildren(...buttons);
 };
 
 const renderDynamicFilters = () => {
@@ -200,7 +210,7 @@ const renderDynamicFilters = () => {
       ...createButtonList(f.options, filterState.filters[cat.id][f.key], 'pill-btn', (optId) => {
         filterState.filters[cat.id][f.key] = optId;
         syncUrlQuery();
-        renderDynamicFilters();
+        updateButtonGroupActive(row, optId, 'pill-btn');
         renderContentList();
       }, getCount),
     );
@@ -220,7 +230,7 @@ const renderDynamicFilters = () => {
         ...createButtonList(f.options, filterState.filters[cat.id][f.key], 'underline-btn', (optId) => {
           filterState.filters[cat.id][f.key] = optId;
           syncUrlQuery();
-          renderDynamicFilters();
+          updateButtonGroupActive(group, optId, 'underline-btn');
           renderContentList();
         }),
       );

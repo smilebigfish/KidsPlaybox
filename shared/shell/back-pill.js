@@ -16,7 +16,8 @@
       return new URL('../../index.html', scriptEl.src).href;
     }
     const parts = window.location.pathname.split('/').filter(Boolean);
-    const markerIdx = parts.findIndex((p) => p === 'games' || p === 'stories' || p === 'sticker-books');
+    const knownRoots = new Set(['games', 'stories', 'sticker-books', 'tools', 'lessons']);
+    const markerIdx = parts.findIndex((p) => knownRoots.has(p));
     if (markerIdx >= 0) {
       const depth = parts.length - markerIdx - (parts[parts.length - 1].endsWith('.html') ? 1 : 0);
       return '../'.repeat(Math.max(1, depth)) + 'index.html';

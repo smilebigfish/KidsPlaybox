@@ -1320,7 +1320,6 @@
 
     var log = results.map(function (x) { return (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + '  (' + x.detail + ')'; }).join('\n');
     var pass = results.every(function (x) { return x.pass; });
-    console.log('[SELF_CHECK] ' + (pass ? 'ALL PASS' : 'SOME FAILED') + '\n' + log);
     return { pass: pass, results: results, log: log };
   };
 

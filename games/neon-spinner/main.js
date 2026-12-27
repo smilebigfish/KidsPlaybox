@@ -207,7 +207,6 @@ function runSelfCheck(){
   }
   assert(Array.from(small.querySelectorAll('.tile')).every((p,j)=>p.getAttribute('d')===large.querySelectorAll('.tile')[j].getAttribute('d')),label+' 目標形狀不符');
  }
- console.log("SELF_CHECK PASSED: 30/30 levels verified");
 }
 const root=$('game'),big=$('spinner'),mini=$('mini'),tutorial=$('tutorial');
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');

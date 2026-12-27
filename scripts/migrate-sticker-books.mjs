@@ -16,9 +16,15 @@ function convertPngToWebp(srcPath, destPath) {
 }
 
 function migrateBook(slug) {
+  if (!/^[a-z0-9-]+$/.test(slug)) {
+    throw new Error(`Invalid slug "${slug}": only lowercase letters, digits, and hyphens allowed`);
+  }
   const dir = path.join(SB_DIR, slug);
   const htmlPath = path.join(dir, 'index.html');
   const html = fs.readFileSync(htmlPath, 'utf-8');
+  if (html.includes('shared/engines/sticker-book/engine.js')) {
+    return { slug, skipped: true, convertedCount: 0, beforeBytes: 0, afterBytes: 0 };
+  }
 
   const titleMatch = html.match(/<title>([^<]+)<\/title>/);
   const title = titleMatch ? titleMatch[1] : slug;
@@ -191,17 +197,25 @@ function migrateBook(slug) {
   return { slug, convertedCount, beforeBytes, afterBytes };
 }
 
-const slugs = fs
-  .readdirSync(SB_DIR, { withFileTypes: true })
-  .filter((d) => d.isDirectory())
-  .map((d) => d.name)
-  .sort();
+const cliSlug = process.argv[2];
+const slugs = cliSlug
+  ? [cliSlug]
+  : fs
+      .readdirSync(SB_DIR, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort();
 
 let totBefore = 0;
 let totAfter = 0;
 let totFiles = 0;
+let skippedCount = 0;
 for (const slug of slugs) {
   const res = migrateBook(slug);
+  if (res.skipped) {
+    skippedCount++;
+    continue;
+  }
   totBefore += res.beforeBytes;
   totAfter += res.afterBytes;
   totFiles += res.convertedCount;
@@ -210,5 +224,5 @@ for (const slug of slugs) {
   );
 }
 console.log(
-  `\nTOTAL: ${slugs.length} books | ${totFiles} PNG→WebP | ${(totBefore / 1048576).toFixed(2)} MB → ${(totAfter / 1048576).toFixed(2)} MB (saved ${((totBefore - totAfter) / 1048576).toFixed(2)} MB)`,
+  `\nTOTAL: ${slugs.length - skippedCount} migrated, ${skippedCount} skipped | ${totFiles} PNG→WebP | ${(totBefore / 1048576).toFixed(2)} MB → ${(totAfter / 1048576).toFixed(2)} MB (saved ${((totBefore - totAfter) / 1048576).toFixed(2)} MB)`,
 );
