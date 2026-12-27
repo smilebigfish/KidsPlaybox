@@ -14,6 +14,8 @@ KidsPlaybox/
 │   └── <story-slug>/
 │       ├── scroll/index.html       # 立體長卷
 │       └── sticker/index.html      # 貼紙書
+├── sticker-books/                  # 主題貼紙書，一本一個資料夾，圖片與字型放在各自的 assets/
+│   └── <book-slug>/index.html
 ├── tools/                          # 工具（未來新增）
 │   └── <tool-slug>/index.html
 ├── lessons/                        # 教材（未來新增）
@@ -28,6 +30,7 @@ KidsPlaybox/
 |---|---|---|
 | 遊戲 `game` | `games/` | 主題 `theme`、四象限 `quadrant`、可列印 `printable` |
 | 故事 `story` | `stories/` | 形式 `format`（`scroll` 立體長卷 / `sticker` 貼紙書）、來源 `kind`（`world` 世界童話 / `fable` 伊索寓言 / `folk` 民間故事 / `bible` 聖經故事） |
+| 貼紙書 `sticker-book` | `sticker-books/` | 無，只有搜尋 |
 | 工具 `tool`（未來） | `tools/` | 待定，依工具類型再決定 |
 
 ### 遊戲的四象限
@@ -51,7 +54,8 @@ KidsPlaybox/
 2. 在 `index.html` 的 `CONTENT_ITEMS` 加一筆資料。
    - 遊戲：`id`、`category: 'game'`、`theme`、`quadrant`、`title`、`description`、`ageRange`、`href`，含列印功能再加 `printable: true`。
    - 故事：`id`（故事名-形式）、`category: 'story'`、`format`、`kind`、`storyId`、`title`、`description`、`ageRange`、`href`。
-3. 新增類型時，在 `CATEGORY_LIST` 加一筆，並在 `FILTER_ROW_LIST` 設定該類型的篩選列。
+   - 貼紙書：`id`（主題名-sticker-book）、`category: 'sticker-book'`、`title`、`description`、`ageRange`、`href`。
+3. 新增類型時，在 `CATEGORY_LIST` 加一筆，需要篩選時再到 `FILTER_ROW_LIST` 設定該類型的篩選列。
 
 ## 命名慣例
 

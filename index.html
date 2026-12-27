@@ -57,10 +57,11 @@
   </main>
 
   <script>
-    /* 內容類型（第一層）。之後新增「工具」類別，在此加一筆並設定 unit、filterGroup 即可。 */
+    /* 內容類型（第一層）。之後新增「工具」類別，在此加一筆並設定 unit 即可，有篩選列才需要 filterGroupId。 */
     const CATEGORY_LIST = [
       { id: 'game', label: '遊戲', unit: '個遊戲', filterGroupId: 'game-filters' },
       { id: 'story', label: '故事', unit: '個故事', filterGroupId: 'story-filters' },
+      { id: 'sticker-book', label: '貼紙書', unit: '本貼紙書' },
     ];
 
     /* 故事形式：同一個故事可以有不同的呈現方式。新增形式在此加一筆，並在故事資料夾下新增對應子資料夾。 */
@@ -194,6 +195,22 @@
       { id: 'lion-and-mouse-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'lion-and-mouse', title: '獅子和老鼠', description: '小小的朋友，也能幫大忙', ageRange: '3 歲以上', href: 'stories/lion-and-mouse/sticker/index.html' },
       { id: 'crow-and-pitcher-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'crow-and-pitcher', title: '烏鴉喝水', description: '好渴的烏鴉，想到一個好辦法', ageRange: '3 歲以上', href: 'stories/crow-and-pitcher/sticker/index.html' },
       { id: 'ant-and-grasshopper-sticker', category: 'story', format: 'sticker', kind: 'fable', storyId: 'ant-and-grasshopper', title: '螞蟻和蚱蜢', description: '拖一拖、貼一貼，故事就往下走', ageRange: '3 歲以上', href: 'stories/ant-and-grasshopper/sticker/index.html' },
+
+      /* 主題貼紙書 */
+      { id: 'ocean-world-sticker-book', category: 'sticker-book', title: '海底世界', description: '小丑魚、海龜、大鯨魚，從淺海貼到深海', ageRange: '3 歲以上', href: 'sticker-books/ocean-world/index.html' },
+      { id: 'insects-sticker-book', category: 'sticker-book', title: '昆蟲', description: '蜜蜂、獨角仙、螢火蟲，把小昆蟲貼回家', ageRange: '3 歲以上', href: 'sticker-books/insects/index.html' },
+      { id: 'rainforest-sticker-book', category: 'sticker-book', title: '熱帶雨林', description: '大嘴鳥、樹懶、美洲豹，走進雨林找動物', ageRange: '3 歲以上', href: 'sticker-books/rainforest/index.html' },
+      { id: 'african-savanna-sticker-book', category: 'sticker-book', title: '非洲草原', description: '長頸鹿、獅子、大象，到草原上找動物', ageRange: '3 歲以上', href: 'sticker-books/african-savanna/index.html' },
+      { id: 'polar-alpine-animals-sticker-book', category: 'sticker-book', title: '極地與高山動物', description: '北極熊、雪豹、馴鹿，看看誰住在冷冷的地方', ageRange: '3 歲以上', href: 'sticker-books/polar-alpine-animals/index.html' },
+      { id: 'lake-river-stream-sticker-book', category: 'sticker-book', title: '湖泊河流小溪', description: '青蛙、水獺、白天鵝，找找水邊的動物', ageRange: '3 歲以上', href: 'sticker-books/lake-river-stream/index.html' },
+      { id: 'four-seasons-fruits-sticker-book', category: 'sticker-book', title: '四季水果', description: '西瓜、草莓、柿子，貼出四季的水果', ageRange: '3 歲以上', href: 'sticker-books/four-seasons-fruits/index.html' },
+      { id: 'colors-sticker-book', category: 'sticker-book', title: '顏色', description: '紅蘋果、黃香蕉、綠青蛙，邊貼邊認顏色', ageRange: '3 歲以上', href: 'sticker-books/colors/index.html' },
+      { id: 'kitchen-home-tools-sticker-book', category: 'sticker-book', title: '廚房與居家器具', description: '湯鍋、檯燈、洗衣機，認識家裡的用品', ageRange: '3 歲以上', href: 'sticker-books/kitchen-home-tools/index.html' },
+      { id: 'construction-vehicles-sticker-book', category: 'sticker-book', title: '工程車', description: '挖土機、壓路機、起重機，工程車集合', ageRange: '3 歲以上', href: 'sticker-books/construction-vehicles/index.html' },
+      { id: 'fire-rescue-base-sticker-book', category: 'sticker-book', title: '消防隊與救援基地', description: '雲梯車、救護車、直升機，準備出動救援', ageRange: '3 歲以上', href: 'sticker-books/fire-rescue-base/index.html' },
+      { id: 'railway-station-sticker-book', category: 'sticker-book', title: '鐵道與火車站', description: '子彈列車、蒸汽火車、驗票閘門，逛逛火車站', ageRange: '3 歲以上', href: 'sticker-books/railway-station/index.html' },
+      { id: 'airport-aviation-sticker-book', category: 'sticker-book', title: '機場與航空機具', description: '大客機、塔台、登機梯車，看看機場怎麼運作', ageRange: '3 歲以上', href: 'sticker-books/airport-aviation/index.html' },
+      { id: 'space-moon-base-sticker-book', category: 'sticker-book', title: '太空與月球基地', description: '火箭、太空站、月球車，出發到月球', ageRange: '3 歲以上', href: 'sticker-books/space-moon-base/index.html' },
     ];
 
     const TAB_CLASS_ACTIVE = 'bg-stone-800 text-white border-stone-800';
@@ -279,6 +296,8 @@
         return isFormatMatched && isKindMatched;
       }
 
+      if (item.category === 'sticker-book') return true;
+
       const isThemeMatched = filterState.themeId === 'all' || item.theme === filterState.themeId;
       const isQuadrantMatched = filterState.quadrantId === 'all' || item.quadrant === filterState.quadrantId;
       const isPrintableMatched = !filterState.printableOnly || item.printable === true;
@@ -331,7 +350,7 @@
         button.setAttribute('aria-pressed', String(isActive));
       });
       CATEGORY_LIST.forEach((category) => {
-        document.getElementById(category.filterGroupId).classList.toggle('hidden', category.id !== filterState.categoryId);
+        document.getElementById(category.filterGroupId)?.classList.toggle('hidden', category.id !== filterState.categoryId);
       });
     };
 
