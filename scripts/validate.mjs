@@ -131,6 +131,17 @@ async function main() {
     }
   }
 
+  // Guardrail: forbid runtime Tailwind Play CDN and external Three.js CDNs
+  for (const page of ['index.html', ...diskPages]) {
+    const content = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    if (content.includes('cdn.tailwindcss.com')) {
+      errors.push(`[${page}] Forbidden runtime CDN: cdn.tailwindcss.com`);
+    }
+    if (/https?:\/\/(?:cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\/[^\s"'<>]*three/i.test(content)) {
+      errors.push(`[${page}] External Three.js CDN detected; use shared/vendor/ instead`);
+    }
+  }
+
   console.log(`Catalog source: ${source}`);
   console.log(`Items: ${items.length} | Sub-pages on disk: ${diskPages.length} | Thumbs: ${existingThumbs.size}`);
   if (warnings.length) {
