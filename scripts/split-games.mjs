@@ -6,10 +6,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const GAMES_DIR = path.join(ROOT, 'games');
 
-function splitGame(slug) {
+function splitGame(srcHtmlPath, slug) {
   const dir = path.join(GAMES_DIR, slug);
+  fs.mkdirSync(dir, { recursive: true });
   const htmlPath = path.join(dir, 'index.html');
-  let html = fs.readFileSync(htmlPath, 'utf-8');
+  let html = fs.readFileSync(srcHtmlPath, 'utf-8');
 
   if (html.includes('shared/shell/back-pill.js')) {
     return { slug, status: 'skipped (already split)' };
@@ -27,11 +28,11 @@ function splitGame(slug) {
 
   // 2. Replace inlined Three.js / OrbitControls <script> blocks with local vendor tags
   html = html.replace(
-    /<script data-source="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/three\.js\/r128\/three\.min\.js">[\s\S]*?<\/script>/g,
+    /<script[^>]*data-source="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/three\.js\/r128\/three\.min\.js"[^>]*>[\s\S]*?<\/script>/g,
     '<script src="../../shared/vendor/three.r128.min.js"></script>',
   );
   html = html.replace(
-    /<script data-source="https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.128\.0\/examples\/js\/controls\/OrbitControls\.js">[\s\S]*?<\/script>/g,
+    /<script[^>]*data-source="https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.128\.0\/examples\/js\/controls\/OrbitControls\.js"[^>]*>[\s\S]*?<\/script>/g,
     '<script src="../../shared/vendor/OrbitControls.r128.js"></script>',
   );
 
@@ -55,38 +56,38 @@ function splitGame(slug) {
     created.push('style.css');
   }
 
-  // 4. Extract inline <script> block(s) (skip src= and importmap)
-  if (slug === 'brick-chase') {
-    // brick-chase has inlined three.r128.min.js followed by game logic in <script>
-    html = html.replace(
-      /<script>\s*!function\(t,e\)\{"object"==typeof exports[\s\S]*?<\/script>/,
-      '<script src="../../shared/vendor/three.r128.min.js"></script>',
-    );
-  }
-
+  // 4. Extract inline <script> block(s), rewriting raw localStorage to KPBStorage(slug)
   let scriptIdx = 0;
+  let usesStorage = false;
   html = html.replace(/<script([^>]*)>([\s\S]*?)<\/script>/gi, (full, attrs, content) => {
     if (/\bsrc\s*=/i.test(attrs)) return full;
     if (/type\s*=\s*["']importmap["']/i.test(attrs)) return full;
 
-    const trimmed = content.trim();
+    let trimmed = content.trim();
     if (!trimmed) return full;
 
-    if (slug === 'prism-tiles' && trimmed.length > 500000) {
-      return '<script src="../../shared/vendor/three.prism.min.js"></script>';
+    if (trimmed.length > 400000 && /three\.js authors|!function\(t,e\)\{"object"==typeof exports/i.test(trimmed.slice(0, 600))) {
+      return '<script src="../../shared/vendor/three.r128.min.js"></script>';
+    }
+
+    if (trimmed.includes('localStorage')) {
+      usesStorage = true;
+      trimmed = trimmed
+        .replace(/(?:window\.)?localStorage\.getItem\(/g, `KPBStorage('${slug}').get(`)
+        .replace(/(?:window\.)?localStorage\.setItem\(/g, `KPBStorage('${slug}').set(`)
+        .replace(/(?:window\.)?localStorage\.removeItem\(/g, `KPBStorage('${slug}').remove(`);
     }
 
     const isModule = /type\s*=\s*["']module["']/i.test(attrs);
     scriptIdx++;
-
-    // Keep prism-tiles helper script separate (data/helpers.js -> main.js)
-    const filename = slug === 'prism-tiles' && scriptIdx === 1 ? 'helpers.js' : scriptIdx === 1 ? 'main.js' : `part-${scriptIdx}.js`;
+    const filename = scriptIdx === 1 ? 'main.js' : `part-${scriptIdx}.js`;
     fs.writeFileSync(path.join(dir, filename), trimmed + '\n', 'utf-8');
     created.push(filename);
 
+    const storageTag = usesStorage && scriptIdx === 1 ? '<script src="../../shared/utils/storage.js"></script>\n' : '';
     return isModule
-      ? `<script type="module" src="${filename}"></script>`
-      : `<script src="${filename}"></script>`;
+      ? `${storageTag}<script type="module" src="${filename}"></script>`
+      : `${storageTag}<script src="${filename}"></script>`;
   });
 
   // 5. Inject back-pill.js before </body>
@@ -97,17 +98,25 @@ function splitGame(slug) {
   return { slug, status: 'ok', created };
 }
 
-const slugs = fs
-  .readdirSync(GAMES_DIR, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && fs.existsSync(path.join(GAMES_DIR, d.name, 'index.html')))
-  .map((d) => d.name)
-  .sort();
+// CLI mode: `node scripts/split-games.mjs <src.html> <slug>` (for _inbox ingest)
+const args = process.argv.slice(2);
+if (args.length === 2) {
+  const [srcPath, slug] = args;
+  const res = splitGame(path.resolve(srcPath), slug);
+  console.log(`Split single game: ${res.slug} -> ${res.status} (${(res.created || []).join(', ')})`);
+} else {
+  const slugs = fs
+    .readdirSync(GAMES_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(GAMES_DIR, d.name, 'index.html')))
+    .map((d) => d.name)
+    .sort();
 
-let okCount = 0;
-let skippedCount = 0;
-for (const slug of slugs) {
-  const res = splitGame(slug);
-  if (res.status === 'ok') okCount++;
-  else skippedCount++;
+  let okCount = 0;
+  let skippedCount = 0;
+  for (const slug of slugs) {
+    const res = splitGame(path.join(GAMES_DIR, slug, 'index.html'), slug);
+    if (res.status === 'ok') okCount++;
+    else skippedCount++;
+  }
+  console.log(`Split games complete: ${okCount} split, ${skippedCount} skipped (total ${slugs.length})`);
 }
-console.log(`Split games complete: ${okCount} split, ${skippedCount} skipped (total ${slugs.length})`);

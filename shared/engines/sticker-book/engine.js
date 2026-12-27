@@ -9,9 +9,10 @@ const BACKGROUNDS=DATA.backgrounds;function background(){return BACKGROUNDS.map(
 function sticker(id,w,h,kind="normal"){const key=id+(kind==="ghost"?"-photo-ghost":"-photo");return `<g class="sticker-geometry"><use href="#${key}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/></g>`}
 const $=id=>document.getElementById(id),workspace=document.querySelector('.workspace'),scene=$('scene'),tray=$('stickers'),layer=$('drag-layer');
 const NS='http://www.w3.org/2000/svg',KEY=DATA.storageKey,SNAP=136;
-function load(){try{let d=JSON.parse((window.KPBStorage ? window.KPBStorage(DATA.slug).get('progress', KEY) : localStorage.getItem(KEY))||'null');return {page:Number.isInteger(d?.page)?Math.min(DATA.pageCount-1,Math.max(0,d.page)):0,placedIds:new Set((d?.placedIds||[]).filter(id=>stickerMap.has(id)))}}catch{return {page:0,placedIds:new Set()}}}
+const STORE=window.KPBStorage(DATA.slug);
+function load(){try{let d=JSON.parse(STORE.get('progress',KEY)||'null');return {page:Number.isInteger(d?.page)?Math.min(DATA.pageCount-1,Math.max(0,d.page)):0,placedIds:new Set((d?.placedIds||[]).filter(id=>stickerMap.has(id)))}}catch{return {page:0,placedIds:new Set()}}}
 const state={...load(),mode:innerWidth<768?'phone':'tablet',transitioning:false};
-function save(){try{(window.KPBStorage ? window.KPBStorage(DATA.slug).set('progress', JSON.stringify({page:state.page,placedIds:[...state.placedIds]})) : localStorage.setItem(KEY,JSON.stringify({page:state.page,placedIds:[...state.placedIds]})))}catch{}}
+function save(){STORE.set('progress',JSON.stringify({page:state.page,placedIds:[...state.placedIds]}))}
 const span=()=>state.mode==='tablet'?2048:1024;
 const viewPage=()=>state.mode==='tablet'?Math.floor(state.page/2)*2:state.page;
 const cursor=()=>state.mode==='tablet'?Math.floor(state.page/2):state.page;

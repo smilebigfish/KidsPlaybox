@@ -26,17 +26,8 @@ function findBrowser() {
 }
 
 async function loadHrefs() {
-  const dataIndex = path.join(ROOT, 'src', 'data', 'index.js');
-  let items = [];
-  if (fs.existsSync(dataIndex)) {
-    const mod = await import(pathToFileURL(dataIndex).href);
-    items = mod.CONTENT_ITEMS;
-  } else {
-    const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
-    const m = html.match(/const CONTENT_ITEMS = (\[[\s\S]*?\]);/);
-    items = new Function(`return ${m[1]};`)();
-  }
-  return ['index.html', ...items.map((i) => i.href)];
+  const mod = await import(pathToFileURL(path.join(ROOT, 'src', 'data', 'index.js')).href);
+  return ['index.html', ...mod.CONTENT_ITEMS.map((i) => i.href)];
 }
 
 class CDPClient {

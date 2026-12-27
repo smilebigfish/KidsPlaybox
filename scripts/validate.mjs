@@ -6,39 +6,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 async function loadCatalog() {
-  const dataIndex = path.join(ROOT, 'src', 'data', 'index.js');
-  if (fs.existsSync(dataIndex)) {
-    const mod = await import(pathToFileURL(dataIndex).href);
-    const tax = await import(pathToFileURL(path.join(ROOT, 'src', 'data', 'taxonomy.js')).href);
-    return {
-      items: mod.CONTENT_ITEMS,
-      categories: tax.CATEGORY_LIST,
-      themes: tax.THEME_LIST,
-      quadrants: tax.QUADRANT_LIST,
-      formats: tax.STORY_FORMAT_LIST,
-      kinds: tax.STORY_KIND_LIST,
-      source: 'src/data/',
-    };
-  }
-
-  // Fallback for legacy single-file index.html before Phase 1 migration
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
-  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
-  if (!scriptMatch) throw new Error('找不到首頁 <script> 區塊');
-  const extractArr = (name) => {
-    const re = new RegExp(`const ${name} = (\\[[\\s\\S]*?\\]);`);
-    const m = scriptMatch[1].match(re);
-    if (!m) throw new Error(`找不到 ${name}`);
-    return new Function(`return ${m[1]};`)();
-  };
+  const mod = await import(pathToFileURL(path.join(ROOT, 'src', 'data', 'index.js')).href);
   return {
-    items: extractArr('CONTENT_ITEMS'),
-    categories: extractArr('CATEGORY_LIST'),
-    themes: extractArr('THEME_LIST'),
-    quadrants: extractArr('QUADRANT_LIST'),
-    formats: extractArr('STORY_FORMAT_LIST'),
-    kinds: extractArr('STORY_KIND_LIST'),
-    source: 'index.html',
+    items: mod.CONTENT_ITEMS,
+    categories: mod.CATEGORY_LIST,
   };
 }
 
@@ -56,15 +27,11 @@ function walkIndexHtml(dir, results = []) {
 }
 
 async function main() {
-  const { items, categories, themes, quadrants, formats, kinds, source } = await loadCatalog();
+  const { items, categories } = await loadCatalog();
   const errors = [];
   const warnings = [];
 
-  const validCats = new Set(categories.map((c) => c.id));
-  const validThemes = new Set(themes.map((t) => t.id).filter((id) => id !== 'all'));
-  const validQuads = new Set(quadrants.map((q) => q.id).filter((id) => id !== 'all'));
-  const validFormats = new Set(formats.map((f) => f.id).filter((id) => id !== 'all'));
-  const validKinds = new Set(kinds.map((k) => k.id).filter((id) => id !== 'all'));
+  const categoryMap = new Map(categories.map((c) => [c.id, c]));
 
   const seenIds = new Set();
   const seenHrefs = new Set();
@@ -84,7 +51,8 @@ async function main() {
     }
     seenIds.add(item.id);
 
-    if (!validCats.has(item.category)) {
+    const catDef = categoryMap.get(item.category);
+    if (!catDef) {
       errors.push(`[${item.id}] Unknown category: ${item.category}`);
     }
     if (!item.title || !item.description || !item.ageRange || !item.href) {
@@ -104,13 +72,16 @@ async function main() {
       errors.push(`[${item.id}] Missing thumbnail in assets/thumbs/`);
     }
 
-    if (item.category === 'game') {
-      if (!validThemes.has(item.theme)) errors.push(`[${item.id}] Invalid game theme: ${item.theme}`);
-      if (!validQuads.has(item.quadrant)) errors.push(`[${item.id}] Invalid game quadrant: ${item.quadrant}`);
-    } else if (item.category === 'story') {
-      if (!validFormats.has(item.format)) errors.push(`[${item.id}] Invalid story format: ${item.format}`);
-      if (!validKinds.has(item.kind)) errors.push(`[${item.id}] Invalid story kind: ${item.kind}`);
-      if (!item.storyId) errors.push(`[${item.id}] Missing storyId`);
+    if (catDef) {
+      for (const f of catDef.filters || []) {
+        const validIds = new Set(f.options.map((o) => o.id).filter((id) => id !== 'all'));
+        if (!validIds.has(item[f.key])) {
+          errors.push(`[${item.id}] Invalid ${catDef.id}.${f.key}: ${item[f.key]}`);
+        }
+      }
+      if (catDef.requireStoryId && !item.storyId) {
+        errors.push(`[${item.id}] Missing storyId`);
+      }
     }
   }
 
@@ -142,7 +113,7 @@ async function main() {
     }
   }
 
-  console.log(`Catalog source: ${source}`);
+  console.log('Catalog source: src/data/');
   console.log(`Items: ${items.length} | Sub-pages on disk: ${diskPages.length} | Thumbs: ${existingThumbs.size}`);
   if (warnings.length) {
     console.log(`Warnings (${warnings.length}):`);
