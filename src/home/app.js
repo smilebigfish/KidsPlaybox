@@ -1,74 +1,71 @@
-import {
-  CATEGORY_LIST,
-  STORY_FORMAT_LIST,
-  STORY_KIND_LIST,
-  THEME_LIST,
-  QUADRANT_LIST,
-  CONTENT_ITEMS,
-} from '../data/index.js';
+import { CATEGORY_LIST, CONTENT_ITEMS } from '../data/index.js';
 
-const DEFAULT_STATE = {
-  categoryId: 'game',
-  themeId: 'all',
-  quadrantId: 'all',
-  printableOnly: false,
-  formatId: 'all',
-  kindId: 'all',
-  keyword: '',
-};
+const DEFAULT_CATEGORY = CATEGORY_LIST[0];
 
-const QUERY_MAP = {
-  categoryId: 'category',
-  themeId: 'theme',
-  quadrantId: 'quadrant',
-  formatId: 'format',
-  kindId: 'kind',
-  keyword: 'q',
-};
+const getCategoryDef = (categoryId) => CATEGORY_LIST.find((c) => c.id === categoryId) || DEFAULT_CATEGORY;
 
-const readInitialState = () => {
+const buildInitialState = () => {
   const params = new URLSearchParams(window.location.search);
-  const state = { ...DEFAULT_STATE };
-  for (const [stateKey, paramKey] of Object.entries(QUERY_MAP)) {
-    const val = params.get(paramKey);
-    if (val) state[stateKey] = val;
-  }
-  if (!CATEGORY_LIST.some((c) => c.id === state.categoryId)) {
-    state.categoryId = DEFAULT_STATE.categoryId;
-  }
-  state.printableOnly = params.get('printable') === '1';
-  return state;
+  const rawCategory = params.get('category');
+  const categoryId = CATEGORY_LIST.some((c) => c.id === rawCategory) ? rawCategory : DEFAULT_CATEGORY.id;
+  const keyword = params.get('q') || '';
+  const filters = {};
+  const toggles = {};
+
+  CATEGORY_LIST.forEach((cat) => {
+    filters[cat.id] = {};
+    toggles[cat.id] = {};
+    (cat.filters || []).forEach((f) => {
+      const rawVal = params.get(f.query);
+      filters[cat.id][f.key] = f.options.some((opt) => opt.id === rawVal) ? rawVal : 'all';
+    });
+    (cat.toggles || []).forEach((t) => {
+      toggles[cat.id][t.key] = params.get(t.query) === '1';
+    });
+  });
+
+  return { categoryId, keyword, filters, toggles };
 };
 
-const filterState = readInitialState();
+const filterState = buildInitialState();
 
 const syncUrlQuery = () => {
   const params = new URLSearchParams();
-  for (const [stateKey, paramKey] of Object.entries(QUERY_MAP)) {
-    const val = filterState[stateKey];
-    if (val && val !== DEFAULT_STATE[stateKey]) {
-      params.set(paramKey, val);
-    }
-  }
-  if (filterState.printableOnly) params.set('printable', '1');
+  const cat = getCategoryDef(filterState.categoryId);
+
+  if (cat.id !== DEFAULT_CATEGORY.id) params.set('category', cat.id);
+  if (filterState.keyword.trim()) params.set('q', filterState.keyword);
+
+  (cat.filters || []).forEach((f) => {
+    const val = filterState.filters[cat.id][f.key];
+    if (val && val !== 'all') params.set(f.query, val);
+  });
+  (cat.toggles || []).forEach((t) => {
+    if (filterState.toggles[cat.id][t.key]) params.set(t.query, '1');
+  });
+
   const qs = params.toString();
   const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
   window.history.replaceState(null, '', nextUrl);
 };
 
-const getItemTagList = (item) => {
-  if (item.category === 'story') {
-    return [STORY_FORMAT_LIST.find((format) => format.id === item.format)?.label].filter(Boolean);
+const getItemTagList = (item, cat) => {
+  if (cat.tagFilterKey) {
+    const filterDef = (cat.filters || []).find((f) => f.key === cat.tagFilterKey);
+    const label = filterDef?.options.find((opt) => opt.id === item[cat.tagFilterKey])?.label;
+    return label ? [label] : [];
   }
-  return item.printable ? ['可列印'] : [];
+  const activeToggleLabels = (cat.toggles || [])
+    .filter((t) => item[t.key] === true)
+    .map((t) => t.label.replace(/^只看/, ''));
+  return activeToggleLabels;
 };
 
-const createContentItem = (item) => {
+const createContentItem = (item, cat) => {
   const listItem = document.createElement('li');
 
   const link = document.createElement('a');
-  const currentQuery = window.location.search;
-  link.href = currentQuery ? `${item.href}` : item.href;
+  link.href = item.href;
   link.setAttribute('aria-label', `${item.title}：${item.description}`);
   link.className = 'content-link';
   link.addEventListener('click', () => {
@@ -97,7 +94,7 @@ const createContentItem = (item) => {
   const metaBox = document.createElement('div');
   metaBox.className = 'content-meta';
 
-  getItemTagList(item).forEach((tagText) => {
+  getItemTagList(item, cat).forEach((tagText) => {
     const tagLabel = document.createElement('span');
     tagLabel.className = 'content-tag';
     tagLabel.textContent = tagText;
@@ -120,76 +117,43 @@ const createContentItem = (item) => {
   return listItem;
 };
 
-const isItemMatched = (item) => {
-  if (item.category !== filterState.categoryId) return false;
+const isItemMatched = (item, cat) => {
+  if (item.category !== cat.id) return false;
 
   const keyword = filterState.keyword.trim().toLowerCase();
-  const isKeywordMatched = !keyword || `${item.title} ${item.description}`.toLowerCase().includes(keyword);
-  if (!isKeywordMatched) return false;
-
-  if (item.category === 'story') {
-    const isFormatMatched = filterState.formatId === 'all' || item.format === filterState.formatId;
-    const isKindMatched = filterState.kindId === 'all' || item.kind === filterState.kindId;
-    return isFormatMatched && isKindMatched;
+  if (keyword && !`${item.title} ${item.description}`.toLowerCase().includes(keyword)) {
+    return false;
   }
 
-  if (item.category === 'sticker-book') return true;
-
-  const isThemeMatched = filterState.themeId === 'all' || item.theme === filterState.themeId;
-  const isQuadrantMatched = filterState.quadrantId === 'all' || item.quadrant === filterState.quadrantId;
-  const isPrintableMatched = !filterState.printableOnly || item.printable === true;
-  return isThemeMatched && isQuadrantMatched && isPrintableMatched;
+  for (const f of cat.filters || []) {
+    const selected = filterState.filters[cat.id][f.key];
+    if (selected !== 'all' && item[f.key] !== selected) return false;
+  }
+  for (const t of cat.toggles || []) {
+    if (filterState.toggles[cat.id][t.key] && item[t.key] !== true) return false;
+  }
+  return true;
 };
 
 const renderContentList = () => {
+  const cat = getCategoryDef(filterState.categoryId);
   const listElement = document.getElementById('game-list');
   const emptyElement = document.getElementById('empty-message');
   const countElement = document.getElementById('result-count');
-  const matchedItems = CONTENT_ITEMS.filter(isItemMatched);
+  const matchedItems = CONTENT_ITEMS.filter((item) => isItemMatched(item, cat));
 
-  listElement.replaceChildren(...matchedItems.map(createContentItem));
+  listElement.replaceChildren(...matchedItems.map((item) => createContentItem(item, cat)));
   emptyElement.classList.toggle('hidden', matchedItems.length > 0);
-  const currentCategory = CATEGORY_LIST.find((category) => category.id === filterState.categoryId);
-  countElement.textContent = `共 ${matchedItems.length} ${currentCategory.unit}`;
+  countElement.textContent = `共 ${matchedItems.length} ${cat.unit}`;
 };
 
-const FILTER_ROW_LIST = [
-  { containerId: 'theme-tabs', list: THEME_LIST, stateKey: 'themeId', style: 'pill', categoryId: 'game', itemKey: 'theme' },
-  { containerId: 'quadrant-tabs', list: QUADRANT_LIST, stateKey: 'quadrantId', style: 'underline' },
-  { containerId: 'format-tabs', list: STORY_FORMAT_LIST, stateKey: 'formatId', style: 'pill', categoryId: 'story', itemKey: 'format' },
-  { containerId: 'kind-tabs', list: STORY_KIND_LIST, stateKey: 'kindId', style: 'underline' },
-];
-
-const updateTabStyle = () => {
-  FILTER_ROW_LIST.forEach((row) => {
-    const baseClass = row.style === 'pill' ? 'pill-btn' : 'underline-btn';
-    document.querySelectorAll(`#${row.containerId} button`).forEach((button) => {
-      const isActive = button.dataset.optionId === filterState[row.stateKey];
-      button.className = isActive ? `${baseClass} is-active` : baseClass;
-      button.setAttribute('aria-pressed', String(isActive));
-    });
-  });
-  document.querySelectorAll('#category-tabs button').forEach((button) => {
-    const isActive = button.dataset.optionId === filterState.categoryId;
-    button.className = isActive ? 'category-btn is-active' : 'category-btn';
-    button.setAttribute('aria-pressed', String(isActive));
-  });
-  CATEGORY_LIST.forEach((category) => {
-    if (!category.filterGroupId) return;
-    document.getElementById(category.filterGroupId)?.classList.toggle('hidden', category.id !== filterState.categoryId);
-  });
-};
-
-const applyAndRender = () => {
-  syncUrlQuery();
-  updateTabStyle();
-  renderContentList();
-};
-
-const createButtonList = (optionList, onClick, getCount) => optionList.map((option) => {
+const createButtonList = (optionList, activeId, baseClass, onClick, getCount) => optionList.map((option) => {
   const button = document.createElement('button');
+  const isActive = option.id === activeId;
   button.type = 'button';
   button.dataset.optionId = option.id;
+  button.className = isActive ? `${baseClass} is-active` : baseClass;
+  button.setAttribute('aria-pressed', String(isActive));
   const count = getCount ? getCount(option) : null;
   button.textContent = count === null ? option.label : `${option.label} ${count}`;
   if (option.hint) button.title = option.hint;
@@ -201,52 +165,101 @@ const countItems = (categoryId, itemKey, optionId) => CONTENT_ITEMS.filter(
   (item) => item.category === categoryId && (optionId === 'all' || item[itemKey] === optionId),
 ).length;
 
-const renderFilterRows = () => {
-  FILTER_ROW_LIST.forEach((row) => {
-    const getCount = row.categoryId
-      ? (option) => countItems(row.categoryId, row.itemKey, option.id)
-      : null;
-    const buttons = createButtonList(row.list, (optionId) => {
-      filterState[row.stateKey] = optionId;
-      applyAndRender();
-    }, getCount);
-    document.getElementById(row.containerId).replaceChildren(...buttons);
-  });
-};
-
 const renderCategoryTabs = () => {
   const buttons = createButtonList(
     CATEGORY_LIST,
+    filterState.categoryId,
+    'category-btn',
     (categoryId) => {
       filterState.categoryId = categoryId;
-      applyAndRender();
+      syncUrlQuery();
+      renderCategoryTabs();
+      renderDynamicFilters();
+      renderContentList();
     },
-    (category) => CONTENT_ITEMS.filter((item) => item.category === category.id).length,
+    (cat) => CONTENT_ITEMS.filter((item) => item.category === cat.id).length,
   );
   document.getElementById('category-tabs').replaceChildren(...buttons);
 };
 
+const renderDynamicFilters = () => {
+  const container = document.getElementById('dynamic-filters');
+  const cat = getCategoryDef(filterState.categoryId);
+  const rows = [];
+  const pills = (cat.filters || []).filter((f) => f.style === 'pill');
+  const underlines = (cat.filters || []).filter((f) => f.style === 'underline');
+  const toggles = cat.toggles || [];
+
+  pills.forEach((f) => {
+    const row = document.createElement('div');
+    row.className = 'pill-row';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', f.ariaLabel);
+    const getCount = f.showCount ? (opt) => countItems(cat.id, f.key, opt.id) : null;
+    row.replaceChildren(
+      ...createButtonList(f.options, filterState.filters[cat.id][f.key], 'pill-btn', (optId) => {
+        filterState.filters[cat.id][f.key] = optId;
+        syncUrlQuery();
+        renderDynamicFilters();
+        renderContentList();
+      }, getCount),
+    );
+    rows.push(row);
+  });
+
+  if (underlines.length || toggles.length) {
+    const subRow = document.createElement('div');
+    subRow.className = 'sub-row';
+
+    underlines.forEach((f) => {
+      const group = document.createElement('div');
+      group.className = 'underline-row';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', f.ariaLabel);
+      group.replaceChildren(
+        ...createButtonList(f.options, filterState.filters[cat.id][f.key], 'underline-btn', (optId) => {
+          filterState.filters[cat.id][f.key] = optId;
+          syncUrlQuery();
+          renderDynamicFilters();
+          renderContentList();
+        }),
+      );
+      subRow.append(group);
+    });
+
+    toggles.forEach((t) => {
+      const label = document.createElement('label');
+      label.className = 'printable-label';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = filterState.toggles[cat.id][t.key];
+      checkbox.addEventListener('change', (event) => {
+        filterState.toggles[cat.id][t.key] = event.target.checked;
+        syncUrlQuery();
+        renderContentList();
+      });
+      label.append(checkbox, document.createTextNode(` ${t.label}`));
+      subRow.append(label);
+    });
+
+    rows.push(subRow);
+  }
+
+  container.replaceChildren(...rows);
+};
+
 const init = () => {
-  renderCategoryTabs();
-  renderFilterRows();
   const searchInput = document.getElementById('search-input');
-  const printableToggle = document.getElementById('printable-toggle');
   searchInput.value = filterState.keyword;
-  printableToggle.checked = filterState.printableOnly;
-
-  updateTabStyle();
-  renderContentList();
-
   searchInput.addEventListener('input', (event) => {
     filterState.keyword = event.target.value;
     syncUrlQuery();
     renderContentList();
   });
-  printableToggle.addEventListener('change', (event) => {
-    filterState.printableOnly = event.target.checked;
-    syncUrlQuery();
-    renderContentList();
-  });
+
+  renderCategoryTabs();
+  renderDynamicFilters();
+  renderContentList();
 };
 
 if (document.readyState === 'loading') {
