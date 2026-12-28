@@ -50,6 +50,9 @@ button:disabled{cursor:default}
 #game.wide{--cols:4;--cell:min(10.45vw,17.15dvh);--mid:49.65%}
 #game.four{--cols:4;--rows:4;--cell:min(10.34vw,13.56dvh);--gap:calc(var(--cell)*.193);--mid:49.65%;
   --clueW:calc(var(--cell)*.77);--clueH:calc(var(--cell)*.462);--offset:calc(var(--cell)*.19)}
+#game.five{--cols:5;--rows:5;--cell:min(8.35vw,10.85dvh);--gap:calc(var(--cell)*.18);--mid:49.65%;
+  --clueW:calc(var(--cell)*.74);--clueH:calc(var(--cell)*.44);--offset:calc(var(--cell)*.18)}
+#choose{cursor:pointer}
 header{z-index:4;position:relative}
 .paper{
   border:var(--line) solid var(--rim);
@@ -266,6 +269,7 @@ dialog[open]{animation:appear .22s ease both}
   #game.three{--cell:12.95vw;--mid:47%}
   #game.wide{--cell:10.73vw}
   #game.four{--cell:min(10.7vw,13.73dvh)}
+  #game.five{--cell:min(8.7vw,11.1dvh)}
   #buddy{top:63.7%;left:86.7%;width:21.4vw}
   .speech{font-size:1.94vw}
   #target{top:9.1dvh;font-size:2.07vw}
@@ -295,11 +299,12 @@ dialog[open]{animation:appear .22s ease both}
 }
 @media(max-aspect-ratio:11/10){
   :root{--unit:min(1vw,.815dvh);--line:clamp(2px,.4vw,3px);--gapDot:clamp(15px,2.8vw,23px)}
-  #game.three,#game.wide,#game.four{--gap:calc(var(--cell)*.181);--offset:calc(var(--cell)*.17);
+  #game.three,#game.wide,#game.four,#game.five{--gap:calc(var(--cell)*.181);--offset:calc(var(--cell)*.17);
     --mid:calc(50% + var(--cell)*.442);--clueW:calc(var(--cell)*.71);--clueH:calc(var(--cell)*.43)}
   #game.three{--cell:min(22.05vw,12.36dvh)}
   #game.wide{--cell:min(17.27vw,12.38dvh)}
   #game.four{--cell:min(17.27vw,9.46dvh)}
+  #game.five{--cell:min(14.1vw,7.7dvh)}
   #board{top:49.8%}
   #choose{left:4%;top:max(44px,calc(env(safe-area-inset-top) + 40px));padding:calc(2 * var(--unit)) calc(2.7 * var(--unit));gap:calc(1.15 * var(--unit));border-radius:calc(var(--unit)*3.2)}
   .title{font-size:calc(var(--unit)*4.79)}
@@ -356,6 +361,7 @@ dialog[open]{animation:appear .22s ease both}
   #game.three{--cell:min(21.9vw,13.46dvh)}
   #game.wide{--cell:min(17.2vw,13.46dvh)}
   #game.four{--cell:min(17.2vw,10.05dvh)}
+  #game.five{--cell:min(14vw,8.15dvh)}
   #buddy{top:84.5%;column-gap:calc(var(--unit)*4.05)}
   #frog{width:22.54dvh}
   .speech{font-size:calc(var(--unit)*3.62)}

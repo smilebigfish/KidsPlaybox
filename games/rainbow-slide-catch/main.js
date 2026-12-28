@@ -2,7 +2,7 @@
 const DIFFS={
  easy:{n:3,count:2,steps:[2,4],walls:[0,2],label:'簡單'},
  normal:{n:4,count:3,steps:[4,6],walls:[2,4],label:'普通'},
- hard:{n:5,count:3,steps:[6,9],walls:[3,6],label:'困難'}
+ hard:{n:5,count:3,steps:[6,10],walls:[4,7],label:'困難'}
 };
 const FALLBACK={
  easy:[3,[0,8],[6,2],[0,9]],
@@ -192,7 +192,7 @@ circleBtn=(g,edge,body)=>C('shadow',E(0,0,43,white)+
  E(0,2,37,edge)+E(0,-1,36,g,36,edge,2)+P('M-26-12Q-22-23-11-26','',white+'6',4)+body);
 function topUI(){
  let size=mobile?Math.min(1.25,(W-46)/560):side,x=mobile?W/2-275*size:(W-B)/2*.09,y=mobile?((H-B)/2-138*size)/2:Math.min(40,H*.052);
- let diffTag=C('shadow',pill(137,46)+T(68,31,DIFFS[diff].label,21));
+ let diffTag=btn('diff',C('shadow',pill(137,46)+T(68,31,DIFFS[diff].label,21))+hidden(-8,-8,153,62),'目前難度'+DIFFS[diff].label+'，點一下選擇難度');
  put('head',F(x,y,size,C('shadow',pill(315,65)+U('arch',43,35,.96)+T(185,43,'彩虹滑梯接接樂',30)+F(1,80,1,diffTag)+symbol('stars',''))));
  let ring=E(0,0,48,'',48,'eddfcb',6)+'<circle id="ring" transform="rotate(-90)" r="48" pathLength="100" stroke="#ffb543" stroke-width="7" stroke-dasharray="100" stroke-dashoffset="100" fill="none"/>';
  put('tools',F(mobile?W-x-56*size:W-x-55*size,y+49*size,size,
@@ -238,10 +238,7 @@ function boardOf(num){
  if(!slot||!validLevel(slot.raw,slot.diff||diff))save.boards[num]={diff,raw:makeLevel(diff)};
  return save.boards[num].raw
 }
-function syncDiffs(){
- let bar=document.getElementById('diffs');
- if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)))
-}
+function syncDiffs(){window.KPBDiffPicker?.refresh()}
 function chooseDiff(next){
  if(!DIFFS[next]||next===diff)return;
  diff=save.diff=next;
@@ -375,7 +372,8 @@ function act(a){
   if(a=='next')start(nextLevel());
   return
  }
- if(a=='hint'){let m=search(b,state)[1];if(m>=0){select(m>>2,m&3);ping(659)}}
+ if(a=='diff')KPBDiffPicker.open();
+ else if(a=='hint'){let m=search(b,state)[1];if(m>=0){select(m>>2,m&3);ping(659)}}
  else if(a=='undo'&&moves.length){
   save.turns.pop();let k=moves.pop(),i=b.start.findIndex((_,j)=>pos(j)!=pos(j,k));travel(i,k)
  }
@@ -442,5 +440,5 @@ window.onkeydown=e=>{
 window.onkeyup=e=>{if(!pointer&&hold&&(e.key=='Enter'||e.key==' '))performance.now()-holdTime>=800?resetDone():cancel()};
 window.onresize=()=>{cancel();layout()};
 syncDiffs();
-document.getElementById('diffs')?.addEventListener('click',e=>{let b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+KPBDiffPicker.mount({getDiff:()=>diff,setDiff:chooseDiff});
 start(Number.isInteger(save.level)&&save.level>=1?save.level:1,true);

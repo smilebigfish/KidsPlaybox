@@ -157,9 +157,9 @@ const RENDERER=(()=>{
  function badge(g){
    const p=g.p,stars=seq(3).map(i=>star((i-1)*61,0,i<g.stars,1.02)).join('');
    const label=DIFFS[g.diff].label,size=p.size+'×'+p.size+' 圖案';
-   put('badge',portrait?
+   put('badge',btn('diff','目前難度'+label+'，點一下選擇難度',0,0,portrait?495:316,portrait?79:134,portrait?
      soft(box(-90,0,495,79,36,milk,rim,3))+txt(-248,10,label,24)+txt(-106,10,size,23,brown)+group(58,0,stars,.84):
-     soft(box(0,0,316,134,31,milk,rim,3.5))+txt(-76,-16,label,24)+rect(6,-39,2.5,30,1,'#c9b6a3')+txt(81,-16,size,25)+group(0,27,stars));
+     soft(box(0,0,316,134,31,milk,rim,3.5))+txt(-76,-16,label,24)+rect(6,-39,2.5,30,1,'#c9b6a3')+txt(81,-16,size,25)+group(0,27,stars)));
  }
  function utility(g){
    let html='';
@@ -494,7 +494,7 @@ const EASTER_EGGS=(()=>{
 const GAME=(()=>{
  const R=RENDERER,E=ENGINE,key='littleFox.blockPainter.v1';
  let cache={},timer;
- const g={levelIndex:0,diff:'normal',playerMask:0,markMask:0,mode:'paint',isWon:false,revealed:false,cleared:new Set(),modal:'',page:0,tip:0,hint:-1};
+ const g={levelIndex:0,diff:'easy',playerMask:0,markMask:0,mode:'paint',isWon:false,revealed:false,cleared:new Set(),modal:'',page:0,tip:0,hint:-1};
  const busy=()=>g.isWon&&!g.revealed;
  function save(){
    cache.index=g.levelIndex;cache.muted=AUDIO.muted;cache.wins=Array.from(g.cleared);cache.diff=g.diff;
@@ -559,16 +559,15 @@ const GAME=(()=>{
    g.message=wrong?['點一下亮亮的格子，','擦掉這一格吧！']:['點一下亮亮的格子，','把它塗上顏色吧！'];
    R.prompt(g);R.speech(g);R.modes(g);R.hintBook(g);AUDIO.play('hint');
  }
- function paintDiffs(){document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===g.diff)))}
+ function paintDiffs(){KPBDiffPicker.refresh()}
  function mountDiffs(){
-   const bar=document.createElement('div');
-   bar.id='diffs';bar.setAttribute('role','group');bar.setAttribute('aria-label','隨機出題難度');
-   bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
-   bar.addEventListener('click',e=>{
-     const d=e.target.dataset?.diff;if(!d||busy())return;
-     g.diff=d;cache.pics=cache.pics||{};delete cache.pics[g.levelIndex+1];AUDIO.play('mode');load(g.levelIndex+1,true);paintDiffs();
+   KPBDiffPicker.mount({
+     getDiff:()=>g.diff,
+     setDiff:d=>{
+       if(!DIFFS[d]||d===g.diff||busy())return;
+       g.diff=d;cache.pics=cache.pics||{};delete cache.pics[g.levelIndex+1];AUDIO.play('mode');load(g.levelIndex+1,true);paintDiffs();
+     }
    });
-   document.body.appendChild(bar);paintDiffs();
  }
  function command(cmd){
    if(busy())return;
@@ -578,6 +577,7 @@ const GAME=(()=>{
      g.tip=(g.tip+1)%CONFIG.tips.length;g.message=null;g.hint=-1;R.prompt(g);R.hintBook(g);R.speech(g);return;
    }
    if(cmd==='palette'){AUDIO.play('fox');EASTER_EGGS.burst();return}
+   if(cmd==='diff'){KPBDiffPicker.open();return}
    if(cmd==='hint'){hint();return}
    if(cmd==='replay'){reset();return}
    if(cmd==='reset')return;

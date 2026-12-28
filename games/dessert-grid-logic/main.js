@@ -119,7 +119,7 @@ const SOLVER = (()=>{
 const {countSolutions,solvePuzzle}=SOLVER;
 const DIFFS={
   easy:{n:2,free:2,cards:1,exact:.7,label:'簡單'},
-  normal:{n:3,free:4,cards:3,exact:.35,label:'普通'},
+  normal:{n:3,free:3,cards:3,exact:.45,label:'普通'},
   hard:{n:3,free:6,cards:3,exact:.12,label:'困難'}
 };
 function makePuzzle(diff,no){
@@ -429,11 +429,11 @@ const hitRect=(x,y,w,h)=>rect(x,y,w,h,0,'transparent','none',0,'class="hit"');
 const hitCircle=r=>circle(0,0,r,'transparent','none',0,'class="hit"');
 const ngrid=(n,col)=>join(n*n,i=>{const step=n===2?17.6:12.6;return rect(((i%n)-n/2)*step+1.35,(Math.floor(i/n)-n/2)*step+1.35,step-2.7,step-2.7,n===2?3.3:2.3,col)});
 function toolbar(){
+  const label=DIFFS[diff].label;
   const toggler=frame(189,78,33,'trayBase',7)+
-    [2,3].map((n,i)=>trans(action('mode',n,n===2?'四格，簡單':'九格，進階',
-      group('active'+n,rect(-42,-31,84,62,24,'url(#honey)','#875333',2.7)+rect(-38.5,-27.5,77,55,20,'none','#fff1bc',2.2)+rect(-40,-30,80,59,20,'url(#grain)'))+
-      group('inactive'+n,rect(-42,-31,84,62,24,'url(#cream)','#976f48',2.3)+rect(-40,-29,80,58,21,'url(#grain)','none',0,'opacity=".4"'))+
-      ngrid(n,'#74482f'),hitRect(-44,-49,88,98)),i?43:-43,0)).join('');
+    trans(action('diff',0,'目前難度'+label+'，點一下選擇難度',
+      rect(-78,-31,156,62,24,'url(#honey)','#875333',2.7)+rect(-74,-27,148,55,20,'none','#fff1bc',2.2)+
+      svgText(0,10,28,label),hitRect(-82,-42,164,84)),0,0);
   return group('leftHud',trans(toggler,90,0))+
     group('rightHud',['soundOn','bulb','restart','question'].map((id,i)=>
       trans(action(['sound','hint','reset','help'][i],0,['音效','提示','按住 0.8 秒，重新開始','遊戲說明'][i],
@@ -469,13 +469,13 @@ function helpSheet(){
       (i<3?line('M-232 95H232','#c8a276',2,'stroke-dasharray="3 8" opacity=".65"'):'')+
       trans(diagrams[i],0,-47,.79)+svgText(0,20,29,copy[i][0])+
       svgText(0,61,23,['也可以先點甜點，再點空位。','看顏色、虛線形狀，或找一樣的甜點。','點線索卡，看看哪些格子會亮起來。','點燈泡看下一步。'][i]),0,-292+192*i))+
-    svgText(0,399,23,'簡單是四格，普通和困難是九宮格。')+
+    svgText(0,399,23,'點左上難度牌，可選簡單、普通、困難。')+
     svgText(0,434,23,'配上盒內的甜點，只有一種排法。');
   const wide=svgText(0,-242,40,'甜點九宮格推理')+
     join(4,i=>trans(
       (i<3?line('M-358 57H358','#c8a276',2,'stroke-dasharray="3 8" opacity=".65"'):'')+
       trans(diagrams[i],-239,0)+label(-7,copy[i][0])+svgText(105,29,21.2,copy[i][1],'font-weight="500"'),0,-158+114*i))+
-    svgText(0,275,20,'簡單是四格，普通和困難是九宮格，每一題都只有一種排法。');
+    svgText(0,275,20,'點左上難度牌可切換簡單、普通、困難，每一題都只有一種排法。');
   return group('helpWide',frame(...sheetDims.help,33,'cream',16)+wide)+
     group('helpTall',frame(...sheetDims.tall,33,'cream',16)+tall);
 }
@@ -541,10 +541,7 @@ function puzzleAt(no){
   while(bank.length<no) bank.push(makePuzzle(diff,bank.length+1));
   return bank[no-1];
 }
-function syncDiffs(){
-  const bar=document.getElementById('diffs');
-  if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)));
-}
+function syncDiffs(){window.KPBDiffPicker?.refresh()}
 let size=DIFFS[diff].n,level,board,won=false,picked=null,modal=null;
 let layout,modeSnapshot={},modalFocus,liveHint=null,input=null;
 const save=()=>{try{KPBStorage('dessert-grid-logic').set('sweet-cups-v1',JSON.stringify({diff,level:stageNo,mode:size,done:[...completed],sound,banks}))}catch{}};
@@ -651,6 +648,7 @@ function positionDialog(){
 }
 function drawScene(){
   layout=measure();
+  $('toolbar').innerHTML=toolbar();
   const {cx,cy,b,left,right,next,tray,cells}=layout;
   put($('boxBase'),cx,cy,b);put($('lid'),cx,cy,b);
   place($('leftHud'),left);place($('rightHud'),right);
@@ -669,10 +667,6 @@ function drawScene(){
     if(i<4)drawCard(i);
   }
   updatePieces();
-  for(const n of [2,3]){
-    show($('active'+n),size===n);show($('inactive'+n),size!==n);
-    attr($('mode'+n),{'aria-pressed':size===n});
-  }
   soundIcon();positionDialog();
 }
 function soundIcon(){
@@ -1038,7 +1032,7 @@ function activate(name,i){
   else if(name==='close'){closeModal();audio.play('paper')}
   else if(name==='hint')guide();
   else if(name==='sound'){sound=!sound;audio.mute();soundIcon();save();if(sound)audio.play('click')}
-  else if(name==='mode')switchMode(i);
+  else if(name==='diff')KPBDiffPicker.open();
   else if(name==='play' && won){
     loadLevel(size,level.no+1);
   }else if(name==='blank') {choosePiece(null);clearHint()}
@@ -1175,5 +1169,5 @@ function installInput(){
 
 buildScene();
 installInput();
-document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+KPBDiffPicker.mount({getDiff:()=>diff,setDiff:chooseDiff});
 loadLevel(size,stageNo);

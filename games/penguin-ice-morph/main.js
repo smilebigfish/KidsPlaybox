@@ -297,10 +297,7 @@ function puzzleAt(diff,index){
   }
   return bank[index];
 }
-function syncDiffs(){
-  const bar=document.getElementById('diffs');
-  if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===state.diff)));
-}
+function syncDiffs(){window.KPBDiffPicker?.refresh()}
 let layout={}, gesture=null, spinId=0, winTimer=0, activeReset=null;
 const ease=t=>1-Math.pow(1-t,3);
 const smooth=t=>t*t*(3-2*t);
@@ -620,9 +617,7 @@ function modeArt(hard){
   return grid+(hard?[-12,0,12]:[0]).map(x=>icon('star','transform="translate('+x+' 20) scale(.235)"')).join('');
 }
 function hud(){
-  const mode='<g id="mode" transform="translate(74 0)"><rect x="-74" y="-33.5" width="148" height="67" rx="33.5" fill="url(#pearl)" filter="url(#lift)"/>'+
-      '<rect id="modeSlide" x="-33" y="-28" width="66" height="56" rx="28" fill="url(#buttonOn)"/>'+
-      ctrl('easy','easy','簡單模式，一顆星',54,52,modeArt(false),'',13)+ctrl('hard','hard','挑戰模式，三顆星',54,52,modeArt(true),'',13)+'</g>';
+  const mode='<g id="mode" transform="translate(74 0)">'+ctrl('diff','diff','目前難度'+DIFFS[state.diff].label+'，點一下選擇難度',148,67,'<rect x="-74" y="-33.5" width="148" height="67" rx="33.5" fill="url(#pearl)" filter="url(#lift)"/><text id="diffLabel" y="9" text-anchor="middle" font-size="28" font-weight="800" fill="'+INK+'">'+DIFFS[state.diff].label+'</text>')+'</g>';
   const dice='<g transform="rotate(13)"><rect x="-15.4" y="-15.4" width="30.8" height="30.8" rx="6" fill="none" stroke="'+INK+'" stroke-width="3.6"/>'+
     [[0,0],[-8,-8],[-8,8],[8,-8],[8,8]].map(([x,y])=>'<circle fill="'+INK+'" cx="'+x+'" cy="'+y+'" r="2.55"/>').join('')+'</g>';
   const sound='<path d="M-18-7H-11L-2-15Q1-17 1-13V13Q1 17-2 15L-11 7H-18Q-20 7-20 4V-4Q-20-7-18-7Z" fill="'+INK+'"/>'+
@@ -633,7 +628,7 @@ function hud(){
     '<g id="hudR">'+ctrl('sound','sound','遊戲音效',67,67,roundFace(sound))+ctrl('hint','hint','提示，幫一塊浮冰回家',67,67,roundFace(bulb))+
     ctrl('reset','reset','按住 0.8 秒重來',67,67,roundFace(restartIcon)+'<circle id="hold" r="30.2" fill="none" stroke="#ffb343" stroke-width="5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round" transform="rotate(-90)"/>')+
     ctrl('help','help','玩法說明',67,67,roundFace(q))+'</g>';
-  place($('easy'),-35.5,0);place($('hard'),35.5,0);place($('dice'),198,0);
+  place($('diff'),0,0);place($('dice'),198,0);
   ['sound','hint','reset','help'].forEach((a,i)=>place($(a),-298.5+i*88,0));
   $('handles').innerHTML=[0,1].map(i=>ctrl('morph'+i,'morph','滑動浮冰變形',69,46,'<g class="arrowMotion">'+icon('morphIcon')+'</g>','',18)).join('')+
     ctrl('turnButton','rotate','順時針轉九十度',56,56,'<circle r="28" fill="url(#pearl)" filter="url(#lift)"/>'+twistIcon,'',17);
@@ -645,13 +640,11 @@ function hud(){
   show($('modal'),false);
 }
 function hudState(){
-  const easy=state.mode==='easy';
-  $('modeSlide').setAttribute('transform','translate('+(easy?-35.5:35.5)+' 0)');
-  for(const name of ['easy','hard']){
-    const on=name===state.mode;
-    $(name).style.color=on?'#457e92':'#a9bdc3';
-    $(name).setAttribute('aria-pressed',on);
-    $(name).querySelector('.face').style.opacity=on?1:.78;
+  const plaque=$('diff');
+  if(plaque){
+    plaque.setAttribute('aria-label','目前難度'+DIFFS[state.diff].label+'，點一下選擇難度');
+    const label=$('diffLabel');
+    if(label)label.textContent=DIFFS[state.diff].label;
   }
   show($('muted'),!AUDIO.on);show($('wavesOn'),AUDIO.on);
   $('sound').setAttribute('aria-pressed',AUDIO.on);
@@ -973,8 +966,8 @@ function activate(action,keyboard=false){
     case 'help': AUDIO.play();toggleHelp(true,keyboard);break;
     case 'close': AUDIO.play();toggleHelp(false,keyboard);break;
     case 'next': AUDIO.play();nextLevel();break;
-    case 'easy': case 'hard':
-      chooseDiff(action==='easy'?'easy':'hard');
+    case 'diff':
+      KPBDiffPicker.open();
       break;
     case 'random': randomLevel();break;
     case 'hint': hint();break;
@@ -1298,6 +1291,6 @@ makeIce();
 makeScenery();
 hud();
 measure();
-document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+KPBDiffPicker.mount({getDiff:()=>state.diff,setDiff:chooseDiff});
 loadLevel('easy',0);
 input();

@@ -231,11 +231,7 @@ function puzzle(id){
 function save(){
  try{KPBStorage('neon-spinner').set(SAVE_KEY,JSON.stringify({level:level.id,done:Array.from(cleared),muted,diff,boards}))}catch{}
 }
-function syncDiffs(){
- const bar=$('diffs');
- if(!bar)return;
- bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)));
-}
+function syncDiffs(){window.KPBDiffPicker?.refresh()}
 function chooseDiff(next){
  if(!DIFFS[next]||next===diff)return;
  diff=next;
@@ -601,7 +597,7 @@ function bind(){
  window.addEventListener('blur',stopHold);
  document.addEventListener('pointerdown',wake,{capture:true,passive:true});
  document.addEventListener('keydown',wake,true);
- bindButton('hintBtn',hint);bindButton('soundBtn',muteToggle);bindButton('targetCard',enlarge);
+ bindButton('hintBtn',hint);bindButton('soundBtn',muteToggle);bindButton('targetCard',enlarge);bindButton('titleCard',()=>KPBDiffPicker.open());
  $('dialFrame').addEventListener('click',e=>{
   if(e.button>0||mode==='won')return;
   const el=e.target.closest('[data-spin]');
@@ -655,8 +651,7 @@ function boot(){
   layout();syncSound();bind();
   const index=Number.isInteger(stored.level)&&stored.level>=1?stored.level-1:0;
   syncDiffs();
-  const bar=$('diffs');
-  if(bar)bar.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+  KPBDiffPicker.mount({getDiff:()=>diff,setDiff:chooseDiff});
   loadLevel(index);pauseIfNeeded();
  }catch(e){
   $('report').hidden=false;

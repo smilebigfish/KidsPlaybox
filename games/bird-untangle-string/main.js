@@ -19,7 +19,7 @@ const CONFIG=Object.freeze({
 });
 // 2. GENERATOR — endless random puzzles per difficulty.
 // Birds start on stumps 0..n-1 in an order where no strings cross; the shuffle must be untanglable.
-const DIFFS={easy:{label:'簡單',birds:[4,5],edges:[4,6],swaps:[1,2]},normal:{label:'普通',birds:[5,6],edges:[6,8],swaps:[2,3]},hard:{label:'困難',birds:[6,7],edges:[8,11],swaps:[3,5]}};
+const DIFFS={easy:{label:'簡單',birds:[4,4],edges:[4,5],swaps:[1,1]},normal:{label:'普通',birds:[5,6],edges:[6,8],swaps:[2,3]},hard:{label:'困難',birds:[6,7],edges:[10,13],swaps:[4,6]}};
 const GENERATOR=(()=>{
   const between=([a,b])=>a+Math.floor(Math.random()*(b-a+1));
   const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -616,18 +616,18 @@ const RENDERER=(()=>{
     return G('',P(small,fill('scroll'),edge,3.2)+ink('M-93 124 Q3 118 93 124',1.6,'#db9955')+
         ribbon+G('scale(-1 1)',ribbon)+die(scroll,fill('scroll'),3,7)+
         ink('M-178 12 Q-16 -39 178 12 M-161 80 Q0 38 161 80',2,'#d99858')+title+
-        pins+label(-17,113,DIFFS[diff]?.label||'普通',31,'#553119',1.3)+
+        pins+label(-17,113,DIFFS[diff]?.label||'簡單',31,'#553119',1.3)+
         rep(4,i=>R(49+i%2*13,91+Math.floor(i/2)*13,10,10,2.5,'#83502a'))+
         rep(3,i=>G(T((i-1)*63,167+(i===1?1:0),i===1?.87:.78,(i-1)*6),U('littleStar')+U('spark',-10,-10,.43)))+
-        hitBox(-235,-29,470,158,44)+hitBox(-101,131,202,68,31),'filter="url(#shade)"');
+        hitBox(-235,-29,470,158,44)+hitBox(-101,131,202,68,31),'filter="url(#shade)" '+btn('diff','目前難度'+(DIFFS[diff]?.label||'簡單')+'，點一下選擇難度'));
   }
   function controls(diff){
     const {w,portrait}=cam,s=portrait?Math.min(1.16,w/960):1;
-    const lx=portrait?255:250,hx=portrait?w-251:w-237,rx=w-88;
+    const lx=portrait?255:250,ly=portrait?118:55,hx=portrait?w-251:w-237,rx=w-88;
     const reset=ink('M16 -26 A19 19 0 1 0 19 -8',6.3,'#62391c')+P('M20 -38 L21 -19 L2 -20Z','#62391c')+
        label(0,25,'0.8s',20,'#634020',.7);
     const question=ink('M-16 -14 C-15 -36 20 -32 16 -12 Q16 -5 4 1 Q-1 4 -1 9',10,'#62391c')+C(-1,24,6,'#62391c');
-    $('controls').innerHTML=G(T(lx*s,55*s,s),banner(diff))+
+    $('controls').innerHTML=G(T(lx*s,ly*s,s),banner(diff))+
      G(T(hx,93,s),woodDisc(question),btn('help','怎麼玩','class="woodButton"'))+
      G(T(rx,93,s),G('',woodDisc(reset)+C(0,0,64,'none','#87562a',3,'opacity=".44"')+
        C(0,0,64,'none','#ffce33',9,'transform="rotate(-90)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0" id="timer"'),'id="resetPose"'),
@@ -1001,7 +1001,7 @@ const EASTER_EGGS=(()=>{
 // 8. GAME
 const GAME=(()=>{
   const V=RENDERER,{$}=V,storeKey='little-birds-cleared-1';
-  const state={stage:0,page:0,diff:'normal',preset:null,assignment:[],selected:-1,drag:null,won:false,modal:null,cleared:new Set()};
+  const state={stage:0,page:0,diff:'easy',preset:null,assignment:[],selected:-1,drag:null,won:false,modal:null,cleared:new Set()};
   let raf=0,animating=false,commit=null,lastTap={id:-1,time:0},lastFocus=null;
   const coords=()=>ENGINE.positions({stumps:V.layout.pts},state.assignment);
   const evaluate=points=>ENGINE.evaluateBoard(state.preset,state.assignment,points);
@@ -1063,6 +1063,7 @@ const GAME=(()=>{
       if(!state.modal){clearHint();select(-1)}
       return;
     }
+    if(a==='diff'){AUDIO.pluck(510);KPBDiffPicker.open();return}
     if(a==='help'){AUDIO.pluck(510);showModal(a);return}
     if(a==='close'){showModal(null);return}
     if(a==='hint'){if(state.modal)showModal(null);helpMove();return}
@@ -1164,21 +1165,17 @@ const GAME=(()=>{
     }
     raf=requestAnimationFrame(step);
   }
-  // Difficulty buttons sit on the page, clear of the SVG HUD; picking one starts a fresh random level.
   function mountDiffs(){
-    const bar=document.createElement('div');
-    bar.id='diffs';bar.setAttribute('role','group');bar.setAttribute('aria-label','隨機出題難度');
-    bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
-    bar.addEventListener('click',e=>{
-      const d=e.target.dataset?.diff;if(!d||GAME.busy)return;
-      state.diff=d;save(diffKey,d);AUDIO.pluck(560);
-      const next=state.stage+1,b=boards();delete b[next];save(boardsKey,b);level(next);paintDiffs();
+    KPBDiffPicker.mount({
+      getDiff:()=>state.diff,
+      setDiff:d=>{
+        if(!DIFFS[d]||d===state.diff||GAME.busy)return;
+        state.diff=d;save(diffKey,d);AUDIO.pluck(560);
+        const next=state.stage+1,b=boards();delete b[next];save(boardsKey,b);level(next);
+      }
     });
-    document.body.appendChild(bar);paintDiffs();
   }
-  function paintDiffs(){
-    document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===state.diff)));
-  }
+  function paintDiffs(){KPBDiffPicker.refresh()}
   function init(){
     const saved=recall(storeKey);
     if(Array.isArray(saved))state.cleared=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0));

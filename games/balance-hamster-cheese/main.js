@@ -49,17 +49,17 @@ function randomPuzzle(diff,previous) {
   const spec = DIFFS[diff]||DIFFS.easy, hard = spec.mode===1;
   const valid = l=>getLevelNeededWeight(l)>0 && isLevelSolvable(l) && fingerprint(l)!==fingerprint(previous||{});
   for (let attempt=0;attempt<50;attempt++) {
-    const goal = hard? rand(diff==='hard'?5:4,11) : rand(1,10);
+    const goal = hard? rand(diff==='hard'?7:4,diff==='hard'?12:8) : rand(1,10);
     const candidate = {hamsters:[goal],tray:hard?HARD_TRAY:EASY_TRAY};
     if (hard) {
-      if (goal>7 || chance(diff==='hard'?.7:.45)) {
+      if (diff==='hard' || goal>6 || chance(.35)) {
         const b = rand(Math.max(1,goal-7),Math.floor(goal/2));
         candidate.hamsters=[goal-b,b];
       }
-      if (chance(diff==='hard'?.42:.22)) candidate.lockedRight=[rand(1,3)];
-      if (chance(diff==='hard'?.38:.2)) candidate.leftExtras=[rand(1,2)];
-      if (chance(diff==='hard'?.48:.28)) candidate.exactCount=rand(2,3);
-      if (diff==='hard' && chance(.28)) candidate.mystery=true;
+      if (chance(diff==='hard'?.55:.22)) candidate.lockedRight=[rand(1,3)];
+      if (chance(diff==='hard'?.45:.18)) candidate.leftExtras=[rand(1,2)];
+      if (chance(diff==='hard'?.55:.25)) candidate.exactCount=rand(2,3);
+      if (diff==='hard' && chance(.4)) candidate.mystery=true;
     } else if (chance(.30)) {
       const counts=[2,3].filter(k=>findSubsetSolution(candidate.tray,goal,k)!==null);
       if (counts.length) candidate.exactCount=counts[rand(0,counts.length-1)];
@@ -229,18 +229,9 @@ function buildUI() {
           <rect y="-47" width="264" height="94" rx="47" fill="url(#kraft)" stroke="#AA7C4F" stroke-width="2.5"/>
           <rect x="4" y="-43" width="256" height="86" rx="43" fill="none" stroke="#FBE5BE" stroke-width="2.7"/>
           <rect x="10" y="-37.5" width="244" height="75" rx="37.5" fill="url(#well)" stroke="#916137" stroke-width="3.4"/>
-          <g id="modeGlow" filter="url(#tinyShadow)">
-            <rect x="12" y="-36" width="121" height="74" rx="37" fill="#D58B35"/>
-            <rect x="12" y="-37.5" width="121" height="73" rx="36.5" fill="url(#active)" stroke="#F9D681" stroke-width="2.6"/>
-            <path d="M20-10Q27-32 52-32H92Q110-32 119-20" stroke="#FFF9C8" stroke-width="3.8" fill="none"/>
-          </g>
         </g>
-        <g ${action('easy','簡單')} transform="translate(72 0)">
-          ${use('wedge',0,0,1.04)}${hit(-79,-63,139,126,36)}
-        </g>
-        <g ${action('hard','困難')} transform="translate(192 0)">
-          ${use('wedge',-1,-12,.69)}${use('wedge',-18,11,.68)}${use('tinyHam',21,13,.78)}
-          ${hit(-60,-63,139,126,36)}
+        <g ${action('diff','目前難度，點一下選擇難度')} transform="translate(132 0)">
+          <text x="0" y="12" text-anchor="middle" font-size="34" font-weight="800" fill="#663C22">${DIFFS[diff].label}</text>${hit(-120,-47,240,94,36)}
         </g>
       </g>
       ${roundButton('random',447,'隨機出題',`<g id="rolling">${use('die-art')}</g>`)}
@@ -266,10 +257,11 @@ function buildUI() {
     </g></g></g>`;
 }
 function updateUI() {
-  move($('modeGlow'),tr((diff==='easy'?0:1)*119));
-  for(const [i,id] of ['easy','hard'].entries()){
-    attr($(id),'aria-pressed',(diff==='easy'?0:1)===i);
-    $(id).style.cssText=mode===i?'':'--cheddar:#C19C69;--slice:#E3C293;--glint:#EACE9E;--crust:#886033;opacity:.72';
+  const plaque=$('diff');
+  if(plaque){
+    plaque.setAttribute('aria-label','目前難度'+DIFFS[diff].label+'，點一下選擇難度');
+    const text=plaque.querySelector('text');
+    if(text) text.textContent=DIFFS[diff].label;
   }
   $('live').textContent=DIFFS[diff].label;
 }
@@ -411,7 +403,7 @@ function drawLeft() {
 }
 function drawRules() {
   const items=[
-    [use('ham-photo',-35,22,.193)+use('ham-photo',10,22,.191)+`<g style="${fixedStyle}">${use('ham-photo',39,22,.13)}</g>`,'可選簡單、普通、困難。簡單用 1–4 起司，普通和困難用 6 塊起司與鬆餅。'],
+    [use('ham-photo',-35,22,.193)+use('ham-photo',10,22,.191)+`<g style="${fixedStyle}">${use('ham-photo',39,22,.13)}</g>`,'點左上難度牌可選簡單、普通、困難。簡單用 1–4 起司，普通和困難用 6 塊起司與鬆餅。'],
     [`<rect x="-46" y="-19" width="40" height="40" rx="8" fill="#FFF4CC" stroke="#AE763B" stroke-width="3.3" stroke-dasharray="4 6"/>${use('lock-art',26,0)}`,'點一下或拖曳食物到右盤，再點一下就能拿回來。虛線框要剛好放滿，鎖住的食物不能移走喔！'],
     [use('ham-photo',-7,24,.24)+`<g transform="translate(15 12) scale(.4)">${badge(0,true)}</g>`,'遇到問號小倉鼠，可以放食物試試重量，平衡後會揭曉數字！'],
     [`<path d="M-38 20A38 38 0 0 1 38 20" stroke="#E06B58" stroke-width="16" fill="none"/><path d="M-16-14Q0-22 16-14" stroke="#7FB076" stroke-width="16" fill="none"/><path d="M-5 20 0-6 5 20Z" fill="#A8753C"/>${use('brass',0,20,.64)}${use('star',0,-16,.63)}`,'讓指針停在中間綠色星星區，小倉鼠就會開心地鼓起臉頰吃掉！'],
@@ -502,11 +494,7 @@ function puzzleAt(n){
   while(bank.length<n) bank.push(randomPuzzle(diff,bank[bank.length-1]));
   return bank[n-1];
 }
-function syncDiffs(){
-  const bar=document.getElementById('diffs');
-  if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)));
-  mode=DIFFS[diff].mode;
-}
+function syncDiffs(){mode=DIFFS[diff].mode;window.KPBDiffPicker?.refresh()}
 let pieces=[],placed=[], grabbed=null, theta=0,omega=0,steady=0,won=false;
 let last=performance.now(),winningAt=0,clock=0,particles=[],confetti=[];
 let stageLeft,stageRight,portrait=false,tallTray=false;
@@ -863,7 +851,7 @@ function bindControls(){
     if(document.hidden){cancelGrab();endReset()}else wake();
   });
   const buttons={
-    easy:()=>choose(0),hard:()=>choose(1),
+    diff:()=>KPBDiffPicker.open(),
     random:roll,hint,audio:toggleAudio,help:openGuide,chime:shakeScale,
     again:roll,advance:()=>step(1)
   };
@@ -1042,5 +1030,5 @@ function frame(time) {
     Math.abs(omega)>.00001||won&&clock-winningAt<2240;
   raf=keep?requestAnimationFrame(frame):0;
 }
-document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+KPBDiffPicker.mount({getDiff:()=>diff,setDiff:chooseDiff});
 foodDefs();drawDial();buildUI();drawRules();bindControls();syncDiffs();loadLevel(puzzleAt(stage));responsive();

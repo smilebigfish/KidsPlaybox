@@ -489,10 +489,7 @@ function puzzleAt(diff,index){
  while(bank.length<=index) bank.push(generateRandomLevel(spec.night,spec.unique,bank[bank.length-1]||null));
  return bank[index];
 }
-function syncDiffs(){
- const bar=document.getElementById('diffs');
- if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===state.diff)));
-}
+function syncDiffs(){window.KPBDiffPicker?.refresh()}
 function scene(){
  const {W,H,portrait:p,B}=layout;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -599,19 +596,12 @@ function banner(){
  txt(236,88,night?'保護小豬躲大野狼！':'房屋不能蓋住小豬！',25,ink,'start');
 }
 function topControls(){
- const night=state.level.night;
+ const label=DIFFS[state.diff].label;
  let s=plaque(0,0,260,119,23,null,0,5);
- for(let i=0;i<2;i++){
-  const active=i===Number(night),label=i?'夜晚模式':'白天模式';
-  s+=button(i?'night':'day',label,11+122*i,10,
-   rect(0,0,115,100,15,url(active?(i?'blue':'butter'):'cream'),active?(i?'#2b3855':'#c0873a'):'#e1c599',1.55,'filter="url(#cut)"')+
-   (i?(!active?circ(57.5,34,30,url('blue')):'')+use('moon',57.5,34,active?1:.81):use('sun',57.5,34,.88))+
-   txt(57.5,89,label,21.5,i&&active?'#fff4da':'#795031'),`aria-pressed="${active}"`);
- }
+ s+=button('diff','目前難度'+label+'，點一下選擇難度',11,10,
+  rect(0,0,237,100,15,url('cream'),'#c0873a',1.55,'filter="url(#cut)"')+
+  txt(118.5,62,label,36,'#795031'));
  s+=button('shuffle','隨機出題',279,34,buttonBase(33)+use('die',0,0,.97));
- const locked=state.unique&&night;
- s+=button('unique',night?'隨機僅唯一解':'白天模式的唯一排法',279,81,
- plaque(0,0,110,37,16,locked?'green':'ivory',3,3)+use(night?(locked?'lock':'unlocked'):'star',17,17,.69)+txt(65,24,night?'僅唯一解':'排法說明',16.5,locked?'#3f5028':'#795032'),`aria-pressed="${locked}"`);
  return s;
 }
 function bottomControls(){
@@ -986,7 +976,7 @@ const RULES=[
  ['spin','點擊旋轉：點擊拼圖或角落的旋轉按鈕，可以將拼圖順時針旋轉 90 度（本版採單面固定，不需翻面）。'],
  ['pointer','拖曳放置：用手指將拼圖拖進 3×3 草地盤面，對齊格子放好。'],
  ['bulb','小提示：卡關時點擊下方的「提示」按鈕，系統會即時幫你找出解法，並用金色虛線框出其中一塊拼圖的位置！'],
- ['star','題目標章：旁邊會自動檢查並顯示「唯一解」或「多解」，也可以點隨機按鈕產生保證有解的新題目。']
+ ['star','點左上難度牌可選簡單、普通、困難。簡單是白天，普通是夜晚，困難是夜晚且只有一種排法。']
 ];
 const secret='連點 3 下左邊樹叢可以找躲貓貓的小松鼠，點擊樹上的小鳥、草地上的小豬、大野狼，或是已蓋好的房子敲敲門，都有好玩的小驚喜與聲音喔！';
 function wrapWords(str,n){
@@ -1151,15 +1141,8 @@ function celebrate(){
 function action(act,node){
  switch(act){
   case 'sound':SoundEngine.toggle();updateSound();break;
-  case 'night':case 'day':
-   if(state.mode!==act){sound('bell');chooseDiff(act==='day'?'easy':'hard')}
-   else sound('tap');break;
+  case 'diff':sound('tap');KPBDiffPicker.open();break;
   case 'shuffle':sound('turn');choose(state.diff,state.index,true);wobble($('shuffle').querySelector('.press'),36,425);break;
-  case 'unique':
-   sound('tap');
-   if(!state.level.night){toast('白天的唯一排法扣除旋轉與鏡射後，只有一種。',3100);break}
-   state.unique=!state.unique;drawHUD();
-   toast(state.unique?'之後擲骰子，只會出現唯一解的題目。':'擲骰子也能抽到多解題目。');break;
   case 'hint':giveHint();break;
   case 'help':sound('tap');openModal('help');break;
   case 'okay':case 'close':case 'dismiss':sound('tap');closeRules();break;
@@ -1235,4 +1218,4 @@ if(sourceMode){
   try{await navigator.clipboard.writeText(html);$('copyCode').textContent='已複製'}
   catch{const selection=window.getSelection();selection.selectAllChildren($('code'));$('copyCode').textContent='已全選，請複製'}
  });
-}else{setupDefs();scene();drawHUD();paint();touchIdle();document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});choose('easy',0)}
+}else{setupDefs();scene();drawHUD();paint();touchIdle();KPBDiffPicker.mount({getDiff:()=>state.diff,setDiff:chooseDiff});choose('easy',0)}

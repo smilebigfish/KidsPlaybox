@@ -39,7 +39,7 @@ function solve(rows,cols,rowClues,colClues,limit=2,required=0,forbidden=0) {
 const DIFFS={
   easy:{label:'簡單',rows:3,cols:3,count:1,foes:0,previewMs:4000},
   normal:{label:'普通',rows:4,cols:4,count:2,foes:1,previewMs:3000},
-  hard:{label:'困難',rows:4,cols:4,count:3,foes:2,previewMs:2500}
+  hard:{label:'困難',rows:5,cols:5,count:3,foes:2,previewMs:2500}
 };
 function makePuzzle(diff){
   const D=DIFFS[diff], animals=Object.keys(ANIMALS), cells=D.rows*D.cols;
@@ -142,7 +142,7 @@ const $ = id => document.getElementById(id);
 const game=$('game'), board=$('board');
 const mediaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey='under-the-leaves.27.v1';
-const prefs={current:0,solved:[],muted:false,diff:'normal',levels:{}};
+const prefs={current:0,solved:[],muted:false,diff:'easy',levels:{}};
 function readPrefs(){
   try{
     const saved=JSON.parse(KPBStorage('leaf-neighbors').get(storageKey));
@@ -295,7 +295,7 @@ function begin(index){
   if(!prefs.levels[index]?.targetMask) prefs.levels[index]=makePuzzle(prefs.diff);
   persist();level=prefs.levels[index];
   found=0;seen=0;tries=0;previousHint=-1;
-  game.className=level.rows===4?'four':level.cols===4?'wide':'three';
+  game.className=level.rows===5?'five':level.rows===4?'four':level.cols===4?'wide':'three';
   $('level').textContent=DIFFS[prefs.diff].label;
   $('targetIcon').setAttribute('href','#'+level.animal);
   $('target').setAttribute('aria-label','尋找目標，'+ANIMALS[level.animal]+'。點一下再看一次位置');
@@ -519,16 +519,20 @@ function navigate(e){
   else return;
   e.preventDefault();tiles[n]?.focus({preventScroll:true});
 }
-function paintDiffs(){document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===prefs.diff)))}
+function paintDiffs(){KPBDiffPicker.refresh()}
 function mountDiffs(){
-  const bar=document.createElement('div');
-  bar.id='diffs';bar.setAttribute('role','group');bar.setAttribute('aria-label','隨機出題難度');
-  bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
-  bar.addEventListener('click',e=>{
-    const d=e.target.dataset?.diff;if(!d)return;
-    prefs.diff=d;delete prefs.levels[prefs.current+1];persist();begin(prefs.current+1);paintDiffs();
+  KPBDiffPicker.mount({
+    getDiff:()=>prefs.diff,
+    setDiff:d=>{
+      if(!DIFFS[d]||d===prefs.diff)return;
+      prefs.diff=d;delete prefs.levels[prefs.current+1];persist();begin(prefs.current+1);paintDiffs();
+    }
   });
-  document.body.appendChild(bar);paintDiffs();
+  $('choose').setAttribute('role','button');
+  $('choose').setAttribute('tabindex','0');
+  $('choose').setAttribute('aria-label','目前難度，點一下選擇難度');
+  $('choose').addEventListener('click',()=>KPBDiffPicker.open());
+  $('choose').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();KPBDiffPicker.open()}});
 }
 function bind(){
   for(const name of ['pointerdown','keydown']) document.addEventListener(name,soundFX.unlock,{capture:true});

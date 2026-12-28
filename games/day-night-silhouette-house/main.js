@@ -230,7 +230,7 @@ let difficulty=DIFFS[tier].kit, night=saved.night!==false, index=Number.isIntege
 const banks={easy:[],normal:[],hard:[]};
 if(saved.banks&&typeof saved.banks==='object') for(const name of Object.keys(banks)) if(Array.isArray(saved.banks[name])) banks[name]=saved.banks[name].filter(level=>level&&Array.isArray(level.blocks));
 function saveGame(){try{store&&store.set('house.v1',JSON.stringify({tier,night,index,banks}))}catch{}}
-function syncDiffs(){const bar=document.getElementById('diffs');if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===tier)))}
+function syncDiffs(){window.KPBDiffPicker?.refresh()}
 let U,H,P,W,bottom,pegW;
 const center=1080, cardX=326;
 const catalog=()=>{const bank=banks[tier];while(bank.length<=index)bank.push(makeLevel(tier));return bank};
@@ -606,9 +606,15 @@ function toggle(x,y,mode) {
   }
   return group(result,tr(x,y));
 }
+function diffPlaque(x,y){
+  const label={easy:'簡單',normal:'普通',hard:'困難'}[tier];
+  return group(cardboard(-88,-47,177,94,47,'carve',9)+miniBlocks(difficulty?7:5,true)+
+    `<text x="0" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#805126">${label}</text>`,tr(x,y),
+    `role="button" data-act="diff" id="ctrl-diff" aria-label="目前難度${label}，點一下選擇難度" tabindex="0"`);
+}
 function paintToolbar(){
   const y=77;
-  $('toolbar').innerHTML=toggle(54,y,true)+toggle(263,y,false)+
+  $('toolbar').innerHTML=toggle(54,y,true)+diffPlaque(263,y)+
     button(1119,y,'hint','手電筒提示',symbol('hint'))+
     button(1245,y,'sound',sound?'關閉音效':'開啟音效',symbol(sound?'sound':'mute'))+
     button(1371,y,'reset','長按 0.8 秒重置這一題',symbol('reset'))+
@@ -633,7 +639,7 @@ function openPanel(name) {
   let content=`<text x="800" y="186" font-weight="800" text-anchor="middle" font-size="44">日夜積木剪影屋</text>`;
   const rules=[
     '白天照彩圖堆疊；夜晚看剪影推理上下順序。',
-    '簡單模式 5 塊積木；困難模式 7 塊（含高架橋與腰身粉塊）。',
+    '簡單 5 塊積木；普通與困難 7 塊（含高架橋與腰身粉塊）。點難度牌可切換。',
     '紅拱橋兩邊需墊同高平頂積木，屋頂／半圓／皇冠只能放最上層。',
     '點手電筒或題卡，可閃光偷看 1.5 秒提示。',
     '長按重置鈕 0.8 秒清空這一題；點木柱、星星與亮窗都有彩蛋。'
@@ -885,9 +891,7 @@ function activate(action,node){
     case 'day':case 'night':
       if(night!==(kind==='night')) {sfx('switch');changeLevel(tier,kind==='night',index)}
       break;
-    case 'easy':case 'hard':
-      if((kind==='hard')!==(tier!=='easy')) {sfx('switch');changeLevel(kind==='hard'?'hard':'easy',night,0)}
-      break;
+    case 'diff': sfx('switch'); KPBDiffPicker.open(); break;
     case 'next': sfx('switch');goTo(number()+1);break;
     case 'star':case 'moon': {
       const item=kind==='moon'?node.lastElementChild:node.querySelector('.spark');
@@ -1134,7 +1138,7 @@ window.addEventListener('keyup',e=>{
 
 
 makePaints();
-document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+KPBDiffPicker.mount({getDiff:()=>tier,setDiff:chooseDiff});
 syncDiffs();
 draw();
 saveGame();

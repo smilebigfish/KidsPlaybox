@@ -6,11 +6,6 @@
 <meta name="theme-color" content="#fffaf0">
 <title>霓虹小轉盤</title>
 <link rel="stylesheet" href="style.css">
-<style>
-#diffs{position:fixed;z-index:3;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,253,247,.92);box-shadow:0 2px 6px rgba(36,51,74,.22)}
-#diffs button{min-width:58px;height:40px;border:2px solid #7aa0b8;border-radius:999px;background:#fffdf7;color:#24334a;font:700 18px/1 "PingFang TC","Noto Sans TC",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
-#diffs button[aria-pressed=true]{background:#2f6f8f;border-color:#245872;color:#fff}
-</style>
 </head>
 <body>
 <svg id="game" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-label="霓虹小轉盤遊戲" role="group">
@@ -174,7 +169,7 @@
  <g id="connection"></g>
  <g id="fixedMark" class="noninteractive"><use href="#marker" transform="translate(0 -389)" filter="url(#goldGlow)"/></g>
 </g>
-<g id="titleCard" transform="translate(40 36)">
+<g id="titleCard" class="btn" role="button" tabindex="0" aria-label="目前難度，點一下選擇難度" transform="translate(40 36)">
  <g filter="url(#paperShadow)">
   <rect width="343" height="155" y="5" rx="32" fill="#ebdfc4"/>
   <rect width="343" height="155" rx="32" fill="url(#paper)" stroke="#fffefb" stroke-width="4"/>
@@ -271,7 +266,6 @@
 </g>
 <g id="confetti"></g>
 </svg>
-<div id="diffs" role="group" aria-label="難度"><button type="button" data-diff="easy" aria-pressed="true">簡單</button><button type="button" data-diff="normal" aria-pressed="false">普通</button><button type="button" data-diff="hard" aria-pressed="false">困難</button></div>
 <div id="live" aria-live="polite"></div>
 <div id="report" role="alert" hidden></div>
 <dialog id="zoom" aria-labelledby="zoomHeading">
@@ -280,6 +274,7 @@
  <p id="zoomText"></p>
 </dialog>
 <script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>

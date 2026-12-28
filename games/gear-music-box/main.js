@@ -565,13 +565,16 @@ function drawToolbar(){
   const shapes=['M98-35H45A35 35 0 0 0 45 35H98Z','M98-35H190V35H98Z','M190-35H243A35 35 0 0 1 243 35H190Z'];
   for(let i=0;i<3;i++){
     const x=52+92*i;
-    const background=mode===i?url('lit'):(i===1?url('paper'):url('inset'));
+    const on=i===1?false:i===2?mode===2:mode!==2;
+    const background=on?url('lit'):(i===1?url('paper'):url('inset'));
+    const glyph=i===1?text(0,8,DIFFS[diff].label,22,'text-anchor="middle" font-weight="800" fill="#5A402D"'):use('i-'+['grid','hex','music'][i],'transform="translate(0 1)"');
+    const aria=i===0?'挑戰拼圖':i===1?'目前難度'+DIFFS[diff].label+'，點一下選擇難度':'自由音樂盒';
     pill+=path(shapes[i],background)+
       path(shapes[i],url('kraftDots'))+
       line('M'+(x-24)+' 33h'+(i===0?68:44),'#f7d19b',1.3,'opacity=".7"')+
-      at(x,0,'<g class="press">'+use('i-'+['grid','hex','music'][i],'transform="translate(0 1)"')+'</g>'+
+      at(x,0,'<g class="press">'+glyph+'</g>'+
         rr(-46,-58,92,116,22,'transparent','none',0,'class="hit"'),
-        action('mode-'+i,['方格簡單','六角困難','自由音樂盒'][i])+' aria-pressed="'+(i===mode)+'"');
+        action('mode-'+i,aria)+(i===1?'':' aria-pressed="'+on+'"'));
   }
   for(const x of [98,190])pill+=line('M'+x+'-35v70','#97704c',3.1,'class="art"')+
     line('M'+(x+2.4)+'-34v68','#fff4d2',1.8,'class="art" opacity=".67"');
@@ -721,14 +724,12 @@ function initialize(){
   const start=Math.max(0,parseInt(playStore.num)||0);
   loadLevel(diff==='hard'?1:0,start);
 }
-function syncDiffs(){
-  const bar=document.getElementById('diffs');
-  if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)));
-}
+function syncDiffs(){window.KPBDiffPicker?.refresh()}
 function chooseDiff(next){
   if(!DIFFS[next]||next===diff)return;
   diff=next;banks[diff]=[];
-  loadLevel(next==='hard'?1:0,num+1);
+  if(mode===2){drawToolbar();syncDiffs();savePlay();return}
+  loadLevel(DIFFS[diff].hex?1:0,num+1);
   syncDiffs();
 }
 // A quiet wooden attack, a resonant body and a much shorter upper partial.
@@ -975,7 +976,7 @@ function helpCard(){
       use('i-reset','transform="scale(.79)"')
   ];
   const rules=[
-    '左上切換：方格簡單、六角困難、音符自由音樂盒。',
+    '左上可回挑戰、點難度牌切換簡單普通困難，音符是自由音樂盒。困難用六角板。',
     '同層需「中＋中」或「小＋大」才咬合；雙層「變速輪」可跨層切換快慢！',
     '接通右側小鳥音樂盒即過關奏樂；點黃銅發條可調整快慢或暫停。',
     '六角板若三顆齒輪互咬會卡住晃動，移開一顆改道就能轉囉！',
@@ -1044,8 +1045,8 @@ function tap(name){
     case 'mode':
       wood(490,.14);
       if(i===2){if(mode!==2)loadLevel(2,0)}
-      else if(i===1){diff='hard';loadLevel(1,remember[1]||0);syncDiffs()}
-      else {if(diff==='hard')diff='easy';loadLevel(0,remember[0]||0);syncDiffs()}
+      else if(i===1){KPBDiffPicker.open()}
+      else if(mode===2)loadLevel(DIFFS[diff].hex?1:0,remember[DIFFS[diff].hex?1:0]||0);
       break;
     case 'next':
       wood(618,.12);
@@ -1329,7 +1330,7 @@ function frame(now){
     else fn(el,t);
   }
 }
-document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+KPBDiffPicker.mount({getDiff:()=>diff,setDiff:chooseDiff});
 initialize();
 syncDiffs();
 requestAnimationFrame(frame);

@@ -28,12 +28,12 @@
   // Endless random rounds. Radii are design units (1 unit = 1px on a 720px-tall screen).
   // tol = how far from the target still counts; speed = inflation per second.
   var DIFFS = {
-    easy:   { label: '簡單', tol: [30, 36], speed: [48, 58], target: [115, 150] },
+    easy:   { label: '簡單', tol: [34, 42], speed: [40, 50], target: [115, 150] },
     normal: { label: '普通', tol: [22, 28], speed: [58, 70], target: [125, 170] },
     hard:   { label: '困難', tol: [14, 19], speed: [70, 82], target: [135, 185] }
   };
   var store = window.KPBStorage('balloon-puff');
-  var diff = DIFFS[store.get('diff', null)] ? store.get('diff', null) : 'normal';
+  var diff = DIFFS[store.get('diff', null)] ? store.get('diff', null) : 'easy';
   var T_TOO_SMALL = 0.75;   // seconds of gentle wobble
   var T_DEFLATE = 1.0;      // seconds of "pffft"
   var T_SUCCESS = 2.4;      // seconds of float-up
@@ -960,7 +960,7 @@
 
   var btnSound = document.getElementById('btnSound');
   var btnReset = document.getElementById('btnReset');
-  var diffBar = document.getElementById('diffBar');
+  var diffChip = document.getElementById('diffChip');
   var soundWaves, soundMute, resetArc;
 
   function buildUI() {
@@ -982,20 +982,16 @@
     resetArc = svg('circle', { cx: 32, cy: 32, r: 27, fill: 'none', stroke: RING, 'stroke-width': 4, 'stroke-linecap': 'round',
       'stroke-dasharray': '169.6', 'stroke-dashoffset': '169.6', transform: 'rotate(-90 32 32)' }, s2);
 
-    // difficulty
-    Object.keys(DIFFS).forEach(function (key) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.dataset.diff = key; b.textContent = DIFFS[key].label;
-      b.setAttribute('aria-label', '難度' + DIFFS[key].label);
-      b.addEventListener('pointerdown', function (e) { if (e.cancelable) e.preventDefault(); A.unlock(); });
-      b.addEventListener('pointerup', function () { setDiff(key); });
-      diffBar.appendChild(b);
-    });
+    diffChip.addEventListener('pointerdown', function (e) { if (e.cancelable) e.preventDefault(); A.unlock(); });
+    diffChip.addEventListener('click', function () { KPBDiffPicker.open(); });
+    KPBDiffPicker.mount({ getDiff: function () { return diff; }, setDiff: setDiff });
     refreshDiffBar();
   }
 
   function refreshDiffBar() {
-    Array.prototype.forEach.call(diffBar.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.diff === diff)); });
+    diffChip.textContent = DIFFS[diff].label;
+    diffChip.setAttribute('aria-label', '目前難度' + DIFFS[diff].label + '，點一下選擇難度');
+    KPBDiffPicker.refresh();
   }
   function setDiff(key) {
     if (!DIFFS[key] || key === diff) return;

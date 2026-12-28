@@ -6,11 +6,6 @@
 <meta name="theme-color" content="#FFF9EE">
 <title>方塊小畫家</title>
 <link rel="stylesheet" href="style.css">
-<style>
-#diffs{position:fixed;z-index:3;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,253,247,.88);box-shadow:0 2px 6px rgba(80,50,20,.2)}
-#diffs button{min-width:58px;height:40px;border:2px solid #e3d4c0;border-radius:999px;background:#fffefa;color:#5b4636;font:700 18px/1 "PingFang TC","Noto Sans TC",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
-#diffs button[aria-pressed=true]{background:#E86A58;border-color:#cf5846;color:#fff}
-</style>
 </head>
 <body>
 <svg id="app" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="方塊小畫家">
@@ -42,6 +37,7 @@
 </svg>
 <div role="status" aria-live="polite" id="announcement" style="position:fixed;left:-9999px"></div>
 <script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>

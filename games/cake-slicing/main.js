@@ -380,7 +380,7 @@ const RENDERER = (() => {
       stars+=use('sweetStar',(i-1)*67,172+(i===1?-7:0),i===1?1.07:.86,(i-1)*9);
     }
     stars+=spark(-122,160,.5,'#ffca4f',1.6)+spark(124,173,.6,'#ffcb56',.7);
-    html('ribbon',`<g aria-hidden="true" filter="url(#lift)">${art}${g(0,0,tab)}</g><g id="stars">${stars}</g>`);
+    html('ribbon',`<g filter="url(#lift)">${art}${g(0,0,tab)}</g><g id="stars">${stars}</g>${button('diff','diff','目前難度'+DIFFS[state.diff].label+'，點一下選擇難度',-170,-80,340,200, '', 28)}`);
   }
   function roundBase(r){
     return dot(0,6,r,'#eac19b','opacity=".54"')+dot(0,2,r,'#efc799')+dot(0,-2,r-1,'#ffdeb1')+dot(0,-2,r-4,'url(#butter)')+pen(`M${-r*.62} ${-r*.53} Q0 ${-r*1.13} ${r*.55} ${-r*.59}`,'#fff',3.2,'opacity=".9"');
@@ -1030,21 +1030,20 @@ const EASTER_EGGS = (() => {
 // 8. GAME · Main game and optional challenge book share one ruleset.
 const GAME = (() => {
   const R=RENDERER, E=EASTER_EGGS;
-  const state={index:0,diff:'normal',cakes:{},p:null,slices:[],drag:null,anchor:null,win:false,modal:'',page:0,done:{}};
+  const state={index:0,diff:'easy',cakes:{},p:null,slices:[],drag:null,anchor:null,win:false,modal:'',page:0,done:{}};
   function cakeOf(i){
     if(!state.cakes[i]?.cake)state.cakes[i]={cake:makeCake(state.diff),slices:[]};
     return state.cakes[i];
   }
-  function paintDiffs(){document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===state.diff)))}
+  function paintDiffs(){KPBDiffPicker.refresh()}
   function mountDiffs(){
-    const bar=document.createElement('div');
-    bar.id='diffs';bar.setAttribute('role','group');bar.setAttribute('aria-label','隨機出題難度');
-    bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
-    bar.addEventListener('click',e=>{
-      const d=e.target.dataset?.diff;if(!d)return;
-      state.diff=d;delete state.cakes[state.index+1];stage(state.index+1);paintDiffs();
+    KPBDiffPicker.mount({
+      getDiff:()=>state.diff,
+      setDiff:d=>{
+        if(!DIFFS[d]||d===state.diff)return;
+        state.diff=d;delete state.cakes[state.index+1];stage(state.index+1);paintDiffs();
+      }
     });
-    document.body.appendChild(bar);paintDiffs();
   }
   const same=(a,b)=>a && b && a.r===b.r && a.c===b.c;
   let clearHint, keyPos={r:0,c:0};
@@ -1192,6 +1191,7 @@ const GAME = (() => {
       R.controls();if(focus)R.$('sound').focus({preventScroll:true});
       save();return;
     }
+    if(id==='diff'){KPBDiffPicker.open();return;}
     if(id==='hint'){hint();return;}
     AUDIO.play('click');
     if(id==='help'){popup(id);return;}
