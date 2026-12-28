@@ -5,8 +5,9 @@ const stage = $('#stage'), optotype = $('#optotype'), pop = $('#pop'), burst = $
 
 const ANGLE = { U: -90, D: 90, L: 180, R: 0 };
 const DIRS = Object.keys(ANGLE);
-const SCALES = [1, 0.8, 0.62, 0.46, 0.34]; // any two differ by more than 0.1
-const E_SIZE = 390;
+const LEVELS = [0, 1, 2, 3, 4, 5, 6, 7]; // 0 = largest
+const E_MAX = 300; // design px
+const E_MIN_CSS = 96 / 2.54; // CSS 1cm; physical size varies a little by screen
 const EYE_LABEL = { left: '遮左眼', both: '雙眼看', right: '遮右眼' };
 const SPEECH = { // split where a line may break
   idle: ['看看 E 的開口', '朝哪邊？'],
@@ -15,7 +16,8 @@ const SPEECH = { // split where a line may break
 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-let current = { dir: null, scale: null };
+let current = { dir: null, level: null };
+let stageScale = 1;
 let eyeMode = 'both';
 let isAnimating = false;
 let pendingTimer = 0, hintTimer = 0, holdTimer = 0;
@@ -68,8 +70,14 @@ function setMood(mood) {
   $('#bubble').innerHTML = SPEECH[mood].map((s) => `<span>${s}</span>`).join('') + tail;
 }
 
+// Equal ratio between neighbouring levels. The minimum is divided by stageScale so it stays 1cm on screen.
+function eSize(level = current.level) {
+  const min = Math.min(E_MIN_CSS / stageScale, E_MAX);
+  return E_MAX * (min / E_MAX) ** (level / (LEVELS.length - 1));
+}
+
 function renderE() {
-  const size = E_SIZE * current.scale;
+  const size = eSize();
   optotype.style.width = optotype.style.height = size + 'px';
   optotype.style.transform = `rotate(${ANGLE[current.dir]}deg)`;
 }
@@ -77,7 +85,7 @@ function renderE() {
 function sparkle() {
   if (calm.matches) return;
   const colors = ['#FFC857', '#76C882', '#6AA8DC', '#F49A9A'];
-  const near = E_SIZE * current.scale * 0.45, far = Math.min(near * 1.3 + 85, 262);
+  const near = eSize() * 0.45, far = Math.min(near * 1.3 + 85, 262);
   for (let i = 0; i < 14; i++) {
     const a = (i / 14) * Math.PI * 2, reach = i % 2 ? far : far * 0.82, s = i % 2 ? 1 : 0.65;
     burst.insertAdjacentHTML('beforeend', `<svg viewBox="-10 -10 20 20"><path d="M0-10C1.500-3 3-1.500 10 0 3 1.500 1.500 3 0 10-1.500 3-3 1.500-10 0-3-1.500-1.500-3 0-10Z" fill="${colors[i % 4]}"/></svg>`);
@@ -109,7 +117,7 @@ const pick = (list, not) => {
 function nextTrial() {
   clearTimeout(pendingTimer);
   clearFx();
-  current = { dir: pick(DIRS, current.dir), scale: pick(SCALES, current.scale) };
+  current = { dir: pick(DIRS, current.dir), level: pick(LEVELS, current.level) };
   renderE();
   setMood('idle');
   popAnim?.cancel();
@@ -218,9 +226,13 @@ resetBtn.addEventListener('pointerdown', (e) => { if (e.button === 0) { capture(
 resetBtn.addEventListener('keydown', (e) => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) startHold(); });
 addEventListener('contextmenu', (e) => e.preventDefault());
 
-new ResizeObserver(() => {
-  stage.style.transform = `scale(${Math.min(document.body.clientWidth / 1600, document.body.clientHeight / 900)})`;
-}).observe(document.body);
+function fitStage() {
+  stageScale = Math.min(document.body.clientWidth / 1600, document.body.clientHeight / 900) || 1;
+  stage.style.transform = `scale(${stageScale})`;
+  if (current.dir) renderE();
+}
+fitStage();
+new ResizeObserver(fitStage).observe(document.body);
 
 /* ---------- self check ---------- */
 window.SELF_CHECK = () => {
@@ -233,18 +245,20 @@ window.SELF_CHECK = () => {
     check('reset ring is blank when idle', parseFloat(ringStyle.strokeDashoffset) === 100 && ringStyle.opacity === '0');
 
     check('four orientations render at the right angle', DIRS.every((dir) => {
-      current = { dir, scale: 1 };
+      current = { dir, level: 0 };
       renderE();
       const m = new DOMMatrix(getComputedStyle(optotype).transform);
       const deg = Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI);
       return (deg - ANGLE[dir]) % 360 === 0 && optotype.getBoundingClientRect().width > 0;
     }));
 
-    check('200 trials: no repeated direction, scale in range', Array.from({ length: 200 }).every(() => {
+    check('200 trials: no repeated direction, level in range', Array.from({ length: 200 }).every(() => {
       const prev = current.dir;
       nextTrial();
-      return DIRS.includes(current.dir) && current.dir !== prev && current.scale >= 0.34 && current.scale <= 1;
+      return DIRS.includes(current.dir) && current.dir !== prev && LEVELS.includes(current.level);
     }));
+
+    check('smallest E is 1cm on screen', Math.abs(eSize(LEVELS.length - 1) * stageScale - Math.min(E_MIN_CSS, E_MAX * stageScale)) < 0.5);
 
     check('eye mode survives 20 trials', Object.keys(EYE_LABEL).every((mode) => {
       setEye(mode);
