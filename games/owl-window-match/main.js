@@ -2,7 +2,17 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const stage=$('stage'), board=$('choices'), promptBox=$('prompt'), targetIcon=$('target');
-const levels=[...$('levels').children], reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const levels=$('levels'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const DIFFS=['easy','normal','hard'], DIFF_NAMES=['簡單','普通','困難'];
+const store=window.KPBStorage('owl-window-match');
+function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 0}
+function persistMode(){try{store.set('diff',DIFFS[mode])}catch{}}
+function paintDiff(){
+  const name=DIFF_NAMES[mode];
+  levels.textContent=name;
+  levels.setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');
+  window.KPBDiffPicker?.refresh();
+}
 const random=(a,b)=>a+(b-a)*Math.random(), pick=list=>list[Math.floor(Math.random()*list.length)];
 function shuffle(a){
   const b=[...a];
@@ -63,7 +73,7 @@ const positions=[
  [[800,359],[655,519],[945,519],[800,676]],
  [[620,467],[800,467],[980,467],[620,657],[800,657],[980,657]]
 ];
-let mode=0,round,wrongAttempts=0,phase='READY',nextTimer,flightFrame;
+let mode=readMode(),round,wrongAttempts=0,phase='READY',nextTimer,flightFrame;
 const transitions={READY:['SEARCHING'],SEARCHING:['WIN','NEXT_ROUND'],WIN:['NEXT_ROUND'],NEXT_ROUND:['SEARCHING']};
 function change(next){
   if(!transitions[phase].includes(next))throw Error('無效的遊戲狀態');
@@ -141,7 +151,7 @@ function start(first=false){
   $('effects').replaceChildren();
   if(phase!=='READY')change('NEXT_ROUND');
   round=makeRound(mode,first);wrongAttempts=0;
-  levels.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  paintDiff();
   $('gable').style.display=mode?'':'none';
   promptBox.textContent=round.config.tip;
   targetIcon.innerHTML=drawWindow(round.target,'Goal',true);
@@ -267,7 +277,11 @@ $('sound').onclick=()=>{
 $('moonBtn').onclick=()=>{animate($('moon'),'rock');chime([659,988,1318],0,.16);burst(420,152,9,103)};
 $('birdBtn').onclick=()=>{animate($('bird'),'hop');note(1120,0,.18,.074,1850);note(1550,.13,.24,.07,1110)};
 $('owlBtn').onclick=()=>{animate($('owl'),'happy');hoot();burst(461,595,6,80)};
-levels.forEach((b,i)=>b.onclick=()=>{if(i!==mode){mode=i;start();chime([523,783])}});
+levels.onclick=()=>{window.KPBDiffPicker?.open()};
+function setDiff(key){
+  const i=DIFFS.indexOf(key);
+  if(i>=0&&i!==mode){mode=i;persistMode();start();chime([523,783])}
+}
 const full=$('full'),root=document.documentElement;
 full.hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 full.onclick=async()=>{
@@ -337,8 +351,9 @@ window.SELF_CHECK=()=>{
   const emoji=/\p{Extended_Pictographic}|\p{Regional_Indicator}|\uFE0F/u.test(document.documentElement.outerHTML);
   check('zero_emoji_and_external_refs',!external&&!emoji,'外部資源 '+Number(!!external)+'，表情符號 '+Number(emoji));
   check('audio_unlock_ready',!!AudioEngine&&!audioError&&(!ctx||ctx.state!=='closed'),ctx?ctx.state:'等待首次觸控');
-  check('difficulty_layout',board.children.length===modes[mode].count&&levels[mode].getAttribute('aria-pressed')==='true',levels[mode].textContent);
+  check('difficulty_layout',board.children.length===modes[mode].count&&levels.textContent===DIFF_NAMES[mode],levels.textContent);
   return {passed:checks.every(c=>c.passed),checks};
 };
+window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[mode],setDiff});
 start(true);
 })();

@@ -166,9 +166,7 @@
 <svg viewBox="-14 -14 28 28" style="right:17px"><use href="#sparkle" color="#e7a748"/></svg>
 </div>
 <div id="goal" aria-live="polite"><i class="rope"></i><i class="rope r"></i>請找出：<div id="target" role="img"></div></div>
-<div id="levels" role="group" aria-label="難度">
-<button aria-pressed="true">簡單</button><button aria-pressed="false">普通</button><button aria-pressed="false">困難</button>
-</div>
+<button id="levels" type="button" aria-haspopup="dialog" aria-label="目前難度簡單，點一下選擇難度">簡單</button>
 <button id="reset" aria-label="按住零點八秒重置">
 <svg viewBox="0 0 120 120" aria-hidden="true">
 <circle cx="60" cy="60" r="58" fill="#fff3d9"/>
@@ -188,5 +186,7 @@
 <svg id="effects" viewBox="0 0 1600 900" aria-hidden="true"></svg>
 </div>
 </main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script><script src="../../shared/shell/back-pill.js" defer></script>
 </body></html>

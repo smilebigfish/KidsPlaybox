@@ -22,9 +22,7 @@ button svg{width:100%;height:100%;pointer-events:none}
 .rope{position:absolute;top:10px;left:18px;background:#62503a;border:4px solid #d2aa7d;border-radius:50%;width:20px;height:20px}
 .rope.r{left:auto;right:18px}
 .rope:before{content:"";position:absolute;bottom:5px;left:2px;width:9px;height:2700px;border-radius:5px;background:linear-gradient(90deg,#b58658,#f2ce99 42%,#c69260);box-shadow:2px 2px 3px #36251433}
-#levels{position:absolute;left:1062px;top:65px;display:flex;gap:3px;padding:6px;border-radius:52px;background:#e8c9a6;border-color:#ffecd0;box-shadow:inset 0 4px 8px #76563730,0 7px 11px #17253a44}
-#levels button{border-radius:42px;width:111px;height:65px;font-size:32px;color:#80573e;letter-spacing:1px}
-#levels [aria-pressed=true]{color:#70452a;background:linear-gradient(#fff4cf,#ffda93);box-shadow:inset 0 3px #fff7e1,0 4px 0 #c18c5c,0 6px 10px #6d422733}
+#levels{position:absolute;left:1062px;top:65px;display:flex;align-items:center;justify-content:center;padding:6px 28px;min-width:168px;height:77px;border-radius:52px;background:linear-gradient(#fff4cf,#ffda93);border:6px solid #ffecd0;box-shadow:inset 0 3px #fff7e1,0 4px 0 #c18c5c,0 6px 10px #6d422733;font-size:32px;color:#70452a;letter-spacing:1px;cursor:pointer}
 #reset{position:absolute;left:1441px;top:40px;width:128px;border-radius:64px;color:#fff6dc;text-shadow:0 2px 4px #16253d;line-height:1.2;letter-spacing:2px}
 #reset svg{width:120px;height:120px;margin:0 auto 10px;filter:drop-shadow(0 6px 4px #1d233b48)}
 #reset small{font-size:22px;font-weight:500;display:block;letter-spacing:.5px;margin-top:4px}
