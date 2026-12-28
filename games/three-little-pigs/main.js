@@ -586,9 +586,6 @@ function drawAnimals(){
  $('animals').innerHTML=s;
 }
 
-function counts(l){
- return l.night?countSolutions(l.pigsMask,l.wolfMask,true,orients,0,0,Infinity):countShapeSolutions(l.pigsMask,orients);
-}
 function banner(){
  const night=state.level.night;
  const mini=ellipse(0,26,44,9,'#acc665')+rect(-29,-10,53,34,1,'#ffe198',ink,1.6)+rect(10,-33,9,16,1,'#aa6a44',ink,1.4)+
@@ -602,8 +599,7 @@ function banner(){
  txt(236,88,night?'保護小豬躲大野狼！':'房屋不能蓋住小豬！',25,ink,'start');
 }
 function topControls(){
- const night=state.level.night,l=state.level,n=counts(l);
- const uniqueText=night?(n===1?'唯一解':n+' 解'):(n===1?'形狀唯一':n+' 種排法');
+ const night=state.level.night;
  let s=plaque(0,0,260,119,23,null,0,5);
  for(let i=0;i<2;i++){
   const active=i===Number(night),label=i?'夜晚模式':'白天模式';
@@ -612,15 +608,9 @@ function topControls(){
    (i?(!active?circ(57.5,34,30,url('blue')):'')+use('moon',57.5,34,active?1:.81):use('sun',57.5,34,.88))+
    txt(57.5,89,label,21.5,i&&active?'#fff4da':'#795031'),`aria-pressed="${active}"`);
  }
- const title=String(state.index+1).padStart(2,'0');
- s+=button('level','關卡 '+title+'，'+uniqueText+'，點擊換下一關',279,0,
-  plaque(0,0,101,119,21,'ivory',6,5)+txt(50.5,28,'關卡',19,'#805338')+
-  txt(50.5,65,title,state.random?29:39,'#825536')+
-  repeat(l.stars,i=>use('star',50.5+(i-(l.stars-1)*.5)*23,80,.722))+
-  rect(10,93,81,21,9,'#efdbb7')+txt(50.5,109,uniqueText,14.5,'#76502e'));
- s+=button('shuffle','隨機產生有解的關卡',444,34,buttonBase(33)+use('die',0,0,.97));
+ s+=button('shuffle','隨機出題',279,34,buttonBase(33)+use('die',0,0,.97));
  const locked=state.unique&&night;
- s+=button('unique',night?'隨機關卡僅唯一解':'白天模式的唯一排法',390,81,
+ s+=button('unique',night?'隨機僅唯一解':'白天模式的唯一排法',279,81,
  plaque(0,0,110,37,16,locked?'green':'ivory',3,3)+use(night?(locked?'lock':'unlocked'):'star',17,17,.69)+txt(65,24,night?'僅唯一解':'排法說明',16.5,locked?'#3f5028':'#795032'),`aria-pressed="${locked}"`);
  return s;
 }
@@ -980,7 +970,7 @@ function choose(diff,num,random=false){
  for(const [id,val] of [['glow',n?.86:0],['dayGlow',n?0:.38],['tint',n?0:.18]])$(id).setAttribute('opacity',val);
  syncDiffs();
  resetGame();
- announce(spec.label+(n?'，夜晚':'，白天')+'，第 '+(state.index+1)+' 關');
+ announce(spec.label+(n?'，夜晚':'，白天'));
 }
 function next(){
  choose(state.diff,state.index+1);
@@ -996,7 +986,7 @@ const RULES=[
  ['spin','點擊旋轉：點擊拼圖或角落的旋轉按鈕，可以將拼圖順時針旋轉 90 度（本版採單面固定，不需翻面）。'],
  ['pointer','拖曳放置：用手指將拼圖拖進 3×3 草地盤面，對齊格子放好。'],
  ['bulb','小提示：卡關時點擊下方的「提示」按鈕，系統會即時幫你找出解法，並用金色虛線框出其中一塊拼圖的位置！'],
- ['star','關卡標章：關卡旁邊會自動檢查並顯示「唯一解」或「多解」，也可以點隨機按鈕產生保證有解的新關卡。']
+ ['star','題目標章：旁邊會自動檢查並顯示「唯一解」或「多解」，也可以點隨機按鈕產生保證有解的新題目。']
 ];
 const secret='連點 3 下左邊樹叢可以找躲貓貓的小松鼠，點擊樹上的小鳥、草地上的小豬、大野狼，或是已蓋好的房子敲敲門，都有好玩的小驚喜與聲音喔！';
 function wrapWords(str,n){
@@ -1042,7 +1032,7 @@ function victoryCard(){
  use('pigPlain',210,118,.92,-8)+use('pigPlain',432,118,.92,8)+use('pigPlain',321,111,1.23);
  s+=use('star',250,47,1.25,-11)+use('star',321,32,1.48)+use('star',392,47,1.25,11)+use('heart',144,90,.84,-17)+use('heart',495,83,1,11)+
  txt(321,252,'挑戰成功！',56,'#7f4b29')+txt(321,292,state.level.night?'三隻小豬都住進安全的小屋了！':'小豬們可以一起在草地上玩了！',25,'#72522c')+
- largeButton('again',65,317,233,'再玩一次')+largeButton('next',344,317,233,'下一關',true);
+ largeButton('again',65,317,233,'再玩一次')+largeButton('next',344,317,233,'下一題',true);
  return {w,h,art:s};
 }
 function openModal(type){
@@ -1164,13 +1154,12 @@ function action(act,node){
   case 'night':case 'day':
    if(state.mode!==act){sound('bell');chooseDiff(act==='day'?'easy':'hard')}
    else sound('tap');break;
-  case 'level':sound('turn');choose(state.diff,state.index+1);break;
   case 'shuffle':sound('turn');choose(state.diff,state.index,true);wobble($('shuffle').querySelector('.press'),36,425);break;
   case 'unique':
    sound('tap');
    if(!state.level.night){toast('白天的唯一排法扣除旋轉與鏡射後，只有一種。',3100);break}
    state.unique=!state.unique;drawHUD();
-   toast(state.unique?'之後擲骰子，只會出現唯一解的關卡。':'擲骰子也能抽到多解關卡。');break;
+   toast(state.unique?'之後擲骰子，只會出現唯一解的題目。':'擲骰子也能抽到多解題目。');break;
   case 'hint':giveHint();break;
   case 'help':sound('tap');openModal('help');break;
   case 'okay':case 'close':case 'dismiss':sound('tap');closeRules();break;
