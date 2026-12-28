@@ -134,7 +134,6 @@ const $=id=>document.getElementById(id), svg=$('game');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const round=n=>+n.toFixed(2);
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
-const pad=n=>String(n).padStart(2,'0');
 const tr=(x,y,s=1)=>`translate(${round(x)} ${round(y)}) scale(${s})`;
 const url=id=>`url(#${id})`;
 const use=(name,attrs='')=>`<use href="#${name}" ${attrs}/>`;
@@ -610,10 +609,9 @@ function toggle(x,y,mode) {
 function paintToolbar(){
   const y=77;
   $('toolbar').innerHTML=toggle(54,y,true)+toggle(263,y,false)+
-    button(517,y,'levels','選擇關卡，目前第 '+number()+' 關',num(0,14,39,pad(number())))+
     button(1119,y,'hint','手電筒提示',symbol('hint'))+
     button(1245,y,'sound',sound?'關閉音效':'開啟音效',symbol(sound?'sound':'mute'))+
-    button(1371,y,'reset','長按 0.8 秒重置本關',symbol('reset'))+
+    button(1371,y,'reset','長按 0.8 秒重置這一題',symbol('reset'))+
     button(1497,y,'help','遊戲說明',symbol('help'));
 }
 function draw(){
@@ -622,56 +620,40 @@ function draw(){
   paintCard();
   makeTray();
   paintPieces();
-  $('nextButton').innerHTML=won?group(button(cardX,756,'next','下一關',symbol('next'),46,true),'','class="next"'):'';
+  $('nextButton').innerHTML=won?group(button(cardX,756,'next','下一題',symbol('next'),46,true),'','class="next"'):'';
 }
 
 
 
 
-/* Help and the two rows of level medals. */
 function openPanel(name) {
   clearHint();
   modal=name;
-  const help=name==='help';
-  let content='',face;
-  if(help) {
-    face=cardboard(225,84,1150,718,48,'cap');
-    content=`<text x="800" y="186" font-weight="800" text-anchor="middle" font-size="44">日夜積木剪影屋</text>`;
-    const rules=[
-      '白天照彩圖堆疊；夜晚看剪影推理上下順序。',
-      '簡單模式 5 塊積木；困難模式 7 塊（含高架橋與腰身粉塊）。',
-      '紅拱橋兩邊需墊同高平頂積木，屋頂／半圓／皇冠只能放最上層。',
-      '點手電筒或題卡，可閃光偷看 1.5 秒提示。',
-      '長按重置鈕 0.8 秒清空本關；點木柱、星星與亮窗都有彩蛋。'
-    ];
-    const icons=[
-      group(sunIcon(25,true),tr(-30,0))+group(moonIcon(23,url('moonColor'),'#a37237',3.2),tr(31,0)),
-      group(miniBlocks(5,true),tr(-30,0))+group(miniBlocks(7,true),tr(30,0)),
-      group(group(use('paint-S1'),tr(-P/2,0))+group(use('paint-S1'),tr(P/2,0))+group(use('paint-B'),tr(0,-U)),tr(0,32,32/U)),
-      symbol('hint'),
-      dot(0,0,32,'none','#d09741',4,'stroke-dasharray="153 48" transform="rotate(-90)"')+group(symbol('reset'),tr(0,0,.78))
-    ];
-    rules.forEach((s,i)=>{
-      const cy=273+i*108;
-      content+=line(`M296 ${cy-53} H1304`,'#b48756',1.5,.32)+
-        group(icons[i],tr(359,cy))+
-        `<text x="449" y="${cy+9}" font-size="26" font-weight="600">${s}</text>`;
-    });
-    content+=button(1298,159,'close','關閉說明',symbol('close'),35);
-  } else {
-    const last=Math.max(number(),banks[tier].length,1), from=Math.max(1,last-7), cols=Math.min(8,last-from+1), extraRow=0;
-    const width=cols*116+212, left=800-width/2, top=248;
-    face=cardboard(left,top,width,280,48,'cap');
-    content+=button(left+width-56,top+55,'close','關閉關卡選單',symbol('close'),32);
-    catalog();
-    for(let i=0;i<cols;i++){
-      const n=from+i, lev=banks[tier][n-1], x=left+190+i*116, y=top+150;
-      const check=lev&&solved.has(lev)?dot(31,29,14,'#76a45a','#557340',2)+line('M24 29 l5 5 10 -11','#fff7dc',4):'';
-      content+=button(x,y,'go:'+n,`第 ${n} 關${lev&&solved.has(lev)?'，已完成':''}`,num(0,13,37,pad(n))+check,46,n===number());
-    }
-  }
+  const face=cardboard(225,84,1150,718,48,'cap');
+  let content=`<text x="800" y="186" font-weight="800" text-anchor="middle" font-size="44">日夜積木剪影屋</text>`;
+  const rules=[
+    '白天照彩圖堆疊；夜晚看剪影推理上下順序。',
+    '簡單模式 5 塊積木；困難模式 7 塊（含高架橋與腰身粉塊）。',
+    '紅拱橋兩邊需墊同高平頂積木，屋頂／半圓／皇冠只能放最上層。',
+    '點手電筒或題卡，可閃光偷看 1.5 秒提示。',
+    '長按重置鈕 0.8 秒清空這一題；點木柱、星星與亮窗都有彩蛋。'
+  ];
+  const icons=[
+    group(sunIcon(25,true),tr(-30,0))+group(moonIcon(23,url('moonColor'),'#a37237',3.2),tr(31,0)),
+    group(miniBlocks(5,true),tr(-30,0))+group(miniBlocks(7,true),tr(30,0)),
+    group(group(use('paint-S1'),tr(-P/2,0))+group(use('paint-S1'),tr(P/2,0))+group(use('paint-B'),tr(0,-U)),tr(0,32,32/U)),
+    symbol('hint'),
+    dot(0,0,32,'none','#d09741',4,'stroke-dasharray="153 48" transform="rotate(-90)"')+group(symbol('reset'),tr(0,0,.78))
+  ];
+  rules.forEach((s,i)=>{
+    const cy=273+i*108;
+    content+=line(`M296 ${cy-53} H1304`,'#b48756',1.5,.32)+
+      group(icons[i],tr(359,cy))+
+      `<text x="449" y="${cy+9}" font-size="26" font-weight="600">${s}</text>`;
+  });
+  content+=button(1298,159,'close','關閉說明',symbol('close'),35);
   const outside=rect(-4000,-4000,9600,9000,0,'#392311','none',0,'data-act="close" opacity=".43"');
-  $('popup').innerHTML=outside+group(face+content,'',`role="dialog" aria-modal="true" aria-label="${help?'遊戲說明':'選擇關卡'}" class="appearance"`);
+  $('popup').innerHTML=outside+group(face+content,'',`role="dialog" aria-modal="true" aria-label="遊戲說明" class="appearance"`);
   for(const layer of ['toolbar','card','pieces','board','nextButton']) $(layer).setAttribute('aria-hidden','true');
   $('popup').querySelector('[tabindex]')?.focus({preventScroll:true});
 }
@@ -882,7 +864,7 @@ function checkVictory(){
   won=true;solved.add(target());
   lamps=new Set(['R','S1']);
   sfx('win');paintPieces();
-  $('nextButton').innerHTML=group(button(cardX,756,'next','下一關',symbol('next'),46,true),'','class="next"');
+  $('nextButton').innerHTML=group(button(cardX,756,'next','下一題',symbol('next'),46,true),'','class="next"');
   scatter(center,385,true);
   return true;
 }
@@ -899,14 +881,13 @@ function activate(action,node){
     case 'hint': hint(); break;
     case 'sound': setSound(); break;
     case 'close': sfx('switch'); closePanel(); break;
-    case 'levels':case 'help': sfx('switch');openPanel(kind);break;
+    case 'help': sfx('switch');openPanel(kind);break;
     case 'day':case 'night':
       if(night!==(kind==='night')) {sfx('switch');changeLevel(tier,kind==='night',index)}
       break;
     case 'easy':case 'hard':
       if((kind==='hard')!==(tier!=='easy')) {sfx('switch');changeLevel(kind==='hard'?'hard':'easy',night,0)}
       break;
-    case 'go': sfx('switch');goTo(n);break;
     case 'next': sfx('switch');goTo(number()+1);break;
     case 'star':case 'moon': {
       const item=kind==='moon'?node.lastElementChild:node.querySelector('.spark');
