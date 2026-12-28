@@ -300,24 +300,85 @@ const square=grid(false), triangle=grid(true);
 function level(drive,goal,fixed,bag,route,blocks=[],bell=null,dir=0){
   return {drive,goal,fixed,bag,route:route.map(n=>Array.isArray(n)?n:[n,'M']),blocks,bell,dir};
 }
-const easy=[
-  level(4,7,{4:'M',5:'M',7:'M'},{M:1},[6]),
-  level(4,7,{4:'M',7:'M'},{M:2},[5,6]),
-  level(4,7,{4:'S',7:'L'},{L:1,S:1},[[5,'L'],[6,'S']]),
-  level(4,7,{4:'M',7:'M'},{M:4},[0,1,2,3],[5],3),
-  level(4,7,{4:'M',5:'M',7:'L'},{MS:1},[[6,'MS']]),
-  level(0,7,{0:'M',7:'M'},{M:5},[1,5,9,10,11],[2,6],1)
-];
-const hard=[
-  level(4,7,{4:'M',7:'M'},{M:2},[5,6],[9]),
-  level(4,7,{4:'M',1:'M',7:'M'},{M:2},[2,3],[6]),
-  level(0,7,{0:'M',7:'M'},{M:4},[4,9,10,11],[5,6],9),
-  level(4,7,{4:'M',7:'L'},{MS:1,L:1,M:2},[1,2,[6,'MS'],[10,'L']],[5,9],10),
-  level(4,7,{4:'M',7:'M'},{M:3},[5,10,11],[2,9],null,1),
-  level(0,11,{0:'M',11:'L'},{M:2,MS:1,S:1,L:1},[4,5,[2,'MS'],[3,'L'],[7,'S']],[1,6,10],3)
-];
 const free=level(4,null,{4:'M'},{M:Infinity,S:Infinity,L:Infinity,MS:Infinity},[5,[6,'MS'],[7,'L'],[3,'S'],[2,'L'],8,9]);
-const lists=[easy,hard,[free]];
+const FALLBACK={
+  easy:level(4,7,{4:'M',5:'M',7:'M'},{M:1},[6]),
+  normal:level(4,7,{4:'S',7:'L'},{L:1,S:1},[[5,'L'],[6,'S']]),
+  hard:level(4,7,{4:'M',7:'M'},{M:2},[5,6],[9])
+};
+const DIFFS={
+  easy:{hex:false,steps:[1,2],mixed:false,blocks:0,label:'簡單'},
+  normal:{hex:false,steps:[2,4],mixed:true,blocks:1,label:'普通'},
+  hard:{hex:true,steps:[3,5],mixed:true,blocks:2,label:'困難'}
+};
+function gearPath(pegs,start,goal,blocked){
+  const prev=new Map([[start,null]]), q=[start];
+  for(let h=0;h<q.length;h++){
+    const i=q[h];
+    if(i===goal)break;
+    for(const j of pegs[i].near){
+      if(prev.has(j)||blocked.includes(j))continue;
+      prev.set(j,i);q.push(j);
+    }
+  }
+  if(!prev.has(goal))return null;
+  const out=[];
+  for(let i=goal;i!=null;i=prev.get(i))out.push(i);
+  return out.reverse();
+}
+function makePuzzle(diff){
+  const spec=DIFFS[diff]||DIFFS.easy, pegs=spec.hex?triangle:square;
+  for(let attempt=0;attempt<80;attempt++){
+    const ids=pegs.map(p=>p.id);
+    const drive=ids[Math.floor(Math.random()*ids.length)];
+    let goal=ids[Math.floor(Math.random()*ids.length)];
+    if(goal===drive)continue;
+    const blocks=[];
+    const spare=ids.filter(i=>i!==drive&&i!==goal);
+    for(let b=0;b<spec.blocks&&spare.length;b++){
+      const pick=spare.splice(Math.floor(Math.random()*spare.length),1)[0];
+      blocks.push(pick);
+    }
+    const routeIds=gearPath(pegs,drive,goal,blocks);
+    if(!routeIds)continue;
+    const mid=routeIds.slice(1,-1);
+    if(mid.length<spec.steps[0]||mid.length>spec.steps[1])continue;
+    const typesOn={ [drive]:'M', [goal]:'M' };
+    const route=[];
+    let ok=true;
+    for(let k=0;k<mid.length;k++){
+      let t='M';
+      if(spec.mixed&&Math.random()<.45){
+        t=Math.random()<.5?'S':'L';
+        const prev=k?typesOn[mid[k-1]]:typesOn[drive];
+        if(prev==='M'&&t==='S')t='L';
+        if(prev==='S'&&t!=='L')t='L';
+        if(prev==='L'&&t!=='S'&&t!=='M')t='S';
+        if((prev==='S'&&t==='S')||(prev==='L'&&t==='L')||(prev==='M'&&t==='S')){ok=false;break}
+      }
+      typesOn[mid[k]]=t;route.push([mid[k],t]);
+    }
+    if(!ok)continue;
+    const last=mid.length?typesOn[mid[mid.length-1]]:typesOn[drive];
+    if(last==='S')typesOn[goal]='L';
+    if(last==='L')typesOn[goal]='S';
+    if(typesOn[drive]==='M'&&typesOn[goal]==='S')continue;
+    const bag={};
+    for(const [,t] of route)bag[t]=(bag[t]||0)+1;
+    const L=level(drive,goal,{[drive]:typesOn[drive],[goal]:typesOn[goal]},bag,route,blocks);
+    const placed={...L.fixed};
+    for(const [i,t] of route)placed[i]=t;
+    const solved=solve(pegs,placed,drive);
+    if(solved.collision.length||solved.jammed||!connected(L,solved))continue;
+    const audit=auditLevel(L,pegs);
+    if(!audit.certified)continue;
+    certificates.set(L,audit);
+    return L;
+  }
+  const L=FALLBACK[diff]||FALLBACK.easy;
+  certificates.set(L,auditLevel(L,diff==='hard'?triangle:square));
+  return L;
+}
 const relation=(z1,z2)=>z1+z2===24?'mesh':z1+z2>24?'collision':'gap';
 function phaseAtMesh(theta,phaseA,zA,zB,oldPhase){
   // Fit a valley at tip contact, then roll both wheels back by equal arc length.
@@ -439,10 +500,9 @@ function validateGearBoard(){
   console.assert(odd.jammed&&Object.values(odd.motion).every(x=>x.jammed&&!x.omega),'triangle jam');
   const shift=solve(square,{4:'M',5:'MS',6:'L',7:'S'},4);
   console.assert(!shift.collision.length&&shift.motion[6].layer===1&&shift.motion[6].omega===.5&&shift.motion[7].omega===-1,'coaxial gear');
-  console.assert(easy.length===6&&hard.length===6,'level count');
-  for(const [mode,set] of [easy,hard].entries())for(const [n,L] of set.entries()){
-    const pegs=mode?triangle:square,parts={...L.fixed},remaining={...L.bag};
-    const label=(mode?'hex ':'square ')+(n+1);
+  for(const diff of Object.keys(DIFFS))for(let n=0;n<4;n++){
+    const L=makePuzzle(diff), pegs=DIFFS[diff].hex?triangle:square,parts={...L.fixed},remaining={...L.bag};
+    const label=diff+' '+(n+1);
     console.assert(L.drive!==L.goal&&parts[L.drive]&&parts[L.goal]&&
       [...Object.keys(parts),...L.blocks].every(i=>pegs[i])&&L.blocks.every(i=>!parts[i])&&
       (L.bell===null||pegs[L.bell]&&!L.blocks.includes(L.bell)),'pegs',label);
@@ -465,7 +525,8 @@ function validateGearBoard(){
   }
 }
 // Labels are voiced by screen readers. The playing surface itself stays wordless.
-let mode=0,num=0,L=easy[0],pegs=square,parts={},colors={},state,won=false;
+let diff='easy',mode=0,num=0,L=FALLBACK.easy,pegs=square,parts={},colors={},state,won=false;
+const banks={easy:[],normal:[],hard:[]};
 let selected=-1,drag=null,hint=null,modal='',lastTap={},keyY,birdY;
 let speedIndex=0,muted=false,melodyTime=0,melodyIndex=0,beat=0;
 let moving=[],bird=null,beak=null,helpFocus=null,quiet=false;
@@ -481,6 +542,10 @@ const rackY=ty+98,kx=bx+132;
 let ax=1600-bx-130;
 const completed=new Set(),remember=[0,0,0],saved=new Map();
 try{for(const k of JSON.parse(KPBStorage('gear-music-box').get('gearbox-stars-v1')||'[]'))completed.add(k)}catch{}
+const playStore=(()=>{try{return JSON.parse(KPBStorage('gear-music-box').get('gearbox-play-v1')||'{}')}catch{return {}}})();
+if(['easy','normal','hard'].includes(playStore.diff))diff=playStore.diff;
+if(playStore.banks&&typeof playStore.banks==='object')for(const name of Object.keys(banks))if(Array.isArray(playStore.banks[name]))banks[name]=playStore.banks[name];
+const savePlay=()=>{try{KPBStorage('gear-music-box').set('gearbox-play-v1',JSON.stringify({diff,num,banks}))}catch{}};
 const address=()=>mode+'-'+num;
 const isFixed=i=>L.fixed[i]!==undefined;
 function count(t){
@@ -490,11 +555,11 @@ function count(t){
 // instrument, so a single physical piece never appears in the bag twice.
 function stock(i){
   const s=slots[i];
-  if(s.t==='L'&&mode!==2&&s.color!==(mode===1&&num===3?'blue':'violet'))return 0;
+  if(s.t==='L'&&mode!==2&&s.color!=='violet')return 0;
   return count(s.t);
 }
 function levelMedal(i,done){
-  return use('roundButton')+at(-13.6,0,use('digit0'))+at(13.6,0,use('digit'+(i+1)))+
+  return use('roundButton')+text(0,8,String(i+1).padStart(2,'0'),26,'text-anchor="middle" fill="'+brown+'" font-weight="700"')+
     (done?at(0,34,use('star','fill="url(#brass)" stroke="#88542c" stroke-width="2.6" transform="scale(.78)"')):'');
 }
 function drawToolbar(){
@@ -659,7 +724,18 @@ function fixedColors(){
 function initialize(){
   makeTimber();makePegs();makeWheels();makeIcons();makeFittings();
   validateGearBoard();
-  loadLevel(0,0);
+  const start=Math.max(0,parseInt(playStore.num)||0);
+  loadLevel(diff==='hard'?1:0,start);
+}
+function syncDiffs(){
+  const bar=document.getElementById('diffs');
+  if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)));
+}
+function chooseDiff(next){
+  if(!DIFFS[next]||next===diff)return;
+  diff=next;banks[diff]=[];
+  loadLevel(next==='hard'?1:0,num+1);
+  syncDiffs();
 }
 // A quiet wooden attack, a resonant body and a much shorter upper partial.
 let audio=null,bus=null,noiseBuffer=null;
@@ -849,20 +925,29 @@ function refresh(id,quietly=false){
     melodyTime=.08;melodyIndex=0;
     if(!quietly)celebrate();
   }
-  if(!mode&&!num&&count('M')>0&&!won)hint={i:6,t:'M',first:true};
+  if(!mode&&!num&&!won)hint=nextHint();
   if(!speeds[speedIndex]&&connected(L,state))hint={i:'key'};
   drawBoard(id);
 }
 function loadLevel(nextMode,nextNum,reset=false){
   if(state&&!reset)saved.set(address(),{parts:{...parts},colors:{...colors}});
   clearEffects();lastTap={};state=null;won=false;
-  mode=nextMode;num=nextNum;remember[mode]=num;L=lists[mode][num];
-  pegs=mode===1?triangle:square;
+  mode=nextMode;num=nextNum;remember[mode]=num;
+  if(mode===2)L=free;
+  else{
+    const bank=banks[diff];
+    while(bank.length<=num)bank.push(makePuzzle(diff));
+    L=bank[num];
+  }
+  pegs=diff==='hard'&&mode!==2?triangle:square;
+  if(mode===2)pegs=square;
+  if(mode!==2&&!certificates.get(L))certificates.set(L,auditLevel(L,pegs));
   if(reset)saved.delete(address());
   const old=saved.get(address());
   parts=old?{...old.parts}:{...L.fixed};
   colors=old?{...old.colors}:fixedColors();
   speedIndex=0;beat=0;refresh(null,true);
+  if(mode!==2)savePlay();
   if(!reduce)animateClass($('wheels'),'slide');
 }
 function miniWheel(t,color,x,y,scale,angle=0){
@@ -912,17 +997,18 @@ function helpCard(){
 }
 function levelCard(){
   let out=cards(340,198,920,504)+closeButton(1199,258)+
-    at(656,278,use(mode?'i-hex':'i-grid'))+text(826,292,mode?'六角挑戰':'方格冒險',41,'text-anchor="middle" letter-spacing="5"');
-  for(let j=0;j<6;j++){
-    const done=completed.has(mode+'-'+j);
-    out+=at(561+239*(j%3),401+171*(j>=3?1:0),
+    at(656,278,use(diff==='hard'?'i-hex':'i-grid'))+text(826,292,DIFFS[diff].label,41,'text-anchor="middle" letter-spacing="5"');
+  const from=Math.max(0,Math.max(num,banks[diff].length-1)-5);
+  for(let k=0;k<6;k++){
+    const j=from+k, done=completed.has(mode+'-'+j);
+    out+=at(561+239*(k%3),401+171*(k>=3?1:0),
       (j===num?dot(0,0,98,url('glow'))+dot(0,0,77,'none','#d79435',4,'stroke-dasharray="6 9"'):'')+
       '<g class="press"><g transform="scale(1.42)">'+levelMedal(j,done)+'</g></g>'+hit(79),
       action('level-'+j,'第 '+(j+1)+' 關'+(done?'，已完成':'')));
   }
-  if(lists[mode].every(l=>certificates.get(l).certified)){
+  if(banks[diff].every(l=>certificates.get(l)?.certified)){
     out+=at(800,660,dot(-142,0,12,'#74934d')+line('M-148 0l4 4 8-9','#fff1c5',3.7)+
-      text(17,8,'六關均已驗證，解法唯一',22,'text-anchor="middle"'));
+      text(17,8,'已產生的關卡解法唯一',22,'text-anchor="middle"'));
   }
   return out;
 }
@@ -980,11 +1066,13 @@ function tap(name){
   switch(key){
     case 'mode':
       wood(490,.14);
-      if(i!==mode)loadLevel(i,remember[i]);
+      if(i===2){if(mode!==2)loadLevel(2,0)}
+      else if(i===1){diff='hard';loadLevel(1,remember[1]||0);syncDiffs()}
+      else {if(diff==='hard')diff='easy';loadLevel(0,remember[0]||0);syncDiffs()}
       break;
     case 'prev':case 'next':
       wood(key==='next'?618:441,.12);
-      loadLevel(mode,(num+(key==='next'?1:5))%6);break;
+      loadLevel(mode,key==='next'?num+1:Math.max(0,num-1));break;
     case 'help':case 'levels':
       wood(604,.1);openModal(key);break;
     case 'level':
@@ -1266,6 +1354,8 @@ function frame(now){
     else fn(el,t);
   }
 }
+document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
 initialize();
+syncDiffs();
 requestAnimationFrame(frame);
 })();

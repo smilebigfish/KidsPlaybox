@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#FAF5EA">
 <title>齒輪轉轉音樂盒</title>
 <link rel="stylesheet" href="style.css">
+<style>
+#diffs{position:fixed;z-index:3;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(250,245,234,.92);box-shadow:0 2px 6px rgba(90,64,45,.22)}
+#diffs button{min-width:58px;height:40px;border:2px solid #d6b484;border-radius:999px;background:#fffaf0;color:#5a402d;font:700 18px/1 "PingFang TC","Noto Sans TC",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#diffs button[aria-pressed=true]{background:#4b9364;border-color:#3d7a52;color:#fff}
+</style>
 </head>
 <body>
 <svg id="game" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="application" aria-label="齒輪轉轉音樂盒">
@@ -99,6 +104,7 @@
 <g class="art" id="particles"></g>
 <g id="overlay"></g>
 </svg>
+<div id="diffs" role="group" aria-label="難度"><button type="button" data-diff="easy" aria-pressed="true">簡單</button><button type="button" data-diff="normal" aria-pressed="false">普通</button><button type="button" data-diff="hard" aria-pressed="false">困難</button></div>
 <script src="../../shared/utils/storage.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
