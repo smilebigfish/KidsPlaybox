@@ -796,19 +796,17 @@ function soundIcon(){
  return `<path d="M-20-8H-11L2-19V17L-11 6H-20Z" fill="#8c5432" stroke="#8c5432" stroke-width="4"/>
  ${path(audioOn?'M11-11Q20-1 11 9M18-19Q33-1 18 17':'M11-10L25 7M25-10L11 7','none','stroke="#8c5432" stroke-width="4.8"')}`;
 }
+let lastDiff=mode==='custom'?'easy':mode;
 function toolbar(){
- const tabs=Object.entries(presets).map(([k,opt],i)=>{
-  const on=mode===k;
-  return g(9+165*i,7,button('tab-'+k,opt.title+' '+opt.count+'色',`
-  ${on?rect(0,1,163,61,30,'url(#label)','stroke="#8f5530" stroke-width="2.7" '+soft):''}
-  ${text(82,41,opt.title+' '+opt.count+'色',28,on?'':'fill:#fff9e6;text-shadow:0px 2px #8e5131')}
-  ${rect(0,-8,163,79,30,'transparent',hit)}`,'touch'));
- }).join('');
+ const key=mode==='custom'?lastDiff:mode,opt=presets[key]||presets.easy;
+ const tabs=g(9,7,button('diff','目前難度'+opt.title+'，點一下選擇難度',`
+  ${rect(0,1,493,61,30,'url(#label)','stroke="#8f5530" stroke-width="2.7" '+soft)}
+  ${text(246,41,opt.title+' '+opt.count+'色',28)}
+  ${rect(0,-8,493,79,30,'transparent',hit)}`,'touch'));
  const selector=`<g ${soft}>
  ${rect(0,0,511,78,39,'url(#toast)','stroke="#87502f"')}
  ${rect(7,7,497,64,34,'url(#rail)','stroke="#935c35" stroke-width="2.5"')}
  ${rect(7,7,497,64,34,'url(#grainWood)',none+' opacity=".42"')}
- ${path('M173 22V56M338 22V56','none','stroke="#764527" stroke-width="2" opacity=".7"')}
  </g>${tabs}`;
  const range=cfg.min===cfg.max?cfg.max:cfg.min+'–'+cfg.max;
  const sliders=`<path d="M-17-13H17M-17 0H17M-17 13H17" stroke-width="4.3"/><g fill="#ffdb95" stroke-width="3.2">
@@ -829,8 +827,9 @@ function toolbar(){
  </g>${text(0,77,'按住 0.8s',20,'letter-spacing:.7px')}${rect(-53,-50,106,132,46,'transparent',hit)}`));
  draw('bar',titleRibbon()+g(mini?44:503,mini?157:37,selector,mini?1.1:1)+g(mini?639:1036,mini?162:42,config,mini?1.13:1)+g(mini?557:1280,73,controls,mini?1:1));
  $('bar').setAttribute('transform','translate(0 '+(mini?-extra*.36:-extra*.55)+')');
- Object.keys(presets).forEach(k=>$('tab-'+k).setAttribute('aria-pressed',mode===k));
+ $('diff')?.setAttribute('aria-pressed',mode!=='custom');
  $('audio').setAttribute('aria-pressed',audioOn);
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh();
 }
 // 同一份訂單的球距一致，挖球、堆疊、撤銷與送餐都用這組尺寸。
 function scoopLayout(n){
@@ -1124,7 +1123,12 @@ function savePreferences(){
  try{KPBStorage('rainbow-ice-cream-truck').set('rainbow-truck.v1',JSON.stringify({audioOn,mode,cfg}));}catch(_){}
 }
 function selectMode(k,chosen){
+ if(k!=='custom'){lastDiff=k;try{KPBStorage('rainbow-ice-cream-truck').set('diff',k)}catch(_){}}
  start(k,chosen);savePreferences();sound('land');
+}
+function setDiff(key){
+ if(!presets[key]||(mode===key))return;
+ selectMode(key,presets[key]);
 }
 function init(){
  buildVan();
@@ -1135,8 +1139,9 @@ function init(){
   const custom=Object.fromEntries(options.map(([key])=>[key,saved.cfg[key]]));
   start('custom',custom);
  }else if(Object.keys(presets).includes(saved?.mode)){
-  start(saved.mode,presets[saved.mode]);
+  lastDiff=saved.mode;start(saved.mode,presets[saved.mode]);
  }else start('easy',presets.easy,true);
+ if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>mode==='custom'?lastDiff:mode,setDiff});
 }
 function refreshFields(){
  for(const b of $('fields').querySelectorAll('button')){
@@ -1167,9 +1172,7 @@ $('apply').onclick=()=>{
 };
 function act(id){
  if(holding||dialog.open)return;
- if(id.startsWith('tab-')){
-  const k=id.slice(4);if(mode!==k)selectMode(k,presets[k]);return;
- }
+ if(id==='diff'){if(window.KPBDiffPicker)KPBDiffPicker.open();return}
  if(id==='audio')toggleSound();
  else if(id==='config')openSettings();
  else if(id==='chef'||id==='help')hint();
