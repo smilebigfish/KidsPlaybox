@@ -9,6 +9,13 @@
         this.controlMode = 'dual'; // 'dual' | 'single'
         this.isPlaying = false;
         this.isVictoryOpen = false;
+        this.store = window.KPBStorage('traffic-light');
+        this.DIFFS = {
+          easy: { label: '簡單', gap: [42, 62] },
+          normal: { label: '普通', gap: [34, 54] },
+          hard: { label: '困難', gap: [22, 36] }
+        };
+        this.diff = this.DIFFS[this.store.get('diff')] ? this.store.get('diff') : 'easy';
         this.stars = 0;
 
         // 車輛物理狀態
@@ -274,36 +281,34 @@
       }
 
       awardStar() {
-        this.stars = Math.min(5, this.stars + 1);
+        this.stars += 1;
         this.sound.playStarDing();
         this.renderStars();
-
-        if (this.stars >= 5) {
-          // 稍等目前事件結束或直接慶祝（等 0.9 秒讓小孩先看到星星跳出）
-          setTimeout(() => this.openVictoryModal(), 1000);
-        } else {
-          const praises = ['好棒喔！煞車成功！', '太厲害了！送你一顆星星！', '小駕駛反應真快！'];
-          const msg = praises[Math.floor(Math.random() * praises.length)];
-          this.showToast('⭐', msg, 1800);
-          this.sound.speak(msg, true);
-        }
+        const praises = ['好棒喔！煞車成功！', '太厲害了！送你一顆星星！', '小駕駛反應真快！'];
+        const msg = praises[Math.floor(Math.random() * praises.length)];
+        this.showToast('⭐', msg, 1800);
+        this.sound.speak(msg, true);
       }
 
       renderStars() {
-        const slots = document.querySelectorAll('#stars-container .star-slot');
-        slots.forEach((slot, idx) => {
-          if (idx < this.stars) {
-            const wasEmpty = slot.classList.contains('grayscale');
-            slot.classList.remove('opacity-30', 'grayscale');
-            if (wasEmpty) {
-              slot.classList.remove('star-pop');
-              void slot.offsetWidth;
-              slot.classList.add('star-pop');
-            }
-          } else {
-            slot.classList.add('opacity-30', 'grayscale');
-          }
-        });
+        const count = document.getElementById('star-count');
+        if (count) count.textContent = String(this.stars);
+      }
+
+      refreshDiffBar() {
+        const label = this.DIFFS[this.diff].label;
+        const chip = document.getElementById('diffChip');
+        const text = document.getElementById('diff-label');
+        if (text) text.textContent = label;
+        if (chip) chip.setAttribute('aria-label', '目前難度' + label + '，點一下選擇難度');
+        if (window.KPBDiffPicker) KPBDiffPicker.refresh();
+      }
+
+      setDiff(key) {
+        if (!this.DIFFS[key] || key === this.diff) return;
+        this.diff = key;
+        this.store.set('diff', key);
+        this.refreshDiffBar();
       }
 
       openVictoryModal() {
@@ -479,7 +484,8 @@
             this.scene.remove(ev.group);
             this.activeEvent = null;
             this.eventState = 'IDLE_DRIVING';
-            this.distToNextEvent = 34 + Math.random() * 20;
+            const gap = this.DIFFS[this.diff].gap;
+            this.distToNextEvent = gap[0] + Math.random() * (gap[1] - gap[0]);
           }
         }
       }
@@ -668,6 +674,15 @@
           this.setMode(this.controlMode);
           this.sound.playHorn(this.selectedVehicle);
           this.sound.speak('出發囉！注意看前面的燈號喔！', true);
+        });
+
+        this.refreshDiffBar();
+        if (window.KPBDiffPicker) {
+          KPBDiffPicker.mount({ getDiff: () => this.diff, setDiff: (key) => this.setDiff(key) });
+        }
+        document.getElementById('diffChip').addEventListener('click', () => {
+          this.sound.init();
+          if (window.KPBDiffPicker) KPBDiffPicker.open();
         });
 
         // 獎章彈窗：再玩一次

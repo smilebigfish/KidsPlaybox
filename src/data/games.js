@@ -4,7 +4,7 @@ export const GAME_ITEMS = [
   { id: 'fire-truck-adventure', category: 'game', theme: 'vehicle', quadrant: 'play', title: '消防車冒險', description: '駕駛消防車展開冒險', ageRange: '3 歲以上', href: 'games/fire-truck-adventure/index.html' },
   { id: 'starlight-fire-truck', category: 'game', theme: 'vehicle', quadrant: 'play', title: '星光一號・泡泡消防隊', description: '一波一波滅火，連擊得高分', ageRange: '3 歲以上', href: 'games/starlight-fire-truck/index.html' },
   { id: 'fire-ladder-rescue', category: 'game', theme: 'vehicle', quadrant: 'play', title: '消防雲梯大救援', description: '操作雲梯靠近窗戶，滅火、剪鎖、救出動物朋友', ageRange: '4 歲以上', href: 'games/fire-ladder-rescue/index.html' },
-  { id: 'traffic-light', category: 'game', theme: 'vehicle', quadrant: 'play', title: '工程車紅綠燈大冒險', description: '看燈號開工程車，收集五顆星星', ageRange: '3 歲以上', href: 'games/traffic-light/index.html' },
+  { id: 'traffic-light', category: 'game', theme: 'vehicle', quadrant: 'play', title: '工程車紅綠燈大冒險', description: '看燈號開工程車，紅燈停、綠燈走', ageRange: '3 歲以上', href: 'games/traffic-light/index.html' },
   { id: 'brick-chase', category: 'game', theme: 'vehicle', quadrant: 'play', title: '積木樂園：警車追逐賽', description: '開警車在積木樂園裡追逐闖關', ageRange: '3 歲以上', href: 'games/brick-chase/index.html' },
   { id: 'starlight-motor-town', category: 'game', theme: 'vehicle', quadrant: 'play', title: '星光汽車小鎮', description: '觀察小鎮裡的車輛、號誌與充電站', ageRange: '3 歲以上', href: 'games/starlight-motor-town/index.html' },
   { id: 'ambulance-rescue', category: 'game', theme: 'vehicle', quadrant: 'puzzle', title: '救護車救援任務', description: '轉動道路，鋪出救護車的路線', ageRange: '3 歲以上', href: 'games/ambulance-rescue/index.html' },

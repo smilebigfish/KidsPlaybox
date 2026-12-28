@@ -22,6 +22,10 @@
       overflow: hidden;
     }
 
+    #hud {
+      padding-top: max(48px, calc(env(safe-area-inset-top) + 40px)) !important;
+    }
+
     #three-canvas {
       display: block;
       width: 100%;
