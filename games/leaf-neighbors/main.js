@@ -139,7 +139,7 @@ const soundFX = (() => {
   return { unlock, play, toggle };
 })();
 const $ = id => document.getElementById(id);
-const game=$('game'), board=$('board'), book=$('book'), finish=$('finish');
+const game=$('game'), board=$('board');
 const mediaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey='under-the-leaves.27.v1';
 const prefs={current:0,solved:[],muted:false,diff:'normal',levels:{}};
@@ -159,7 +159,7 @@ function persist(){
 }
 let level,phase,found=0,seen=0,tiles=[],lines=[],tries=0,previousHint=-1;
 const jobs=new Map();
-function isPaused(){return document.hidden || book.open || finish.open}
+function isPaused(){return document.hidden}
 function cancel(key){
   if(jobs.has(key)){
     clearTimeout(jobs.get(key).id);
@@ -296,8 +296,7 @@ function begin(index){
   persist();level=prefs.levels[index];
   found=0;seen=0;tries=0;previousHint=-1;
   game.className=level.rows===4?'four':level.cols===4?'wide':'three';
-  $('level').textContent='第 '+(index+1)+' 關';
-  $('choose').setAttribute('aria-label','選擇關卡，目前第 '+(index+1)+' 關');
+  $('level').textContent=DIFFS[prefs.diff].label;
   $('targetIcon').setAttribute('href','#'+level.animal);
   $('target').setAttribute('aria-label','尋找目標，'+ANIMALS[level.animal]+'。點一下再看一次位置');
   board.setAttribute('aria-label',level.rows+' 橫排、'+level.cols+' 直排，找出 '+level.targetCount+' 隻'+ANIMALS[level.animal]);
@@ -454,46 +453,6 @@ function refreshSound(){
   $('sound').setAttribute('aria-pressed',String(!prefs.muted));
   $('sound').querySelector('use').setAttribute('href',prefs.muted?'#quiet':'#wave');
 }
-function chapterMenu(){
-  const last=Math.max(prefs.current,...prefs.solved,5);
-  const end=Math.ceil((last+1)/6)*6;
-  $('chapterList').replaceChildren();
-  $('saved').textContent='已完成 '+prefs.solved.length;
-  for(let start=0;start<end;start+=6){
-    const row=document.createElement('section');
-    row.className='chapter';
-    row.innerHTML='<h3 class="chapterTitle">第 '+(start+1)+'–'+(start+6)+' 關</h3>';
-    const list=document.createElement('div');list.className='levelList';
-    for(let i=start;i<start+6;i++){
-      const b=document.createElement('button'),done=prefs.solved.includes(i),animal=prefs.levels[i]?.animal;
-      b.type='button';b.className='levelChoice'+(done?' done':'');b.dataset.number=i;
-      b.setAttribute('aria-label','第 '+(i+1)+' 關'+(animal?'，'+ANIMALS[animal]:'')+(done?'，已完成':''));
-      if(i===prefs.current)b.setAttribute('aria-current','step');
-      b.innerHTML=String(i+1)+(done?icon('goldstar','','0 0 36 36'):'');
-      list.append(b);
-    }
-    row.append(list);$('chapterList').append(row);
-  }
-  freeze();book.showModal();
-  book.querySelector('[aria-current]').focus({preventScroll:true});
-  book.querySelector('[aria-current]').scrollIntoView({block:'nearest'});
-}
-function closeBook(){
-  book.close();
-  if(phase==='done') showEnd();
-  else thaw();
-}
-function chooseLevel(i){
-  book.close();
-  begin(i);
-}
-function showEnd(){
-  changePhase('done');freeze();
-  $('finishTitle').textContent='這一關完成了！';
-  $('summary').textContent='已完成 '+prefs.solved.length+' 關。';
-  $('again').textContent='繼續闖關';
-  finish.showModal();
-}
 // Continuous press. Blur, a second context, cancellation or leaving the
 // reset circle cancels the action without touching the board or saved stars.
 let press=null;
@@ -577,22 +536,8 @@ function bind(){
   $('hint').addEventListener('click',hint);
   $('target').addEventListener('click',()=>peek());
   $('frog').addEventListener('click',()=>peek());
-  $('choose').addEventListener('click',()=>{soundFX.play('tap');chapterMenu()});
   $('leaves').addEventListener('click',hitTile);
   $('leaves').addEventListener('keydown',navigate);
-  book.querySelector('.close').addEventListener('click',closeBook);
-  book.addEventListener('click',e=>{
-    const btn=e.target.closest('.levelChoice');
-    if(btn){soundFX.play('tap');chooseLevel(Number(btn.dataset.number))}
-    else if(e.target===book)closeBook();
-  });
-  book.addEventListener('cancel',e=>{e.preventDefault();closeBook()});
-  finish.addEventListener('cancel',e=>{e.preventDefault();finish.close();chapterMenu()});
-  $('allLevels').addEventListener('click',()=>{finish.close();chapterMenu()});
-  $('again').addEventListener('click',()=>{
-    finish.close();
-    begin(prefs.current+1);
-  });
   const reset=$('reset');
   reset.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;e.preventDefault();holdReset(e.pointerId)});
   reset.addEventListener('contextmenu',e=>e.preventDefault());

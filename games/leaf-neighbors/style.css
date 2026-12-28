@@ -301,7 +301,7 @@ dialog[open]{animation:appear .22s ease both}
   #game.wide{--cell:min(17.27vw,12.38dvh)}
   #game.four{--cell:min(17.27vw,9.46dvh)}
   #board{top:49.8%}
-  #choose{left:4%;top:max(2.9dvh,env(safe-area-inset-top));padding:calc(2 * var(--unit)) calc(2.7 * var(--unit));gap:calc(1.15 * var(--unit));border-radius:calc(var(--unit)*3.2)}
+  #choose{left:4%;top:max(44px,calc(env(safe-area-inset-top) + 40px));padding:calc(2 * var(--unit)) calc(2.7 * var(--unit));gap:calc(1.15 * var(--unit));border-radius:calc(var(--unit)*3.2)}
   .title{font-size:calc(var(--unit)*4.79)}
   .levelLine{font-size:calc(var(--unit)*3.45)}
   .actions{right:4%;top:max(3.8dvh,env(safe-area-inset-top));gap:calc(2 * var(--unit))}
@@ -343,7 +343,7 @@ dialog[open]{animation:appear .22s ease both}
   #game.wide #buddy{top:81.4%}
 }
 @media(max-aspect-ratio:11/10) and (min-aspect-ratio:5/8) and (min-width:500px){
-  #choose{top:3.25dvh;left:3%;padding:1.5vw 2.14vw;gap:.77vw;border-radius:2.25vw}
+  #choose{top:max(44px,calc(env(safe-area-inset-top) + 40px));left:3%;padding:1.5vw 2.14vw;gap:.77vw;border-radius:2.25vw}
   .title{font-size:3.55vw}
   .levelLine{font-size:2.49vw}
   #target{top:calc(3.25dvh + 2.18vw);font-size:2.92vw;border-radius:2.25vw}
@@ -362,7 +362,7 @@ dialog[open]{animation:appear .22s ease both}
   #score{font-size:calc(var(--unit)*5.46)}
 }
 @media(max-aspect-ratio:11/10) and (min-aspect-ratio:5/8) and (max-width:499px){
-  #choose{top:1.9dvh;padding:1.5vw 2.2vw;gap:.75vw}
+  #choose{top:max(44px,calc(env(safe-area-inset-top) + 40px));padding:1.5vw 2.2vw;gap:.75vw}
   .title{font-size:calc(var(--unit)*4.25)}
   #target{font-size:calc(var(--unit)*3.62);top:14.4dvh}
   .actions{top:1.95dvh}

@@ -12,6 +12,7 @@
 #diffs{position:fixed;z-index:3;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,253,247,.9);box-shadow:0 2px 6px rgba(50,80,40,.2)}
 #diffs button{min-width:58px;height:40px;border:2px solid #54a371;border-radius:999px;background:#fffdf7;color:#245c3a;font:700 18px/1 "PingFang TC","Noto Sans TC",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 #diffs button[aria-pressed=true]{background:#3d9a62;border-color:#2f7d4e;color:#fff}
+@media (min-aspect-ratio:1/1){#diffs{left:auto;right:max(16px,env(safe-area-inset-right));transform:none}}
 </style>
 </head>
 <body>
@@ -189,18 +190,18 @@
 </div>
 <main id="game" class="three" aria-label="葉片下的小鄰居" data-phase="starting" inert>
   <header>
-    <button id="choose" class="paper" type="button" title="選擇關卡" aria-haspopup="dialog" aria-controls="book">
+    <div id="choose" class="paper">
       <span class="title">葉片下的小鄰居</span>
       <span class="levelLine">
         <svg class="tilesIcon" viewBox="0 0 28 28" aria-hidden="true"><use href="#tiles"/></svg>
-        <span id="level">第 1 關</span>
+        <span id="level">普通</span>
         <span id="rating" aria-hidden="true">
           <svg viewBox="0 0 36 36"><use href="#goldstar"/></svg>
           <svg viewBox="0 0 36 36"><use href="#goldstar"/></svg>
           <svg viewBox="0 0 36 36"><use href="#goldstar"/></svg>
         </span>
       </span>
-    </button>
+    </div>
     <button id="target" type="button" class="paper" title="再看一次動物的位置">
       <svg class="little" viewBox="0 0 120 116" aria-hidden="true"><use id="targetIcon" href="#ladybug"/></svg>
       <span>尋找目標</span>
@@ -211,7 +212,7 @@
       </button>
       <button id="hint" class="round paper" type="button" aria-label="提示" title="提示"><span>?</span></button>
       <div id="startOver">
-        <button id="reset" class="paper" type="button" aria-label="重置本關，按住 0.8 秒" title="按住 0.8 秒，重新開始這一關">
+        <button id="reset" class="paper" type="button" aria-label="重置這一題，按住 0.8 秒" title="按住 0.8 秒，重新開始這一題">
           <svg class="loop" viewBox="0 0 100 100" aria-hidden="true">
             <circle class="track" cx="50" cy="50" r="46" fill="none" stroke-width="7.5"/>
             <circle id="hold" cx="50" cy="50" r="46" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-width="7.5" stroke-linecap="round" transform="rotate(-90 50 50)"/>
@@ -301,36 +302,6 @@
   </aside>
   <div class="effects" aria-hidden="true"></div>
 </main>
-<dialog id="book" aria-labelledby="bookTitle">
-  <div class="dialogInner">
-    <div class="dialogTitle">
-      <h2 id="bookTitle">選擇關卡</h2>
-      <div class="badge"><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#goldstar"/></svg><span id="saved">已完成 0</span></div>
-      <button type="button" class="round paper close" aria-label="關閉"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#close"/></svg></button>
-    </div>
-    <div id="chapterList"></div>
-    <div class="instructions">
-      <p>記好位置，等葉片蓋好再點開。上方和左邊的數字代表每排藏了幾隻。</p>
-      <p>想再看一次，點青蛙或「尋找目標」。需要提示就點「？」。</p>
-    </div>
-  </div>
-</dialog>
-<dialog id="finish" aria-labelledby="finishTitle">
-  <div class="dialogInner">
-    <div class="parade" aria-hidden="true">
-      <svg viewBox="0 0 120 116"><use href="#butterfly"/></svg>
-      <svg viewBox="0 0 120 116"><use href="#ladybug"/></svg>
-      <svg viewBox="0 0 120 116"><use href="#bee"/></svg>
-      <svg viewBox="0 0 120 116"><use href="#snail"/></svg>
-    </div>
-    <h2 id="finishTitle">30 關全部完成！</h2>
-    <p id="summary"></p>
-    <div class="finishButtons">
-      <button class="paper" type="button" id="allLevels">選擇關卡</button>
-      <button class="paper green" type="button" id="again">再玩一次</button>
-    </div>
-  </div>
-</dialog>
 <div role="alert" id="diagnostic" hidden></div>
 <script src="../../shared/utils/storage.js"></script>
 <script src="main.js"></script>
