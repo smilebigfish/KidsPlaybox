@@ -23,8 +23,9 @@ const TILES = [
   return {id,baseMask,label,color:id[0],uniqueSteps,rots};
 });
 const tile = Object.fromEntries(TILES.map(t=>[t.id,t]));
-const sets = { easy:TILES.filter(t=>t.id[1]!=='3'), hard:TILES };
-const quota = { easy:2, hard:3 };
+const sets = { easy:TILES.filter(t=>t.id[1]!=='3'), normal:TILES, hard:TILES };
+const quota = { easy:2, normal:2, hard:3 };
+const DIFF_LABEL = { easy:'簡單', normal:'普通', hard:'困難' };
 const maskOf = p => rotDeg(tile[p.id].baseMask,p.step);
 function buildTarget(solution) {
   const out={r:0,y:0,b:0};
@@ -77,69 +78,36 @@ function solvePuzzle(tiles,target,maxPick) {
   return search(tiles,target,maxPick,1).solution;
 }
 
-const PRESET_LEVELS = {
-  easy: [
-    { id: '01', sol: [{ id: 'R1', step: 0 }, { id: 'B1', step: 2 }] },
-    { id: '02', sol: [{ id: 'Y2', step: 0 }, { id: 'B1', step: 2 }] },
-    { id: '03', sol: [{ id: 'R2', step: 0 }, { id: 'Y2', step: 0 }] },
-    { id: '04', sol: [{ id: 'R1', step: 3 }, { id: 'Y1', step: 0 }] },
-    { id: '05', sol: [{ id: 'Y1', step: 0 }, { id: 'B2', step: 0 }] },
-    { id: '06', sol: [{ id: 'R2', step: 1 }, { id: 'B2', step: 3 }] },
-    { id: '07', sol: [{ id: 'Y2', step: 2 }, { id: 'B2', step: 0 }] },
-    { id: '08', sol: [{ id: 'R1', step: 2 }, { id: 'Y1', step: 3 }] }
-  ],
-  hard: [
-    { id: '01', sol: [{ id: 'R2', step: 0 }, { id: 'Y2', step: 0 }, { id: 'B1', step: 0 }] },
-    { id: '02', sol: [{ id: 'R2', step: 0 }, { id: 'Y2', step: 2 }, { id: 'B3', step: 0 }] },
-    { id: '03', sol: [{ id: 'R3', step: 0 }, { id: 'Y3', step: 0 }, { id: 'B2', step: 0 }] },
-    { id: '04', sol: [{ id: 'R1', step: 0 }, { id: 'Y2', step: 2 }, { id: 'B2', step: 2 }] },
-    { id: '05', sol: [{ id: 'R3', step: 0 }, { id: 'Y3', step: 0 }, { id: 'B1', step: 0 }] },
-    { id: '06', sol: [{ id: 'R2', step: 2 }, { id: 'Y3', step: 0 }, { id: 'B3', step: 1 }] },
-    { id: '07', sol: [{ id: 'R3', step: 0 }, { id: 'Y2', step: 1 }, { id: 'B1', step: 1 }] },
-    { id: '08', sol: [{ id: 'R1', step: 1 }, { id: 'Y2', step: 2 }, { id: 'B3', step: 0 }] },
-    { id: '09', sol: [{ id: 'R3', step: 0 }, { id: 'Y1', step: 0 }, { id: 'B1', step: 0 }] },
-    { id: '10', sol: [{ id: 'R1', step: 0 }, { id: 'Y1', step: 2 }, { id: 'B3', step: 0 }] }
-  ]
-};
-
 function variants(mode,c) {
   return sets[mode].filter(t=>t.color===c).flatMap(t=>t.uniqueSteps.map(step=>({id:t.id,step})));
 }
-const catalog={easy:[],hard:[]};
+const catalog={easy:[],normal:[],hard:[]};
 function validateCatalog() {
   for (const [c,n] of [['R',9],['Y',9],['B',10]]) {
     const masks=variants('hard',c).map(maskOf);
     console.assert(masks.length===n && new Set(masks).size===n,'Rotation count',c);
     for (const m of masks) console.assert(rotDeg(m,4)===m && rot90(rot90(rot90(rot90(m))))===m,'Full turn');
   }
-  for (const mode of ['easy','hard']) {
+  for (const mode of ['easy','normal','hard']) {
     const unique=new Set();
-    let overlaps=0;
     const [red,yellow,blue]=['R','Y','B'].map(c=>variants(mode,c));
     function include(sol) {
       const t=buildTarget(sol);
-      if((t.r&t.b)|(t.b&t.y)|(t.r&t.y)) overlaps++;
-      unique.add(key(t));
-      console.assert(countSolutions(sets[mode],t,quota[mode],2)===1,'Catalog',mode,key(t));
+      const k=key(t);
+      if(unique.has(k)) return;
+      if(countSolutions(sets[mode],t,quota[mode],2)!==1) return;
+      unique.add(k);
       catalog[mode].push(t);
     }
-    if(mode==='easy') {
+    if(quota[mode]===2) {
       for(const [a,b] of [[red,yellow],[red,blue],[yellow,blue]]) {
         for(const x of a) for(const y of b) include([x,y]);
       }
-      console.assert(unique.size===192 && overlaps===132 && unique.size-overlaps===60,'Easy totals');
     } else {
       for(const r of red) for(const y of yellow) for(const b of blue) include([r,y,b]);
-      console.assert(unique.size===810,'Hard totals');
     }
-    for(const l of PRESET_LEVELS[mode]) {
-      const t=buildTarget(l.sol);
-      console.assert(unique.has(key(t)) && countSolutions(sets[mode],t,quota[mode],2)===1,'Level',mode,l.id);
-    }
+    console.assert(catalog[mode].length>8,'Catalog',mode,catalog[mode].length);
   }
-  const sig=signature(buildTarget(PRESET_LEVELS.hard[4].sol));
-  console.assert(sig[2]===0xC300 && sig[1]===0x00C3 && sig[6]===0x3C00 &&
-                 sig[5]===0x003C && sig[7]===0,'Reference art');
 }
 validateCatalog();
 
@@ -308,13 +276,14 @@ function numeral(s) {
   return s.split('').map((n,i)=>group(i*35-17.5,0,`<path d="${digits[+n]}" stroke="#FFFEF8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`)).join('');
 }
 
-// Each mode keeps its own shuffled bag. History makes the previous arrow reversible.
-let mode='hard',levelIndex=4,target=buildTarget(PRESET_LEVELS.hard[4].sol);
-let placed=[{id:'Y3',step:0},{id:'B1',step:0}],active='B1',won=false,help=false;
+const store=window.KPBStorage('transparent-color-filters');
+const savedDiff=store.get('diff',null);
+let mode=DIFF_LABEL[savedDiff]?savedDiff:'easy';
+let target=catalog[mode][0];
+let placed=[],active=null,won=false,help=false;
 let slots={},hintTimer=0,celebrateTimer=0,gesture=null,resetDelay=0,resetFrame=0;
-const historyByMode={easy:[],hard:[]},bags={easy:[],hard:[]};
+const bags={easy:[],normal:[],hard:[]};
 const maxPick=()=>quota[mode];
-const presets=()=>PRESET_LEVELS[mode];
 const findPlaced=id=>placed.find(p=>p.id===id);
 const currentArt=()=>buildTarget(placed);
 const inside=p=>Math.abs(p.x-cx)<=228 && Math.abs(p.y-cy)<=228;
@@ -333,10 +302,6 @@ function nextRandom() {
   return t;
 }
 function drawTools() {
-  $('modes').innerHTML=['easy','hard'].map((m,i)=>button('mode',i?'困難，九片選三片':'簡單，六片選兩片',
-    i?192:68,40,use(m+'Icon'),hit(128,110,34),m)).join('');
-  $('nav').innerHTML=button('prev','上一關',-70,0,use('chevron',-0.88,'#FFFAEF'),hit(72,110,22))+
-    button('next','下一關',70,0,use('chevron',.88,'#FFFAEF'),hit(72,110,22));
   const disc=use('disc');
   $('tools').innerHTML=button('hint','提示',1204,72,disc+use('bulb',.97),undefined)+
     button('sound','音效',1302,72,disc+use('horn',.95)+`<g id="speaker"></g>`)+
@@ -344,9 +309,9 @@ function drawTools() {
       `<circle id="progress" r="42" pathLength="100" fill="none" stroke="${coral}" stroke-linecap="round" stroke-width="5" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)" opacity="0"/>`)+
     button('help','遊戲說明',1498,72,disc+use('question'));
   $('turn').innerHTML=button('rotate','順時針旋轉 90 度',1367,564,`<g id="turnHalo"></g>`+disc+use('rotateIcon',1.04),hit(114,114,52));
-  $('victory').innerHTML=button('advance','過關，前往下一關',705,323,
+  $('victory').innerHTML=button('advance','下一題',705,323,
     `<circle r="59" fill="url(#coral)" filter="url(#soft)"/>${use('chevron',1.6,'#FFFDF8')}`,hit(158,146,64))+
-    button('shuffle','隨機挑戰',705,456,disc+use('shuffle',.94,coral),hit(116,112,48));
+    button('shuffle','換一題',705,456,disc+use('shuffle',.94,coral),hit(116,112,48));
   drawSound();
 }
 function drawSound() {
@@ -355,18 +320,14 @@ function drawSound() {
   $('btn-sound').setAttribute('aria-label',audio.enabled?'關閉音效':'開啟音效');
 }
 function drawLevel() {
-  const label=presets()[levelIndex]?.id;
-  $('badge').innerHTML=label?numeral(label):use('stars',1.07,'#FFFEF7');
-  $('badge').setAttribute('aria-label',label?'第 '+label+' 關':'隨機挑戰');
-  $('knob').style.transform=`translate(${mode==='easy'?68:192}px,40px)`;
-  ['easy','hard'].forEach(m=>{
-    $('face-mode'+m).setAttribute('opacity',m===mode?1:.46);
-    $('btn-mode'+m).setAttribute('aria-pressed',mode===m);
-  });
+  const label=DIFF_LABEL[mode];
+  $('badge').innerHTML=`<text y="10" text-anchor="middle" font-size="28" font-weight="800" fill="#FFFEF7">${label}</text>`;
+  $('diffPlaque').setAttribute('aria-label','目前難度'+label+'，點一下選擇難度');
+  if(window.KPBDiffPicker)KPBDiffPicker.refresh();
   $('target').innerHTML=mosaic(target,'#FAF8F3');
   $('targetBed').setAttribute('opacity',(target.r|target.y|target.b)===65535 ? 0 : .09);
   slots={};
-  const hard=mode==='hard', size=hard?84:118, step=hard?98:148;
+  const many=sets[mode].length>6, size=many?84:118, step=many?98:148;
   sets[mode].forEach(({id},i)=>{
     slots[id]={x:cx+(i-(sets[mode].length-1)/2)*step,y:747,size,step};
   });
@@ -457,8 +418,8 @@ function buildGuide() {
       <rect x="165" y="47" width="1270" height="806" rx="40" fill="#FFFCF6" filter="url(#cardShadow)"/>
       <text id="guideTitle" x="800" y="134" font-size="48" font-weight="800" text-anchor="middle" fill="${ink}">透明色片變變樂</text>
       ${button('close','關閉說明',1364,114,`<circle r="33" fill="#F2EBE0"/>`+use('cross',1.05),hit(100,100,50))}
-      ${group(300,225,'<rect x="-88" y="-36" width="176" height="72" rx="36" fill="url(#channel)"/>'+group(-40,0,use('easyIcon',1.07))+group(40,0,use('hardIcon',1.05)))}
-      ${line(234,'左上切換難度：簡單 6 片選 2 片；困難 9 片選 3 片。')}
+      ${group(300,225,'<rect x="-88" y="-36" width="176" height="72" rx="36" fill="url(#coral)"/>')+`<text y="8" text-anchor="middle" font-size="26" font-weight="800" fill="#FFFEF7">簡單</text>`}
+      ${line(234,'點上方難度銘牌：簡單 6 片選 2 片；普通 9 片選 2 片；困難 9 片選 3 片。')}
       ${rule(288)}
       ${group(300,378,use('hardIcon',1.89))}
       ${line(342,'混色魔法：紅＋黃＝橘、黃＋藍＝綠、紅＋藍＝紫、三色疊合＝可可棕。')}
@@ -615,25 +576,18 @@ function clearRound() {
   placed=[]; active=null; won=false;
   drawPosition();
 }
-function changeLevel(index,newMode=mode,forceRandom=false) {
+function changeLevel(newMode=mode) {
   mode=newMode;
-  const n=presets().length, history=historyByMode[mode];
-  if(index<0) index=n-1;
-  if(forceRandom) {
-    if(levelIndex>=n) history.length=levelIndex-n+1;
-    else history.length=0;
-    index=n+history.length;
-  }
-  if(index<n) target=buildTarget(presets()[index].sol);
-  else {
-    if(!history[index-n]) history.push(nextRandom());
-    target=history[index-n];
-  }
-  levelIndex=index;
+  store.set('diff',mode);
+  target=nextRandom();
   drawLevel();
   clearRound();
   retrigger($('badge'),'pop');
   audio.click();
+}
+function setDiff(key) {
+  if(!DIFF_LABEL[key] || key===mode) return;
+  changeLevel(key);
 }
 
 // A single overlay carries a tile between its fixed home slot and the well.
@@ -801,13 +755,10 @@ function stopReset(g,cancel=false) {
 function activate(g) {
   const {action,value,id,point}=g;
   switch(action) {
-    case 'mode':
-      if(value!==mode) changeLevel(0,value);
-      else {audio.click();retrigger($('face-mode'+mode),'pop')}
+    case 'diff':
+      if(window.KPBDiffPicker) KPBDiffPicker.open();
       break;
-    case 'prev': changeLevel(levelIndex-1); break;
-    case 'next': case 'advance': changeLevel(levelIndex+1); break;
-    case 'shuffle': changeLevel(presets().length,mode,true); break;
+    case 'advance': case 'shuffle': changeLevel(); break;
     case 'sound': audio.toggle();drawSound();break;
     case 'hint': hint();break;
     case 'help': case 'close': audio.click();showHelp(action==='help');break;
@@ -921,13 +872,14 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(help) return;
-  const actions={ArrowLeft:'prev',ArrowRight:'next',r:'rotate',h:'hint','?':'help',Delete:'remove'+active,Backspace:'remove'+active};
+  const actions={r:'rotate',h:'hint','?':'help',Delete:'remove'+active,Backspace:'remove'+active};
   if(actions[e.key]) {e.preventDefault();keyboardPress($('btn-'+actions[e.key]))}
 });
 document.addEventListener('keyup',e=>{
   if(gesture?.pointer==='key' && (e.key==='Enter'||e.key===' ')) endGesture(null,false);
 });
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>mode,setDiff});
 drawTools();
 buildGuide();
-drawLevel();
+changeLevel(mode);
 drawPosition();
