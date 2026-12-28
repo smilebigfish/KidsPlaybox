@@ -9,49 +9,51 @@ const PALETTE={
  B:['#4FC3F7','#6ce2ee','#309fef','#a0f5ff'],
  P:['#AB47BC','#ce88f9','#9554de','#e5afff']
 };
-const TIERS=[
- {from:1,to:6,k:2,mode:'independent',band:[1,3],preview:4000,name:'雙環起步',tip:'點一下，轉四分之一圈'},
- {from:7,to:14,k:3,mode:'independent',band:[3,5],preview:3500,name:'三環挑戰',tip:'找出相同的顏色'},
- {from:15,to:22,k:3,mode:'coupled',band:[3,6],preview:3000,name:'三環連動',tip:'會帶動相鄰的內圈'},
- {from:23,to:30,k:4,mode:'coupled',band:[4,7],preview:2500,name:'四環記憶',tip:'記住顏色再試試'}
-];
-// Rows run from the outermost ring inwards. Segments start at 12 o'clock, clockwise.
-const LEVELS=[
-  ['FOX', [3,0], 'RBYP', 'PGBO'],
-  ['LION', [0,3], 'BOGY', 'OPYR'],
-  ['BEAR', [3,3], 'GYPR', 'YBOP'],
-  ['FOX', [2,0], 'PBYR', 'BOGP'],
-  ['LION', [3,2], 'PGOB', 'RBYG'],
-  ['BEAR', [2,3], 'BYOR', 'PRBG'],
-  ['BUNNY', [3,3,3], 'POBY', 'RYPG', 'GOYB'],
-  ['LION', [0,3,2], 'PRYO', 'YOGR', 'BPRY'],
-  ['FOX', [2,0,3], 'OYPR', 'YGBP', 'RPYG'],
-  ['BEAR', [2,3,3], 'BGOP', 'RPBY', 'BOPG'],
-  ['BUNNY', [0,2,2], 'GPBR', 'PBRO', 'RPOY'],
-  ['BEAR', [3,1,0], 'OYPG', 'BPYR', 'YORB'],
-  ['LION', [3,2,2], 'PYRB', 'RBPG', 'YRBO'],
-  ['FOX', [2,2,3], 'YBRP', 'GPOY', 'YBGR'],
-  ['CAT', [3,2,2], 'GYBO', 'RBPY', 'GRYO'],
-  ['FROG', [3,1,2], 'BRPG', 'YPRO', 'GOBR'],
-  ['BUNNY', [2,2,3], 'YGRO', 'ORPB', 'BOYP'],
-  ['LION', [3,2,1], 'PBGY', 'BYRP', 'RPOB'],
-  ['BEAR', [2,1,2], 'ORYP', 'BPOR', 'RGPY'],
-  ['FOX', [2,0,1], 'GORB', 'PYBG', 'GPOB'],
-  ['FROG', [3,0,0], 'GBPY', 'PGOR', 'RYBO'],
-  ['CAT', [2,1,0], 'PGYB', 'GYOR', 'ORPY'],
-  ['FROG', [3,2,2,2], 'PYBG', 'BORP', 'PYBO', 'GBOR'],
-  ['BEAR', [3,3,2,1], 'GBYR', 'YORP', 'GPYB', 'RYGP'],
-  ['BUNNY', [0,2,1,1], 'RPGY', 'OGYB', 'RYBG', 'OPYB'],
-  ['CAT', [2,1,2,2], 'BRPO', 'PGOB', 'OPGR', 'PGYB'],
-  ['LION', [3,1,1,1], 'BGPR', 'OPRB', 'RBOG', 'GYPO'],
-  ['FROG', [2,1,0,1], 'PBGY', 'GRPO', 'YPOR', 'RBPG'],
-  ['BEAR', [2,0,1,1], 'OYBG', 'YORB', 'PGYO', 'GOBP'],
-  ['FOX', [3,1,3,0], 'ROGY', 'YBPG', 'GROY', 'YBGP'],
-].map(([animal,start,...codes],i)=>{
- const tier=TIERS.findIndex(t=>i+1<=t.to);
- return {id:i+1,tier,animal,start,ringCount:TIERS[tier].k,mode:TIERS[tier].mode,
-  rings:codes.map(code=>({segments:[...code]}))};
-});
+const DIFFS={
+ easy:{k:2,mode:'independent',band:[1,3],preview:4000,tier:0,name:'簡單',tip:'兩圈，點一下轉四分之一圈'},
+ normal:{k:3,mode:'independent',band:[3,5],preview:3500,tier:1,name:'普通',tip:'三圈，找出相同的顏色'},
+ hard:{k:4,mode:'coupled',band:[4,7],preview:2500,tier:3,name:'困難',tip:'四圈連動，記住顏色再轉'}
+};
+const ANIMALS=Object.keys(NAME), COLORS=Object.keys(PALETTE);
+const FALLBACK={
+ easy:{animal:'FOX',start:[1,0],rings:[{segments:['R','B','Y','P']},{segments:['P','G','B','O']}]},
+ normal:{animal:'LION',start:[1,2,3],rings:[{segments:['P','O','B','Y']},{segments:['R','Y','P','G']},{segments:['G','O','Y','B']}]},
+ hard:{animal:'FROG',start:[1,2,2,2],rings:[{segments:['P','Y','B','G']},{segments:['B','O','R','P']},{segments:['P','Y','B','O']},{segments:['G','B','O','R']}]}
+};
+function ringSegments(){
+ for(let t=0;t<40;t++){
+  const s=Array.from({length:4},()=>COLORS[Math.floor(Math.random()*COLORS.length)]);
+  if([1,2,3].every(k=>s.some((x,j)=>x!==s[(j+k)%4])))return s;
+ }
+ return ['R','B','Y','P'];
+}
+function packLevel(id,diff,raw){
+ const spec=DIFFS[diff];
+ return {id,diff,tier:spec.tier,preview:spec.preview,animal:raw.animal,start:raw.start.slice(),
+  ringCount:spec.k,mode:spec.mode,rings:raw.rings.map(r=>({segments:r.segments.slice()}))};
+}
+function makePuzzle(id,diff){
+ const spec=DIFFS[diff]||DIFFS.easy;
+ for(let attempt=0;attempt<400;attempt++){
+  const rings=Array.from({length:spec.k},()=>({segments:ringSegments()}));
+  let start=Array(spec.k).fill(0);
+  const steps=spec.band[0]+Math.floor(Math.random()*(spec.band[1]-spec.band[0]+3));
+  for(let s=0;s<steps;s++)start=moved(start,Math.floor(Math.random()*spec.k),spec.mode);
+  if(start.every(v=>!v))continue;
+  const path=solve(start,spec.mode);
+  if(!path||path.length<spec.band[0]||path.length>spec.band[1])continue;
+  return packLevel(id,diff,{animal:ANIMALS[Math.floor(Math.random()*ANIMALS.length)],start,rings});
+ }
+ return packLevel(id,diff,FALLBACK[diff]||FALLBACK.easy);
+}
+function validPuzzle(raw,diff){
+ const spec=DIFFS[diff];
+ if(!raw||!spec||!NAME[raw.animal]||!Array.isArray(raw.start)||!Array.isArray(raw.rings))return false;
+ if(raw.start.length!==spec.k||raw.rings.length!==spec.k)return false;
+ if(!raw.start.every(n=>Number.isInteger(n)&&n>=0&&n<4)||raw.start.every(n=>!n))return false;
+ return raw.rings.every(r=>Array.isArray(r.segments)&&r.segments.length===4&&r.segments.every(c=>PALETTE[c])
+  &&[1,2,3].every(k=>r.segments.some((x,j)=>x!==r.segments[(j+k)%4])));
+}
 function moved(a,i,mode){
  const next=a.slice();
  next[i]=(a[i]+1)%4;
@@ -182,30 +184,28 @@ function dialMarkup(L,main){
 function draw(container,L,main=false){container.innerHTML=dialMarkup(L,main)}
 function runSelfCheck(){
  const assert=(condition,reason)=>{if(!condition)throw new Error(reason)};
- assert(LEVELS.length===30,'關卡數量錯誤');
  const large=document.createElementNS(NS,'g'),small=document.createElementNS(NS,'g');
- for(const L of LEVELS){
-  const label=`第 ${L.id} 關`,t=TIERS[L.tier];
-  assert(L.start.length===L.ringCount&&L.rings.length===t.k&&L.start.every(n=>Number.isInteger(n)&&n>=0&&n<4),label+' 起始角度錯誤');
-  assert(L.start.some(n=>n!==0),label+' 尚未打亂');
-  for(const {segments:s} of L.rings){
-   assert(s.length===4&&s.every(c=>PALETTE[c]),label+' 色塊錯誤');
-   for(let k=1;k<4;k++)assert(s.some((x,j)=>x!==s[(j+k)%4]),label+' 色塊方向重複');
+ for(const diff of Object.keys(DIFFS)){
+  const spec=DIFFS[diff];
+  for(let n=0;n<8;n++){
+   const L=makePuzzle(n+1,diff), label=`${spec.name}第 ${n+1} 題`;
+   assert(validPuzzle(L,diff),label+' 題目格式錯誤');
+   assert(L.start.length===L.ringCount&&L.rings.length===spec.k,label+' 起始角度錯誤');
+   const path=solve(L.start,L.mode);
+   assert(path&&path.length>=spec.band[0]&&path.length<=spec.band[1]&&path.length>=1,label+' 難度錯誤');
+   assert(path.reduce((a,i)=>moved(a,i,L.mode),L.start).every(v=>!v),label+' 無法完成');
+   draw(large,L,true);draw(small,L);
+   for(const view of [large,small]){
+    const groups=view.querySelectorAll('.band');
+    assert(groups.length===L.ringCount,label+' 圓環數量錯誤');
+    assert(view.querySelector('.emblem').getAttribute('href')==='#'+L.animal&&$(L.animal),label+' 動物不符');
+    L.rings.forEach(({segments},i)=>{
+     const paths=groups[i].querySelectorAll('.tile');
+     assert(paths.length===4&&segments.every((c,j)=>paths[j].getAttribute('fill')===`url(#paint-${c})`&&paths[j].parentNode.getAttribute('transform')===`rotate(${j*90})`),label+' 目標圖案不符');
+    });
+   }
+   assert(Array.from(small.querySelectorAll('.tile')).every((p,j)=>p.getAttribute('d')===large.querySelectorAll('.tile')[j].getAttribute('d')),label+' 目標形狀不符');
   }
-  const path=solve(L.start,L.mode);
-  assert(path&&path.length>=t.band[0]&&path.length<=t.band[1]&&path.length>=1,label+' 難度錯誤');
-  assert(path.reduce((a,i)=>moved(a,i,L.mode),L.start).every(v=>!v),label+' 無法完成');
-  draw(large,L,true);draw(small,L);
-  for(const view of [large,small]){
-   const groups=view.querySelectorAll('.band');
-   assert(groups.length===L.ringCount,label+' 圓環數量錯誤');
-   assert(view.querySelector('.emblem').getAttribute('href')==='#'+L.animal&&$(L.animal),label+' 動物不符');
-   L.rings.forEach(({segments},i)=>{
-    const paths=groups[i].querySelectorAll('.tile');
-    assert(paths.length===4&&segments.every((c,j)=>paths[j].getAttribute('fill')===`url(#paint-${c})`&&paths[j].parentNode.getAttribute('transform')===`rotate(${j*90})`),label+' 目標圖案不符');
-   });
-  }
-  assert(Array.from(small.querySelectorAll('.tile')).every((p,j)=>p.getAttribute('d')===large.querySelectorAll('.tile')[j].getAttribute('d')),label+' 目標形狀不符');
  }
 }
 const root=$('game'),big=$('spinner'),mini=$('mini'),tutorial=$('tutorial');
@@ -213,10 +213,36 @@ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const SAVE_KEY='neon-little-spinner.v1';
 let stored={};
 try{stored=JSON.parse(KPBStorage('neon-spinner').get(SAVE_KEY))||{}}catch{}
-const cleared=new Set(Array.isArray(stored.done)?stored.done.filter(n=>Number.isInteger(n)&&n>=1&&n<=30):[]);
+const cleared=new Set(Array.isArray(stored.done)?stored.done.filter(n=>Number.isInteger(n)&&n>=1):[]);
 let muted=!!stored.muted, audio=null;
+let diff=['easy','normal','hard'].includes(stored.diff)?stored.diff:'easy';
+const boards={};
+if(stored.boards&&typeof stored.boards==='object'){
+ for(const [key,raw] of Object.entries(stored.boards)){
+  const id=Number(key);
+  if(Number.isInteger(id)&&id>=1&&validPuzzle(raw,raw.diff||diff))boards[id]=packLevel(id,raw.diff||diff,raw);
+ }
+}
+function puzzle(id){
+ if(!boards[id])boards[id]=makePuzzle(id,diff);
+ boards[id].id=id;
+ return boards[id];
+}
 function save(){
- try{KPBStorage('neon-spinner').set(SAVE_KEY,JSON.stringify({level:level.id,done:Array.from(cleared),muted}))}catch{}
+ try{KPBStorage('neon-spinner').set(SAVE_KEY,JSON.stringify({level:level.id,done:Array.from(cleared),muted,diff,boards}))}catch{}
+}
+function syncDiffs(){
+ const bar=$('diffs');
+ if(!bar)return;
+ bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)));
+}
+function chooseDiff(next){
+ if(!DIFFS[next]||next===diff)return;
+ diff=next;
+ const id=(level&&level.id||1)+1;
+ delete boards[id];
+ syncDiffs();
+ loadLevel(id-1);
 }
 function wake(){
  if(muted)return;
@@ -434,13 +460,13 @@ function loadLevel(index,skip=false){
  stopHold();for(const k of Array.from(timers.keys()))cancel(k);
  cancelAnimationFrame(anim);cancelAnimationFrame(particleFrame);activeMotion=null;
  $('confetti').replaceChildren();$('wizard').classList.remove('celebrate');
- level=LEVELS[index];atFinish=false;mode=skip?'play':'preview';moves=0;pending=[];wantHint=false;
+ level=puzzle(index+1);atFinish=false;mode=skip?'play':'preview';moves=0;pending=[];wantHint=false;syncDiffs();
  geo=geometry(level.ringCount);state=skip?level.start.slice():level.start.map(()=>0);angles=state.map(s=>s*90);
  draw(big,level,true);draw(mini,level);
  big.setAttribute('class',mode);bands=Array.from(big.querySelectorAll('.band'));turns=bands.map(b=>b.querySelector('.turn'));face=big.querySelector('.animalTurn');
  clearHelp();links();paintTurns(angles);progress();targetVisibility(!skip);usualSpeech();save();
  if(skip){idleHelp();speak('重新開始，','再轉轉看！');schedule('message',1550,usualSpeech)}
- else schedule('mix',TIERS[level.tier].preview,mix);
+ else schedule('mix',level.preview,mix);
 }
 function mix(){
  if(mode!=='preview')return;
@@ -503,20 +529,20 @@ function win(){
  const oldSize=cleared.size;cleared.add(level.id);save();progress();targetVisibility(true);
  big.setAttribute('class','won');$('wizard').classList.add('celebrate');
  speak('拼好了！','好厲害！');sounds.yay();celebrate();
- schedule('advance',1600,()=>{
-  if(level.id<LEVELS.length&&!(oldSize<30&&cleared.size===30))loadLevel(level.id);
-  else finishGame();
- });
+ schedule('advance',1600,()=>loadLevel(level.id));
 }
 function finishGame(){
  atFinish=true;
- const all=cleared.size===30;
- $('finishHeading').textContent=all?'全部拼好了！':'第 30 關完成！';
- $('finishText').textContent=all?'30 關都完成了！謝謝你陪小動物玩。':`你已經完成 ${cleared.size} 關，再找找其他小動物吧！`;
- $('again').textContent=all?'再玩一次':'繼續挑戰';
+ $('finishHeading').textContent='拼好了！';
+ $('finishText').textContent=`你已經完成 ${cleared.size} 關，再轉一題吧！`;
+ $('again').textContent='再玩一次';
  showModal('finish');
 }
-function firstRemaining(){return Math.max(0,LEVELS.findIndex(l=>!cleared.has(l.id)))}
+function firstRemaining(){
+ let id=1;
+ while(cleared.has(id))id++;
+ return id-1;
+}
 function showModal(id){
  stopHold();
  const el=$(id);el.showModal();pauseIfNeeded();
@@ -527,11 +553,15 @@ function closeModal(el){
 function openLevels(){
  if(mode==='won'&&!atFinish)return;
  if($('finish').open)closeModal($('finish'));
- $('total').textContent=`已完成 ${cleared.size} / 30 關`;
- $('tiers').innerHTML=TIERS.map(t=>`<section class="tier">
- <div class="tierLine"><b>${t.name}</b><span>${t.tip}</span></div><div class="row">
- ${LEVELS.slice(t.from-1,t.to).map(l=>`<button class="pick ${l.animal==='BUNNY'?'bunny':''} ${level.id===l.id?'chosen':''} ${cleared.has(l.id)?'done':''}" data-level="${l.id}" aria-current="${level.id===l.id}" aria-label="第 ${l.id} 關，${NAME[l.animal]}${cleared.has(l.id)?'，已完成':''}"><svg viewBox="-109 -109 218 218" aria-hidden="true"><use href="#${l.animal}"/></svg>${l.id}</button>`).join('')}
- </div></section>`).join('');
+ $('total').textContent=`已完成 ${cleared.size} 關`;
+ const last=Math.max(level.id,...cleared,1), from=Math.max(1,last-11);
+ $('tiers').innerHTML=`<section class="tier">
+ <div class="tierLine"><b>${DIFFS[diff].name}</b><span>${DIFFS[diff].tip}</span></div><div class="row">
+ ${Array.from({length:last-from+1},(_,i)=>{
+  const id=from+i, L=puzzle(id);
+  return `<button class="pick ${L.animal==='BUNNY'?'bunny':''} ${level.id===id?'chosen':''} ${cleared.has(id)?'done':''}" data-level="${id}" aria-current="${level.id===id}" aria-label="第 ${id} 關，${NAME[L.animal]}${cleared.has(id)?'，已完成':''}"><svg viewBox="-109 -109 218 218" aria-hidden="true"><use href="#${L.animal}"/></svg>${id}</button>`;
+ }).join('')}
+ </div></section>`;
  showModal('levels');
  $('levels').querySelector('.chosen').scrollIntoView({block:'nearest'});
 }
@@ -662,7 +692,10 @@ function boot(){
  try{
   addPaint();runSelfCheck();
   layout();syncSound();bind();
-  const index=Number.isInteger(stored.level)&&stored.level>=1&&stored.level<=30?stored.level-1:0;
+  const index=Number.isInteger(stored.level)&&stored.level>=1?stored.level-1:0;
+  syncDiffs();
+  const bar=$('diffs');
+  if(bar)bar.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
   loadLevel(index);pauseIfNeeded();
  }catch(e){
   $('report').hidden=false;
