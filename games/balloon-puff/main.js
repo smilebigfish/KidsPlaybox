@@ -34,8 +34,6 @@
   };
   var store = window.KPBStorage('balloon-puff');
   var diff = DIFFS[store.get('diff', null)] ? store.get('diff', null) : 'normal';
-  var SHOWN = 10; // progress row shows the last rounds in groups of ten
-
   var T_TOO_SMALL = 0.75;   // seconds of gentle wobble
   var T_DEFLATE = 1.0;      // seconds of "pffft"
   var T_SUCCESS = 2.4;      // seconds of float-up
@@ -934,29 +932,6 @@
     }
   }
 
-  function drawProgress() {
-    var c = ctx, s = Math.max(U, 0.72), x0 = 34 * s + 8, y0 = 46 * s + 8, gap = 37 * s;
-    var base = Math.floor(S.round / SHOWN) * SHOWN; // endless: the row refills every ten wins
-    for (var k = 0; k < SHOWN; k++) {
-      var i = base + k;
-      var x = x0 + k * gap, col = colorOf(i);
-      if (S.done[i]) {
-        var at = S.doneAt[i], pop = at != null ? clamp((G - at) / 0.5, 0, 1) : 1;
-        var sc = at != null ? easeOutBack(pop) : 1;
-        drawBalloon(x, y0 - 3 * s, 13 * s * Math.max(0.01, sc), col, { mood: 'none', stringLen: 9 * s, ph: i });
-      } else if (i === S.round) {
-        var pl = 1 + 0.12 * Math.sin(G * 4);
-        c.fillStyle = rgba(col, 0.55);
-        c.beginPath(); c.arc(x, y0, 10 * s * pl, 0, TAU); c.fill();
-        c.strokeStyle = rgba(col, 0.9); c.lineWidth = 2.5 * s;
-        c.beginPath(); c.arc(x, y0, 14 * s * pl, 0, TAU); c.stroke();
-      } else {
-        c.fillStyle = rgba(col, 0.28);
-        c.beginPath(); c.arc(x, y0, 10 * s, 0, TAU); c.fill();
-      }
-    }
-  }
-
   function render() {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     drawSky();
@@ -971,7 +946,6 @@
     drawPump();
     drawHint();
     drawParticles();
-    drawProgress();
   }
 
   /* ======================================================================

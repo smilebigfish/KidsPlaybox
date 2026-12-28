@@ -14,9 +14,9 @@ html, body {
   .ui svg { width: 56px; height: 56px; display: block; pointer-events: none; }
   #btnSound { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); }
   #btnReset { top: max(10px, env(safe-area-inset-top)); right: calc(max(10px, env(safe-area-inset-right)) + 80px); opacity: .75; }
-  /* difficulty pills: under the progress row on the left, clear of the back pill and the pump */
+  /* difficulty pills: under the back pill on the left, clear of the pump */
   #diffBar {
-    position: fixed; z-index: 2; top: max(92px, calc(env(safe-area-inset-top) + 80px)); left: max(12px, env(safe-area-inset-left));
+    position: fixed; z-index: 2; top: max(48px, calc(env(safe-area-inset-top) + 40px)); left: max(12px, env(safe-area-inset-left));
     display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.6);
   }
   #diffBar button {
