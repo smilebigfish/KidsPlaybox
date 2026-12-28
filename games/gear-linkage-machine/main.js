@@ -122,18 +122,18 @@ function board(){let s=R(OX,OY,BW,BH,20,G('boardWood'),'#ac8459',3)+R(OX+12,OY+1
 }
 function button(x,y,w,h,a,label,art,on=false,green=false){return '<g data-action="'+a+'" role="button" tabindex="0" aria-label="'+esc(label)+'" aria-pressed="'+on+'">'+R(x,y+4,w,h,13,'#a58760','none',0,'opacity=".17"')+R(x,y,w,h,13,green?G('green'):on?G('on'):G('card'),green?'#569567':on?'#c8a05f':'#cbae88',on?2.3:1.6,'class="hit"')+art+'</g>'}
 function screen(){let s=R(0,0,1280,800,0,'#f5e7cb')+R(20,15,855,78,18,'#fff7e3','#d5b58e',2);
- if(state.mode==='challenge'){s+=T(118,47,'第 '+(state.level+1)+' 關',28,'#76543a',850)+R(36,62,165,13,6,'#ead8b5')+R(36,62,state.win?165:40,13,6,'#e8bc69');let x=450;s+=grp(x-40,55,gearArt(16,'driver'),.31)+P('M'+(x-10)+' 55H'+(x+23),'none','#9e7b53',2.6)+grp(x+45,55,bladeArt(),.49);if(lev().direction)s+=grp(x+111,55,'<g transform="scale('+(lev().direction<0?-1:1)+' 1)">'+P('M-10 6A13 13 0 1 1 10 6M10 6L4 8M10 6L9-1','none','#97764e',2.5)+'</g>')}
+ if(state.mode==='challenge'){s+=T(118,47,{easy:'簡單',normal:'普通',hard:'困難'}[diff],28,'#76543a',850)+R(36,62,165,13,6,'#ead8b5')+R(36,62,state.win?165:40,13,6,'#e8bc69');let x=450;s+=grp(x-40,55,gearArt(16,'driver'),.31)+P('M'+(x-10)+' 55H'+(x+23),'none','#9e7b53',2.6)+grp(x+45,55,bladeArt(),.49);if(lev().direction)s+=grp(x+111,55,'<g transform="scale('+(lev().direction<0?-1:1)+' 1)">'+P('M-10 6A13 13 0 1 1 10 6M10 6L4 8M10 6L9-1','none','#97764e',2.5)+'</g>')}
  else s+=grp(85,54,gearArt(12),.58)+grp(139,54,gearArt(8),.55);
  s+=button(693,26,164,54,'auto','自動轉動',state.auto?P('M768 40V64M782 40V64','none','#856542',6):P('M756 38L781 53L756 68Z','#98744d'),state.auto);
  s+=board()+R(893,16,370,728,21,'#fff6e1','#d6b28b',2);
  for(let i=0;i<3;i++){let z=TOOTH[i],y=34+i*165,n=state.mode==='challenge'?lev().inventory[i]-state.gears.filter(g=>g.teeth===z).length:null;
  s+='<g data-palette="'+z+'" role="button" tabindex="0" aria-label="'+z+' 齒齒輪">'+R(909,y+3,338,148,18,'#ae9574','none',0,'opacity=".13"')+R(909,y,338,148,18,state.selected===z?G('on'):G('card'),state.selected===z?'#c89d64':'#cdb798',1.8,'class="hit"')+grp(1016,y+74,gearArt(z),z===16?.86:1)+T(1171,y+67,z+'T',31,'#795a3e',850)+(n!==null?T(1171,y+101,'× '+n,22,n?'#a18362':'#bd7369',700):'')+'</g>'
  }
- s+=P('M915 535H1241','none','#dec69e',1.6)+button(909,549,160,68,'mode:free','自由組裝',grp(983,584,gearArt(8),.56)+grp(1014,584,gearArt(12),.44),state.mode==='free')+button(1080,549,167,68,'mode:challenge','關卡挑戰',grp(1164,582,bladeArt(),.66),state.mode==='challenge');
+ s+=P('M915 535H1241','none','#dec69e',1.6)+button(909,549,160,68,'mode:free','自由組裝',grp(983,584,gearArt(8),.56)+grp(1014,584,gearArt(12),.44),state.mode==='free')+button(1080,549,167,68,'mode:challenge','挑戰模式',grp(1164,582,bladeArt(),.66),state.mode==='challenge');
  let trash=P('M-10-14H10L8 17H-8ZM-15-14H15M-5-19H5M-3-8V12M3-8V12','none','#8b6a4d',2.5);
  s+=button(909,631,100,93,'sound','音效','<g color="#836447">'+U(state.sound?'sound':'mute','translate(940 660) scale(1.22)')+'</g>',state.sound)+button(1020,631,100,93,'clear','清空',grp(1070,676,trash))+button(1131,631,116,93,'preview','列印預覽','<g color="#836447">'+U('previewIcon','translate(1170 660) scale(1.22)')+'</g>');
  s+=button(893,752,370,43,'print','A4 列印','<g color="#fff">'+U('print','translate(1028 759)')+'</g>'+T(1130,781,'A4',23,'#fff',850),false,true);
- if(state.win)s+=button(587,26,94,54,'next','下一關','<g color="#fff">'+U('nextIcon','translate(617 37)')+'</g>',false,true);
+ if(state.win)s+=button(587,26,94,54,'next','下一題','<g color="#fff">'+U('nextIcon','translate(617 37)')+'</g>',false,true);
  return s}
 function render(){$('game').innerHTML=screen()}
 function worksheet(){let s=R(0,0,794,1123,0,'#fffef9')+T(397,53,'【齒輪轉轉連動機】A4 紙板 DIY 剪貼版型',27,'#624b34',900)+R(27,88,740,603,16,'#fff','#cbb28e',1.55,'stroke-dasharray="7 5"')+T(397,124,'齒輪 DIY 剪貼配件',25,'#725435',800)+T(397,154,'請大人沿虛線剪下齒輪，再用兩腳釘固定中心孔。',17,'#756049',600)+grp(52,173,C(-5,-8,5,'none','#987957',1.8)+C(-5,6,5,'none','#987957',1.8)+P('M-1-5L20 12M-1 3L20-10','none','#987957',2),'1',-20);
