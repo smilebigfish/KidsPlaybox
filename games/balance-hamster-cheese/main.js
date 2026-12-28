@@ -2,7 +2,6 @@
 
 // Catalog and subset solver. A slot counts only a player's own piece.
 const EASY_TRAY = [1,2,3,4], HARD_TRAY = [1,1,2,2,3,4];
-const pad = n => String(n).padStart(2,'0');
 const FALLBACK = {
   easy:{hamsters:[3],tray:EASY_TRAY},
   normal:{hamsters:[4,2],tray:HARD_TRAY},
@@ -244,12 +243,7 @@ function buildUI() {
           ${hit(-60,-63,139,126,36)}
         </g>
       </g>
-      ${[-1,1].map(dir=>`<g ${action(dir<0?'prev':'next',dir<0?'上一關':'下一關')} class="control" transform="translate(${447+dir*91} 80)">
-        <g class="press"><g filter="url(#shadow)"><use href="#chevron" transform="scale(${dir} 1)"/></g></g>${hit(-41,-57,82,114)}</g>`).join('')}
-      <g transform="translate(447 80)" id="medallion" class="decoration">
-        <g filter="url(#shadow)">${use('medal')}</g><g id="counter"></g>
-      </g>
-      ${roundButton('random',633,'隨機出題',`<g id="rolling">${use('die-art')}</g>`)}
+      ${roundButton('random',447,'隨機出題',`<g id="rolling">${use('die-art')}</g>`)}
     </g>
     <g id="tools">
       ${roundButton('hint',1153,'提示',use('bulb',0,2,1.03))}
@@ -262,7 +256,7 @@ function buildUI() {
     <rect x="-141" y="-59" width="282" height="126" rx="60" fill="url(#edge)" stroke="#976637" stroke-width="2.6" filter="url(#shadow)"/>
     <rect x="-141" y="-64" width="282" height="124" rx="60" fill="url(#kraft)" stroke="#A37242" stroke-width="2.5"/>
     ${roundButton('again',-75,'再出一題',use('die-art'),-3,1.04)}
-    <g ${action('advance','下一關')} class="control" transform="translate(51 -3)">
+    <g ${action('advance','下一題')} class="control" transform="translate(51 -3)">
       <g class="press" filter="url(#tinyShadow)">
         <rect x="-72" y="-44" width="144" height="95" rx="46" fill="#BD7A31" stroke="#925626" stroke-width="3"/>
         <rect x="-72" y="-47" width="144" height="92" rx="46" fill="url(#active)" stroke="#A96324" stroke-width="3"/>
@@ -277,9 +271,7 @@ function updateUI() {
     attr($(id),'aria-pressed',(diff==='easy'?0:1)===i);
     $(id).style.cssText=mode===i?'':'--cheddar:#C19C69;--slice:#E3C293;--glint:#EACE9E;--crust:#886033;opacity:.72';
   }
-  $('counter').innerHTML=lettering(pad(stage),0,-1,stage>99?.72:1.01);
-  attr($('medallion'),'aria-label',`第 ${stage} 關`);
-  $('live').textContent=DIFFS[diff].label+`第 ${stage} 關`;
+  $('live').textContent=DIFFS[diff].label;
 }
 
 
@@ -871,7 +863,7 @@ function bindControls(){
     if(document.hidden){cancelGrab();endReset()}else wake();
   });
   const buttons={
-    easy:()=>choose(0),hard:()=>choose(1),prev:()=>step(-1),next:()=>step(1),
+    easy:()=>choose(0),hard:()=>choose(1),
     random:roll,hint,audio:toggleAudio,help:openGuide,chime:shakeScale,
     again:roll,advance:()=>step(1)
   };
