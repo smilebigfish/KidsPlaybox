@@ -100,16 +100,18 @@ function header(){
  put('sign',shadow(board+low(rect(10,8,384,98,12,url('sheet'),'#fff8e4',4)+rect(14,12,376,90,9,'none','#daa960',1.5,'stroke-dasharray="5 5"'))+
  [42,362].map((x,i)=>dot(x,18,8,'#764528')+cord(x,17,x+(i?-1:1)*214,-190,8)).join('')+at(397,104,low(path('M-36-12Q-36-19-26-19L-15-32Q-10-40 0-35Q8-39 14-32L26-19Q39-19 36-4L27 22Q25 29 15 29H-17Q-30 29-30 13Z',paper,'#b1753e',2)+use('basket')+line('M-7 4L-1 10 12-4','#fffae3',8)+line('M-7 4L-1 10 12-4','#477936',4.4)),.94,-6)));
 }
-const modes=['簡單','普通','困難'];
-let mode=0,score=0,sound=true;
+const modes=['簡單','普通','困難'],KEYS=['easy','normal','hard'],store=window.KPBStorage?.('grocery-basket-frames');
+let mode=Math.max(0,KEYS.indexOf(store?.get('diff'))),score=0,sound=true;
 function modeBar(){
- put('modes',shadow(plank(0,0,386,88,17)+rect(5,5,376,78,14,'#94552d'))+modes.map((title,i)=>{
- const on=mode===i;
- const stars=rep(i+1,j=>at((j-i/2)*24,19,use('star')+line('M-11-3L-5-4-1-12','#fff9ab',2.8),.66));
- return button('mode'+i,title,low(rect(-59,0,118,72,12,on?url('green'):url('sheet'),on?'#fffbda':'#fff1d6',3,'class="focus"')+
- rect(-54,5,108,62,8,'none',on?'#dbee99':'#d3a467',1.4,'stroke-dasharray="4 4"')+stars+label(0,57,26,title,on?'class="cream"':'')),71+i*122,8)
- }).join(''));
- modes.forEach((_,i)=>{$('mode'+i).setAttribute('aria-pressed',i===mode);activate('mode'+i,()=>{if(i!==mode){mode=i;modeBar();newGame();tick(480)}})})
+ const title=modes[mode],stars=rep(mode+1,j=>at((j-mode/2)*24,19,use('star')+line('M-11-3L-5-4-1-12','#fff9ab',2.8),.66));
+ put('modes',shadow(plank(0,0,386,88,17)+rect(5,5,376,78,14,'#94552d'))+
+ button('diff','目前難度'+title+'，點一下選擇難度',low(rect(-168,8,336,72,12,url('green'),'#fffbda',3,'class="focus"')+
+ rect(-163,13,326,62,8,'none','#dbee99',1.4,'stroke-dasharray="4 4"')+stars+label(0,57,26,title,'class="cream"')),193,8));
+ activate('diff',()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()})
+}
+function setDiff(key){
+ const i=KEYS.indexOf(key);if(i<0||i===mode)return;
+ mode=i;store?.set('diff',key);modeBar();newGame();tick(480);if(window.KPBDiffPicker)KPBDiffPicker.refresh()
 }
 function disk(r){
  return shadow(ell(0,4,r,r,'#a06337',dark,2.5)+dot(0,0,r,url('wood'))+ell(0,0,r,r,'none','#854923',2.6,'class="focus"')+ell(0,0,r-3,r-3,'none','#ffe5ae',1.8)+ell(0,1,r-8,r-8,'#b27543','#955127',2)+ell(0,-1,r-10,r-10,url('sheet'),'#fff6e0',2.5))
@@ -462,3 +464,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopHold()
 window.addEventListener('resize',layout);
 pad.setAttribute('width',W);pad.setAttribute('height',H);
 header();modeBar();controls();mascot();layout();newGame();
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[mode],setDiff});
