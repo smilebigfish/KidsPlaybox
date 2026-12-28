@@ -295,7 +295,8 @@ function newRound(difficulty,previous,first=false){
  return next
 }
 const game=$('game'),facade=$('facade'),px=n=>n+'px',mod=$('modal'),cells=new Map();
-let mode='normal',jobs=[],rescued=[],col=1,floor=0,misses=0,busy=false,victory=false,serial=0,moveLoop=0,queue=[],rise=0,unit=1,W,H,base,spacing,offset,focusBack;
+const store=window.KPBStorage('fire-ladder-rescue');
+let mode=LEVELS[store.get('diff')]?store.get('diff'):'normal',jobs=[],rescued=[],col=1,floor=0,misses=0,busy=false,victory=false,serial=0,moveLoop=0,queue=[],rise=0,unit=1,W,H,base,spacing,offset,focusBack;
 
 const timers=new Set();
 function after(ms,fn){
@@ -579,23 +580,21 @@ reset.onlostpointercapture=reset.onpointercancel=reset.onpointerup=e=>{if(resetS
 reset.oncontextmenu=e=>e.preventDefault();
 function showModal(kind){
  cancelReset();sfx('tap');queue=[];focusBack=document.activeElement;
- $('heading').textContent=kind==='select'?'選擇難度':'怎麼玩？';
- $('select').hidden=kind!=='select';$('learn').hidden=kind!=='learn';
- if(kind==='select'){
- $('choices').replaceChildren();
- Object.entries(LEVELS).forEach(([id,s],i)=>{
- let b=el('button','choice',$('choices'),difficultyBars(i)+`<span><b>${s.label} · 救援 ${s.target} 位</b><small>${s.note}</small></span>`);
- b.dataset.mode=id;b.setAttribute('aria-pressed',id===mode);
- b.onclick=()=>{closeModal();if(mode!==id)restart(id)}
- })
- }
+ $('heading').textContent='怎麼玩？';
+ $('learn').hidden=false;
  mod.hidden=false;$('world').inert=$('hud').inert=$('roof').inert=true;$('close').focus({preventScroll:true})
+}
+function setDiff(key){
+ if(!LEVELS[key]||key===mode)return;
+ store.set('diff',key);restart(key);
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh()
 }
 function closeModal(){
  mod.hidden=true;$('world').inert=$('hud').inert=$('roof').inert=false;
  sfx('tap');if(focusBack?.focus)focusBack.focus({preventScroll:true})
 }
-$('help').onclick=()=>showModal('learn');$('mode').onclick=()=>showModal('select');
+$('help').onclick=()=>showModal('learn');$('mode').onclick=()=>{sfx('tap');if(window.KPBDiffPicker)KPBDiffPicker.open()};
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>mode,setDiff});
 $('close').onclick=$('ok').onclick=closeModal;mod.onclick=e=>{if(e.target===mod)closeModal()};
 const keyboard={ArrowLeft:'left',ArrowUp:'up',ArrowRight:'right',1:'water',2:'cut',3:'save'};
 window.addEventListener('keydown',e=>{
@@ -630,4 +629,4 @@ window.SELF_CHECK=function(){
  targets:jobs.map(({col,floor,state,path,animal})=>({col,floor,state,path:path.slice(),animal})),
  pass:jobs.length===targetRescues&&validStates&&noDuplicateTargets&&resetRingIdle&&starSync}
 };
-restart('normal',true);
+restart(mode,true);
