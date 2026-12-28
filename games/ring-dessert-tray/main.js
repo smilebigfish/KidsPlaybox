@@ -169,7 +169,11 @@ const grad=(id,colors,radial=false)=>(radial?'<radialGradient cx=".34" cy=".24" 
 const S=174,X=646,Y=319,CX=X+1.5*S,CY=Y+S;
 const at=(r,c)=>({x:X+c*S,y:Y+r*S});
 const nodesOf=(i,rot)=>shapes[i].map(n=>active.rotate(n,rot));
-let mode='easy',level,placed,locked,rots,colors,historyList,won=false,total=0,drag=null,hold=null;
+const DIFFS=['easy','normal','hard'], DIFF_NAMES={easy:'簡單',normal:'普通',hard:'困難'};
+const store=window.KPBStorage('ring-dessert-tray');
+function readMode(){try{const v=store.get('diff');if(DIFFS.includes(v))return v}catch{}return 'easy'}
+function persistMode(){try{store.set('diff',mode)}catch{}}
+let mode=readMode(),level,placed,locked,rots,colors,historyList,won=false,total=0,drag=null,hold=null;
 let parts=[],homes=[],tweens=[],recent={easy:[],normal:[],hard:[]},rounds=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function artDefs(){
@@ -218,7 +222,7 @@ function panel(x,y,w,h){
 function stars(n,step=25,k=.5){return each(n,j=>use('star',(j-(n-1)/2)*step,0,k))}
 function sideArt(){
  let out=panel(75,73,330,322)+rect(89,87,302,225,22,'url(#edge)')+rect(92,91,296,218,19,'url(#ivory)')+rect(182,38,116,57,16,'#d6bf9e')+rect(182,32,116,57,16,'url(#milk)" stroke="#fff7e7" stroke-width="3')+use('star',211,59,.72)+'<g id="score"></g><g id="mini"></g>'+g('',rect(75,26,330,287,18,'transparent'),btn('target','看看固定的甜點'));
- out+=rect(88,320,304,63,31,'#dfd1b7')+rect(89,323,302,60,30,'#e9dcc4')+['easy','normal','hard'].map((m,i)=>g(T(140+i*100,352),rect(-50,-41,100,82,28,'transparent')+'<g class="press"><g id="select'+i+'">'+rect(-48,-26,96,56,27,'#ba9f74')+rect(-48,-28,96,55,27,'#fffaf0')+'</g>'+stars(i+1,25,.51)+'</g>',btn(m,['簡單','普通','困難'][i]))).join('');
+ out+=rect(88,320,304,63,31,'#dfd1b7')+rect(89,323,302,60,30,'#e9dcc4')+g(T(240,352),rect(-120,-41,240,82,28,'transparent')+'<g class="press">'+rect(-108,-26,216,56,27,'#ba9f74')+rect(-108,-28,216,55,27,'#fffaf0')+'<g id="diffName"></g></g>',btn('diff','選擇難度'));
  out='<g id="topcard">'+out+'</g><g id="bottomcard">';
  out+=panel(75,426,330,403)+rect(87,438,306,380,26,'url(#edge)')+rect(91,445,300,371,24,'#f1e6d2')+'<g id="slots"></g>';
  $('side').innerHTML=out+'</g>'
@@ -263,10 +267,10 @@ function mini(){
  for(let l=0;l<3;l++)for(let p of level.fixedPlacements)v+=g('translate('+at(p.r0,p.c0).x+' '+at(p.r0,p.c0).y+') rotate('+p.rot*90+')',artwork(p.pieceId,colors[p.pieceId],l,p.rot));
  $('mini').innerHTML=g('translate(240 201) scale(.405) translate(-907 -493)',v);
  $('score').innerHTML=label(260,72,String(total).padStart(2,'0'),total>99?25:34);
- Object.keys(CONFIG.modes).forEach((m,i)=>{
-   $('select'+i).setAttribute('opacity',m===mode?1:0);
-   $(m).setAttribute('aria-pressed',m===mode)
- })
+ const name=DIFF_NAMES[mode];
+ $('diffName').innerHTML=label(0,8,name,26);
+ $('diff').setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');
+ window.KPBDiffPicker?.refresh();
 }
 function setupParts(){
  let free=placed.map((_,i)=>i).filter(i=>!locked.has(i));
@@ -532,10 +536,7 @@ function control(id){
  if(id==='close'||id==='shade'){showHelp(false);return}
  if(!$('help').classList.contains('none'))return;
  AUDIO.unlock();
- if(Object.hasOwn(CONFIG.modes,id)){
-   if(id!==mode){mode=id;nextGame()}else AUDIO.play('tick');
-   return
- }
+ if(id==='diff'){window.KPBDiffPicker?.open();return}
  if(id.startsWith('rot')){rotatePiece(+id.slice(3));return}
  switch(id){
    case 'target':locked.forEach(i=>move(i,500,'pulse'));AUDIO.play('tick');break;
@@ -689,5 +690,9 @@ function SELF_CHECK(){
  }
  console.info('Dessert Tray | '+(checks-failed)+'/'+checks+' checks passed | 8 easy, 10 normal, 10 hard')
 }
-SELF_CHECK();artDefs();trayArt();sideArt();hudArt();helpArt();adapt();nextGame(true);
+SELF_CHECK();artDefs();trayArt();sideArt();hudArt();helpArt();adapt();
+window.KPBDiffPicker?.mount({getDiff:()=>mode,setDiff:key=>{
+ if(DIFFS.includes(key)&&key!==mode){mode=key;persistMode();nextGame()}
+}});
+nextGame(mode==='easy');
 console.assert(ENGINE.solveBoard(level.fixedPlacements).solutionCount===1,'First tray');
