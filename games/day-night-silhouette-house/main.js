@@ -1,49 +1,38 @@
 'use strict';
-// EASY MODE (H = 3, blocks: B, S1, R, T, D)
-const EASY_LEVELS = {
-  day: [
-    { id: '01', blocks: [{id:'B',p:0,y:0},{id:'S1',p:0,y:1},{id:'T',p:0,y:2},{id:'D',p:1,y:1},{id:'R',p:2,y:0}] },
-    { id: '02', blocks: [{id:'B',p:1,y:0},{id:'R',p:0,y:0},{id:'D',p:0,y:2},{id:'S1',p:1,y:1},{id:'T',p:2,y:1}] },
-    { id: '03', blocks: [{id:'B',p:0,y:0},{id:'T',p:0,y:1},{id:'S1',p:1,y:1},{id:'D',p:1,y:2},{id:'R',p:2,y:0}] },
-    { id: '04', blocks: [{id:'B',p:1,y:0},{id:'R',p:0,y:0},{id:'T',p:0,y:2},{id:'D',p:1,y:1},{id:'S1',p:2,y:1}] },
-    { id: '05', blocks: [{id:'B',p:0,y:0},{id:'T',p:0,y:1},{id:'D',p:1,y:1},{id:'S1',p:2,y:0},{id:'R',p:2,y:1}] }
-  ],
-  night: [
-    { id: '01', blocks: [{id:'B',p:0,y:0},{id:'S1',p:0,y:1},{id:'T',p:0,y:2},{id:'R',p:1,y:1},{id:'D',p:2,y:0}] },
-    { id: '02', blocks: [{id:'B',p:1,y:0},{id:'R',p:0,y:0},{id:'T',p:0,y:2},{id:'D',p:1,y:1},{id:'S1',p:2,y:1}] },
-    { id: '03', blocks: [{id:'B',p:0,y:0},{id:'D',p:0,y:1},{id:'S1',p:1,y:1},{id:'T',p:1,y:2},{id:'R',p:2,y:0}] },
-    { id: '04', blocks: [{id:'B',p:1,y:0},{id:'S1',p:0,y:0},{id:'D',p:0,y:1},{id:'T',p:1,y:1},{id:'R',p:2,y:1}] },
-    { id: '05', blocks: [{id:'B',p:1,y:0},{id:'R',p:0,y:0},{id:'S1',p:0,y:2},{id:'T',p:1,y:1},{id:'D',p:2,y:1}] } // 2 silhouette-equivalent solutions ([R,S1] or [S1,R])
-  ]
-};
-
-// HARD MODE (H = 4, blocks: B, S1, S2, R, T, D, C)
-const HARD_LEVELS = {
-  day: [
-    { id: '01', blocks: [{id:'B',p:0,y:0},{id:'S1',p:0,y:1},{id:'T',p:0,y:2},{id:'S2',p:1,y:1},{id:'C',p:1,y:2},{id:'R',p:2,y:0},{id:'D',p:2,y:2}] },
-    { id: '02', blocks: [{id:'B',p:1,y:0},{id:'R',p:0,y:0},{id:'C',p:0,y:2},{id:'S1',p:1,y:1},{id:'S2',p:1,y:2},{id:'T',p:1,y:3},{id:'D',p:2,y:1}] },
-    { id: '03', blocks: [{id:'S1',p:0,y:0},{id:'S2',p:1,y:0},{id:'B',p:0,y:1},{id:'T',p:0,y:2},{id:'C',p:1,y:2},{id:'R',p:2,y:0},{id:'D',p:2,y:2}] }, // k=1 floating bridge
-    { id: '04', blocks: [{id:'R',p:0,y:0},{id:'S1',p:1,y:0},{id:'S2',p:1,y:1},{id:'B',p:0,y:2},{id:'C',p:0,y:3},{id:'T',p:1,y:3},{id:'D',p:2,y:0}] }  // k=2 high bridge
-  ],
-  night: [
-    { id: '01', blocks: [{id:'B',p:0,y:0},{id:'R',p:0,y:1},{id:'T',p:0,y:3},{id:'D',p:1,y:1},{id:'S1',p:2,y:0},{id:'S2',p:2,y:1},{id:'C',p:2,y:2}] },
-    { id: '02', blocks: [{id:'S2',p:0,y:0},{id:'R',p:0,y:1},{id:'C',p:0,y:3},{id:'B',p:1,y:0},{id:'S1',p:1,y:1},{id:'T',p:1,y:2},{id:'D',p:2,y:1}] },
-    { id: '03', blocks: [{id:'B',p:0,y:0},{id:'S2',p:0,y:1},{id:'D',p:0,y:2},{id:'R',p:1,y:1},{id:'C',p:1,y:3},{id:'S1',p:2,y:0},{id:'T',p:2,y:1}] },
-    { id: '04', blocks: [{id:'R',p:0,y:0},{id:'S1',p:0,y:2},{id:'C',p:0,y:3},{id:'B',p:1,y:0},{id:'D',p:1,y:1},{id:'S2',p:2,y:1},{id:'T',p:2,y:2}] }, // 2 silhouette-equivalent solutions ([R,S1] or [S1,R])
-    { id: '05', blocks: [{id:'S2',p:0,y:0},{id:'S1',p:1,y:0},{id:'B',p:0,y:1},{id:'C',p:0,y:2},{id:'T',p:1,y:2},{id:'R',p:2,y:0},{id:'D',p:2,y:2}] }, // k=1 floating bridge
-    { id: '06', blocks: [{id:'R',p:0,y:0},{id:'T',p:0,y:2},{id:'S1',p:1,y:0},{id:'S2',p:2,y:0},{id:'B',p:1,y:1},{id:'D',p:1,y:2},{id:'C',p:2,y:2}] }, // k=1 floating bridge
-    { id: '07', blocks: [{id:'S2',p:0,y:0},{id:'S1',p:0,y:1},{id:'R',p:1,y:0},{id:'B',p:0,y:2},{id:'T',p:0,y:3},{id:'C',p:1,y:3},{id:'D',p:2,y:0}] }, // k=2 high bridge
-    { id: '08', blocks: [{id:'D',p:0,y:0},{id:'R',p:1,y:0},{id:'S1',p:2,y:0},{id:'S2',p:2,y:1},{id:'B',p:1,y:2},{id:'T',p:1,y:3},{id:'C',p:2,y:3}] }  // k=2 high bridge
-  ]
+const FALLBACK = {
+  easy: {id:'easy-fallback', blocks:[{id:'B',p:0,y:0},{id:'S1',p:0,y:1},{id:'T',p:0,y:2},{id:'R',p:1,y:1},{id:'D',p:2,y:0}]},
+  normal: {id:'normal-fallback', blocks:[{id:'B',p:0,y:0},{id:'R',p:0,y:1},{id:'T',p:0,y:3},{id:'D',p:1,y:1},{id:'S1',p:2,y:0},{id:'S2',p:2,y:1},{id:'C',p:2,y:2}]},
+  hard: {id:'hard-fallback', blocks:[{id:'S2',p:0,y:0},{id:'S1',p:0,y:1},{id:'R',p:1,y:0},{id:'B',p:0,y:2},{id:'T',p:0,y:3},{id:'C',p:1,y:3},{id:'D',p:2,y:0}]}
 };
 
 
 /* The rules work in whole cells. The same legality test drives the solver,
    the live preview, dropping, and finding a reachable hint. */
 const kits = [
-  {U:112,H:3,ids:['B','S1','R','T','D'],tray:['B','T','R','D','S1'],catalog:EASY_LEVELS},
-  {U:92,H:4,ids:['B','S1','S2','R','T','D','C'],tray:['B','S1','T','R','D','S2','C'],catalog:HARD_LEVELS}
+  {U:112,H:3,ids:['B','S1','R','T','D'],tray:['B','T','R','D','S1']},
+  {U:92,H:4,ids:['B','S1','S2','R','T','D','C'],tray:['B','S1','T','R','D','S2','C']}
 ];
+const DIFFS = {easy:{kit:0,unique:false}, normal:{kit:1,unique:false}, hard:{kit:1,unique:true}};
+function shuffle(list){for(let i=list.length-1;i;i--){const j=Math.random()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}return list}
+function makeLevel(tier){
+  const spec=DIFFS[tier]||DIFFS.easy, kit=kits[spec.kit];
+  for(let attempt=0;attempt<500;attempt++){
+    const state=[];
+    let ok=true;
+    for(const id of shuffle(kit.ids.slice())){
+      const spots=[];
+      for(let p=0;p<3;p++){const a=landing(state,id,p,kit.H);if(a)spots.push(a)}
+      if(!spots.length){ok=false;break}
+      state.push(spots[Math.random()*spots.length|0]);
+    }
+    if(!ok||state.length!==kit.ids.length) continue;
+    const level={id:tier+'-'+attempt, blocks:state.slice().sort(byHeight)};
+    if(!checkLevelSolvable(level,false)||!checkLevelSolvable(level,true)) continue;
+    if(spec.unique && solve(level,true).length!==1) continue;
+    return level;
+  }
+  return {id:FALLBACK[tier].id, blocks:FALLBACK[tier].blocks.map(a=>({...a}))};
+}
 const labels = { B:'紅拱橋', S1:'黃窗積木', R:'藍色高塔', D:'綠色半圓', T:'橘色屋頂', S2:'粉紅腰身積木', C:'紫色皇冠' };
 const tall = id=>id==='R'?2:1;
 const span = (id,p)=>id==='B'?[p,p+1]:[p];
@@ -113,25 +102,26 @@ function solve(level,isNight) {
 function checkLevelSolvable(level,isNight) { return solve(level,isNight).length>0 }
 function validateLevels() {
   let total=0;
-  for(const {catalog,ids,H} of kits) for(const mode of ['day','night']) {
-    for(const level of catalog[mode]) {
+  for(const tier of Object.keys(DIFFS)) {
+    const kit=kits[DIFFS[tier].kit];
+    for(let n=0;n<6;n++) {
+      const level=makeLevel(tier), list=level.blocks, what=`${tier}/${n}`;
       total++;
-      const what=`${ids.length}/${mode}/${level.id}`, list=level.blocks;
-      console.assert(list.length===ids.length && ids.every(id=>list.filter(a=>a.id===id).length===1),what+' pieces');
+      console.assert(list.length===kit.ids.length && kit.ids.every(id=>list.filter(a=>a.id===id).length===1),what+' pieces');
       const used=new Set(), state=[];
       for(const a of list.slice().sort(byHeight)) {
-        const rest=landing(state,a.id,a.p,H);
-        console.assert(rest && rest.y===a.y && a.y>=0 && a.y+tall(a.id)<=H,what+' support '+a.id);
+        const rest=landing(state,a.id,a.p,kit.H);
+        console.assert(rest && rest.y===a.y && a.y>=0 && a.y+tall(a.id)<=kit.H,what+' support '+a.id);
         for (const i of cells(a)) {
-          console.assert(!used.has(i) && i>=0 && i<3*H,what+' cell '+i);
+          console.assert(!used.has(i) && i>=0 && i<3*kit.H,what+' cell '+i);
           used.add(i);
         }
         state.push(a);
       }
-      console.assert(checkLevelSolvable(level,mode==='night'),what+' solution');
+      console.assert(checkLevelSolvable(level,false)&&checkLevelSolvable(level,true),what+' solution');
     }
   }
-  console.assert(total===22,'catalog');
+  console.assert(total===18,'catalog');
   const sig=getSilhouetteSignature;
   console.assert(sig([{id:'R',p:0,y:0},{id:'S1',p:0,y:2}])===sig([{id:'S1',p:0,y:0},{id:'R',p:0,y:1}]),'same flat outline');
   console.assert(sig([{id:'S2',p:1,y:0}])!==sig([{id:'S1',p:1,y:0}]),'waist outline');
@@ -234,14 +224,21 @@ function grain(width,height,seed,vertical=false) {
   }
   return group(strokes.join(''),vertical?`translate(0 ${height}) rotate(-90)`:'');
 }
-let difficulty=0, night=true, index=0, kit=kits[0];
+const store=typeof KPBStorage==='function'?KPBStorage('day-night-silhouette-house'):null;
+let saved={}; try{saved=JSON.parse(store&&store.get('house.v1'))||{}}catch{}
+let tier=['easy','normal','hard'].includes(saved.tier)?saved.tier:'easy';
+let difficulty=DIFFS[tier].kit, night=saved.night!==false, index=Number.isInteger(saved.index)&&saved.index>=0?saved.index:0, kit=kits[difficulty];
+const banks={easy:[],normal:[],hard:[]};
+if(saved.banks&&typeof saved.banks==='object') for(const name of Object.keys(banks)) if(Array.isArray(saved.banks[name])) banks[name]=saved.banks[name].filter(level=>level&&Array.isArray(level.blocks));
+function saveGame(){try{store&&store.set('house.v1',JSON.stringify({tier,night,index,banks}))}catch{}}
+function syncDiffs(){const bar=document.getElementById('diffs');if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===tier)))}
 let U,H,P,W,bottom,pegW;
 const center=1080, cardX=326;
-const catalog=()=>kit.catalog[night?'night':'day'];
+const catalog=()=>{const bank=banks[tier];while(bank.length<=index)bank.push(makeLevel(tier));return bank};
 const target=()=>catalog()[index];
-const number=()=>index+1+(night?kit.catalog.day.length:0);
+const number=()=>index+1;
 const pegX=p=>center+(p-1)*P;
-let placed=EASY_LEVELS.night[0].blocks.slice(0,2);
+let placed=[];
 let won=false, lamps=new Set(), solved=new Set(), modal='', sound=true;
 let input=null, motion=null, hintTimer=0, sweepFrame=0, justSelected=null;
 const rectPiece=id=>id==='R'||id==='S1';
@@ -251,6 +248,7 @@ const blockWidth=id=>id==='B'?P+U:U;
 const height=id=>(id==='D'?.60:id==='T'?.78:tall(id))*U;
 const colorStroke={B:'#8e3f33',S1:'#a66e24',S2:'#944e63',R:'#365f79',D:'#46633f',C:'#614e7b',T:'#a74d26'};
 function setGeometry(){
+  difficulty=DIFFS[tier].kit;
   kit=kits[difficulty];
   ({U,H}=kit);
   P=2.15*U;
@@ -661,19 +659,15 @@ function openPanel(name) {
     });
     content+=button(1298,159,'close','關閉說明',symbol('close'),35);
   } else {
-    const cols=kit.catalog.day.length, extraRow=difficulty?116:0;
-    const width=cols*116+212, left=800-width/2, top=248-extraRow/2;
-    face=cardboard(left,top,width,392+extraRow,48,'cap');
+    const last=Math.max(number(),banks[tier].length,1), from=Math.max(1,last-7), cols=Math.min(8,last-from+1), extraRow=0;
+    const width=cols*116+212, left=800-width/2, top=248;
+    face=cardboard(left,top,width,280,48,'cap');
     content+=button(left+width-56,top+55,'close','關閉關卡選單',symbol('close'),32);
-    for(const [row,levels] of [kit.catalog.day,kit.catalog.night].entries()){
-      const y=top+130+row*147;
-      content+=group(row?moonIcon(30,url('moonColor'),'#a37237',3):sunIcon(32,true),tr(left+90,y+row*extraRow/2));
-      if(row) content+=line(`M${left+52} ${top+203} h${width-104}`,'#b48756',1.6,.38);
-      levels.forEach((lev,i)=>{
-        const n=i+1+(row?cols:0), x=left+190+(i%cols)*116;
-        const check=solved.has(lev)?dot(31,29,14,'#76a45a','#557340',2)+line('M24 29 l5 5 10 -11','#fff7dc',4):'';
-        content+=button(x,y+Math.floor(i/cols)*116,'go:'+n,`第 ${n} 關${solved.has(lev)?'，已完成':''}`,num(0,13,37,pad(n))+check,46,n===number());
-      });
+    catalog();
+    for(let i=0;i<cols;i++){
+      const n=from+i, lev=banks[tier][n-1], x=left+190+i*116, y=top+150;
+      const check=lev&&solved.has(lev)?dot(31,29,14,'#76a45a','#557340',2)+line('M24 29 l5 5 10 -11','#fff7dc',4):'';
+      content+=button(x,y,'go:'+n,`第 ${n} 關${lev&&solved.has(lev)?'，已完成':''}`,num(0,13,37,pad(n))+check,46,n===number());
     }
   }
   const outside=rect(-4000,-4000,9600,9000,0,'#392311','none',0,'data-act="close" opacity=".43"');
@@ -691,15 +685,22 @@ function closePanel() {
 function changeLevel(diff,nite,i){
   clearHint();
   closePanel();
-  difficulty=diff; night=nite; index=i;
+  if(typeof diff==='string'&&DIFFS[diff]) tier=diff;
+  else if(diff===0||diff===1) tier=diff?'hard':'easy';
+  difficulty=DIFFS[tier].kit; night=nite; index=Math.max(0,i|0);
   placed=[]; won=false; lamps.clear();
   $('fx').replaceChildren();
+  syncDiffs(); saveGame();
   draw();
 }
 function goTo(n){
-  const split=kit.catalog.day.length;
   if(n===number() && !won){ closePanel();return }
-  changeLevel(difficulty,n>split,n>split?n-1-split:n-1);
+  changeLevel(tier,night,n-1);
+}
+function chooseDiff(next){
+  if(!DIFFS[next]||next===tier) return;
+  banks[next]=[];
+  changeLevel(next,night,index+1);
 }
 /* Short envelopes, quiet mallets, and a brushed noise tail. */
 let context,bus;
@@ -900,13 +901,13 @@ function activate(action,node){
     case 'close': sfx('switch'); closePanel(); break;
     case 'levels':case 'help': sfx('switch');openPanel(kind);break;
     case 'day':case 'night':
-      if(night!==(kind==='night')) {sfx('switch');changeLevel(difficulty,kind==='night',0)}
+      if(night!==(kind==='night')) {sfx('switch');changeLevel(tier,kind==='night',index)}
       break;
     case 'easy':case 'hard':
-      if(difficulty!==+(kind==='hard')) {sfx('switch');changeLevel(+(kind==='hard'),night,0)}
+      if((kind==='hard')!==(tier!=='easy')) {sfx('switch');changeLevel(kind==='hard'?'hard':'easy',night,0)}
       break;
     case 'go': sfx('switch');goTo(n);break;
-    case 'next': sfx('switch');goTo(number()% (kit.catalog.day.length+kit.catalog.night.length)+1);break;
+    case 'next': sfx('switch');goTo(number()+1);break;
     case 'star':case 'moon': {
       const item=kind==='moon'?node.lastElementChild:node.querySelector('.spark');
       const m=node.getCTM(),q=svg.createSVGPoint().matrixTransform(m).matrixTransform(svg.getCTM().inverse());
@@ -941,7 +942,7 @@ function resetNow(o) {
   if(o.done||o.cancelled) return;
   o.done=true;
   sfx('reset');
-  changeLevel(difficulty,night,index);
+  changeLevel(tier,night,index);
 }
 function endReset(o,cancelled) {
   cancelAnimationFrame(o.frame);
@@ -1152,4 +1153,7 @@ window.addEventListener('keyup',e=>{
 
 
 makePaints();
+document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+syncDiffs();
 draw();
+saveGame();
