@@ -67,15 +67,22 @@ function landmark(k){
  else if(!school)s+=R(76,19,9,17,1,'#c39772','#9a7b5e',1.2)+E(22,86,6,3,'#97b97b')+E(77,86,7,3,'#a3c18a');
  return s
 }
-const COLS=5,ROWS=4,N=COLS*ROWS,XY=i=>({x:100+(i%COLS)*150,y:80+Math.floor(i/COLS)*130}),near=i=>{let c=i%COLS,r=Math.floor(i/COLS);return [c>0?i-1:-1,c<COLS-1?i+1:-1,r>0?i-COLS:-1,r<ROWS-1?i+COLS:-1].filter(x=>x>=0)},key=(a,b)=>[Math.min(a,b),Math.max(a,b)].join('-');
+const DIFFS={easy:{label:'簡單',cols:4,rows:3},normal:{label:'普通',cols:5,rows:4},hard:{label:'困難',cols:6,rows:5}};
+const store=window.KPBStorage('magic-postman-maze');
+let diff=DIFFS[store.get('diff',null)]?store.get('diff',null):'easy';
+let COLS=DIFFS[diff].cols,ROWS=DIFFS[diff].rows,N=COLS*ROWS;
+function applyGrid(){COLS=DIFFS[diff].cols;ROWS=DIFFS[diff].rows;N=COLS*ROWS;CATS[0].start=0;CATS[0].goal=COLS-1;CATS[1].start=COLS;CATS[1].goal=Math.min(N-1,2*COLS-1);CATS[2].start=(ROWS-1)*COLS;CATS[2].goal=N-1}
+applyGrid();
+const XY=i=>{let dx=COLS>1?600/(COLS-1):150,dy=ROWS>1?390/(ROWS-1):130;return {x:100+(i%COLS)*dx,y:80+Math.floor(i/COLS)*dy}},near=i=>{let c=i%COLS,r=Math.floor(i/COLS);return [c>0?i-1:-1,c<COLS-1?i+1:-1,r>0?i-COLS:-1,r<ROWS-1?i+COLS:-1].filter(x=>x>=0)},key=(a,b)=>[Math.min(a,b),Math.max(a,b)].join('-');
 function generateOnce(seed){
  let x=seed>>>0;const rnd=()=>{x=(1664525*x+1013904223)>>>0;return x/4294967296},shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=(rnd()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  let chosen=new Set([0]),stack=[0],edges=[],used=new Set;function add(a,b){edges.push([a,b]);used.add(key(a,b))}
  while(stack.length){let a=stack[stack.length-1],next=shuf(near(a).filter(b=>!chosen.has(b)));if(next.length){let b=next[0];chosen.add(b);add(a,b);stack.push(b)}else stack.pop()}
  let extra=[];for(let a=0;a<N;a++)for(let b of near(a))if(a<b&&!used.has(key(a,b)))extra.push([a,b]);extra=shuf(extra);let degrees=Array(N).fill(0);for(let[a,b]of edges){degrees[a]++;degrees[b]++}for(let i=0,n=2+(rnd()>.5?1:0);i<n;i++){extra.sort((e,f)=>(degrees[f[0]]===1)+(degrees[f[1]]===1)-(degrees[e[0]]===1)-(degrees[e[1]]===1));let[a,b]=extra.shift();add(a,b);degrees[a]++;degrees[b]++}
  let adj=Array.from({length:N},()=>[]);for(let [a,b] of edges){adj[a].push(b);adj[b].push(a)}
- let blocks=shuf(Array.from({length:12},(_,i)=>i)).slice(0,7).map((i,j)=>({i,k:LANDMARKS[j]}));
- return {seed,edges,adj,blocks,signature:[...used].sort().join(',')}
+ let parcels=(COLS-1)*(ROWS-1),take=Math.min(7,parcels);
+ let blocks=shuf(Array.from({length:parcels},(_,i)=>i)).slice(0,take).map((i,j)=>({i,k:LANDMARKS[j]}));
+ return {seed,edges,adj,blocks,cols:COLS,rows:ROWS,signature:[...used].sort().join(',')}
 }
 function generate(seed=Date.now()+(Math.random()*1e7|0)){let best=null;for(let i=0;i<24;i++){let m=generateOnce((seed+i*8191)>>>0),dead=m.adj.filter(x=>x.length<2).length;if(!best||dead<best.dead)best={m,dead};if(!dead)return m}return best.m}
 function bfs(map,start,target){let q=[start],prev=Array(N).fill(-1);prev[start]=start;for(let k=0;k<q.length;k++){let a=q[k];if(a===target)break;for(let b of map.adj[a])if(prev[b]===-1){prev[b]=a;q.push(b)}}if(prev[target]<0)return [];let out=[target];while(out[0]!==start)out.unshift(prev[out[0]]);return out}
@@ -88,7 +95,7 @@ function newMap(){cancelTimers();let old=state.map.signature,m=generate();for(le
 function announce(m){$('live').textContent=m}
 function unlock(){if(!state.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!audio&&A)audio=new A();if(audio?.state==='suspended')audio.resume().catch(()=>{})}catch{}}
 function tone(f,end,dur=.13,vol=.025,delay=0){if(!state.sound||!audio)return;try{let t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+dur);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur+.02)}catch{}}
-function deliver(){if(state.completed[state.mission])return false;state.completed[state.mission]=true;state.drag=null;state.hint=false;state.celebrate=true;[660,523,698,880].forEach((f,i)=>tone(f,f*1.005,.22,.028,i*.11));announce(state.completed.every(Boolean)?'三封信全部送到了！':'信件送達！');if(ct)window.clearTimeout(ct);ct=window.setTimeout(()=>{state.celebrate=false;let n=state.completed.findIndex(x=>!x);if(n>=0)select(n);else render()},1450);render();return true}
+function deliver(){if(state.completed[state.mission])return false;state.completed[state.mission]=true;state.drag=null;state.hint=false;state.celebrate=true;[660,523,698,880].forEach((f,i)=>tone(f,f*1.005,.22,.028,i*.11));announce(state.completed.every(Boolean)?'三封信全部送到了！下一張地圖來囉！':'信件送達！');if(ct)window.clearTimeout(ct);ct=window.setTimeout(()=>{state.celebrate=false;if(state.completed.every(Boolean))newMap();else{let n=state.completed.findIndex(x=>!x);if(n>=0)select(n);else render()}},1450);render();return true}
 function arrive(n){state.node=n;state.edge=null;let i=state.walk.indexOf(n);if(i>=0)state.walk=state.walk.slice(0,i+1);else state.walk.push(n);tone(300,390,.09,.012);if(n===CATS[state.mission].goal)return deliver();return false}
 function beginDrag(p,id){if(state.completed[state.mission]||state.drag!==null)return false;let a=pos();if(Math.hypot(p.x-a.x,p.y-a.y)>48)return false;unlock();state.drag=id;return true}
 function moveDrag(p,id){
@@ -116,21 +123,22 @@ function riderArt(){let p=pos(),m=CATS[state.mission];return '<g id="rider" tran
 function mapScene(){
  let map=state.map,s=R(0,0,800,560,17,'#dce8d0','#91b3a0',1.7)+R(6,6,788,548,12,'#e7eddb','none');
  s+='<g clip-path="url(#mapClip)">';
- for(let r=0;r<3;r++)for(let c=0;c<4;c++){let a=XY(r*5+c),x=a.x+26,y=a.y+26;s+=R(x,y,98,78,12,(r+c)%2?'#cfe2b6':'#dfebcd','#b2c8a0',1.1)}
- for(let o of map.blocks){let r=Math.floor(o.i/4),c=o.i%4,a=XY(r*5+c);s+=boxArt(landmark(o.k),a.x+36,a.y+29,78,73)}
+ for(let r=0;r<ROWS-1;r++)for(let c=0;c<COLS-1;c++){let a=XY(r*COLS+c),b=XY(r*COLS+c+1),d=XY((r+1)*COLS+c);s+=R(a.x+18,a.y+18,b.x-a.x-36,d.y-a.y-36,12,(r+c)%2?'#cfe2b6':'#dfebcd','#b2c8a0',1.1)}
+ for(let o of map.blocks){let r=Math.floor(o.i/(COLS-1)),c=o.i%(COLS-1),a=XY(r*COLS+c),b=XY(r*COLS+c+1),d=XY((r+1)*COLS+c);s+=boxArt(landmark(o.k),a.x+(b.x-a.x)*.22,a.y+(d.y-a.y)*.18,(b.x-a.x)*.56,(d.y-a.y)*.62)}
  s+=roadLayer(map);
  let path=hintPath();if(state.hint&&path.length>1)s+=P(linePath(path),'none','#f8d473',16,'class="hint" opacity=".75"')+P(linePath(path),'none','#fff6cb',3.4,'stroke-dasharray="9 7" class="hint"');
  s+=P(trailPath(),'none','#f7d471',8,'id="trail" stroke-dasharray="10 8"')+P(trailPath(),'none','#fff5c1',2.8,'id="trail-light" stroke-dasharray="10 8"');
  // Distinct mailboxes remain near the road ends, and are linked to their exact graph nodes.
  for(let i=0;i<3;i++){let n=XY(CATS[i].goal),active=state.mission===i&&!state.completed[i];if(active)s+=C(n.x,n.y,31,'none','#edc76a',4,'class="glow"');s+=boxArt(mailbox(i,state.completed[i]),n.x+16,n.y-50,67,64)+boxArt(head(CATS[i].recipient),n.x+27,n.y+4,45,45);if(state.completed[i])s+=C(n.x+55,n.y-39,12,'#7ab27a','#52965c',1.2)+grp(n.x+55,n.y-39,U('tick'),.8)}
- const tr=XY(7);s+='<g role="button" tabindex="0" data-action="traffic" aria-label="紅綠燈">'+R(tr.x+9,tr.y-46,40,69,9,'#fff9e5','#b1bda3',1.4,'class="hit"')+R(tr.x+16,tr.y-40,26,49,7,'#71818a','#4e676f',1.5)+C(tr.x+29,tr.y-29,6,state.traffic?'#caa4a0':'#e78883','#9b7474',.8)+C(tr.x+29,tr.y-15,6,'#e2c57d','#b2a268',.8)+C(tr.x+29,tr.y-1,6,state.traffic?'#85c58a':'#98ae91','#6b926c',.8)+P('M'+(tr.x+29)+' '+(tr.y+9)+'V'+(tr.y+19),'none','#637c83',3)+'</g>';
+ const tr=XY(Math.min(N-1,COLS+1));s+='<g role="button" tabindex="0" data-action="traffic" aria-label="紅綠燈">'+R(tr.x+9,tr.y-46,40,69,9,'#fff9e5','#b1bda3',1.4,'class="hit"')+R(tr.x+16,tr.y-40,26,49,7,'#71818a','#4e676f',1.5)+C(tr.x+29,tr.y-29,6,state.traffic?'#caa4a0':'#e78883','#9b7474',.8)+C(tr.x+29,tr.y-15,6,'#e2c57d','#b2a268',.8)+C(tr.x+29,tr.y-1,6,state.traffic?'#85c58a':'#98ae91','#6b926c',.8)+P('M'+(tr.x+29)+' '+(tr.y+9)+'V'+(tr.y+19),'none','#637c83',3)+'</g>';
  s+='<g id="tracks" pointer-events="none">'+trackArt()+'</g>'+riderArt();
  if(state.celebrate){let n=XY(CATS[state.mission].goal);for(let i=0;i<18;i++){let a=i*2.4,xx=n.x+Math.cos(a)*18,yy=n.y+Math.sin(a)*15;let f=i%3?'#f2c986':'#dba2b3';s+=C(xx,yy,4,f,'none',0,'class="conf" style="--dx:'+(-55+Math.cos(a)*93)+'px;--dy:'+(-35+Math.sin(a)*75)+'px" pointer-events="none"')}s+=grp(n.x-60,n.y-38,C(0,0,22,'#fff5d8','#d8ac55',1.6)+grp(0,0,envelope(),.49),1)}
  return s+'</g>'
 }
 function button(x,y,w,h,a,label,content,on=false,opt={}){return '<g role="button" tabindex="0" data-action="'+a+'" aria-label="'+esc(label)+'"'+(opt.toggle?' aria-pressed="'+on+'"':'')+'>'+R(x,y+4,w,h,14,'#78918a','none',0,'opacity=".18"')+R(x,y,w,h,14,opt.green?G('green'):on?G('selected'):G('card'),opt.green?'#57966b':on?'#d1ad57':'#abc2be',on?2.5:1.5,'class="hit"')+content+'</g>'}
-function missionBanner(){let m=CATS[state.mission],s=R(18,15,904,144,20,'#fffdf5','#a8c1b7',2);s+=boxArt(head(m.sender,true),83,25,124,126)+P('M235 84H300L290 71M300 84L290 97','none','#789ba5',6)+boxArt(mailItem(m.mail),354,30,132,116)+P('M526 84H591L581 71M591 84L581 97','none','#789ba5',6)+boxArt(head(m.recipient),633,25,112,124)+boxArt(mailbox(state.mission,state.completed[state.mission]),754,31,90,108);
- if(state.completed.every(Boolean))s+=C(880,84,26,'#8bbd83','#639e69',1.5)+grp(880,84,U('tick'),1.8);return s}
+function missionBanner(){let m=CATS[state.mission],s=R(18,15,904,144,20,'#fffdf5','#a8c1b7',2);s+=boxArt(head(m.sender,true),83,25,124,126)+P('M235 84H300L290 71M300 84L290 97','none','#789ba5',6)+boxArt(mailItem(m.mail),354,30,132,116)+P('M526 84H591L581 71M591 84L581 97','none','#789ba5',6)+boxArt(head(m.recipient),633,25,112,124)+boxArt(mailbox(state.mission,state.completed[state.mission]),742,31,78,96);
+ s+=button(828,48,80,78,'diff','目前難度'+DIFFS[diff].label+'，點一下選擇難度',T(868,96,DIFFS[diff].label,24,'#465f60',800));
+ if(state.completed.every(Boolean))s+=C(880,36,16,'#8bbd83','#639e69',1.5)+grp(880,36,U('tick'),1.1);return s}
 function sidebar(){let s=R(943,15,319,768,20,'#f3f8ef','#a2bcb0',1.8);
  for(let i=0;i<3;i++){let m=CATS[i],y=28+i*158,active=state.mission===i&&!state.completed[i],body=boxArt(head(m.sender,true),963,y+12,108,106)+P('M1080 '+(y+62)+'H1112L1104 '+(y+54)+'M1112 '+(y+62)+'L1104 '+(y+70),'none','#7199a2',4)+boxArt(head(m.recipient),1117,y+7,115,115)+boxArt(mailItem(m.mail),1066,y+91,62,55);
  if(state.completed[i])body+=C(1233,y+17,13,'#86bd84','#589361',1.1)+grp(1233,y+17,U('tick'),.85);
@@ -140,11 +148,12 @@ function sidebar(){let s=R(943,15,319,768,20,'#f3f8ef','#a2bcb0',1.8);
  s+=button(956,611,91,72,'preview','A4 預覽',ic('previewIcon',979,623))+button(1057,611,192,72,'print','列印 A4','<g color="#fff">'+U('printIcon','translate(1080 625) scale(1.35)')+'</g>'+T(1197,654,'A4',28,'#fff',800),false,{green:true});
  if(state.completed.every(Boolean))s+=C(1102,733,27,'#e1efce','#87b37c',2)+grp(1102,733,U('tick'),1.5);
  return s}
-function screen(){return R(0,0,1280,800,0,G('bg'))+missionBanner()+'<svg id="map" x="18" y="172" width="904" height="610" viewBox="0 0 800 560" aria-label="直角街區道路">'+mapScene()+'</svg>'+sidebar()}
+function screen(){return R(0,0,1280,800,0,G('bg'))+'<g transform="translate(0 28)">'+missionBanner()+'<svg id="map" x="18" y="172" width="904" height="610" viewBox="0 0 800 560" aria-label="直角街區道路">'+mapScene()+'</svg>'+sidebar()+'</g>'}
 function render(){$('game').innerHTML=screen()}
 function updateDynamic(){let r=$('rider'),v=$('vehicle-angle'),p=pos();if(r)r.setAttribute('transform','translate('+p.x+' '+p.y+')');if(v)v.setAttribute('transform','rotate('+state.angle+')');for(let id of ['trail','trail-light']){let el=$(id);if(el)el.setAttribute('d',trailPath())}let tracks=$('tracks');if(tracks)tracks.innerHTML=trackArt()}
 function toggleSound(){state.sound=!state.sound;if(state.sound)unlock();render()}
-function action(a){if(a.startsWith('mission:'))select(+a.slice(8));else if(a==='new')newMap();else if(a==='hint')hint();else if(a==='sound')toggleSound();else if(a==='traffic'){unlock();state.traffic=!state.traffic;tone(500,670,.16,.018);render()}else if(a==='preview')showPreview();else if(a==='print')printSheet()}
+function setDiff(key){if(!DIFFS[key]||key===diff)return;diff=key;store.set('diff',key);applyGrid();if(window.KPBDiffPicker)KPBDiffPicker.refresh();newMap()}
+function action(a){if(a==='diff'){if(window.KPBDiffPicker)KPBDiffPicker.open()}else if(a.startsWith('mission:'))select(+a.slice(8));else if(a==='new')newMap();else if(a==='hint')hint();else if(a==='sound')toggleSound();else if(a==='traffic'){unlock();state.traffic=!state.traffic;tone(500,670,.16,.018);render()}else if(a==='preview')showPreview();else if(a==='print')printSheet()}
 function eventPoint(e){let m=$('map'),pt=m.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(m.getScreenCTM().inverse())}
 $('game').addEventListener('pointerdown',e=>{if(e.target.closest('[data-action]')||!e.target.closest('#map'))return;if(beginDrag(eventPoint(e),e.pointerId)){e.preventDefault();try{$('game').setPointerCapture(e.pointerId)}catch{}}});
 $('game').addEventListener('pointermove',e=>{if(state.drag===e.pointerId){e.preventDefault();moveDrag(eventPoint(e),e.pointerId)}});for(let name of ['pointerup','pointercancel','lostpointercapture'])$('game').addEventListener(name,e=>{endDrag(e.pointerId);try{$('game').releasePointerCapture(e.pointerId)}catch{}});
@@ -154,8 +163,8 @@ function printMaze(map){
  // Render the SAME graph geometry and land parcels as gameplay. No hint or
  // completed trail is printed; all three sending missions are reusable.
  let art=R(0,0,800,560,17,'#e7efdf','#9bb8a4',1.7)+R(6,6,788,548,12,'#edf3e6');
- for(let r=0;r<3;r++)for(let c=0;c<4;c++){let v=XY(r*5+c);art+=R(v.x+26,v.y+26,98,78,12,(r+c)%2?'#d3e5bd':'#e3eed0','#b2c8a0',1)}
- for(let o of map.blocks){let v=XY(Math.floor(o.i/4)*5+o.i%4);art+=boxArt(landmark(o.k),v.x+36,v.y+29,78,73)}
+ for(let r=0;r<ROWS-1;r++)for(let c=0;c<COLS-1;c++){let a=XY(r*COLS+c),b=XY(r*COLS+c+1),d=XY((r+1)*COLS+c);art+=R(a.x+18,a.y+18,b.x-a.x-36,d.y-a.y-36,12,(r+c)%2?'#d3e5bd':'#e3eed0','#b2c8a0',1)}
+ for(let o of map.blocks){let r=Math.floor(o.i/(COLS-1)),c=o.i%(COLS-1),a=XY(r*COLS+c),b=XY(r*COLS+c+1),d=XY((r+1)*COLS+c);art+=boxArt(landmark(o.k),a.x+(b.x-a.x)*.22,a.y+(d.y-a.y)*.18,(b.x-a.x)*.56,(d.y-a.y)*.62)}
  art+=roadLayer(map);
  const marks=['#5c9ec1','#d4939f','#85ad77'];
  for(let i=0;i<3;i++){let m=CATS[i],a=XY(m.start),b=XY(m.goal),col=marks[i];
@@ -181,4 +190,5 @@ $('back').addEventListener('click',hidePreview);$('current-map').addEventListene
 window.verifyMaze=function(){let maps=Array.from({length:5},(_,i)=>generate(9871+i*1337));let orth=maps.every(m=>m.edges.every(([a,b])=>{let p=XY(a),q=XY(b);return p.x===q.x||p.y===q.y}));let connected=maps.every(m=>verifyMazeConnectivity(m).pass&&Array.from({length:N},(_,i)=>bfs(m,0,i)).every(p=>p.length));let random=new Set(maps.map(m=>m.signature)).size>=2;return {pass:orth&&connected&&random,orthogonal:orth,connectivity:connected,distinctMaps:new Set(maps.map(m=>m.signature)).size}};
 window.SELF_CHECK=()=>{let m=window.verifyMaze(),c=[{name:'5 randomized orthogonal connected maps',pass:m.pass,details:m},{name:'viewport',pass:document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight},{name:'finite SVG',pass:!screen().includes('NaN')}];return {pass:c.every(t=>t.pass),checks:c}};
 window.verifyMazeConnectivity=verifyMazeConnectivity;window.__postQA={generate,bfs,XY,screen,worksheet,printMaze,roadEdges,previewMap:()=>previewMap,printedMap:()=>printedMap,action,beginDrag,moveDrag,endDrag,pos,hintPath,animal,head,landmark,mailbox,mailItem,snapshot:()=>JSON.parse(JSON.stringify(state)),previewOpen:()=>previewOpen};
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>diff,setDiff});
 render();prepareSheet();
