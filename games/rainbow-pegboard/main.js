@@ -94,7 +94,10 @@ function runSelfCheck(){
  const report={totalSamples:100,validSamples:passed,errors};console.info("[SELF_CHECK]",report);return report;
 }
 window.__SELF_CHECK__=runSelfCheck();window.runSelfCheck=runSelfCheck;
-let mode=1,params=modes[1],grid,goal,goalBits,lines=new Map(),historyList=[],recent=[];
+const KEYS=["easy","normal","hard"],store=window.KPBStorage?.("rainbow-pegboard");
+let savedMode=KEYS.indexOf(store?.get("diff"));
+let mode=savedMode>=0?savedMode:1,params=modes[mode],grid,goal,goalBits,lines=new Map(),historyList=[],recent=[];
+let lastDiff=mode;
 let color=0,armed=null,drag=null,hintTimer,resetting=null,won=false,muted=false,ctx,custom;
 let portrait=false,layoutHeight=720;
 const tr=(x,y,s=1)=>"translate("+x+" "+y+") scale("+s+")";
@@ -143,17 +146,21 @@ function speech(){
  return '<tspan x="2" y="-6">'+(portrait?"看上面，":"看左邊，")+'</tspan><tspan x="2" y="23">拉出一樣的線！</tspan>';
 }
 function drawModes(){
+ const i=mode===3?lastDiff:mode,name=modes[i].name;
  let s='<rect x="-201" y="-31" width="402" height="62" rx="31" class="box soft"/>';
- for(let i=0;i<3;i++){
-  let x=-139+110*i,on=i===mode;
-  s+='<g class="ui" role="button" aria-pressed="'+on+'" aria-label="'+modes[i].name+'" tabindex="0" id="mode'+i+'" transform="translate('+x+' 0)"><g><rect x="-54" y="-25" width="108" height="50" rx="25" fill="'+(on?'url(#mint)':'transparent')+'"/>';
-  for(let j=0;j<3;j++)s+='<rect x="'+(-37+j*8)+'" y="'+(2-j*6)+'" width="5.7" height="'+(9+j*6)+'" rx="2.8" fill="'+(on?'white':'#75a5b4')+'" opacity="'+(j<=i?1:.28)+'"/>';
-  s+='<text x="13" y="7" font-size="20" class="'+(on?'white':'')+'">'+modes[i].name+'</text></g></g>';
- }
+ s+='<g class="ui" role="button" aria-label="目前難度'+name+'，點一下選擇難度" tabindex="0" id="diff" transform="translate(-70 0)"><g><rect x="-110" y="-25" width="220" height="50" rx="25" fill="url(#mint)"/>';
+ for(let j=0;j<3;j++)s+='<rect x="'+(-78+j*8)+'" y="'+(2-j*6)+'" width="5.7" height="'+(9+j*6)+'" rx="2.8" fill="white" opacity="'+(j<=i?1:.28)+'"/>';
+ s+='<text x="18" y="7" font-size="20" class="white">'+name+'</text></g></g>';
  s+='<g id="settings" role="button" aria-label="自訂題目" tabindex="0" class="ui" transform="translate(168 0)"><g><circle r="25" fill="'+(mode===3?'#43b5aa':'transparent')+'"/><g stroke="'+(mode===3?'white':'#7295ab')+'" stroke-width="3.3" stroke-linecap="round"><path d="M-12-9H12M-12 0H12M-12 9H12"/><g fill="white"><circle cx="-4" cy="-9" r="3"/><circle cx="5" r="3"/><circle cy="9" cx="-3" r="3"/></g></g></g></g>';
  $("modes").innerHTML=s;
- modes.forEach((p,i)=>bind($("mode"+i),()=>{if(mode!==i){mode=i;params=p;start()}}));
+ bind($("diff"),()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()});
  bind($("settings"),settings);
+}
+function setDiff(key){
+ const i=KEYS.indexOf(key);if(i<0)return;
+ lastDiff=i;store?.set("diff",key);
+ if(mode===i){if(window.KPBDiffPicker)KPBDiffPicker.refresh();return}
+ mode=i;params=modes[i];start();if(window.KPBDiffPicker)KPBDiffPicker.refresh()
 }
 function tray(){
  let k=params.k,w=28+82*k;
@@ -407,4 +414,6 @@ document.addEventListener("keydown",e=>{
   else if(!e.shiftKey&&document.activeElement===$("apply")){e.preventDefault();$("close").focus()}
  }
 });
-window.addEventListener("resize",layout);layout();start(true);
+window.addEventListener("resize",layout);layout();
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[mode===3?lastDiff:mode],setDiff});
+start(true);
