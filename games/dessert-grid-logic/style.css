@@ -13,8 +13,6 @@ svg{stroke-linejoin:round;stroke-linecap:round}
 .noevents{pointer-events:none}
 #stage text{pointer-events:none}
 #stage{outline:none}
-.digits{font:900 51px 'Trebuchet MS','Arial Rounded MT Bold',sans-serif;fill:#65442f;stroke:#65442f;stroke-width:1.2px;letter-spacing:1.3px;text-anchor:middle}
-.newnum{font-size:32px;letter-spacing:0}
 .shimmer{animation:shimmer 1.25s ease-in-out infinite alternate}
 @keyframes shimmer{0%{opacity:.6}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.shimmer{animation:none}}

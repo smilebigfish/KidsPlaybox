@@ -422,14 +422,6 @@ function makeLid(){
     line('M-32-338V338M32-338V338M-338-32H338M-338 32H338','#ffebd3',2.6,'stroke-dasharray="6 7"')+
     rect(-341,-341,682,682,20,'url(#grain)','none',0,'opacity=".56"')+trans(bow(),0,0,1.87,-5));
 }
-function badge(){
-  const outer='M-21-29L-13-44Q0-58 14-43L19-39H119Q145-39 145-13V17Q145 42 120 42H37Q28 55 11 48L0 43-13 50Q-35 58-37 37L-36 20-48 5Q-58-12-43-24Z';
-  return `<g filter="url(#lift)">`+path(outer,'url(#edge)','#80573c',2.7,'transform="translate(0 4)"')+
-    path(outer,'url(#kraft)','#a78159',2.7)+
-    rect(0,-29,134,60,14,'url(#ivory)','#71492e',3.4)+rect(-6,-27,46,56,9,'#f8efdb')+
-    path(outer,'url(#grain)','none',0,'opacity=".57"')+trans(use('star'),0,1,1.015)+'</g>'+
-    '<text id="number" class="digits" x="84" y="18">05</text>';
-}
 function action(name,index,label,content,hit,extra=''){
   return `<g role="button" tabindex="0" aria-label="${label}" data-act="${name}" data-i="${index}" id="${name}${index}" ${extra}>${content}${hit}</g>`;
 }
@@ -442,8 +434,7 @@ function toolbar(){
       group('active'+n,rect(-42,-31,84,62,24,'url(#honey)','#875333',2.7)+rect(-38.5,-27.5,77,55,20,'none','#fff1bc',2.2)+rect(-40,-30,80,59,20,'url(#grain)'))+
       group('inactive'+n,rect(-42,-31,84,62,24,'url(#cream)','#976f48',2.3)+rect(-40,-29,80,58,21,'url(#grain)','none',0,'opacity=".4"'))+
       ngrid(n,'#74482f'),hitRect(-44,-49,88,98)),i?43:-43,0)).join('');
-  return group('leftHud',action('levels',0,'選擇關卡',badge(),hitRect(-63,-62,222,124))+
-    trans(toggler,277,0))+
+  return group('leftHud',trans(toggler,90,0))+
     group('rightHud',['soundOn','bulb','restart','question'].map((id,i)=>
       trans(action(['sound','hint','reset','help'][i],0,['音效','提示','按住 0.8 秒，重新開始','遊戲說明'][i],
         group('pop'+i,`<g filter="url(#lift)">${use('btn')}</g>`+use(id,`id="icon${i}"`))+
@@ -454,13 +445,13 @@ function nextButton(){
     rect(-77,-30,154,74,15,'#b76356','#88432f',2.2)+rect(-77,-37,154,74,15,'url(#ribbon)','#88432f',2.4)+
     rect(-69,-30,138,60,11,'none','#ffe6d1',2.7,'stroke-dasharray="5 6"')+
     trans(use('btn'),0,0,1.17)+path('M-9-20Q-14-23-14-16V16Q-14 23-8 20L20 4Q26 0 20-4Z','url(#gold)','#7a4827',3.6);
-  return action('play',0,'下一關',group('nextArt',ribbon,'filter="url(#lift)"'),hitRect(-127,-58,254,116));
+  return action('play',0,'下一題',group('nextArt',ribbon,'filter="url(#lift)"'),hitRect(-127,-58,254,116));
 }
 
 
 const labels=['草莓圓巧克力','香草圓巧克力','可可圓巧克力','草莓方糖','香草方糖','可可方糖','草莓三角塔','香草三角塔','可可三角塔'];
 const svgText=(x,y,s,value,other='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="#5d3b28" font-weight="700" text-anchor="middle" ${other}>${value}</text>`;
-const sheetDims={help:[858,642],tall:[566,1008],levels:[824,598]};
+const sheetDims={help:[858,642],tall:[566,1008]};
 function helpSheet(){
   const label=(y,txt)=>svgText(105,y,26,txt,'text-anchor="middle"');
   const track=line('M-43 0H31','#b77c41',5,'stroke-dasharray="2 11"')+path('M22 -8L34 0 22 8','none','#ad7441',4);
@@ -472,32 +463,21 @@ function helpSheet(){
       trans(track,19,0,.52)+trans(ngrid(3,'#936442'),72,0,1.6)+line('M82 17L91 28 110 3','#608159',7),
     trans(use('btn')+use('restart')+circle(0,0,39,'none','#efac30',6,'stroke-dasharray="189 300" transform="rotate(-90)"'),0,0,.91)
   ];
-  const copy=[['把甜點拖進空紙托','也可以先點甜點，再點空位。'],['看圖找線索','色塊看顏色，虛線看形狀，甜點圖要配對。'],['把線索拼在一起','點一下線索卡，看看亮起來的是哪幾格。'],['按住重來鍵 0.8 秒','點燈泡看下一步，點星星選關。']];
+  const copy=[['把甜點拖進空紙托','也可以先點甜點，再點空位。'],['看圖找線索','色塊看顏色，虛線看形狀，甜點圖要配對。'],['把線索拼在一起','點一下線索卡，看看亮起來的是哪幾格。'],['按住重來鍵 0.8 秒','點燈泡看下一步。']];
   const tall=svgText(0,-418,36,'甜點九宮格推理')+
     join(4,i=>trans(
       (i<3?line('M-232 95H232','#c8a276',2,'stroke-dasharray="3 8" opacity=".65"'):'')+
       trans(diagrams[i],0,-47,.79)+svgText(0,20,29,copy[i][0])+
-      svgText(0,61,23,['也可以先點甜點，再點空位。','看顏色、虛線形狀，或找一樣的甜點。','點線索卡，看看哪些格子會亮起來。','點燈泡看下一步，點星星選關。'][i]),0,-292+192*i))+
+      svgText(0,61,23,['也可以先點甜點，再點空位。','看顏色、虛線形狀，或找一樣的甜點。','點線索卡，看看哪些格子會亮起來。','點燈泡看下一步。'][i]),0,-292+192*i))+
     svgText(0,399,23,'簡單是四格，普通和困難是九宮格。')+
     svgText(0,434,23,'配上盒內的甜點，只有一種排法。');
   const wide=svgText(0,-242,40,'甜點九宮格推理')+
     join(4,i=>trans(
       (i<3?line('M-358 57H358','#c8a276',2,'stroke-dasharray="3 8" opacity=".65"'):'')+
       trans(diagrams[i],-239,0)+label(-7,copy[i][0])+svgText(105,29,21.2,copy[i][1],'font-weight="500"'),0,-158+114*i))+
-    svgText(0,275,20,'簡單是四格，普通和困難是九宮格，每一關都只有一種排法。');
+    svgText(0,275,20,'簡單是四格，普通和困難是九宮格，每一題都只有一種排法。');
   return group('helpWide',frame(...sheetDims.help,33,'cream',16)+wide)+
     group('helpTall',frame(...sheetDims.tall,33,'cream',16)+tall);
-}
-function levelSheet(){
-  return svgText(0,-228,38,'選擇關卡')+
-    group('pickerMode',group('label2',ngrid(2,'#966443'))+group('label3',ngrid(3,'#966443')))+
-    svgText(0,-162,25,'九宮格','id="pickerText"')+
-    join(12,i=>action('choose',i+1,'第 '+(i+1)+' 關',
-      group('chooseArt'+i,rect(-78,-52,156,104,19,'url(#karton)','#e19732',4,'visibility="hidden" id="selected'+i+'"')+
-        frame(141,91,19,'cream',7)+
-        svgText(0,11,36,String(i+1).padStart(2,'0'),'class="digits newnum"')+
-        trans(group('starDone'+i,use('star')),54,-32,.53)),
-      hitRect(-83,-58,166,116)));
 }
 function cluePool(i){
   const ink=join(9,k=>group('mark'+i+k,
@@ -542,7 +522,6 @@ function buildScene(){
     i%3===0?trans(use('star'),0,0,.26):i%3===1?circle(0,0,6.5,colors[i%7],'#906240',.8):
       path('M-7 8L2 -9 9 6Z',colors[i%7],'#9d6948',1),'style="display:none"'));
   $('dialog').innerHTML=group('helpSheet',helpSheet())+
-    group('levelsSheet',frame(...sheetDims.levels,33,'cream',16)+levelSheet())+
     action('close',0,'關閉',use('btn')+use('cross'),hitCircle(57));
   $('modal').setAttribute('aria-hidden','true');
   show($('next'),false);show($('following'),false);show($('trail'),false);show($('hand'),false);
@@ -694,9 +673,6 @@ function drawScene(){
     show($('active'+n),size===n);show($('inactive'+n),size!==n);
     attr($('mode'+n),{'aria-pressed':size===n});
   }
-  const num=String(level.no).padStart(2,'0');
-  if($('number').textContent!==num)$('number').firstChild.nodeValue=num;
-  attr($('levels0'),{'aria-label':`第 ${num} 關，點此選關`});
   soundIcon();positionDialog();
 }
 function soundIcon(){
@@ -950,27 +926,8 @@ function openModal(type){
   choosePiece(null);clearHint();audio.play('paper');
   modal=type;modalFocus=document.activeElement;
   stage.setAttribute('aria-hidden','true');stage.setAttribute('inert','');
-  show($('helpSheet'),type==='help');show($('levelsSheet'),type==='levels');
-  attr($('modal'),{'aria-label':type==='help'?'遊戲說明':'選擇關卡','aria-hidden':'false'});
-  if(type==='levels'){
-    const name=size===2?'四格':'九宮格';
-    $('pickerText').firstChild.nodeValue=name;
-    put($('pickerMode'),size===2?-56:-69,-170,.85);
-    show($('label2'),size===2);show($('label3'),size===3);
-    const from=Math.max(1,Math.max(stageNo,banks[diff].length)-11);
-    for(let i=0;i<12;i++){
-      const node=$('choose'+(i+1)),row=Math.floor(i/4), no=from+i;
-      show(node,true);
-      const cleared=completed.has(idKey(diff,no)),sel=level.no===no;
-      put(node,(i%4-1.5)*174,row*122-69);
-      show($('starDone'+i),cleared);
-      attr($('selected'+i),{visibility:sel?'visible':'hidden'});
-      attr(node,{'aria-label':`第 ${no} 關${cleared?'，已過關':''}${sel?'，目前關卡':''}`});
-      node.dataset.i=String(no);
-      const numNode=$('chooseArt'+i).querySelector('.newnum');
-      if(numNode)numNode.textContent=String(no).padStart(2,'0');
-    }
-  }
+  show($('helpSheet'),true);
+  attr($('modal'),{'aria-label':'遊戲說明','aria-hidden':'false'});
   show($('modal'),true);positionDialog();
   motion($('modal'),[{opacity:0},{opacity:1}],159);
   $('close0').focus({preventScroll:true});
@@ -1061,7 +1018,7 @@ function scheduleMove(){
   });
 }
 function activate(name,i){
-  if(modal && name!=='close' && name!=='choose')return;
+  if(modal && name!=='close')return;
   if(name==='piece'){
     if(!won&&picked!==null&&picked!==i&&board.includes(i)&&!level.fixed.includes(i)){
       settle(picked,board.indexOf(i),atPiece(picked));return;
@@ -1078,9 +1035,7 @@ function activate(name,i){
     else{clearHint();choosePiece(null);audio.play('tap')}
   }else if(name==='card')peek(i);
   else if(name==='help')openModal('help');
-  else if(name==='levels')openModal('levels');
   else if(name==='close'){closeModal();audio.play('paper')}
-  else if(name==='choose')loadLevel(size,i);
   else if(name==='hint')guide();
   else if(name==='sound'){sound=!sound;audio.mute();soundIcon();save();if(sound)audio.play('click')}
   else if(name==='mode')switchMode(i);
@@ -1135,7 +1090,7 @@ function pointerStart(e){
   if(input||!e.isPrimary||e.button!==0)return;
   e.preventDefault();audio.unlock();
   const node=e.target.closest('[data-act]'),name=node?.dataset.act||'blank',i=Number(node?.dataset.i||0);
-  if(modal&&!['close','choose'].includes(name))return;
+  if(modal&&name!=='close')return;
   const pt=localPoint(e);
   const d=input={name,i,x:e.clientX,y:e.clientY,origin:pt,point:pt,pointer:e.pointerId,canMove:name==='piece'&&!won&&!level.fixed.includes(i)};
   try{svg.setPointerCapture(e.pointerId)}catch{}
