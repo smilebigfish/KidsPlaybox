@@ -6,61 +6,9 @@ const CONFIG = {
   tips:[['看旁邊的數字，','把方塊塗出圖案吧！'],['數字 3 就是要','連著塗滿三格喔！'],['不塗的地方可以','先打叉記起來！'],['兩個數字中間，','至少要空一格喔！'],['手指輕輕滑過，','一次塗好幾格！'],['想擦掉顏色嗎？','再點一次就好囉！']],
   sounds:{paint:['sine',[440,554],75,.15],erase:['sine',[360,260],70,.11],markX:['triangle',[320],55,.1],unmarkX:['triangle',[320],55,.1],mode:['triangle',[523],80,.12],line:['sine',[659,880],160,.14],hint:['sine',[587,784],180,.12],reset:['sine',[440,330,220],260,.14],fox:['triangle',[620,930],120,.12]}
 };
-// 2. PRESETS
-const PRESETS = [
-  {"id": 1, "size": 3, "name": "小花", "color": "#E86A58", "mask": 186},
-  {"id": 2, "size": 3, "name": "小山", "color": "#58B09C", "mask": 464},
-  {"id": 3, "size": 3, "name": "方塊", "color": "#4A8FE7", "mask": 511},
-  {"id": 4, "size": 3, "name": "小旗子", "color": "#F4B942", "mask": 95},
-  {"id": 5, "size": 3, "name": "小窗戶", "color": "#9B89C9", "mask": 495},
-  {"id": 6, "size": 3, "name": "階梯", "color": "#4A8FE7", "mask": 496},
-  {"id": 7, "size": 3, "name": "小樹", "color": "#58B09C", "mask": 506},
-  {"id": 8, "size": 3, "name": "小沙發", "color": "#9B89C9", "mask": 509},
-  {"id": 9, "size": 3, "name": "小錘子", "color": "#F4B942", "mask": 151},
-  {"id": 10, "size": 3, "name": "小蝴蝶結", "color": "#E86A58", "mask": 381},
-  {"id": 11, "size": 4, "name": "蘑菇", "color": "#E86A58", "mask": 26358},
-  {"id": 12, "size": 4, "name": "小船", "color": "#4A8FE7", "mask": 28516},
-  {"id": 13, "size": 4, "name": "小杯子", "color": "#F4B942", "mask": 64496},
-  {"id": 14, "size": 4, "name": "小魚", "color": "#4A8FE7", "mask": 28662},
-  {"id": 15, "size": 4, "name": "小兔子", "color": "#9B89C9", "mask": 65433},
-  {"id": 16, "size": 4, "name": "小雨傘", "color": "#4A8FE7", "mask": 25846},
-  {"id": 17, "size": 4, "name": "小蠟燭", "color": "#F4B942", "mask": 26114},
-  {"id": 18, "size": 4, "name": "小房子", "color": "#E86A58", "mask": 40950},
-  {"id": 19, "size": 4, "name": "小樹苗", "color": "#58B09C", "mask": 26361},
-  {"id": 20, "size": 4, "name": "小郵筒", "color": "#E86A58", "mask": 63990},
-  {"id": 21, "size": 4, "name": "小靴子", "color": "#4A8FE7", "mask": 65331},
-  {"id": 22, "size": 4, "name": "小皇冠", "color": "#F4B942", "mask": 4089},
-  {"id": 23, "size": 4, "name": "小音符", "color": "#9B89C9", "mask": 13230},
-  {"id": 24, "size": 4, "name": "小烏龜", "color": "#58B09C", "mask": 40804},
-  {"id": 25, "size": 4, "name": "小汽車", "color": "#4A8FE7", "mask": 40800},
-  {"id": 26, "size": 4, "name": "小相機", "color": "#9B89C9", "mask": 63986},
-  {"id": 27, "size": 5, "name": "愛心", "color": "#E86A58", "mask": 4685802},
-  {"id": 28, "size": 5, "name": "小鴨", "color": "#F4B942", "mask": 13588710},
-  {"id": 29, "size": 5, "name": "火箭", "color": "#E86A58", "mask": 23050692},
-  {"id": 30, "size": 5, "name": "小屋", "color": "#E86A58", "mask": 29359556},
-  {"id": 31, "size": 5, "name": "小貓", "color": "#F4B942", "mask": 15728497},
-  {"id": 32, "size": 5, "name": "星星", "color": "#F4B942", "mask": 28785636},
-  {"id": 33, "size": 5, "name": "皇冠", "color": "#F4B942", "mask": 15171573},
-  {"id": 34, "size": 5, "name": "雨傘", "color": "#4A8FE7", "mask": 6454724},
-  {"id": 35, "size": 5, "name": "蘋果", "color": "#E86A58", "mask": 11533772},
-  {"id": 36, "size": 5, "name": "小松樹", "color": "#58B09C", "mask": 32969156},
-  {"id": 37, "size": 5, "name": "蝴蝶", "color": "#9B89C9", "mask": 18743153},
-  {"id": 38, "size": 5, "name": "鯨魚", "color": "#4A8FE7", "mask": 15719872},
-  {"id": 39, "size": 5, "name": "太陽", "color": "#F4B942", "mask": 4685252},
-  {"id": 40, "size": 5, "name": "青蛙", "color": "#58B09C", "mask": 18864106},
-  {"id": 41, "size": 5, "name": "螃蟹", "color": "#E86A58", "mask": 18856817},
-  {"id": 42, "size": 5, "name": "貓頭鷹", "color": "#9B89C9", "mask": 15718385},
-  {"id": 43, "size": 5, "name": "帆船", "color": "#4A8FE7", "mask": 15726980},
-  {"id": 44, "size": 5, "name": "小葉子", "color": "#58B09C", "mask": 1572828},
-  {"id": 45, "size": 5, "name": "冰淇淋", "color": "#9B89C9", "mask": 4685806},
-  {"id": 46, "size": 5, "name": "仙人掌", "color": "#58B09C", "mask": 4357796},
-  {"id": 47, "size": 5, "name": "小象", "color": "#4A8FE7", "mask": 22740974},
-  {"id": 48, "size": 5, "name": "小熊", "color": "#F4B942", "mask": 15711227},
-  {"id": 49, "size": 5, "name": "小禮物", "color": "#E86A58", "mask": 33422794},
-  {"id": 50, "size": 5, "name": "小狐狸", "color": "#E86A58", "mask": 4685681}
-];
-// 2b. GENERATOR — after the 50 drawn pictures, endless random pictures with exactly one solution.
+// 2. GENERATOR — endless random pictures with exactly one solution.
 const DIFFS={easy:{label:'簡單',size:3},normal:{label:'普通',size:4},hard:{label:'困難',size:5}};
+const FALLBACK={3:{size:3,mask:186,color:'#E86A58'},4:{size:4,mask:26358,color:'#E86A58'},5:{size:5,mask:4685802,color:'#E86A58'}};
 function makePicture(diff){
  const size=DIFFS[diff].size,cells=size*size;
  for(let t=0;t<3000;t++){
@@ -69,9 +17,9 @@ function makePicture(diff){
   const filled=ENGINE.popcount(mask);
   if(filled<cells*.3||filled>cells*.75)continue;
   if(ENGINE.solveCount(ENGINE.getAllClues(mask,size),size,2)===1)
-   return {id:0,size,name:'神祕圖案',color:CONFIG.colors[Math.floor(Math.random()*CONFIG.colors.length)],mask};
+   return {size,color:CONFIG.colors[Math.floor(Math.random()*CONFIG.colors.length)],mask};
  }
- return PRESETS[size===3?0:size===4?10:26]; // ponytail: fallback only if 3000 tries all fail
+ return {...FALLBACK[size]}; // shortcut: 3000 tries never failed in testing; fallback only avoids a blank board
 }
 // 3. ENGINE
 const ENGINE=(()=>{
@@ -209,7 +157,7 @@ const RENDERER=(()=>{
  }
  function badge(g){
    const p=g.p,stars=seq(3).map(i=>star((i-1)*61,0,i<g.stars,1.02)).join('');
-   const label=g.levelIndex<50?`第 ${p.id} 關 / 50`:`第 ${g.levelIndex+1} 關`,size=p.size+'×'+p.size+' 圖案';
+   const label=`第 ${g.levelIndex+1} 關`,size=p.size+'×'+p.size+' 圖案';
    const select=btn('album','選關',portrait?265:0,portrait?0:137,165,66,soft(box(0,0,165,66,33,milk,rim,3))+gridIcon(-42,0,'#dc6952')+txt(22,11,'選關',29,brown),9);
    put('badge',portrait?
      soft(box(-90,0,495,79,36,milk,rim,3))+txt(-248,10,label,24)+txt(-106,10,size,23,brown)+group(58,0,stars,.84)+select:
@@ -232,7 +180,7 @@ const RENDERER=(()=>{
    put('progress',soft(box(0,0,220,66,34,milk,rim,3.5))+txt(0,11,msg,32,ink));
  }
  function speech(g){
-   const lines=g.revealed?['完成啦！',g.levelIndex<50?'是「'+g.p.name+'」喔！':'新圖案完成！']:g.message||CONFIG.tips[g.tip];
+   const lines=g.revealed?['完成啦！','新圖案完成！']:g.message||CONFIG.tips[g.tip];
    
    const b=portrait?'M-139 -63H140Q174 -63 174 -29V-10L210 9L174 17V29Q174 63 140 63H-140Q-174 63-174 29V-29Q-174-63-139-63':'M-143-67H143Q178-67 178-32V30Q178 64 143 64H-53V102L-95 64H-143Q-178 64-178 30V-32Q-178-67-143-67Z';
    put('speech',soft(path(b,'#fffefa','stroke="#dcc9b7" stroke-width="3.5" stroke-linejoin="round"'))+
@@ -377,78 +325,14 @@ const RENDERER=(()=>{
 
  // Each discovery uses the same small vector in the picture book.
  function art(p){
-   const C=p.color,D='#623f35',W='#fffaea',[R,B,Y,G,L]=CONFIG.colors;
-   const b=(x,y,w,h,r=5,c=C)=>box(x,y,w,h,r,c),o=(x,y,r,c=C)=>disk(x,y,r,c),a=(d,c=C)=>path(d,c);
+   const C=p.color,D='#623f35';
+   const b=(x,y,w,h,r=5,c=C)=>box(x,y,w,h,r,c),o=(x,y,r,c=C)=>disk(x,y,r,c);
    const line=(d,c=D,w=3)=>path(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
    const pair=(x,y,r,c=C)=>o(-x,y,r,c)+o(x,y,r,c);
-   const smile=(x=0,y=0,s=1)=>group(x,y,pair(10,-1,2.6,D)+pair(15,4,2.7,'#ffad92')+line('M-4 3Q0 8 4 3',D,1.9),s);
-   const grass=b(0,36,76,5,3,'#9dc990');
-   const roof=a('M-42-4L-5-38Q0-42 5-38L42-4Q46 2 39 3H-39Q-46 2-42-4',R);
-   const heart=a('M0 37C-12 27-54-2-35-25Q-18-44 0-24Q18-44 35-25C54-2 12 27 0 37');
-   const leaf=a('M0-17Q0-39 27-36Q23-14 0-17',G);
-   const rays=seq(8).map(i=>`<g transform="rotate(${i*45})">${b(0,-38,6,12,3,Y)}</g>`).join('');
-   const sail=a('M-40 10H40L26 31H-27Z')+line('M0 10V-35',D,4)+a('M-5-34V4H-35Z',Y)+a('M5-24V4H31Z',R)+pair(15,20,3,W);
-   const ears=a('M-36 2L-33-38L-5-17L5-17L33-38L36 2Z')+a('M-28-10V-27L-15-15M28-10V-27L15-15','#f8b399');
-   const cap=a('M-42 0C-39-49 39-49 42 0Q32-7 21 2Q10-7 0 2Q-10-7-21 2Q-32-7-42 0Z');
-   const crown=a('M-32 27L-40-20L-18-4L0-32L18-4L40-20L32 27Z')+b(0,26,67,8,4,'#ee9a37')+pair(39,-21,5)+o(0,-32,5)+smile(0,8);
-   const eye=(x,y)=>o(x,y,13,W)+o(x,y,6,D)+o(x+2,y-2,2,'white');
-   if(!p.id){ // generated picture: show its squares with a smile
-    const n=p.size,u=84/n;let html='';
-    for(let i=0;i<n*n;i++)if(p.mask>>i&1)html+=b((i%n-(n-1)/2)*u,(Math.floor(i/n)-(n-1)/2)*u,u-2,u-2,3);
-    return html+smile(0,0,.9);
-   }
-   switch(p.id){
-    case 1:return line('M0 0V39',G,6)+a('M0 35Q-24 39-27 19Q-4 18 0 35Q5 17 26 19Q21 39 0 35',G)+group(0,-10,pair(18,0,15)+o(0,-18,15)+o(0,18,15)+o(0,0,16,Y)+smile(0,0,.8));
-    case 2:return a('M-46 31L-7-31Q0-42 7-31L46 31Z')+a('M-18-13L-7-31Q0-42 7-31L18-13L6-16L0-10L-6-16Z',W)+smile(0,10)+grass;
-    case 3:return b(0,0,71,71,12)+b(0,0,55,55,7,'#8acafa')+smile()+spark(23,-24,.48,W);
-    case 4:return b(-26,0,6,78,3,D)+o(-26,-38,5,R)+a('M-23-34L40-13L-23 8Z')+star(-5,-14,true,.44)+grass;
-    case 5:return b(0,0,73,73,9)+b(0,0,59,59,3,'#c5e6ff')+o(14,-13,9,Y)+a('M-29 12Q-13-3 4 17Q17 1 29 6V29H-29Z',G)+b(0,0,5,66)+b(0,0,66,5)+b(0,35,83,7);
-    case 6:return b(-26,24,27,20)+b(0,13,27,42)+b(26,2,27,64)+star(24,-38,true,.44);
-    case 7:return grass+b(0,21,12,35,4,'#975334')+pair(16,-4,22)+o(0,-20,23)+smile(0,-6);
-    case 8:return pair(25,30,6,D)+b(0,-6,66,52,13)+b(0,14,77,28,9,'#7967aa')+b(0,9,58,11,5,'#cdbde7')+pair(33,5,10)+smile(0,-11);
-    case 9:return b(0,9,14,63,5,'#b47948')+b(0,-20,66,28,7)+b(-29,-20,9,33,3,'#e59032')+smile(4,-20,.85);
-    case 10:return a('M0 0Q-47-57-42 0Q-45 54 0 10Q45 54 42 0Q47-57 0 0')+b(0,3,24,29,8,'#ffac88');
-    case 11:return b(0,11,40,50,18,'#f2d3a3')+smile(0,18)+a('M-39-4C-39-48 39-48 39-4Q39 5 30 5H-30Q-39 5-39-4')+pair(22,-10,6,W)+o(0,-24,7,W);
-    case 12:return a('M-41 3H42L27 31H-25Z')+b(0,-8,47,24,5,W)+b(-9,-25,13,17,3,R)+b(0,-17,55,6,3,Y)+pair(12,-6,5,B)+pair(12,16,5,W)+o(0,16,5,W)+o(-22,-35,5,'#bedced');
-    case 43:return sail+line('M-40 36Q-30 42-20 36T0 36T20 36T40 36','#90cfee',4);
-    case 13:return o(23,2,20)+o(23,2,12,W)+b(-7,5,54,54,13)+b(-7,-18,60,9,4,'#ee9f42')+smile(-7,5)+line('M-14-28Q-18-33-13-38M0-28Q-4-33 1-38','#ccb69d');
-    case 14:return a('M14 0L44-24V24Z')+o(-6,0,29)+a('M-8-4Q20-10 7 15Z','#87c4f6')+o(-20,-4,4,D)+o(-40,-22,4,'#a3d5ff')+o(-30,-34,6,'#a3d5ff');
-    case 15:return b(-15,-18,18,52,10)+b(15,-18,18,52,10)+b(-15,-21,8,33,5,'#fbc0bd')+b(15,-21,8,33,5,'#fbc0bd')+b(0,10,64,51,25)+smile(0,9,1.37);
-    case 16:return line('M0-30V26Q-2 44-17 29',D,5)+cap+pair(21,-12,4,W)+o(0,-23,4,W);
-    case 34:return line('M0-30V26Q-2 44-17 29',D,5)+cap+a('M-21 2Q-20-34 0-36Q20-34 21 2Q10-7 0 2Q-10-7-21 2','#86c8fc');
-    case 17:return b(0,13,36,51,7)+a('M0-43Q22-15 0-15Q-21-15 0-43',R)+o(0,-23,6,Y)+smile(0,13)+b(0,37,54,6,3,L);
-    case 18:return b(0,10,64,51,5,'#f7bc91')+roof+b(-11,20,17,30,7,'#a76446')+b(14,15,16,16,3,'#d5f5fa')+o(-6,20,2,Y)+grass;
-    case 30:return b(0,10,64,51,5,'#ffda88')+b(20,-15,11,32,2,'#b96949')+roof+b(0,24,16,24,6,'#934f36')+pair(20,13,6,'#fff9e5')+grass;
-    case 19:return line('M0 28V-10',G,5)+a('M0 0Q-37 4-38-33Q-1-31 0 0Q-1-30 39-37Q35-1 0 0')+a('M-23 8H23L17 37H-17Z','#f39868')+b(0,9,54,9,4,R)+smile(0,22,.8);
-    case 20:return b(0,21,11,40,4,D)+b(0,-7,64,54,14)+b(0,-15,42,7,3,D)+b(0,3,24,15,1,W)+line('M-11-3L0 4L11-3',R,1.5);
-    case 21:return b(-13,-1,36,69,9)+b(2,18,65,32,13)+b(2,32,69,7,4,Y)+b(-13,-33,44,11,5,Y)+smile(-13,-6,.84);
-    case 22:return a('M-33 24L-41-18L-19 0L0-30L19 0L41-18L33 24Z')+b(0,24,68,9,4,'#df9338')+a('M0-9L9 4L0 16L-9 4Z',R)+pair(23,8,4,B);
-    case 33:return crown;
-    case 23:return line('M-20 20V-24L25-35V11',C,8)+o(-29,23,13)+o(16,14,13)+line('M-20-12L25-23',C,6)+spark(-38,-22,.48);
-    case 24:return pair(19,23,9)+o(32,0,14)+o(35,-3,3,D)+o(-7,0,30,'#36836d')+o(-7,0,22,'#87cc85')+a('M-7-13L5-6V6L-7 13L-19 6V-6Z',G);
-    case 25:return b(0,-5,56,44,17)+b(0,-7,43,24,9,'#ddf5ff')+b(0,-6,5,25)+b(0,10,84,27,9)+pair(24,24,11,D)+pair(24,24,5,W)+pair(34,7,4,Y);
-    case 26:return b(-7,-25,33,16)+b(0,2,80,51,9)+b(0,3,80,28,1,'#8066a9')+o(0,3,20,W)+o(0,3,15,'#455c77')+o(5,-2,5,'#9bcfee')+o(28,-15,4,Y);
-    case 27:return heart+smile(0,0,1.22)+line('M-29-15Q-26-24-18-23','#ffb7ac',4);
-    case 28:return a('M-30 0Q0 9 38-9Q38 35 0 35Q-34 35-30 0')+o(-13,-12,22)+o(-20,-18,3,D)+a('M-32-14L-45-7L-32-4',R)+b(7,13,32,17,11,'#ffe197');
-    case 29:return a('M0 45Q-20 20 0 12Q20 20 0 45',Y)+a('M-15 0Q-34 8-32 32L-12 20H12L32 32Q34 8 15 0')+a('M0-43Q27-23 16 23H-16Q-27-23 0-43','#f8d6b2')+a('M0-43Q11-34 15-22H-15Q-10-35 0-43')+o(0,-4,11,B)+o(-3,-7,4,W);
-    case 31:return ears+b(0,5,73,58,28)+smile(0,4,1.38)+line('M-22 8L-42 5M-22 13L-41 17M22 8L42 5M22 13L41 17',D,2);
-    case 32:return star(0,-4,true,1.72)+smile(0,0);
-    case 35:return line('M0-10L-4-36',D,5)+leaf+pair(11,7,27)+smile(0,7,1.3)+line('M-29 0Q-28-9-20-10','#ffbaab',4);
-    case 36:return b(0,25,12,29,3,D)+a('M0-43L26-9H16L34 9H23L42 28H-42L-23 9H-34L-16-9H-26Z')+smile(0,8)+star(0,-36,true,.43);
-    case 37:return pair(22,-13,20)+pair(18,17,15)+pair(24,-14,10,'#d0c0ef')+pair(18,17,6,Y)+b(0,0,11,46,6,D)+line('M0-18L-8-33M0-18L8-33',D,2);
-    case 38:return a('M-42 0Q-40-27-14-23Q10-22 23 7Q19-9 30-14Q42-14 44-23Q49 33-12 32Q-42 31-42 0')+o(-26,1,3,D)+line('M-12-28Q-12-42-25-38M-12-28Q-10-42 1-38','#8ac8fa',4);
-    case 39:return rays+o(0,0,28)+smile(0,0,1.32);
-    case 40:return pair(19,-15,16)+b(0,6,72,50,23)+eye(-18,-15)+eye(18,-15)+line('M-10 10Q0 22 10 10',D);
-    case 41:return line('M-30 4L-40 26M-17 7L-25 32M30 4L40 26M17 7L25 32',C,5)+b(0,5,62,42,21)+pair(33,-15,12)+a('M-42-29L-32-16L-27-32M42-29L32-16L27-32','#fffcf3')+smile(0,4);
-    case 42:return ears+b(0,4,68,72,31)+eye(-14,-7)+eye(14,-7)+a('M-6 5H6L0 13Z',Y)+pair(13,22,5,'#dacca9');
-    case 44:return a('M-28 26Q-47-34 36-36Q40 39-28 26')+line('M-37 36L20-20M-9 9V-13M3-3H20','#d5f6b1',3);
-    case 45:return a('M-23 0H23L0 44Z','#e9ae66')+o(0,-15,24)+b(0,0,59,16,8)+o(4,-37,7,R)+smile(0,-12);
-    case 46:return line('M-30-8V6Q-30 14 0 14M30-19V-4Q30 4 0 4',C,15)+b(0,-3,25,69,13)+b(0,30,45,20,6,'#dc8557')+smile(0,-10,.68)+o(-4,-36,7,R);
-    case 47:return pair(26,0,17)+pair(28,0,11,'#91cafa')+o(0,-3,29)+line('M0 9V26Q0 41 15 32',C,13)+pair(12,-2,3,D);
-    case 48:return pair(24,-22,13)+pair(24,-22,7,'#d78b54')+b(0,3,70,62,28)+o(0,14,14,W)+pair(13,0,3,D)+o(0,11,5,D);
-    case 49:return pair(12,-24,13,R)+pair(12,-24,6,W)+b(0,11,64,52,6,Y)+b(0,-10,74,14,4,R)+b(0,10,12,54,1,R);
-    case 50:return ears+a('M-36 5Q0-56 36 5L42 10L0 38L-42 10')+a('M-42 10Q-18-4 0 22Q18-4 42 10L0 38Z',W)+pair(15,10,3,D)+o(0,24,5,D);
-   }
+   const smile=(x=0,y=0,sc=1)=>group(x,y,pair(10,-1,2.6,D)+pair(15,4,2.7,'#ffad92')+line('M-4 3Q0 8 4 3',D,1.9),sc);
+   const n=p.size,u=84/n;let html='';
+   for(let i=0;i<n*n;i++)if(p.mask>>i&1)html+=b((i%n-(n-1)/2)*u,(Math.floor(i/n)-(n-1)/2)*u,u-2,u-2,3);
+   return html+smile(0,0,.9);
  }
 
  function modal(g){
@@ -472,19 +356,19 @@ const RENDERER=(()=>{
        btn('close','繼續畫',0,247,268,80,box(0,0,268,80,40,'url(#red)')+use('brush',-71,0,1,'white')+txt(28,11,'繼續畫',34,'white'));
    }else{
      const y=-h/2;
-     html+=txt(0,y+78,'我的畫冊',44,'#d65c49')+txt(0,y+126,'已完成 '+g.cleared.size+' / 50',26,brown);
-     const step=portrait?134:175;
+     html+=txt(0,y+78,'我的畫冊',44,'#d65c49')+txt(0,y+126,'已完成 '+g.cleared.size,26,brown);
+     const step=portrait?134:175,start=Math.max(0,g.page-2);
      seq(5).forEach(i=>{
-       const selected=g.page===i,lab=(i*10+1)+'–'+(i*10+10);
-       html+=btn('page'+i,'第 '+lab+' 關',(i-2)*step,y+191,step-14,60,box(0,0,step-14,60,30,selected?'url(#red)':'#f1e7d7')+txt(0,10,lab,28,selected?'white':brown,'class="n"'),4);
+       const pg=start+i,selected=g.page===pg,lab=(pg*10+1)+'–'+(pg*10+10);
+       html+=btn('page'+pg,'第 '+lab+' 關',(i-2)*step,y+191,step-14,60,box(0,0,step-14,60,30,selected?'url(#red)':'#f1e7d7')+txt(0,10,lab,28,selected?'white':brown,'class="n"'),4);
      });
      let cols=portrait?3:5,dx=portrait?214:179,dy=portrait?162:195;
      seq(10).forEach(j=>{
-       let idx=g.page*10+j,p=PRESETS[idx],ok=g.cleared.has(idx),active=g.levelIndex===idx,x=portrait&&j===9?0:(j%cols-(cols-1)/2)*dx,y0=y+(portrait?319:343)+Math.floor(j/cols)*dy;
+       let idx=g.page*10+j,pic=g.pics?.[idx],ok=g.cleared.has(idx),active=g.levelIndex===idx,x=portrait&&j===9?0:(j%cols-(cols-1)/2)*dx,y0=y+(portrait?319:343)+Math.floor(j/cols)*dy;
        let tile=box(0,0,dx-19,dy-18,24,active?'#fff1d4':'#fffefa',active?honey:'#e3d4c0',active?5:2.5);
-       if(ok)tile+=group(0,-15,art(p),portrait?.96:1.15)+txt(0,dy/2-33,(idx+1)+' '+p.name,22,brown);
-       else tile+=txt(0,4,p.id,48,active?'#cf5846':ink,'class="n"')+txt(0,45,p.size+'×'+p.size,23,brown);
-       html+=btn('level'+idx,'第 '+p.id+' 關'+(ok?' '+p.name:''),x,y0,dx-19,dy-18,tile,6);
+       if(ok&&pic)tile+=group(0,-15,art(pic),portrait?.96:1.15)+txt(0,dy/2-33,String(idx+1),22,brown);
+       else tile+=txt(0,4,idx+1,48,active?'#cf5846':ink,'class="n"')+txt(0,45,(pic?.size||DIFFS[g.diff].size)+'×'+(pic?.size||DIFFS[g.diff].size),23,brown);
+       html+=btn('level'+idx,'第 '+(idx+1)+' 關'+(ok?'，已完成':''),x,y0,dx-19,dy-18,tile,6);
      });
    }
    el.innerHTML=rect(0,0,1600,900,0,'#49322266','none',0,'data-act="close"')+group(0,0,'<g role="dialog" aria-modal="true" aria-label="'+(help?'怎麼玩':'選關')+'">'+html+'</g>');
@@ -634,8 +518,8 @@ const GAME=(()=>{
  const busy=()=>g.isWon&&!g.revealed;
  function save(){
    cache.index=g.levelIndex;cache.muted=AUDIO.muted;cache.wins=Array.from(g.cleared);cache.diff=g.diff;
-   if(g.levelIndex<50)cache.boards[g.levelIndex]=[g.playerMask,g.markMask];
-   else cache.gen={index:g.levelIndex,p:g.p,board:[g.playerMask,g.markMask]};
+   cache.pics=cache.pics||{};
+   cache.pics[g.levelIndex]={...g.p,board:[g.playerMask,g.markMask]};
    try{KPBStorage('block-painter').set(key,JSON.stringify(cache))}catch{}
  }
  function stats(){
@@ -645,11 +529,12 @@ const GAME=(()=>{
  function load(i,fresh=false){
    clearTimeout(timer);R.clearPrize();
    g.levelIndex=i;
-   if(i>=50&&!(cache.gen&&cache.gen.index===i))cache.gen={index:i,p:makePicture(g.diff),board:[0,0]};
-   g.p=i<50?PRESETS[i]:cache.gen.p;g.clues=E.getAllClues(g.p.mask,g.p.size);
-   const saved=i<50?cache.boards[i]:cache.gen.board;
+   cache.pics=cache.pics||{};
+   if(!cache.pics[i])cache.pics[i]={...makePicture(g.diff),board:[0,0]};
+   g.p=cache.pics[i];g.clues=E.getAllClues(g.p.mask,g.p.size);
+   const saved=cache.pics[i].board;
    const [on,marks]=!fresh&&Array.isArray(saved)?saved:[0,0],max=(1<<g.p.size**2)-1;
-   if(i>=50)cache.gen.board=[on&max,marks&max&~on];
+   cache.pics[i].board=[on&max,marks&max&~on];
    g.playerMask=on&max;g.markMask=marks&max&~g.playerMask;
    g.isWon=g.revealed=E.isBoardWon(g.playerMask,g.p);g.mode='paint';g.tip=0;g.message=null;g.modal='';
    g.hint=i===0&&!g.playerMask&&!g.markMask?4:-1;
@@ -694,7 +579,7 @@ const GAME=(()=>{
    g.message=wrong?['點一下亮亮的格子，','擦掉這一格吧！']:['點一下亮亮的格子，','把它塗上顏色吧！'];
    R.prompt(g);R.speech(g);R.modes(g);R.hintBook(g);AUDIO.play('hint');
  }
- function album(){g.modal='album';g.page=Math.min(4,Math.floor(g.levelIndex/10));R.modal(g)}
+ function album(){g.modal='album';g.page=Math.floor(g.levelIndex/10);g.pics=cache.pics;R.modal(g)}
  function paintDiffs(){document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===g.diff)))}
  function mountDiffs(){
    const bar=document.createElement('div');
@@ -702,7 +587,7 @@ const GAME=(()=>{
    bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
    bar.addEventListener('click',e=>{
      const d=e.target.dataset?.diff;if(!d||busy())return;
-     g.diff=d;cache.gen=null;AUDIO.play('mode');load(Math.max(g.levelIndex+1,50),true);paintDiffs();
+     g.diff=d;cache.pics=cache.pics||{};delete cache.pics[g.levelIndex+1];AUDIO.play('mode');load(g.levelIndex+1,true);paintDiffs();
    });
    document.body.appendChild(bar);paintDiffs();
  }
@@ -725,43 +610,36 @@ const GAME=(()=>{
      R.prompt(g);R.hintBook(g);R.speech(g);R.modes(g);
    }else if(cmd==='album')album();
    else if(cmd==='next'){
-     const next=g.levelIndex+1;load(next,next<50&&cache.boards[next]?.[0]===PRESETS[next].mask);
+     const next=g.levelIndex+1;load(next,g.cleared.has(next));
    }else if(cmd==='close'){g.modal='';R.modal(g)}
    else if(cmd==='help'){g.modal='help';R.modal(g)}
    else if(cmd.startsWith('page')){g.page=Number(cmd.slice(4));R.modal(g)}
    else if(cmd.startsWith('level')){
-     const idx=Number(cmd.slice(5));load(idx,g.cleared.has(idx)&&cache.boards[idx]?.[0]===PRESETS[idx].mask);
+     const idx=Number(cmd.slice(5));load(idx,g.cleared.has(idx));
    }
  }
  function init(){
    try{cache=JSON.parse(KPBStorage('block-painter').get(key))||{}}catch{}
    if(typeof cache!=='object'||Array.isArray(cache))cache={};
-   if(!Array.isArray(cache.boards))cache.boards=[];
-   if(Array.isArray(cache.wins))g.cleared=new Set(cache.wins.filter(v=>Number.isInteger(v)&&v>=0&&v<50));
+   if(!cache.pics||typeof cache.pics!=='object')cache.pics={};
+   if(Array.isArray(cache.wins))g.cleared=new Set(cache.wins.filter(v=>Number.isInteger(v)&&v>=0));
    if(DIFFS[cache.diff])g.diff=cache.diff;
-   AUDIO.mute(!!cache.muted);R.fox();load(Number.isInteger(cache.index)&&cache.index>=0&&(PRESETS[cache.index]||cache.gen?.index===cache.index)?cache.index:0);
+   AUDIO.mute(!!cache.muted);R.fox();load(Number.isInteger(cache.index)&&cache.index>=0?cache.index:0);
    INPUT.init();EASTER_EGGS.init();mountDiffs();
  }
  return {state:g,init,apply,command,action,reset,busy};
 })();
 // 9. SELF_CHECK
 const SELF_CHECK=(()=>{
- const seen=new Set();let ok=0;
- console.assert(PRESETS.length===50,'Level count');
- for(let [i,p] of PRESETS.entries()){
-   const k=ENGINE.canonical(p.mask,p.size);
-   const valid=p.id===i+1&&p.size===(i<10?3:i<26?4:5)&&Number.isInteger(p.mask)&&p.mask>0&&p.mask<(1<<p.size**2);
-   const unique=!seen.has(k),single=ENGINE.solveCount(ENGINE.getAllClues(p.mask,p.size),p.size,2)===1;
-   console.assert(valid,'Invalid level',p.id);
-   console.assert(unique,'D4 duplicate',p.id);
-   console.assert(single,'Expected unique solution',p.id);
-   if(valid&&unique&&single)ok++;
-   seen.add(k);
- }
+ let ok=0;
  for(const d of Object.keys(DIFFS))for(let k=0;k<10;k++){
    const p=makePicture(d);
-   console.assert(p.size===DIFFS[d].size&&ENGINE.solveCount(ENGINE.getAllClues(p.mask,p.size),p.size,2)===1,'Generated picture not unique',d);
+   const single=p.size===DIFFS[d].size&&ENGINE.solveCount(ENGINE.getAllClues(p.mask,p.size),p.size,2)===1;
+   console.assert(single,'Generated picture not unique',d);
+   if(single)ok++;
  }
- return ok===50;
+ for(const p of Object.values(FALLBACK))
+   console.assert(ENGINE.solveCount(ENGINE.getAllClues(p.mask,p.size),p.size,2)===1,'Fallback picture not unique',p.size);
+ return ok===30;
 })();
 GAME.init();
