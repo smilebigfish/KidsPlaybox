@@ -40,8 +40,10 @@ function validBoard(arr,obs){
  return true
 }
 function rng(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
+const DIFFS={easy:{i:0},normal:{i:10},hard:{i:27}};
+function tierIndex(diff){return diff==='hard'?25+Math.floor(Math.random()*5):diff==='normal'?8+Math.floor(Math.random()*7):Math.floor(Math.random()*5)}
 function generateLevel(i){
- let random=rng(9991+i*317),n=i<5?1+(i%2):i<15?2+(i%2):i<25?3+(i%3):4+(i%2),solution,driver,target,obs=[];
+ let random=rng((Math.random()*0xffffffff)>>>0),n=i<5?1+(i%2):i<15?2+(i%2):i<25?3+(i%3):4+(i%2),solution,driver,target,obs=[];
  for(let attempt=0;attempt<200;attempt++){
   let z=[16,...Array.from({length:n},(_,j)=>i<5?[12,8,16][(i+j)%3]:[8,12,16][Math.floor(random()*3)]),i%3===0?12:8];
   let types=[[-.65,.65,0],[0,-.9,-.9,0,.9,.9],[0,0,.9,.9,0,-.9],[-.9,0,.9,0,-.9,0],[1.12,.3,-.6,-.6,.3,1.12],[0,1.1,1.1,0,-.85,-.85]],pattern=types[(i+attempt)%types.length],base=i<15?(i%4===0?Math.PI/3:i%4===1?-.45:0):(i%5===0?.55:i%5===1?-.55:0),angles=Array.from({length:n+1},(_,j)=>i<5?(i===3?Math.PI/2:0):base+pattern[j%pattern.length]+(random()-.5)*.08);
@@ -63,14 +65,19 @@ function generateLevel(i){
  if(!solution)throw Error('no solved level '+i);
  let all=[driver,...solution,target],b=bfs(all);return {driver,target,solution,obstacles:obs,direction:i>=7?Math.sign(b.ratio.target):0,inventory:TOOTH.map(z=>solution.filter(g=>g.teeth===z).length+(i<25?2:1))}
 }
-const LEVELS=Array.from({length:30},(_,i)=>generateLevel(i));
-function verifyAllLevels(){let errors=[],maxError=0;for(let i=0;i<LEVELS.length;i++){let l=LEVELS[i],a=[l.driver,...l.solution,l.target],b=bfs(a),ok=validBoard(a,l.obstacles)&&l.obstacles.every(o=>o.x-o.r>=0&&o.x+o.r<=BW&&o.y-o.r>=0&&o.y+o.r<=BH)&&b.powered&&b.conflict.length===0&&(!l.direction||Math.sign(b.ratio.target)===l.direction);
- for(let j=1;j<a.length;j++){let e=meshError(a[j-1],a[j]);maxError=Math.max(maxError,e);if(e>=.5)ok=false}if(!ok)errors.push(i+1)}
- return {passed:LEVELS.length-errors.length,failed:errors.length,failedLevels:errors,maxMeshingError:maxError}}
+const store=typeof KPBStorage==='function'?KPBStorage('gear-linkage-machine'):null;let saved={};try{saved=JSON.parse(store&&store.get('gear.v1'))||{}}catch{}
+let diff=['easy','normal','hard'].includes(saved.diff)?saved.diff:'easy';const boards=saved.boards&&typeof saved.boards==='object'?saved.boards:{};
+function validLevel(l){if(!l||!l.driver||!l.target||!Array.isArray(l.solution)||!Array.isArray(l.obstacles))return false;let a=[l.driver,...l.solution,l.target],b=bfs(a);return validBoard(a,l.obstacles)&&b.powered&&b.conflict.length===0}
+function puzzle(i){if(!validLevel(boards[i]))boards[i]=generateLevel(tierIndex(diff));return boards[i]}
+function saveGame(){try{store&&store.set('gear.v1',JSON.stringify({level:state.level,diff,boards}))}catch{}}
+function verifyAllLevels(){let errors=[],maxError=0,passed=0;for(let d of Object.keys(DIFFS))for(let k=0;k<8;k++){let l=generateLevel(tierIndex(d)),a=[l.driver,...l.solution,l.target],b=bfs(a),ok=validLevel(l)&&(!l.direction||Math.sign(b.ratio.target)===l.direction);for(let j=1;j<a.length;j++){let e=meshError(a[j-1],a[j]);maxError=Math.max(maxError,e);if(e>=.5)ok=false}if(ok)passed++;else errors.push(d+':'+(k+1))}
+ return {passed,failed:errors.length,failedLevels:errors,maxMeshingError:maxError}}
 window.verifyAllLevels=verifyAllLevels;window.__LEVEL_CHECK_REPORT__=verifyAllLevels();
 const state={mode:'challenge',level:0,auto:false,sound:true,selected:12,gears:[],angle:0,drag:null,win:false,powerTime:0,highlight:false};let audio=null,lastTick=0,id=0,previewOpen=false,raf=0,frameTime=0,drag=null,winTimer=0;
-const lev=()=>LEVELS[state.level],fixed=()=>state.mode==='challenge'?[lev().driver,lev().target]:[{id:'driver',x:154,y:BH/2,teeth:16}],obstacles=()=>state.mode==='challenge'?lev().obstacles:[],all=()=>[...fixed(),...state.gears];
-function reset(i=state.level){window.clearTimeout(winTimer);state.level=clamp(i,0,29);state.auto=false;state.gears=[];state.angle=0;state.win=false;state.powerTime=0;state.highlight=false;state.drag=null;drag=null;render()}
+const lev=()=>puzzle(state.level),fixed=()=>state.mode==='challenge'?[lev().driver,lev().target]:[{id:'driver',x:154,y:BH/2,teeth:16}],obstacles=()=>state.mode==='challenge'?lev().obstacles:[],all=()=>[...fixed(),...state.gears];
+function syncDiffs(){let bar=document.getElementById('diffs');if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)))}
+function chooseDiff(next){if(!DIFFS[next]||next===diff)return;diff=next;delete boards[state.level+1];syncDiffs();reset(state.level+1)}
+function reset(i=state.level){window.clearTimeout(winTimer);state.level=Math.max(0,i|0);state.auto=false;state.gears=[];state.angle=0;state.win=false;state.powerTime=0;state.highlight=false;state.drag=null;drag=null;if(state.mode==='challenge')puzzle(state.level);syncDiffs();saveGame();render()}
 function unlock(){if(!state.sound)return;try{let A=window.AudioContext||window.webkitAudioContext;if(!audio&&A)audio=new A;if(audio?.state==='suspended')audio.resume().catch(()=>{})}catch{}}
 function tick(f=400,delay=0,vol=.025,dur=.08){if(!state.sound||!audio)return;try{let t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.72,t+dur);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur+.01)}catch{}}
 function allowed(z){return state.mode==='free'||state.gears.filter(g=>g.teeth===z).length<lev().inventory[TOOTH.indexOf(z)]}
@@ -88,7 +95,7 @@ function snapPlacement(x,y,z,exclude=null){
 function place(x,y,z=state.selected,existing=null){if(state.win||(!existing&&!allowed(z)))return false;let v=snapPlacement(x,y,z,existing);if(!v)return false;unlock();if(existing){let a=state.gears.find(a=>a.id===existing);if(!a)return false;Object.assign(a,{x:v.x,y:v.y})}else state.gears.push({id:'p'+(++id),x:v.x,y:v.y,teeth:z});state.powerTime=0;tick(480);render();return true}
 function remove(k){state.gears=state.gears.filter(a=>a.id!==k);state.powerTime=0;render()}
 function clear(){reset()}
-function next(){if(state.mode==='challenge')reset((state.level+1)%30)}
+function next(){if(state.mode==='challenge')reset(state.level+1)}
 function mode(m){if(m!==state.mode){state.mode=m;reset()}}
 function finish(){state.win=true;state.powerTime=1.5;[523,659,784,1047].forEach((f,i)=>tick(f,i*.095,.04,.22));$('live').textContent='連動成功';render()}
 function step(dt,manual=null){
@@ -103,11 +110,11 @@ function board(){let s=R(OX,OY,BW,BH,20,G('boardWood'),'#ac8459',3)+R(OX+12,OY+1
  for(let i=0;i<9;i++)s+=P('M'+(OX+17)+' '+(OY+36+i*64)+'Q'+(OX+300)+' '+(OY+30+i*64)+' '+(OX+BW-17)+' '+(OY+36+i*64),'none','#b3936e',.8,'opacity=".22"');
  let b=bfs(all()),g=all();s+='<g transform="translate('+OX+' '+OY+')" data-board="1">'+R(0,0,BW,BH,20,'#fff','none',0,'fill-opacity="0" class="board-hit"');
  for(let o of obstacles())s+=E(o.x,o.y+4,o.r+3,o.r+1,'#a1815c','none',0,'opacity=".28"')+C(o.x,o.y,o.r,G('woodRim'),'#9f7850',1.7)+C(o.x-1,o.y-2,o.r*.45,G('brass'),'#a88657',1.1);
- if(state.mode==='challenge'&&!state.win){for(let hint of lev().solution){if(!state.gears.some(p=>distance(p,hint)<12))s+=C(hint.x,hint.y,rad(hint.teeth),'none',OUT[hint.teeth],1.5,'stroke-dasharray="6 6" opacity="'+(state.level<5?.55:state.level<15?.3:.17)+'"')}}
+ if(state.mode==='challenge'&&!state.win){for(let hint of lev().solution){if(!state.gears.some(p=>distance(p,hint)<12))s+=C(hint.x,hint.y,rad(hint.teeth),'none',OUT[hint.teeth],1.5,'stroke-dasharray="6 6" opacity="'+(diff==='easy'?.55:diff==='normal'?.3:.17)+'"')}}
  for(let a of g){let type=a.id==='driver'?'driver':a.id==='target'?'target':'normal',ang=(b.phase[a.id]||0)+(b.ratio[a.id]||0)*state.angle,rotation=ang*180/Math.PI,art=gearArt(a.teeth,type);
  if(type==='driver')art+=crankArt();if(type==='target')art+=grp(0,0,bladeArt(),rad(a.teeth)/47);
  let bad=b.conflict.includes(a.id),e=a.id==='driver'?'data-crank="1"':a.id==='target'?'':'data-gear="'+a.id+'"';s+=grp(a.x,a.y,E(1,4,rad(a.teeth)+5,rad(a.teeth)+5,'#8e6c49','none',0,'opacity=".13"')+grp(0,0,art,1,rotation, 'data-rot="'+a.id+'"')+(bad?C(0,0,rad(a.teeth)+11,'none','#d38a80',3,'class="locked"'):''),1,0,e);
- if(a.id!=='driver'&&b.ratio[a.id]!==undefined&&!bad&&state.mode==='challenge'&&state.level>=15)s+=grp(a.x-17,Math.min(BH-11,a.y+rad(a.teeth)+15),'<g transform="scale('+(b.ratio[a.id]<0?-1:1)+' 1)">'+P('M-5 3A7 7 0 1 1 5 3M5 3L1 4M5 3L4-1','none','#907152',1.5)+'</g>')+T(a.x+10,Math.min(BH-5,a.y+rad(a.teeth)+20),Math.abs(b.ratio[a.id]).toFixed(1).replace('.0','')+'x',13,'#795e46',750)
+ if(a.id!=='driver'&&b.ratio[a.id]!==undefined&&!bad&&state.mode==='challenge'&&diff==='hard')s+=grp(a.x-17,Math.min(BH-11,a.y+rad(a.teeth)+15),'<g transform="scale('+(b.ratio[a.id]<0?-1:1)+' 1)">'+P('M-5 3A7 7 0 1 1 5 3M5 3L1 4M5 3L4-1','none','#907152',1.5)+'</g>')+T(a.x+10,Math.min(BH-5,a.y+rad(a.teeth)+20),Math.abs(b.ratio[a.id]).toFixed(1).replace('.0','')+'x',13,'#795e46',750)
  }
  if(state.drag){let a=state.drag,snap=snapPlacement(a.x,a.y,a.teeth,a.existing);if(snap)s+=grp(snap.x,snap.y,gearArt(a.teeth),1,0,'opacity=".5" class="dragGhost"');else s+=grp(a.x,a.y,gearArt(a.teeth),1,0,'opacity=".35" class="dragGhost"')}
  if(state.win){for(let i=0;i<20;i++){let a=i*2.4;s+=C(lev().target.x+Math.cos(a)*45,lev().target.y+Math.sin(a)*45,4,['#eaa28e','#8abacb','#f5d57b','#9dc991'][i%4],'none',0,'class="confetti" style="--dx:'+Math.cos(a)*100+'px;--dy:'+Math.sin(a)*100+'px"')}}
@@ -115,7 +122,7 @@ function board(){let s=R(OX,OY,BW,BH,20,G('boardWood'),'#ac8459',3)+R(OX+12,OY+1
 }
 function button(x,y,w,h,a,label,art,on=false,green=false){return '<g data-action="'+a+'" role="button" tabindex="0" aria-label="'+esc(label)+'" aria-pressed="'+on+'">'+R(x,y+4,w,h,13,'#a58760','none',0,'opacity=".17"')+R(x,y,w,h,13,green?G('green'):on?G('on'):G('card'),green?'#569567':on?'#c8a05f':'#cbae88',on?2.3:1.6,'class="hit"')+art+'</g>'}
 function screen(){let s=R(0,0,1280,800,0,'#f5e7cb')+R(20,15,855,78,18,'#fff7e3','#d5b58e',2);
- if(state.mode==='challenge'){s+=T(118,47,(state.level+1)+' / 30',28,'#76543a',850)+R(36,62,165,13,6,'#ead8b5')+R(36,62,165*(state.level+(state.win?1:0))/30,13,6,'#e8bc69');let x=450;s+=grp(x-40,55,gearArt(16,'driver'),.31)+P('M'+(x-10)+' 55H'+(x+23),'none','#9e7b53',2.6)+grp(x+45,55,bladeArt(),.49);if(lev().direction)s+=grp(x+111,55,'<g transform="scale('+(lev().direction<0?-1:1)+' 1)">'+P('M-10 6A13 13 0 1 1 10 6M10 6L4 8M10 6L9-1','none','#97764e',2.5)+'</g>')}
+ if(state.mode==='challenge'){s+=T(118,47,'第 '+(state.level+1)+' 關',28,'#76543a',850)+R(36,62,165,13,6,'#ead8b5')+R(36,62,state.win?165:40,13,6,'#e8bc69');let x=450;s+=grp(x-40,55,gearArt(16,'driver'),.31)+P('M'+(x-10)+' 55H'+(x+23),'none','#9e7b53',2.6)+grp(x+45,55,bladeArt(),.49);if(lev().direction)s+=grp(x+111,55,'<g transform="scale('+(lev().direction<0?-1:1)+' 1)">'+P('M-10 6A13 13 0 1 1 10 6M10 6L4 8M10 6L9-1','none','#97764e',2.5)+'</g>')}
  else s+=grp(85,54,gearArt(12),.58)+grp(139,54,gearArt(8),.55);
  s+=button(693,26,164,54,'auto','自動轉動',state.auto?P('M768 40V64M782 40V64','none','#856542',6):P('M756 38L781 53L756 68Z','#98744d'),state.auto);
  s+=board()+R(893,16,370,728,21,'#fff6e1','#d6b28b',2);
@@ -126,7 +133,7 @@ function screen(){let s=R(0,0,1280,800,0,'#f5e7cb')+R(20,15,855,78,18,'#fff7e3',
  let trash=P('M-10-14H10L8 17H-8ZM-15-14H15M-5-19H5M-3-8V12M3-8V12','none','#8b6a4d',2.5);
  s+=button(909,631,100,93,'sound','音效','<g color="#836447">'+U(state.sound?'sound':'mute','translate(940 660) scale(1.22)')+'</g>',state.sound)+button(1020,631,100,93,'clear','清空',grp(1070,676,trash))+button(1131,631,116,93,'preview','列印預覽','<g color="#836447">'+U('previewIcon','translate(1170 660) scale(1.22)')+'</g>');
  s+=button(893,752,370,43,'print','A4 列印','<g color="#fff">'+U('print','translate(1028 759)')+'</g>'+T(1130,781,'A4',23,'#fff',850),false,true);
- if(state.win)s+=button(587,26,94,54,'next',state.level===29?'重玩':'下一關',state.level===29?grp(634,52,P('M12-8A15 15 0 1 0 12 8M12-8V-18M12-8H2','none','#fff',3)):'<g color="#fff">'+U('nextIcon','translate(617 37)')+'</g>',false,true);
+ if(state.win)s+=button(587,26,94,54,'next','下一關','<g color="#fff">'+U('nextIcon','translate(617 37)')+'</g>',false,true);
  return s}
 function render(){$('game').innerHTML=screen()}
 function worksheet(){let s=R(0,0,794,1123,0,'#fffef9')+T(397,53,'【齒輪轉轉連動機】A4 紙板 DIY 剪貼版型',27,'#624b34',900)+R(27,88,740,603,16,'#fff','#cbb28e',1.55,'stroke-dasharray="7 5"')+T(397,124,'齒輪 DIY 剪貼配件',25,'#725435',800)+T(397,154,'請大人沿虛線剪下齒輪，再用兩腳釘固定中心孔。',17,'#756049',600)+grp(52,173,C(-5,-8,5,'none','#987957',1.8)+C(-5,6,5,'none','#987957',1.8)+P('M-1-5L20 12M-1 3L20-10','none','#987957',2),'1',-20);
@@ -152,5 +159,5 @@ $('game').addEventListener('pointerup',e=>release(e));$('game').addEventListener
 $('game').addEventListener('click',e=>{let a=e.target.closest('[data-action]');if(a)action(a.getAttribute('data-action'))});$('game').addEventListener('keydown',e=>{let a=e.target.closest('[data-action]'),p=e.target.closest('[data-palette]');if(e.key==='Enter'||e.key===' '){if(a){e.preventDefault();action(a.getAttribute('data-action'))}else if(p){e.preventDefault();state.selected=+p.getAttribute('data-palette');render()}}});
 $('back').addEventListener('click',hidePreview);$('print-preview').addEventListener('click',printSheet);window.addEventListener('beforeprint',prepare);
 function animation(t){let dt=frameTime?Math.min(.05,(t-frameTime)/1000):0;frameTime=t;if(state.auto&&!previewOpen&&drag?.type!=='crank'){let b=step(dt);for(let a of all()){let node=$('game').querySelector('[data-rot="'+a.id+'"]');if(node&&!b.driverConflict)node.setAttribute('transform','rotate('+(((b.phase[a.id]||0)+(b.ratio[a.id]||0)*state.angle)*180/Math.PI)+')')}if(b.driverConflict&& !state.highlight)render()}raf=window.requestAnimationFrame(animation)}
-window.SELF_CHECK=()=>{let v=verifyAllLevels(),a={id:'driver',x:0,y:0,teeth:8},b={id:'b',x:64,y:0,teeth:8},c={id:'c',x:32,y:Math.sqrt(64*64-32*32),teeth:8},odd=bfs([a,b,c]);return {pass:v.passed===30&&v.failed===0&&odd.conflict.length>0,checks:[v,{name:'odd cycle detection',pass:odd.conflict.length>0}]}};
-window.__gearQA={LEVELS,MOD,rad,gearPath,gearArt,bladeArt,crankArt,bfs,near,meshError,verifyAllLevels,screen,worksheet,action,place,remove,reset,step,snapPlacement,previewOpen:()=>previewOpen,snapshot:()=>JSON.parse(JSON.stringify(state))};reset();prepare();if(window.requestAnimationFrame)raf=window.requestAnimationFrame(animation)
+window.SELF_CHECK=()=>{let v=verifyAllLevels(),a={id:'driver',x:0,y:0,teeth:8},b={id:'b',x:64,y:0,teeth:8},c={id:'c',x:32,y:Math.sqrt(64*64-32*32),teeth:8},odd=bfs([a,b,c]);return {pass:v.passed===24&&v.failed===0&&odd.conflict.length>0,checks:[v,{name:'odd cycle detection',pass:odd.conflict.length>0}]}};
+window.__gearQA={MOD,rad,gearPath,gearArt,bladeArt,crankArt,bfs,near,meshError,verifyAllLevels,screen,worksheet,action,place,remove,reset,step,snapPlacement,previewOpen:()=>previewOpen,snapshot:()=>JSON.parse(JSON.stringify(state))};document.getElementById('diffs')?.addEventListener('click',e=>{let b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});reset(Number.isInteger(saved.level)&&saved.level>=0?saved.level:0);prepare();if(window.requestAnimationFrame)raf=window.requestAnimationFrame(animation)
