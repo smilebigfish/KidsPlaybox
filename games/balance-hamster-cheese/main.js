@@ -3,21 +3,16 @@
 // Catalog and subset solver. A slot counts only a player's own piece.
 const EASY_TRAY = [1,2,3,4], HARD_TRAY = [1,1,2,2,3,4];
 const pad = n => String(n).padStart(2,'0');
-const EASY_LEVELS = Array.from({length:12},(_,i)=>({
-  id:pad(i+1),hamsters:[i<10?i+1:i-5],tray:EASY_TRAY,...(i<10?{}:{exactCount:i-8})
-}));
-const HARD_LEVELS = [
-  {hamsters:[3,2]}, {hamsters:[4,2]}, {hamsters:[4,3]}, {hamsters:[5,4]},
-  {hamsters:[5],lockedRight:[2]}, {hamsters:[4,3],lockedRight:[2]},
-  {hamsters:[5,4],lockedRight:[3]}, {hamsters:[6,4],lockedRight:[4]},
-  {hamsters:[4],exactCount:3}, {hamsters:[6],exactCount:3},
-  {hamsters:[4,3],exactCount:2}, {hamsters:[6,3],exactCount:3},
-  {hamsters:[4],leftExtras:[1]}, {hamsters:[5],leftExtras:[2]},
-  {hamsters:[4,2],leftExtras:[3],lockedRight:[1]},
-  {hamsters:[4],mystery:true}, {hamsters:[6],mystery:true,exactCount:2},
-  {hamsters:[5,3],mystery:true,lockedRight:[2]}
-].map((level,i)=>({id:pad(i+1),tray:HARD_TRAY,...level}));
-const CATALOG = [EASY_LEVELS,HARD_LEVELS];
+const FALLBACK = {
+  easy:{hamsters:[3],tray:EASY_TRAY},
+  normal:{hamsters:[4,2],tray:HARD_TRAY},
+  hard:{hamsters:[5,3],tray:HARD_TRAY,mystery:true,lockedRight:[2]}
+};
+const DIFFS = {
+  easy:{mode:0,label:'簡單'},
+  normal:{mode:1,label:'普通'},
+  hard:{mode:1,label:'困難'}
+};
 const sum = values => (values||[]).reduce((a,b)=>a+b,0);
 
 function findSubsetSolution(availableWeights, target, exactCount = null) {
@@ -51,27 +46,28 @@ function isLevelSolvable(lvl) {
 const rand = (min,max)=>min+Math.floor(Math.random()*(max-min+1));
 const chance = p=> Math.random()<p;
 const fingerprint = l=>JSON.stringify([l.hamsters,l.leftExtras||[],l.lockedRight||[],l.exactCount??0,!!l.mystery]);
-function randomPuzzle(mode,previous) {
-  const valid = l=>getLevelNeededWeight(l)>0 && isLevelSolvable(l) && fingerprint(l)!==fingerprint(previous);
+function randomPuzzle(diff,previous) {
+  const spec = DIFFS[diff]||DIFFS.easy, hard = spec.mode===1;
+  const valid = l=>getLevelNeededWeight(l)>0 && isLevelSolvable(l) && fingerprint(l)!==fingerprint(previous||{});
   for (let attempt=0;attempt<50;attempt++) {
-    const goal = mode? rand(4,11) : rand(1,10);
-    const candidate = {hamsters:[goal],tray:mode?HARD_TRAY:EASY_TRAY,random:true};
-    if (mode) {
-      if (goal>7 || chance(.6)) {
+    const goal = hard? rand(diff==='hard'?5:4,11) : rand(1,10);
+    const candidate = {hamsters:[goal],tray:hard?HARD_TRAY:EASY_TRAY};
+    if (hard) {
+      if (goal>7 || chance(diff==='hard'?.7:.45)) {
         const b = rand(Math.max(1,goal-7),Math.floor(goal/2));
         candidate.hamsters=[goal-b,b];
       }
-      if (chance(.38)) candidate.lockedRight=[rand(1,3)];
-      if (chance(.34)) candidate.leftExtras=[rand(1,2)];
-      if (chance(.42)) candidate.exactCount=rand(2,3);
-      if (chance(.25)) candidate.mystery=true;
+      if (chance(diff==='hard'?.42:.22)) candidate.lockedRight=[rand(1,3)];
+      if (chance(diff==='hard'?.38:.2)) candidate.leftExtras=[rand(1,2)];
+      if (chance(diff==='hard'?.48:.28)) candidate.exactCount=rand(2,3);
+      if (diff==='hard' && chance(.28)) candidate.mystery=true;
     } else if (chance(.30)) {
       const counts=[2,3].filter(k=>findSubsetSolution(candidate.tray,goal,k)!==null);
       if (counts.length) candidate.exactCount=counts[rand(0,counts.length-1)];
     }
     if(valid(candidate)) return candidate;
   }
-  return {...CATALOG[mode].find(valid),random:true};
+  return {...FALLBACK[diff]||FALLBACK.easy};
 }
 
 // Mechanical coordinates. A single uniform zoom projects the mechanism onto the board.
@@ -90,13 +86,12 @@ function geometry(theta) {
 }
 function project(point) {return {x:800+(point.x-cx)*ZOOM,y:473+(point.y-cy)*ZOOM-81}}
 function validateLevels() {
-  console.assert(EASY_LEVELS.length===12 && HARD_LEVELS.length===18);
-  for (const level of [...EASY_LEVELS,...HARD_LEVELS]) {
-    console.assert(isLevelSolvable(level),'Invalid level',level.id);
+  for (const diff of Object.keys(DIFFS)) for (let i=0;i<8;i++) {
+    const level=randomPuzzle(diff);
+    console.assert(isLevelSolvable(level),'Invalid level',diff,i);
     console.assert(getLevelNeededWeight(level)>0 && (level.exactCount??0)<=level.tray.length);
   }
-  console.assert(HARD_LEVELS[10].hamsters.join(',')==='4,3' &&
-    findSubsetSolution(HARD_TRAY,getLevelNeededWeight(HARD_LEVELS[10]),2).join(',')==='4,5');
+  console.assert(isLevelSolvable(FALLBACK.hard));
   for (let w=1;w<=4;w++) console.assert(height(w)===w*UNIT_H);
   for(let i=-25;i<=25;i++) {
     const g=geometry(i/100);
@@ -241,10 +236,10 @@ function buildUI() {
             <path d="M20-10Q27-32 52-32H92Q110-32 119-20" stroke="#FFF9C8" stroke-width="3.8" fill="none"/>
           </g>
         </g>
-        <g ${action('easy','簡單，12 關')} transform="translate(72 0)">
+        <g ${action('easy','簡單')} transform="translate(72 0)">
           ${use('wedge',0,0,1.04)}${hit(-79,-63,139,126,36)}
         </g>
-        <g ${action('hard','困難，18 關')} transform="translate(192 0)">
+        <g ${action('hard','困難')} transform="translate(192 0)">
           ${use('wedge',-1,-12,.69)}${use('wedge',-18,11,.68)}${use('tinyHam',21,13,.78)}
           ${hit(-60,-63,139,126,36)}
         </g>
@@ -277,14 +272,14 @@ function buildUI() {
     </g></g></g>`;
 }
 function updateUI() {
-  move($('modeGlow'),tr(mode*119));
+  move($('modeGlow'),tr((diff==='easy'?0:1)*119));
   for(const [i,id] of ['easy','hard'].entries()){
-    attr($(id),'aria-pressed',mode===i);
+    attr($(id),'aria-pressed',(diff==='easy'?0:1)===i);
     $(id).style.cssText=mode===i?'':'--cheddar:#C19C69;--slice:#E3C293;--glint:#EACE9E;--crust:#886033;opacity:.72';
   }
-  $('counter').innerHTML=lettering(pad(current[mode]+1),0,-1,1.01)+(level.random?`<g transform="translate(31 30)"><circle r="17" fill="url(#active)" stroke="#986239" stroke-width="2.2"/>${use('die-art',0,0,.5)}</g>`:'');
-  attr($('medallion'),'aria-label',level.random?'隨機題':`第 ${current[mode]+1} 關`);
-  $('live').textContent=(mode?'困難':'簡單')+(level.random?'隨機題':`第 ${current[mode]+1} 關`);
+  $('counter').innerHTML=lettering(pad(stage),0,-1,stage>99?.72:1.01);
+  attr($('medallion'),'aria-label',`第 ${stage} 關`);
+  $('live').textContent=DIFFS[diff].label+`第 ${stage} 關`;
 }
 
 
@@ -424,7 +419,7 @@ function drawLeft() {
 }
 function drawRules() {
   const items=[
-    [use('ham-photo',-35,22,.193)+use('ham-photo',10,22,.191)+`<g style="${fixedStyle}">${use('ham-photo',39,22,.13)}</g>`,'左上切換難度，簡單有 12 關（1–4 起司），困難有 18 關（6 塊起司與鬆餅）。'],
+    [use('ham-photo',-35,22,.193)+use('ham-photo',10,22,.191)+`<g style="${fixedStyle}">${use('ham-photo',39,22,.13)}</g>`,'可選簡單、普通、困難。簡單用 1–4 起司，普通和困難用 6 塊起司與鬆餅。'],
     [`<rect x="-46" y="-19" width="40" height="40" rx="8" fill="#FFF4CC" stroke="#AE763B" stroke-width="3.3" stroke-dasharray="4 6"/>${use('lock-art',26,0)}`,'點一下或拖曳食物到右盤，再點一下就能拿回來。虛線框要剛好放滿，鎖住的食物不能移走喔！'],
     [use('ham-photo',-7,24,.24)+`<g transform="translate(15 12) scale(.4)">${badge(0,true)}</g>`,'遇到問號小倉鼠，可以放食物試試重量，平衡後會揭曉數字！'],
     [`<path d="M-38 20A38 38 0 0 1 38 20" stroke="#E06B58" stroke-width="16" fill="none"/><path d="M-16-14Q0-22 16-14" stroke="#7FB076" stroke-width="16" fill="none"/><path d="M-5 20 0-6 5 20Z" fill="#A8753C"/>${use('brass',0,20,.64)}${use('star',0,-16,.63)}`,'讓指針停在中間綠色星星區，小倉鼠就會開心地鼓起臉頰吃掉！'],
@@ -508,7 +503,18 @@ function toggleAudio() {
 }
 
 // Game state and reflow. All targets are in local playfield coordinates.
-let mode=0, current=[0,0], level=EASY_LEVELS[0];
+let diff='easy', mode=0, stage=1, level=FALLBACK.easy;
+const banks={easy:[],normal:[],hard:[]};
+function puzzleAt(n){
+  const bank=banks[diff];
+  while(bank.length<n) bank.push(randomPuzzle(diff,bank[bank.length-1]));
+  return bank[n-1];
+}
+function syncDiffs(){
+  const bar=document.getElementById('diffs');
+  if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)));
+  mode=DIFFS[diff].mode;
+}
 let pieces=[],placed=[], grabbed=null, theta=0,omega=0,steady=0,won=false;
 let last=performance.now(),winningAt=0,clock=0,particles=[],confetti=[];
 let stageLeft,stageRight,portrait=false,tallTray=false;
@@ -710,17 +716,21 @@ function loadLevel(lvl) {
   drawScale();wake();
 }
 function choose(i){
-  if(mode===i && !level.random && !won)return;
-  mode=i;loadLevel(CATALOG[mode][current[mode]]);
+  chooseDiff(i?'hard':'easy');
+}
+function chooseDiff(next){
+  if(!DIFFS[next]||next===diff)return;
+  diff=next;banks[diff]=[];
+  stage+=1;syncDiffs();loadLevel(puzzleAt(stage));
 }
 function step(dir){
-  const count=CATALOG[mode].length;
-  current[mode]=(current[mode]+dir+count)%count;
-  loadLevel(CATALOG[mode][current[mode]]);
+  stage=Math.max(1,stage+dir);
+  loadLevel(puzzleAt(stage));
   ding(dir===1?660:494);
 }
 function roll() {
-  loadLevel(randomPuzzle(mode,level));replay($('rolling'),'die-roll');
+  banks[diff][stage-1]=randomPuzzle(diff,level);
+  loadLevel(banks[diff][stage-1]);replay($('rolling'),'die-roll');
   [0,.065,.14].forEach((d,i)=>tone(340+i*100,.09,.13,d,260+i*84));
 }
 
@@ -1040,4 +1050,5 @@ function frame(time) {
     Math.abs(omega)>.00001||won&&clock-winningAt<2240;
   raf=keep?requestAnimationFrame(frame):0;
 }
-foodDefs();drawDial();buildUI();drawRules();bindControls();loadLevel(level);responsive();
+document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+foodDefs();drawDial();buildUI();drawRules();bindControls();syncDiffs();loadLevel(puzzleAt(stage));responsive();
