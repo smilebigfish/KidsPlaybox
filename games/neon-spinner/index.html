@@ -180,17 +180,9 @@
   <rect width="343" height="155" rx="32" fill="url(#paper)" stroke="#fffefb" stroke-width="4"/>
  </g>
  <text x="171.5" y="67" font-size="53" letter-spacing="1.8" stroke="#24334a" stroke-width=".47" paint-order="stroke">霓虹小轉盤</text>
- <text id="levelLabel" x="90" y="127" font-size="33" style="fill:#555968">第 1 關</text>
+ <text id="levelLabel" x="90" y="127" font-size="33" style="fill:#555968">簡單</text>
  <g id="indicatorStars" transform="translate(192 112) scale(.84)" stroke-width="3">
   <use href="#star"/><use href="#star" x="53"/><use href="#star" x="106"/>
- </g>
-</g>
-<g id="mapButton" role="button" tabindex="0" class="btn" transform="translate(44 222)" aria-label="選關">
- <g class="body">
-  <g filter="url(#paperShadow)"><rect y="4" width="158" height="65" rx="32" fill="#ecdfc4"/><rect width="158" height="65" rx="32" fill="url(#paper)" stroke="#fff" stroke-width="3"/></g>
-  <g transform="translate(26 17)"><rect width="14" height="14" rx="4" fill="#ff826a"/><rect x="17" width="14" height="14" rx="4" fill="#ffc142"/><rect y="17" width="14" height="14" rx="4" fill="#4cc797"/><rect x="17" y="17" width="14" height="14" rx="4" fill="#49b5ed"/></g>
-  <text x="102" y="43" font-size="28">選關</text>
-  <rect x="-5" y="-5" width="168" height="75" rx="37" class="focusLine"/>
  </g>
 </g>
 <g id="targetCard" class="btn" role="button" tabindex="0" aria-label="放大尋找目標" transform="translate(48 503)">
@@ -282,20 +274,10 @@
 <div id="diffs" role="group" aria-label="難度"><button type="button" data-diff="easy" aria-pressed="true">簡單</button><button type="button" data-diff="normal" aria-pressed="false">普通</button><button type="button" data-diff="hard" aria-pressed="false">困難</button></div>
 <div id="live" aria-live="polite"></div>
 <div id="report" role="alert" hidden></div>
-<dialog id="levels" aria-labelledby="levelsHeading">
- <header><h2 id="levelsHeading">選擇關卡</h2><span id="total"></span><button class="close" aria-label="關閉選關"></button></header>
- <div id="tiers"></div>
-</dialog>
 <dialog id="zoom" aria-labelledby="zoomHeading">
  <header><h2 id="zoomHeading">尋找目標</h2><button class="close" aria-label="回到轉盤"></button></header>
  <svg id="targetLarge" viewBox="-418 -435 836 841" aria-label="放大的目標轉盤"></svg>
  <p id="zoomText"></p>
-</dialog>
-<dialog id="finish" aria-labelledby="finishHeading">
- <header><h2 id="finishHeading">全部拼好了！</h2></header>
- <svg id="prize" viewBox="-125 -122 250 250" aria-hidden="true"><circle r="120" fill="#ffedb5"/><use href="#owl" transform="translate(10 10) scale(.86)"/><use href="#tinyStar" transform="translate(88 -88) rotate(12)"/><use href="#tinyStar" transform="translate(-93 77) scale(.8)"/></svg>
- <p id="finishText"></p>
- <div class="actions"><button id="browse">選關</button><button class="primary" id="again">再玩一次</button></div>
 </dialog>
 <script src="../../shared/utils/storage.js"></script>
 <script src="main.js"></script>

@@ -285,7 +285,7 @@ function syncSound(){
 let level,state,angles,geo,bands,turns,face,mode='boot',moves=0,handIndex=-1,appHint=false;
 let dx=790,dy=465,scale=1,portrait=false;
 let pending=[],wantHint=false,holding=null,anim=0,particleFrame=0;
-let suspended=false,activeMotion=null,atFinish=false;
+let suspended=false,activeMotion=null;
 const timers=new Map();
 function cancel(key){const t=timers.get(key);if(t)clearTimeout(t.id);timers.delete(key)}
 function schedule(key,ms,fn){
@@ -321,7 +321,6 @@ function layout(){
   const wide=Math.min(145,Math.max(0,(900*ratio-1600)/2));
   dx=790;dy=465;scale=1+Math.min(.071,extra/1750);
   place('titleCard',40-wide*.78,36-extra*.62);
-  place('mapButton',44-wide*.78,222-extra*.56);
   place('targetCard',48-wide*.78,503+extra*.65);
   place('actions',1250+wide*.73,106-extra*.62);
   place('bubble',1253+wide*.7,296-extra*.08);
@@ -339,14 +338,12 @@ function layout(){
   const base=dy+scale*384+24+gap*.04;
   const side=Math.min(1.11,(vh-base-18)/342);
   place('targetCard',34,base,side);
-  place('mapButton',615,base+8,.99);
   place('count',470,base+42,.93);
   place('bubble',420,base+103,.975);
   place('wizard',604,base+358,.87);
   if(vh-base<440){
    place('wizard',618,base+291,.742);
    place('bubble',390,base+84,.79);
-   place('mapButton',612,base,.86);
    place('count',466,base+32,.86);
   }
  }
@@ -366,7 +363,7 @@ function speak(a,b){
   el.setAttribute('font-size',Math.min(34.5,253/[...el.textContent].length));
  }
  restart($('speechText'),'fade');
- $('live').textContent=`第 ${level.id} 關。${a}${b}`;
+ $('live').textContent=`${a}${b}`;
 }
 function usualSpeech(){
  if(level.mode==='coupled'&&mode==='play'&&moves<2)speak('先轉外圈，','內圈也會轉！');
@@ -376,7 +373,7 @@ function progress(){
  const n=state.length,count=state.filter(r=>r===0).length;
  const predicted=level.start.filter(r=>!r).length;
  const stars=cleared.has(level.id)?3:Math.round(3*(mode==='preview'||mode==='mix'?predicted:count)/n);
- $('levelLabel').textContent=`第 ${level.id} 關`;
+ $('levelLabel').textContent=DIFFS[diff].name;
  $('counter').textContent=`${count} / ${n}`;
  const watching=mode==='preview';
  $('watching').style.display=watching?'':'none';
@@ -460,7 +457,7 @@ function loadLevel(index,skip=false){
  stopHold();for(const k of Array.from(timers.keys()))cancel(k);
  cancelAnimationFrame(anim);cancelAnimationFrame(particleFrame);activeMotion=null;
  $('confetti').replaceChildren();$('wizard').classList.remove('celebrate');
- level=puzzle(index+1);atFinish=false;mode=skip?'play':'preview';moves=0;pending=[];wantHint=false;syncDiffs();
+ level=puzzle(index+1);mode=skip?'play':'preview';moves=0;pending=[];wantHint=false;syncDiffs();
  geo=geometry(level.ringCount);state=skip?level.start.slice():level.start.map(()=>0);angles=state.map(s=>s*90);
  draw(big,level,true);draw(mini,level);
  big.setAttribute('class',mode);bands=Array.from(big.querySelectorAll('.band'));turns=bands.map(b=>b.querySelector('.turn'));face=big.querySelector('.animalTurn');
@@ -531,39 +528,12 @@ function win(){
  speak('拼好了！','好厲害！');sounds.yay();celebrate();
  schedule('advance',1600,()=>loadLevel(level.id));
 }
-function finishGame(){
- atFinish=true;
- $('finishHeading').textContent='拼好了！';
- $('finishText').textContent=`你已經完成 ${cleared.size} 關，再轉一題吧！`;
- $('again').textContent='再玩一次';
- showModal('finish');
-}
-function firstRemaining(){
- let id=1;
- while(cleared.has(id))id++;
- return id-1;
-}
 function showModal(id){
  stopHold();
  const el=$(id);el.showModal();pauseIfNeeded();
 }
 function closeModal(el){
  el.close();pauseIfNeeded();
-}
-function openLevels(){
- if(mode==='won'&&!atFinish)return;
- if($('finish').open)closeModal($('finish'));
- $('total').textContent=`已完成 ${cleared.size} 關`;
- const last=Math.max(level.id,...cleared,1), from=Math.max(1,last-11);
- $('tiers').innerHTML=`<section class="tier">
- <div class="tierLine"><b>${DIFFS[diff].name}</b><span>${DIFFS[diff].tip}</span></div><div class="row">
- ${Array.from({length:last-from+1},(_,i)=>{
-  const id=from+i, L=puzzle(id);
-  return `<button class="pick ${L.animal==='BUNNY'?'bunny':''} ${level.id===id?'chosen':''} ${cleared.has(id)?'done':''}" data-level="${id}" aria-current="${level.id===id}" aria-label="第 ${id} 關，${NAME[L.animal]}${cleared.has(id)?'，已完成':''}"><svg viewBox="-109 -109 218 218" aria-hidden="true"><use href="#${L.animal}"/></svg>${id}</button>`;
- }).join('')}
- </div></section>`;
- showModal('levels');
- $('levels').querySelector('.chosen').scrollIntoView({block:'nearest'});
 }
 function enlarge(){
  if(mode==='won')return;
@@ -631,8 +601,7 @@ function bind(){
  window.addEventListener('blur',stopHold);
  document.addEventListener('pointerdown',wake,{capture:true,passive:true});
  document.addEventListener('keydown',wake,true);
- bindButton('hintBtn',hint);bindButton('mapButton',openLevels);bindButton('soundBtn',muteToggle);bindButton('targetCard',enlarge);
- $('titleCard').addEventListener('click',openLevels);$('titleCard').style.cursor='pointer';
+ bindButton('hintBtn',hint);bindButton('soundBtn',muteToggle);bindButton('targetCard',enlarge);
  $('dialFrame').addEventListener('click',e=>{
   if(e.button>0||mode==='won')return;
   const el=e.target.closest('[data-spin]');
@@ -669,9 +638,7 @@ function bind(){
  document.querySelectorAll('dialog').forEach(d=>{
   d.addEventListener('close',()=>{
    pauseIfNeeded();
-   if(!document.querySelector('dialog[open]')&&atFinish&&d.id==='levels')finishGame();
   });
-  if(d.id==='finish'){d.addEventListener('cancel',e=>{e.preventDefault();openLevels()});return}
   const close=d.querySelector('.close');
   close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
   close.addEventListener('click',()=>closeModal(d));
@@ -681,12 +648,6 @@ function bind(){
   });
  });
  $('targetLarge').addEventListener('click',()=>closeModal($('zoom')));
- $('tiers').addEventListener('click',e=>{
-  const b=e.target.closest('[data-level]');if(!b)return;
-  closeModal($('levels'));loadLevel(+b.dataset.level-1);
- });
- $('browse').addEventListener('click',openLevels);
- $('again').addEventListener('click',()=>{closeModal($('finish'));loadLevel(firstRemaining())});
 }
 function boot(){
  try{
