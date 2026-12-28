@@ -66,7 +66,8 @@ function runSelfCheck(){
  if(LEVELS.length!==30||new Set(LEVELS.map(b=>b.len)).size!==4)throw Error('自檢未涵蓋所有題型');
  console.log('SELF_CHECK PASSED: 30/30 levels verified');
 }
-let mode=0,board,rows,selected,cleared,advance,feedback,muted=false,audio,master,swish,drag,hold,hintOn=false,round=0;
+const KEYS=['easy','normal','hard'],store=window.KPBStorage?.('cat-ribbon-paint');
+let mode=Math.max(0,KEYS.indexOf(store?.get('diff'))),board,rows,selected,cleared,advance,feedback,muted=false,audio,master,swish,drag,hold,hintOn=false,round=0;
 const previous=[null,null,null];
 function unlock(){
  if(muted)return;
@@ -111,10 +112,14 @@ function setup(){
   flags+='</g>';
  }
  $('bunting').innerHTML=flags;
- $('modes').innerHTML=MODES.map((m,i)=>`<g transform="translate(${624+164*i} 94)"><g class="mode" role="radio" tabindex="0" aria-label="${m.name}" id="mode${i}" filter="url(#deep)">
- <rect class="base" x="-76" y="-37" width="152" height="74" rx="36"/><rect x="-69" y="-30" width="138" height="60" rx="29" stroke="#fff" stroke-opacity=".72" stroke-width="2" fill="none"/>
- <use href="#paw" class="paw" transform="translate(-41 0) rotate(-14) scale(.94)" color="#fff7d9"/><text x="18" y="12" style="font-size:34px;stroke-width:.8px">${m.name}</text></g></g>`).join('');
- MODES.forEach((m,i)=>bind($('mode'+i),()=>{if(mode!==i){mode=i;note(523);loadBoard()}}));
+ $('modes').innerHTML=`<g transform="translate(788 94)"><g class="mode" role="button" tabindex="0" id="diff" filter="url(#deep)">
+ <rect class="base" x="-118" y="-37" width="236" height="74" rx="36"/><rect x="-111" y="-30" width="222" height="60" rx="29" stroke="#fff" stroke-opacity=".72" stroke-width="2" fill="none"/>
+ <use href="#paw" class="paw" transform="translate(-72 0) rotate(-14) scale(.94)" color="#fff7d9"/><text id="diffLabel" x="18" y="12" style="font-size:34px;stroke-width:.8px">${MODES[mode].name}</text></g></g>`;
+ bind($('diff'),()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()});
+ if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[mode],setDiff:key=>{
+  const i=KEYS.indexOf(key);if(i<0||i===mode)return;
+  mode=i;store?.set('diff',key);note(523);loadBoard();if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+ }});
  const tool=(name,x,label,content)=>`<g id="${name}" class="tool" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} 86)"><g class="press" filter="url(#deep)"><circle r="51" fill="url(#milk)" stroke="#a26d47" stroke-width="3.3"/><circle r="41" fill="none" stroke="#e4bd88" stroke-width="4"/>${content}</g></g>`;
  $('tools').innerHTML=tool('mute',1206,'關閉音效',`<g stroke="#824823" stroke-linecap="round" stroke-width="4.6" fill="none"><path d="M-25 -9H-15L-1 -22Q3 -25 3 -20V20Q3 25 -1 22L-15 9H-25Z" fill="#efa85f"/><path id="waves" d="M13 -12Q25 0 13 12M22 -21Q41 0 22 21"/><path id="off" d="M13 -10L31 10M31 -10L13 10" display="none"/></g>`)+
  tool('hint',1331,'提示',`<path d="M-17 -11C-18 -32 21 -33 17 -13C16 -3 0 -5 0 8M0 24v.1" fill="none" stroke="#885130" stroke-width="11"/>`)+
@@ -191,8 +196,9 @@ function drawSample(){
 function loadBoard(reset=false){
  stopHold();clearTimeout(advance);drag=null;noHint();cleared=false;round++;
  $('cat').classList.remove('dance');$('party').replaceChildren();
- if(!reset)board=previous[mode]=makeBoard(mode,previous[mode],Math.random,round===1);
- MODES.forEach((m,i)=>$('mode'+i).setAttribute('aria-checked',mode===i));
+ if(!reset)board=previous[mode]=makeBoard(mode,previous[mode],Math.random,round===1&&mode===0);
+ $('diffLabel').textContent=MODES[mode].name;$('diff').setAttribute('aria-label','目前難度'+MODES[mode].name+'，點一下選擇難度');$('diff').setAttribute('aria-checked','true');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh();
  drawSample();
  rows=[];const w=W/board.len,d=ribbonPath(0,0,W,H);
  let html='';
