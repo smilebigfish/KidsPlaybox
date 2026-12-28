@@ -13,23 +13,14 @@ const maskOf=pigs=>pigs.reduce((n,[r,c])=>n|bit(r,c),0);
 function level(pigs,wolf,stars,exact,shapes){
  return {pigs,wolf,stars,exact,shapes,night:!!wolf,pigsMask:maskOf(pigs),wolfMask:wolf?bit(...wolf):0};
 }
-const LEVELS={
- night:[
- level([[0,0],[0,1],[1,0]],[1,1],1,1),
- level([[0,0],[0,1],[1,0]],[1,2],1,1),
- level([[0,0],[0,1],[1,2]],[2,2],2,1),
- level([[0,0],[0,1],[2,0]],[0,2],2,1),
- level([[0,0],[1,1],[2,0]],[0,2],2,4),
- level([[0,0],[0,1],[2,0]],[1,0],2,1),
- level([[0,0],[1,0],[1,1]],[0,1],3,1),
- level([[0,0],[1,0],[1,1]],[2,0],3,1),
- level([[0,0],[1,0],[2,1]],[0,1],3,1)],
- day:[
- level([[0,0],[1,1],[1,2]],null,1,2,1),
- level([[0,1],[1,0],[2,2]],null,1,4,2),
- level([[0,0],[1,2],[2,1]],null,2,4,2),
- level([[0,0],[0,2],[2,1]],null,2,8,4),
- level([[0,0],[1,1],[2,2]],null,2,8,4)]
+const FALLBACK={
+ day:level([[0,0],[1,1],[2,2]],null,2,8,4),
+ night:level([[0,0],[0,1],[1,0]],[1,1],1,1)
+};
+const DIFFS={
+ easy:{night:false,unique:false,label:'簡單'},
+ normal:{night:true,unique:false,label:'普通'},
+ hard:{night:true,unique:true,label:'困難'}
 };
 // 2. BitmaskSolver
 function clockwise(cells){
@@ -117,26 +108,26 @@ function generateRandomLevel(night,unique,current){
   l.stars=count===1?3:count<=4?2:1;
   return l;
  }
- const bank=night?LEVELS.night.filter(l=>l.exact===1):LEVELS.day;
- const sample=bank[randInt(bank.length)];let {pigs,wolf}=sample;
+ const sample=night?FALLBACK.night:FALLBACK.day;let {pigs,wolf}=sample;
  const turn=([r,c])=>[c,2-r];
  for(let n=0,k=randInt(4);n<4;n++){
   for(let i=0;i<(n===0?k:1);i++){pigs=pigs.map(turn);wolf=wolf&&turn(wolf)}
   const l=level(pigs,wolf,sample.stars);
   if(fresh(l)&&countSolutions(l.pigsMask,l.wolfMask,night,orients))return l;
  }
- return bank.find(fresh);
+ return sample;
 }
 function verify(){
  let ok=0;
- for(const l of [...LEVELS.night,...LEVELS.day]){
+ for(const diff of Object.keys(DIFFS))for(let i=0;i<4;i++){
+  const spec=DIFFS[diff], l=generateRandomLevel(spec.night,spec.unique,null);
   const n=countSolutions(l.pigsMask,l.wolfMask,l.night,orients,0,0,Infinity);
-  const pass=n===l.exact&&(l.night||countShapeSolutions(l.pigsMask,orients)===l.shapes);
-  console.assert(pass,'關卡驗證失敗',l,n);if(pass)ok++;
+  const pass=n>0&&(!spec.unique||!spec.night||n===1);
+  console.assert(pass,'關卡驗證失敗',diff,l,n);if(pass)ok++;
  }
  const all=countSolutions(0,0,false,orients,0,0,Infinity),shapes=countShapeSolutions(0,orients);
  console.assert(all===640&&shapes===320,'拼圖組合驗證失敗');
- console.info(`關卡驗證 ${ok}/14，單面旋轉 ${all} 組，形狀 ${shapes} 組。`);
+ console.info(`關卡驗證 ${ok}/12，單面旋轉 ${all} 組，形狀 ${shapes} 組。`);
 }
 verify();
 
@@ -491,7 +482,17 @@ function makeLayout(){
  return {W,H,portrait,B,T};
 }
 let layout=makeLayout();
-const state={mode:'night',level:LEVELS.night[4],index:4,unique:false,placed:{},turns:{straw:0,wood:0,brick:0},modal:'',won:false,misses:0,random:false};
+const state={diff:'easy',mode:'day',level:FALLBACK.day,index:0,unique:false,placed:{},turns:{straw:0,wood:0,brick:0},modal:'',won:false,misses:0,random:false};
+const banks={easy:[],normal:[],hard:[]};
+function puzzleAt(diff,index){
+ const bank=banks[diff], spec=DIFFS[diff];
+ while(bank.length<=index) bank.push(generateRandomLevel(spec.night,spec.unique,bank[bank.length-1]||null));
+ return bank[index];
+}
+function syncDiffs(){
+ const bar=document.getElementById('diffs');
+ if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===state.diff)));
+}
 function scene(){
  const {W,H,portrait:p,B}=layout;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -611,7 +612,7 @@ function topControls(){
    (i?(!active?circ(57.5,34,30,url('blue')):'')+use('moon',57.5,34,active?1:.81):use('sun',57.5,34,.88))+
    txt(57.5,89,label,21.5,i&&active?'#fff4da':'#795031'),`aria-pressed="${active}"`);
  }
- const title=state.random?'隨機':String(state.index+1).padStart(2,'0');
+ const title=String(state.index+1).padStart(2,'0');
  s+=button('level','關卡 '+title+'，'+uniqueText+'，點擊換下一關',279,0,
   plaque(0,0,101,119,21,'ivory',6,5)+txt(50.5,28,'關卡',19,'#805338')+
   txt(50.5,65,title,state.random?29:39,'#825536')+
@@ -969,18 +970,25 @@ function resetGame(){
  drawHUD();paint();touchIdle();
  animate($('animals'),[{opacity:.3},{opacity:1}],280);
 }
-function choose(mode,num,random=false){
- const bank=LEVELS[mode];
- state.mode=mode;state.index=((num%bank.length)+bank.length)%bank.length;
- state.level=random?generateRandomLevel(mode==='night',state.unique,state.level):bank[state.index];state.random=random;
+function choose(diff,num,random=false){
+ const spec=DIFFS[diff]||DIFFS.easy;
+ state.diff=diff;state.mode=spec.night?'night':'day';state.unique=spec.unique;
+ state.index=Math.max(0,num);
+ state.level=random?generateRandomLevel(spec.night,spec.unique,state.level):puzzleAt(diff,state.index);state.random=random;
+ if(random) banks[diff][state.index]=state.level;
  const n=state.level.night;
  for(const [id,val] of [['glow',n?.86:0],['dayGlow',n?0:.38],['tint',n?0:.18]])$(id).setAttribute('opacity',val);
+ syncDiffs();
  resetGame();
- announce((n?'夜晚模式':'白天模式')+(random?'，隨機關卡':'，第 '+(state.index+1)+' 關'));
+ announce(spec.label+(n?'，夜晚':'，白天')+'，第 '+(state.index+1)+' 關');
 }
 function next(){
- if(state.random)choose(state.mode,state.index,true);
- else choose(state.mode,state.index+1);
+ choose(state.diff,state.index+1);
+}
+function chooseDiff(nextDiff){
+ if(!DIFFS[nextDiff]||nextDiff===state.diff)return;
+ banks[nextDiff]=[];
+ choose(nextDiff,state.index+1);
 }
 const RULES=[
  ['moon','夜晚模式（有大野狼）：大野狼來了！必須把 3 間房屋正好蓋在 3 隻小豬身上，把小豬藏進屋子裡，並讓大野狼留在屋外草地上！'],
@@ -1154,10 +1162,10 @@ function action(act,node){
  switch(act){
   case 'sound':SoundEngine.toggle();updateSound();break;
   case 'night':case 'day':
-   if(state.mode!==act){sound('bell');choose(act,act==='night'?4:0)}
+   if(state.mode!==act){sound('bell');chooseDiff(act==='day'?'easy':'hard')}
    else sound('tap');break;
-  case 'level':sound('turn');choose(state.mode,state.random?0:state.index+1);break;
-  case 'shuffle':sound('turn');choose(state.mode,state.index,true);wobble($('shuffle').querySelector('.press'),36,425);break;
+  case 'level':sound('turn');choose(state.diff,state.index+1);break;
+  case 'shuffle':sound('turn');choose(state.diff,state.index,true);wobble($('shuffle').querySelector('.press'),36,425);break;
   case 'unique':
    sound('tap');
    if(!state.level.night){toast('白天的唯一排法扣除旋轉與鏡射後，只有一種。',3100);break}
@@ -1238,4 +1246,4 @@ if(sourceMode){
   try{await navigator.clipboard.writeText(html);$('copyCode').textContent='已複製'}
   catch{const selection=window.getSelection();selection.selectAllChildren($('code'));$('copyCode').textContent='已全選，請複製'}
  });
-}else{setupDefs();scene();drawHUD();paint();touchIdle()}
+}else{setupDefs();scene();drawHUD();paint();touchIdle();document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});choose('easy',0)}
