@@ -475,7 +475,7 @@ function measure(){
   const w=br.x-tl.x,h=br.y-tl.y,X=tl.x,Y=tl.y,aspect=w/h;
   const tall=aspect<1.16,base=Math.min(1,h/900),wide=clamp((aspect-1.53)/.23,0,1);
   const hs=Math.min(h/900,w/826,1);
-  const pad=Math.min(w*.031,47*hs), hy=Y+Math.min(h*.093,82*hs);
+  const pad=Math.min(w*.031,47*hs), hy=Y+Math.min(h*.093,82*hs)+(tall?52*hs:0);
   const bx=tall?800:800+(1-wide)*.021*w;
   const bs=tall?Math.min(w*.915/700,(h-115*hs)*.652/700):Math.min(base,w/1340,(h-(1-wide)*116*hs)/745);
   const by=tall?hy+55*hs+352*bs:450+(1-wide)*40*base;
@@ -485,7 +485,7 @@ function measure(){
   const dx=tall?800:X+.523*clearance,dy=tall?((by+363*bs)+(Y+h))*.5:450+22*base;
   layout={w,h,X,Y,tall,hs,hy,pad,base,bx,by,bs,dx,dy,ds};
   $('iceboard').setAttribute('transform',move(bx,by,bs)+' translate(-800 -450)');
-  place($('hudL'),X+pad,hy,hs);place($('hudR'),X+w-pad,hy,hs);
+  place($('hudL'),X+pad+(tall?0:96),hy,hs);place($('hudR'),X+w-pad,hy,hs);
   const side=tall?Math.min(w/1100,.63):Math.min(base,w/1510);
   const rightY=tall?dy-18*ds:450;
   $('leftEdge').setAttribute('transform',move(X,tall?dy-174*side:450-450*side,side));
@@ -620,8 +620,7 @@ function modeArt(hard){
   return grid+(hard?[-12,0,12]:[0]).map(x=>icon('star','transform="translate('+x+' 20) scale(.235)"')).join('');
 }
 function hud(){
-  const level=ctrl('level','level','切換到下一關',144,67,'<rect x="-72" y="-33.5" width="144" height="67" rx="33.5" fill="url(#pearl)" filter="url(#lift)"/>'+icon('star','transform="translate(-35 0) scale(.99)"')+'<text id="levelNo" fill="'+INK+'" font-weight="800" font-family="Arial, sans-serif" font-size="43" text-anchor="middle" x="23" y="15">04</text>');
-  const mode='<g id="mode" transform="translate(236 0)"><rect x="-74" y="-33.5" width="148" height="67" rx="33.5" fill="url(#pearl)" filter="url(#lift)"/>'+
+  const mode='<g id="mode" transform="translate(74 0)"><rect x="-74" y="-33.5" width="148" height="67" rx="33.5" fill="url(#pearl)" filter="url(#lift)"/>'+
       '<rect id="modeSlide" x="-33" y="-28" width="66" height="56" rx="28" fill="url(#buttonOn)"/>'+
       ctrl('easy','easy','簡單模式，一顆星',54,52,modeArt(false),'',13)+ctrl('hard','hard','挑戰模式，三顆星',54,52,modeArt(true),'',13)+'</g>';
   const dice='<g transform="rotate(13)"><rect x="-15.4" y="-15.4" width="30.8" height="30.8" rx="6" fill="none" stroke="'+INK+'" stroke-width="3.6"/>'+
@@ -630,15 +629,15 @@ function hud(){
     '<g fill="none" stroke="'+INK+'" stroke-width="3.8" stroke-linecap="round"><path id="wavesOn" d="M7-8Q15 0 7 8M13-14Q26 0 13 14"/><path id="muted" d="M8-6L19 6M19-6L8 6" hidden/></g>';
   const bulb='<path d="M-7.5 8C-7.5 1-13.5 0-13.5-7A13.5 13.5 0 0 1 13.5-7C13.5 0 7.5 2 7.5 8Z M-7 11H7V14H-7ZM-5 16H5Q0 24-5 16Z" fill="'+INK+'"/><path d="M-9-7Q-9-12-5-14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>';
   const q='<path d="M-10-9Q-9-17 0-17C13-17 14-6 7-1Q0 3 0 8" fill="none" stroke="'+INK+'" stroke-width="5.6" stroke-linecap="round"/><circle cy="17" r="3.3" fill="'+INK+'"/>';
-  $('hud').innerHTML='<g id="hudL">'+level+mode+ctrl('dice','random','隨機新關卡',67,67,roundFace(dice))+'</g>'+
+  $('hud').innerHTML='<g id="hudL">'+mode+ctrl('dice','random','隨機出題',67,67,roundFace(dice))+'</g>'+
     '<g id="hudR">'+ctrl('sound','sound','遊戲音效',67,67,roundFace(sound))+ctrl('hint','hint','提示，幫一塊浮冰回家',67,67,roundFace(bulb))+
     ctrl('reset','reset','按住 0.8 秒重來',67,67,roundFace(restartIcon)+'<circle id="hold" r="30.2" fill="none" stroke="#ffb343" stroke-width="5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round" transform="rotate(-90)"/>')+
     ctrl('help','help','玩法說明',67,67,roundFace(q))+'</g>';
-  place($('level'),72,0);place($('easy'),-35.5,0);place($('hard'),35.5,0);place($('dice'),360,0);
+  place($('easy'),-35.5,0);place($('hard'),35.5,0);place($('dice'),198,0);
   ['sound','hint','reset','help'].forEach((a,i)=>place($(a),-298.5+i*88,0));
   $('handles').innerHTML=[0,1].map(i=>ctrl('morph'+i,'morph','滑動浮冰變形',69,46,'<g class="arrowMotion">'+icon('morphIcon')+'</g>','',18)).join('')+
     ctrl('turnButton','rotate','順時針轉九十度',56,56,'<circle r="28" fill="url(#pearl)" filter="url(#lift)"/>'+twistIcon,'',17);
-  $('next').innerHTML='<g class="pop">'+ctrl('go','next','下一關',206,78,'<rect x="-103" y="-34" width="206" height="78" rx="39" fill="#a6cbd7" filter="url(#lift)"/><rect x="-103" y="-39" width="206" height="78" rx="39" fill="url(#pearl)"/><g id="reward"></g><path d="M37 0H74M59-14L74 0 59 14" stroke="'+INK+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')+'</g>';
+  $('next').innerHTML='<g class="pop">'+ctrl('go','next','下一題',206,78,'<rect x="-103" y="-34" width="206" height="78" rx="39" fill="#a6cbd7" filter="url(#lift)"/><rect x="-103" y="-39" width="206" height="78" rx="39" fill="url(#pearl)"/><g id="reward"></g><path d="M37 0H74M59-14L74 0 59 14" stroke="'+INK+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')+'</g>';
   $('emptyDock').innerHTML=ctrl('recall','recall','將放錯的浮冰拿回托盤',270,270,
     '<g opacity=".9">'+icon('ghost','fill="#d6ecf5" stroke="#7faec2" transform="translate(0 -22) scale(1.56)"')+
     '<path d="M42 72C42 42-33 42-45 68M-44 45L-47 72-21 75" fill="none" stroke="#649ab4" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></g>');
@@ -647,7 +646,6 @@ function hud(){
 }
 function hudState(){
   const easy=state.mode==='easy';
-  $('levelNo').textContent=String(state.level+1).padStart(2,'0');
   $('modeSlide').setAttribute('transform','translate('+(easy?-35.5:35.5)+' 0)');
   for(const name of ['easy','hard']){
     const on=name===state.mode;
@@ -677,7 +675,7 @@ function helpScreen(){
       '<rect x="-366" y="-46" width="207" height="92" rx="17" fill="#e6f4f8"/><g transform="translate(-262 0)">'+illustrations[i]+'</g>'+
       '<text x="-132" y="-6" font-size="27">'+title+'</text><text x="-132" y="30" font-size="22" font-weight="500" fill="#527885">'+explain+'</text></g>';
   });
-  body+='<text x="0" y="312" text-anchor="middle" font-weight="600" font-size="21" fill="#51798c">卡住了嗎？點燈泡幫忙。星星換關，骰子隨機出題。</text></g>'+
+  body+='<text x="0" y="312" text-anchor="middle" font-weight="600" font-size="21" fill="#51798c">卡住了嗎？點燈泡幫忙。骰子可以隨機出題。</text></g>'+
     ctrl('close','close','知道了，繼續玩',64,64,roundFace('<path d="M-10-10L10 10M10-10L-10 10" stroke="#47768a" stroke-width="5" stroke-linecap="round"/>'))+'</g></g>';
   $('modal').innerHTML=body;
   place($('close'),344,-283);
@@ -974,7 +972,7 @@ function activate(action,keyboard=false){
     case 'sound': AUDIO.set(!AUDIO.on);AUDIO.play('on');hudState();break;
     case 'help': AUDIO.play();toggleHelp(true,keyboard);break;
     case 'close': AUDIO.play();toggleHelp(false,keyboard);break;
-    case 'level': case 'next': AUDIO.play();nextLevel();break;
+    case 'next': AUDIO.play();nextLevel();break;
     case 'easy': case 'hard':
       chooseDiff(action==='easy'?'easy':'hard');
       break;
@@ -1235,7 +1233,7 @@ function loadLevel(diff,index,special=null){
     if(!p.locked&&state.active===null)state.active=p.id;
   }
   repack();redrawTargets();hudState();
-  say(DIFFS[state.diff].label+'，第 '+(index+1)+' 關');
+  say(DIFFS[state.diff].label);
 }
 function resetGame(){
   AUDIO.play('reset');loadLevel(state.diff,state.level,state.current);
