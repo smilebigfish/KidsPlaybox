@@ -31,15 +31,14 @@ h1{font-size:2.44rem;font-weight:900;letter-spacing:.035em;white-space:nowrap;he
   padding:0 2.25rem .12rem max(1.5rem,3.65vw);margin-left:-.45rem;border:.4rem solid #fffefa;
   border-radius:0 4rem 4rem 0;background:#d7eee6;box-shadow:var(--shade),inset 0 -.14rem #79aba91c;
   color:#27474c;-webkit-text-stroke:.022em;text-shadow:0 .095rem #ffffff94}
-.modes{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:.15rem;
+.modes{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;
   background:#fffefa;border-radius:3rem;padding:.37rem;box-shadow:var(--shade),inset 0 0 0 .11rem #f8f0df}
-.mode{height:3.22rem;width:6.64rem;border-radius:3rem;display:flex;gap:.5rem;align-items:center;justify-content:center;
-  font-size:1.29rem;font-weight:800;color:#657b79;letter-spacing:.04em}
-.mode[aria-pressed=true]{color:white;background:#4eaaa0;box-shadow:inset 0 -.22rem #348f88,inset 0 .12rem #ffffff24,0 .15rem .18rem #2e706737;text-shadow:0 1px #3e9288}
+.mode{height:3.22rem;min-width:8.4rem;padding:0 1.15rem;border-radius:3rem;display:flex;gap:.5rem;align-items:center;justify-content:center;
+  font-size:1.29rem;font-weight:800;color:white;letter-spacing:.04em;background:#4eaaa0;box-shadow:inset 0 -.22rem #348f88,inset 0 .12rem #ffffff24,0 .15rem .18rem #2e706737;text-shadow:0 1px #3e9288}
 .bars{display:flex;align-items:flex-end;gap:.14rem;height:1.13rem}
 .bars b{width:.29rem;height:.49rem;background:currentColor;border-radius:.15rem;opacity:.24}
 .bars b:nth-child(2){height:.83rem}.bars b:nth-child(3){height:1.16rem}
-.mode .bars b:first-child,.mode:nth-child(n+2) .bars b:nth-child(2),.mode:last-child .bars b{opacity:1}
+.mode .bars b{opacity:1}
 .tools{position:absolute;right:3.65%;top:47%;transform:translateY(-50%);display:flex;align-items:center;gap:1.16rem}
 .circle{border-radius:50%;width:4.5rem;aspect-ratio:1;border:.35rem solid #fffef9;
   box-shadow:var(--shade),inset 0 -.19rem #5d9d9b28;background:#c4e7df;color:#407578}
@@ -141,7 +140,7 @@ h1{font-size:2.44rem;font-weight:900;letter-spacing:.035em;white-space:nowrap;he
 @keyframes arrive{from{opacity:0;transform:translateY(.48rem)}}
 @media(hover:hover){
  .circle:hover,.swatch:not([aria-pressed=true]):hover{scale:1.055}
- .mode[aria-pressed=false]:hover{background:#eef7f1}
+ .mode:hover{filter:brightness(1.04)}
  .row:not(.done) .blank:hover .piece,.row:not(.done) .cover:hover .piece{scale:1.05}
  #next:hover{filter:brightness(1.035);scale:1.035}
 }
@@ -182,7 +181,7 @@ h1{font-size:2.44rem;font-weight:900;letter-spacing:.035em;white-space:nowrap;he
  h1{font-size:1.95rem;padding-left:1.45rem}
  .tools{gap:1.05rem;top:3.5rem}
  .modes{bottom:1.6rem}
- .mode{font-size:1.55rem;height:4.2rem;width:8.7rem}
+ .mode{font-size:1.55rem;height:4.2rem;min-width:10.4rem}
  .swatch{width:5.5rem;height:5.5rem}
  .palette{gap:1.65rem;padding:1.2rem 1.72rem}
  .circle{width:4.82rem}
@@ -215,7 +214,7 @@ h1{font-size:2.44rem;font-weight:900;letter-spacing:.035em;white-space:nowrap;he
 @media(orientation:landscape) and (max-width:880px) {
  .swatch{width:max(4.3rem, min(11.9dvh, 48px));height:max(4.3rem, min(11.9dvh, 48px))}
  .palette{padding:.65rem 1.18rem;gap:1.45rem}
- .mode{font-size:1.46rem;height:3.87rem;width:7.55rem}
+ .mode{font-size:1.46rem;height:3.87rem;min-width:9.2rem}
  .tools{gap:1.55rem}
  .circle{width:4.8rem}
  .board{padding:.92rem 1rem;gap:.62rem}

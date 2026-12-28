@@ -106,10 +106,8 @@
 </svg>
 <header>
   <h1 id="title">翻翻色卡找規律</h1>
-  <nav class="modes" aria-label="難度">
-    <button class="mode" aria-pressed="false"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span>簡單</button>
-    <button class="mode" aria-pressed="true"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span>普通</button>
-    <button class="mode" aria-pressed="false"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span>困難</button>
+  <nav class="modes">
+    <button class="mode" id="diffPlaque" type="button" aria-haspopup="dialog" aria-label="目前難度普通，點一下選擇難度"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span><span id="diffLabel">普通</span></button>
   </nav>
   <div class="tools">
     <button class="circle" id="sound" aria-label="音效" aria-pressed="true">
@@ -203,6 +201,8 @@
 </main>
 <div id="party" aria-hidden="true"></div>
 <p role="status" aria-live="polite" class="visually-hidden" id="status"></p>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>

@@ -160,7 +160,20 @@ function runSelfCheck(testCount=12){
 const byId = id=>document.getElementById(id);
 const board=byId('board'), game=byId('game'), palette=byId('palette'),
   help=byId('help'), reset=byId('reset'), sound=byId('sound'), next=byId('next'),
-  statusLine=byId('status'), modeButtons=[...document.querySelectorAll('.mode')];
+  statusLine=byId('status'), diffPlaque=byId('diffPlaque'), diffLabel=byId('diffLabel');
+const DIFFS=['easy','normal','hard'], DIFF_NAMES=['簡單','普通','困難'];
+const store=window.KPBStorage('flip-card-patterns');
+function readMode(){
+  try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}
+  return 1;
+}
+function persistMode(){try{store.set('diff',DIFFS[mode])}catch{}}
+function paintDiff(){
+  const name=DIFF_NAMES[mode];
+  diffLabel.textContent=name;
+  diffPlaque.setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');
+  window.KPBDiffPicker?.refresh();
+}
 const btnNext=next.querySelector('span'), speech=byId('speech');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const speak=text=>{statusLine.textContent=text};
@@ -217,7 +230,7 @@ sound.addEventListener('click',()=>{
   if(audible){unlock();marimba(523.25)}else silenceOld();
 });
 // Each difficulty keeps its own unfinished board while the game stays open.
-let mode=1, active=-1, selected=-1, current, won=false, cells=[], hintTimer, hold=null;
+let mode=readMode(), active=-1, selected=-1, current, won=false, cells=[], hintTimer, hold=null;
 const games=[null,null,null],history=[[],[],[]],revealTimers=new Map();
 const newState=rows=>({rows:rows.map(r=>({...r,fill:Array(r.seq.length).fill(-1),done:false,seen:new Set()})),peeks:0});
 const signature=rows=>JSON.stringify(rows.map(r=>[r.seq,r.holes,r.covers]));
@@ -441,7 +454,7 @@ function draw(){
   next.querySelector('.cardQ').setAttribute('color','#ffd379');
   speech.innerHTML='<span>點問號偷看，</span><span>再塗空白！</span>';
   swatches.forEach(b=>b.disabled=false);help.disabled=false;
-  modeButtons.forEach((b,i)=>pressed(b,mode===i));
+  paintDiff();
   board.replaceChildren();
   cells=current.rows.map((row,j)=>{
     const strip=document.createElement('div');
@@ -456,12 +469,14 @@ function draw(){
   if(current.rows.every(r=>r.done))finish(false);
   fitRows();updatePalette();repeatClass(board,'arrive');
 }
-modeButtons.forEach((b,i)=>b.addEventListener('click',()=>{
-  if(i===mode)return;
-  mode=i;
+diffPlaque.addEventListener('click',()=>{window.KPBDiffPicker?.open()});
+function setDiff(key){
+  const i=DIFFS.indexOf(key);
+  if(i<0||i===mode)return;
+  mode=i;persistMode();
   if(!games[mode])games[mode]=fresh();
-  draw();marimba(colors[i].hz);speak(b.textContent);
-}));
+  draw();marimba(colors[i].hz);speak(DIFF_NAMES[i]);
+}
 next.addEventListener('click',()=>{
   games[mode]=fresh();
   draw();tick();speak('新題目');
@@ -523,7 +538,10 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 window.__SELF_CHECK__=runSelfCheck();
 window.runSelfCheck=runSelfCheck;
+if(mode===1){
 validateBoard(firstBoard,1);
 history[1].push(signature(firstBoard));
 games[1]=newState(firstBoard);
+}else games[mode]=fresh();
+window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[mode],setDiff});
 draw();
