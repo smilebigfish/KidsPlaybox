@@ -723,18 +723,23 @@ function placePet(c){
 
 // Rounded, high-contrast, wordless controls with an invisible margin for little hands.
 const action=(id,label,more='')=>`data-action="${id}" role="button" aria-label="${label}" tabindex="0" ${more}`;
+const TIER_KEY={1:'easy',2:'normal',3:'hard'}, KEY_TIER={easy:1,normal:2,hard:3};
+const DIFF_LABELS=(window.KPBDiffPicker&&KPBDiffPicker.labels)||{easy:'簡單',normal:'普通',hard:'困難'};
+function diffLabel(tier){
+  const key=TIER_KEY[tier]||'normal';
+  return (window.KPBDiffPicker&&KPBDiffPicker.label(key))||DIFF_LABELS[key];
+}
 function starBar(tier){
-  const star=i=>i<tier?use('star',0,0,2.09,0,filter('pop')):
-    g(p(candyStar,'#f7ffc2',null,1,'transform="translate(0 .65)"')+p(candyStar,'#859d61','#849654',.76)+p(candyStar,'#6e8356',null,1,'opacity=".34" transform="translate(0 -.2) scale(.9)"'),'scale(2.04)');
+  const name=diffLabel(tier);
   return g(rect(-6,-8,202,84,42,'transparent')+
     g(g(rect(0,0,190,66,33,'@frosted','#faffe4',1.7)+
     rect(3,3,184,60,31,null,'#dfffda',1.54,op(.54))+
     rect(10,4,170,32,18,'@gleam',null,1,op(.48))+
     p('M12 19 Q18 10 26 9',null,'#fff',4.27,op(.84))+
     p('M167 58 Q176 56 180 49',null,'#feffe6',2.1,op(.63))+
-    rep(3,i=>g(star(i),at(42+i*53,31))),'',filter('hudShadow')),'','class="press"')+
+    `<text x="95" y="43" text-anchor="middle" fill="#2d6a45" font-size="28" font-weight="700" font-family="PingFang TC,Noto Sans TC,sans-serif">${name}</text>`,'',filter('hudShadow')),'','class="press"')+
     rect(0,0,190,66,33,null,null,1,'class="focus"'),'',
-    action('difficulty',`難度 ${tier} 星`,'id="difficulty"'));
+    action('difficulty',`目前難度${name}，點一下選擇難度`,'id="difficulty"'));
 }
 const speakerIcon=mute=>p('M-17 -5 Q-17 -8 -14 -8 H-9 L0 -15 Q4 -18 4 -12 V13 Q4 17 0 15 L-9 8 H-14 Q-17 8 -17 5Z','#f7ffff','#327496',1.59)+
   (mute?p('M10 -6 L21 6 M21 -6 L10 6',null,'#ff806b',4.48):
@@ -867,7 +872,8 @@ class SvgBuilder {
     if(!this.L)return;
     const {rows,cols}=this.L;
     const hudScale=clamp(Math.max(1,(42*w/ww)/66,w<1200&&aspect<1?1.45:1),1,2.17);
-    const hpad=Math.min(31*hudScale,w*.037), htop=Math.min(31*hudScale,h*.043);
+    const hpad=Math.min(31*hudScale,w*.037), pillClear=50*h/Math.max(1,hh);
+    const htop=Math.max(pillClear,Math.min(31*hudScale,h*.043));
     const fy=htop+33*hudScale;
     const bw=cols*100+50,bh=rows*100+54;
     const full=(h-92)/bh;
@@ -1402,7 +1408,18 @@ class RescueGame{
     this.sound=new SoundEngine();
     this.art=new SvgBuilder();this.fx=new ParticleFX();
     this.eggs=new EasterEggs(this);this.state='new';
-    this.level(2,true);this.input();
+    this.store=window.KPBStorage?KPBStorage('ambulance-rescue'):null;
+    const saved=this.store&&this.store.get('diff');
+    const start=KEY_TIER[saved]||2;
+    this.level(start,start===2);this.input();
+    if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>TIER_KEY[this.L.tier]||'normal',setDiff:key=>this.setDiff(key)});
+  }
+  setDiff(key){
+    const tier=KEY_TIER[key];
+    if(!tier||tier===this.L.tier)return;
+    this.store&&this.store.set('diff',key);
+    this.level(tier);
+    if(window.KPBDiffPicker)KPBDiffPicker.refresh();
   }
   level(tier,intro=false){
     this.state='new';this.stopPress();this.cancelHint();
@@ -1486,9 +1503,14 @@ class RescueGame{
     if(a==='audio'){this.sound.toggle();this.syncAudio();return}
     if(this.state==='drive'&&a==='car'){this.eggs.boost();return}
     if(!this.interactive)return;
-    if(a==='difficulty'||a==='next'){
+    if(a==='difficulty'){
       this.sound.chord([523,784,1047],.085,.32);
-      this.level(a==='difficulty'?this.L.tier%3+1:this.L.tier);return;
+      if(window.KPBDiffPicker)KPBDiffPicker.open();
+      return;
+    }
+    if(a==='next'){
+      this.sound.chord([523,784,1047],.085,.32);
+      this.level(this.L.tier);return;
     }
     if(a==='hospital'||c?.type==='goal'){this.eggs.hospital(this.state==='won');return}
     if(this.state==='won'){
