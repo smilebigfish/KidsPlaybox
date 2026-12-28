@@ -417,10 +417,8 @@ function layout(){
  const stat=(name,label,sym,num)=>ui(name,label,pill(202,90)+g(tr(-49,0,.92),icon(sym))+txt(27,18,String(num).length>3?31:String(num).length===3?44:55,num,ink,'id="'+name+'Num"'),202,90);
  const stars=stat('score','累計完成局數，按一下換新局','star',String(wins).padStart(2,'0'));
  const moves=stat('step','本局步數，按一下復原一步','moves',steps.length);
- const modes=pill(206,86)+rect(-95,-34,190,68,34,'#c3a079','#a6825e',1.4)+
- CONFIG.modes.map(({name},i)=>g(tr((i-1)*62,0),ui('mode'+i,name,
-   (mode===i?g('',rect(-32,-34,64,68,31,'url(#ivory)','#a67a49',1.4)+rect(-29,-31,58,61,29,'none','#fff5db',1.7),ls):'')+
-   g(tr(0,0,1.36),modeIcon(i),'opacity="'+(mode===i?1:.77)+'"'),39,50))).join('');
+ const modes=ui('diff','目前難度'+CONFIG.modes[mode].name+'，點一下選擇難度',
+   pill(206,86)+g(tr(-52,0,1.2),modeIcon(mode))+txt(28,10,28,CONFIG.modes[mode].name),206,86);
  const card=ui('list','看看哪隻貓還沒進紙箱',clipboard(),206,252);
  const controls=[['sound',AUDIO.on?'關閉音效':'開啟音效'],['hint','提示下一步'],['help','遊戲說明'],['undo','復原一步'],['reset','長按 0.8 秒重來'],['dice','隨機換新局']];
  const button=(a,n)=>ui(a,n,pill(72,72)+g(tr(0,0),icon(a),'id="'+a+'Icon"')+(a==='reset'?circle(0,0,33,'none','#d88836',5,'id="ring" stroke-dasharray="208" stroke-dashoffset="208" transform="rotate(-90)"'):''),72);
@@ -548,10 +546,7 @@ function help(){
    instructions.map((t,i)=>txt(0,-55+38*i,24,t)).join('')+
    path('M-290 9H290','none','#c29d71',2,'stroke-dasharray="5 6"')+
    [ ['hint','提示下一步'],['undo','退回一步'],['dice','換一局'],['reset','長按 0.8 秒重來'] ].map(([a,t],i)=>g(tr(-236+157*i,55),g(tr(0,0,1.12),icon(a))+txt(0,47,19,t))).join('')+
-   txt(0,151,21,'點貓臉選難度，星星記錄完成的局數。')+
-   CONFIG.modes.map((m,i)=>g(tr((i-1)*201,221),ui('mode'+i,m.name,
-     rect(-91,-42,182,84,25,i===mode?'#e2b77a':'#fdf1d6','#b18b60',2)+g(tr(-49,-2,1.2),modeIcon(i))+
-     txt(19,-3,23,m.name)+txt(19,24,16,m.cats+' 隻貓'),174,80))).join(''));
+   txt(0,168,21,'點難度牌子可換難度，星星記錄完成的局數。'));
 }
 function closeHelp(){helpOpen=false;$('dialog').innerHTML=''}
 // INPUT — all board distances use the inverse SVG screen matrix.
@@ -714,7 +709,11 @@ function findCats(){
  });
 }
 // GAME
-let level=INTRO,pp=INTRO.positions,steps=[],mode=1,wins=0,busy=false,won=false,helpOpen=false;
+const DIFFS=['easy','normal','hard'];
+const diffStore=KPBStorage('cats-in-boxes');
+function readMode(){try{const i=DIFFS.indexOf(diffStore.get('diff'));if(i>=0)return i}catch{}return 1}
+function persistMode(){try{diffStore.set('diff',DIFFS[mode])}catch{}}
+let level=INTRO,pp=INTRO.positions,steps=[],mode=readMode(),wins=0,busy=false,won=false,helpOpen=false;
 let selected=null,hint=null,fadeTimer;
 const recent=new Set();
 try{wins=Math.max(0,parseInt(KPBStorage('cats-in-boxes').get('catTrayWins'),10)||0)}catch{}
@@ -775,11 +774,7 @@ function undo(){
 }
 function action(name){
  if(name==='close'){closeHelp();return}
- if(name.startsWith('mode')){
-   const n=+name.slice(-1);if(helpOpen)closeHelp();
-   if(n!==mode){mode=n;newRound()}else AUDIO.play('tick');
-   return;
- }
+ if(name==='diff'){if(helpOpen)closeHelp();window.KPBDiffPicker?.open();return}
  if(helpOpen)return;
  switch(name){
  case 'list':findCats();break;
@@ -821,4 +816,10 @@ function selfCheck(){
  check(!ENGINE.getLegalMoves(INTRO,near).some(m=>m.pieceId===0&&m.dc===1),'reject blocked slide');
  console.info('Cats & Boxes | PASS | '+checked+' verified layouts | collisions, masks, shortest paths and replays');
 }
-selfCheck();patterns();renderFrame();start(INTRO);bind();
+selfCheck();patterns();renderFrame();
+window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[mode],setDiff:key=>{
+ const i=DIFFS.indexOf(key);
+ if(i>=0&&i!==mode){mode=i;persistMode();newRound()}
+}});
+if(mode===1)start(INTRO);else newRound();
+bind();
