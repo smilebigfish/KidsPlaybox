@@ -44,6 +44,14 @@ function layer(w,h,d,draw){
 }
 const stamp=(c,x,y,w,h=w)=>g.drawImage(c,x-w/2,y-h/2,w,h);
 function seedRandom(seed){return (a,b)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return lerp(a,b,seed/4294967296)}}
+const DIFFS={
+  easy:{label:'簡單',cols:3,rows:2,gentle:true,sharks:1,shells:1},
+  normal:{label:'普通',cols:4,rows:3,gentle:false,sharks:2,shells:1},
+  hard:{label:'困難',cols:4,rows:4,gentle:false,sharks:3,shells:2}
+};
+const store=window.KPBStorage('bubble-fish');
+let diff=DIFFS[store.get('diff',null)]?store.get('diff',null):'easy';
+const bubbleCount=()=>DIFFS[diff].cols*DIFFS[diff].rows;
 function layout(){
   const w=innerWidth||1600,h=innerHeight||900,ratio=w/h,portrait=ratio<1.13;
   const d=min(devicePixelRatio||1,2),vw=portrait?920:1600,vh=portrait?1320:900;
@@ -53,14 +61,16 @@ function layout(){
   const wpt=portrait?pt(237,377-extra*.34):pt(265,445);
   const bpt=portrait?pt(678,394-extra*.34):pt(1335,480);
   const gp=portrait?pt(460,888+extra*.28):pt(790,445);
-  const gap=portrait?190:150,dy=portrait?179:150;
-  const cells=Array.from({length:12},(_,i)=>pt(gp.x+(i%4-1.5)*gap,gp.y+(Math.floor(i/4)-1)*dy));
+  const cols=DIFFS[diff].cols,rows=DIFFS[diff].rows;
+  const gap=portrait?(cols<=3?210:190):(cols<=3?176:150);
+  const dy=portrait?(rows<=2?210:rows===3?179:148):(rows<=2?176:rows===3?150:126);
+  const cells=Array.from({length:cols*rows},(_,i)=>pt(gp.x+(i%cols-(cols-1)/2)*gap,gp.y+(Math.floor(i/cols)-(rows-1)/2)*dy));
   const right=x0+sw,bottom=y0+sh;
   const topY=y0+(portrait?62:71),hudX=right-79;
   const ctrls=[0,1,2].map(i=>pt(hudX-(2-i)*(portrait?104:94),topY));
   const tubeX=right-155;
   L={w,h,sw,sh,vw,vh,scale,d,px:d*scale,x0,y0,bottom,right,portrait,wpt,bpt,gp,cells,ctrls,
-    gridR:portrait?72:60,pip:pt(gp.x,gp.y-dy-(portrait?132:139)),
+    gridR:portrait?(cols<=3?78:rows>3?58:72):(cols<=3?68:rows>3?50:60),pip:pt(gp.x,gp.y-dy-(portrait?132:139)),
     pill:pt(bpt.x,bpt.y-(portrait?253:285)),replay:pt(vw/2,portrait?gp.y:456),
     tubes:[[-76,77,-.39],[-37,114,-.19],[1,88,-.08],[38,126,.085],[77,96,.29]].map(([u,h,a])=>({x:tubeX+u,y:bottom-25+8*cos(u),h,a})),
     flowers:[{x:x0+159,y:bottom-51,k:1},{x:x0+226,y:bottom-30,k:.63}],
@@ -354,15 +364,15 @@ function buttonFace(i){
       path(d,null,'#297993',6.8);path(d,null,color,4.2)
     }
   }else if(i===1){
-    if(G.gentle){fish(0,3,0,41,1,-.13);path('M-23 -5 L-17 -5 M-22 3 L-19 3',null,W,2.2)}
-    else {fish(0,0,-11,26);fish(1,-10,7,23);fish(2,11,8,22)}
+    g.fillStyle='#1d5f78';g.font='700 22px "PingFang TC","Noto Sans TC",sans-serif';
+    g.textAlign='center';g.textBaseline='middle';g.fillText(DIFFS[diff].label,0,1);
   }else{
     shadow('#1157799e',3,2);circularArrow(16,'#357e9b',8,-.45);clean();circularArrow(16,color,5,-.45);
   }
 }
 const controls=new Map();
 function drawButton(i){
-  const key=i===0?(sound.muted?'off':'on'):i===1?(G.gentle?'one':'three'):'reset';
+  const key=i===0?(sound.muted?'off':'on'):i===1?('diff-'+diff):'reset';
   if(!controls.has(key))controls.set(key,layer(104,104,2.5,()=>{g.translate(52,52);buttonFace(i)}));
   const {x,y}=L.ctrls[i];at(x,y,0,L.portrait?1.11:1);
   stamp(controls.get(key),0,0,104);
@@ -703,7 +713,7 @@ function drawBowl(){
 }
 function bubbles(){
   const r=L.gridR,can=G.phase==='POPPING_TURN';
-  for(let i=0;i<12;i++){
+  for(let i=0;i<deck.length;i++){
     const c=deck[i];if(c.open)continue;
     let p=gridPos(i),a=T*1.78+i*1.83,f=smooth((T-c.born)/.53),
         sh=1+.019*sin(a),wiggle=clamp((c.wiggle-T)/.8);
@@ -848,23 +858,30 @@ function splash(x=-59,impact=265){
 let G,deck,hold=null,drag=null,lastDragSound=-1;
 const FLY=1.21,SETTLE=.43,TEASE=1.2;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function bag(){return shuffle([0,1,2,3,4,5,6,0,Math.floor(rnd(1,7)),SHARK,SHARK,SHELL])}
+function bag(){
+  const n=bubbleCount(),cfg=DIFFS[diff],items=[];
+  const fishN=max(cfg.gentle?3:4,n-cfg.sharks-cfg.shells);
+  for(let i=0;i<fishN;i++)items.push(cfg.gentle?0:Math.floor(rnd(7)));
+  for(let i=0;i<cfg.sharks;i++)items.push(SHARK);
+  for(let i=0;i<cfg.shells;i++)items.push(SHELL);
+  while(items.length<n)items.push(cfg.gentle?0:Math.floor(rnd(7)));
+  return shuffle(items.slice(0,n))
+}
 function card(id,born){return {id,born,open:false,wiggle:-1}}
 function deal(instant=false){
   deck=bag().map((id,i)=>card(id,instant?T-2:T+.054*(i%4)+.028*Math.floor(i/4)))
 }
 function replenish(){
   const closed=deck.filter(c=>!c.open),fishLeft=closed.filter(c=>c.id>=0).length;
-  if(closed.length>=G.quota&&fishLeft+G.caught.length>=6)return;
+  if(closed.length>=G.quota&&fishLeft>0)return;
   const holes=shuffle(deck.map((c,i)=>c.open?i:-1).filter(i=>i>=0));
-  let fresh=bag().slice(0,holes.length),need=max(0,6-G.caught.length-fishLeft);
-  let missing=need-fresh.filter(id=>id>=0).length;
-  for(let i=0;i<fresh.length&&missing>0;i++)if(fresh[i]<0){fresh[i]=Math.floor(rnd(7));missing--}
+  let fresh=bag().slice(0,holes.length);
+  if(holes.length&&!fresh.some(id=>id>=0))fresh[0]=DIFFS[diff].gentle?0:Math.floor(rnd(7));
   holes.forEach((i,j)=>deck[i]=card(fresh[j],T+.03*j))
 }
 function phase(name){G.phase=name;G.t=0}
 function reset(){
-  const gentle=G?.gentle??false;
+  const gentle=DIFFS[diff].gentle;
   G={phase:'IDLE_SPIN',t:0,angle:0,peg:0,pegV:0,hub:0,lastHub:-9,first:true,gentle,
     shield:false,quota:0,initial:0,oldQuota:0,sector:-1,lastPip:-10,caught:[],knock:-2,
     gold:false,nudge:-3,cool:0,idx:0,prize:0,entered:false,reason:'',lost:[],nextStar:0};
@@ -975,7 +992,8 @@ function advance(dt,clock){
       if(!G.entered&&G.t>=FLY){G.entered=true;splash()}
       if(G.t>=FLY+SETTLE){
         G.caught.push({id:G.prize,born:T,flip:-8});sound.caught(G.caught.length-1);
-        if(G.caught.length>=6)party();else ready()
+        if(G.caught.length>6)G.caught.shift();
+        ready()
       }
       break;
     case 'SHIELD_FLY':
@@ -1113,7 +1131,7 @@ function find(x,y){
   for(let j=motes.length-1;j>=0;j--){const m=motes[j];if(m.alive&&m.bonus&&near(x,y,m,m.r+5))return ['mote',j]}
   if(G.phase==='IDLE_SPIN'&&(near(x,y,wpt,202)||abs(x-wpt.x)<37&&abs(y-wpt.y+195)<40))return ['wheel'];
   if(G.phase==='POPPING_TURN'||G.phase==='IDLE_SPIN'){
-    for(let i=0;i<12;i++)if(!deck[i].open&&near(x,y,gridPos(i),gridR+11))return [G.phase==='IDLE_SPIN'?'nudge':'pop',i]
+    for(let i=0;i<deck.length;i++)if(!deck[i].open&&near(x,y,gridPos(i),gridR+11))return [G.phase==='IDLE_SPIN'?'nudge':'pop',i]
   }
   let u=x-bpt.x,v=y-bpt.y-bowlOffset();
   if((u/181)**2+((v+119)/48)**2<1.22)return ['wave',u];
@@ -1142,7 +1160,7 @@ function down(e){
   switch(kind){
     case 'hud':
       if(i===0)sound.toggle();
-      if(i===1){G.gentle=!G.gentle;sound.bell(G.gentle?880:587,.18,.35);ripple(x,y,40)}
+      if(i===1){if(window.KPBDiffPicker)KPBDiffPicker.open();sound.bell(740,.14,.28);ripple(x,y,40)}
       if(i===2&&!hold)hold={id:e.pointerId,start:performance.now(),f:0};
       return;
     case 'replay':reset();sound.bell(660,.17);return;
@@ -1240,5 +1258,12 @@ function frame(ms){
   const dt=prev?clamp((ms-prev)*.001,0,.16):1/60;prev=ms;
   advance(dt,ms);draw();requestAnimationFrame(frame)
 }
+function setDiff(key){
+  if(!DIFFS[key]||key===diff)return;
+  diff=key;store.set('diff',key);
+  if(window.KPBDiffPicker)KPBDiffPicker.refresh();
+  layout();buildOcean();resetMotes();reset()
+}
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>diff,setDiff});
 buildFish();buildWheel();buildBubbles();resize();reset();draw();requestAnimationFrame(frame)
 })();

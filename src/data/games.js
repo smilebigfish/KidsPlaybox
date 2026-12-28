@@ -15,7 +15,7 @@ export const GAME_ITEMS = [
   /* 動物與自然 */
   { id: 'starlight-zoo', category: 'game', theme: 'animal', quadrant: 'play', title: '星光歡樂動物園', description: '觀察動物園從早到晚的生活', ageRange: '3 歲以上', href: 'games/starlight-zoo/index.html' },
   { id: 'animal-elevator', category: 'game', theme: 'animal', quadrant: 'puzzle', title: '動物電梯找朋友', description: '按住讓電梯出發，放開停在樓層，找到動物朋友', ageRange: '4 歲以上', href: 'games/animal-elevator/index.html' },
-  { id: 'bubble-fish', category: 'game', theme: 'animal', quadrant: 'play', title: '泡泡釣魚', description: '轉轉盤、戳泡泡，收集六隻魚', ageRange: '3 歲以上', href: 'games/bubble-fish/index.html' },
+  { id: 'bubble-fish', category: 'game', theme: 'animal', quadrant: 'play', title: '泡泡釣魚', description: '轉轉盤、戳泡泡，把魚釣進魚缸', ageRange: '3 歲以上', href: 'games/bubble-fish/index.html' },
   { id: 'crow-orchard', category: 'game', theme: 'animal', quadrant: 'knowledge', title: '果園採果趣', description: '大家同一隊，在烏鴉走到第 6 塊石頭前採完 16 顆水果', ageRange: '3 歲以上', href: 'games/crow-orchard/index.html' },
   { id: 'animal-bus', category: 'game', theme: 'animal', quadrant: 'knowledge', title: '十格框動物公車', description: '用十格框數 1 到 10，載動物上車', ageRange: '3 歲以上', href: 'games/animal-bus/index.html' },
   { id: 'penguin-ice-morph', category: 'game', theme: 'animal', quadrant: 'puzzle', title: '企鵝浮冰變形記', description: '拖曳浮冰拼滿棋盤，帶企鵝回家', ageRange: '4 歲以上', href: 'games/penguin-ice-morph/index.html' },
