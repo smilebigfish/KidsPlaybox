@@ -198,13 +198,11 @@ const RENDERER=(()=>{
   }).join('')}<g transform="translate(68 81) rotate(-22)">${deco('#df6250')}</g><g transform="translate(532 81) rotate(22)">${deco('#33879c')}</g></g>`
  }
  function tabs(level){
+  const name=CONFIG.levels[level].name;
+  let z=rect(10,10,401,68,32,U('active'),'#2a573e',3)+rect(14,14,393,59,29,'none','#9fc89a',2)+txt(210,52,name,27,'#fff9df',1.2);
+  for(let j=0;j<=level;j++)z+=star(210+(j-level/2)*20,26,9.3,U('gold'),'#ffe59a',1.4);
   return `<g filter="url(#shade)">${plank(0,0,421,86,41,U('frame'),5)}${rect(7,6,407,74,36,'#975d35',line,2)}
-   ${CONFIG.levels.map(({name},i)=>{
-    const active=level===i,x=10+i*134;
-    let z=rect(x,10,133,68,32,active?U('active'):U('birch'),active?'#2a573e':'#91542e',3)+rect(x+4,14,125,59,29,'none',active?'#9fc89a':'#fff9db',2)+txt(x+66,52,name,27,active?'#fff9df':ink,1.2);
-    for(let j=0;j<=i;j++)z+=star(x+66+(j-i/2)*20,26,9.3,U('gold'),active?'#ffe59a':line,1.4);
-    return button('level'+i,name,z,hit(x,10,133,68,34),`aria-pressed="${active}"`)
-   }).join('')}</g>`
+   ${button('diff','目前難度'+name+'，點一下選擇難度',z,hit(10,10,401,68,34))}</g>`
  }
  function controls(sound){
   const icon={
@@ -520,7 +518,9 @@ const EASTER_EGGS=(()=>{
 // 8. GAME
 const GAME=(()=>{
  const R=RENDERER,E=EASTER_EGGS;
- const state={level:1,p:PRESETS[3],dominoes:[],selected:null,over:null,help:false,hint:[],message:null};
+ const KEYS=['easy','normal','hard'],store=window.KPBStorage?.('shape-domino-cards');
+ const savedDiff=store?.get('diff'),savedLevel=KEYS.indexOf(savedDiff);
+ const state={level:savedLevel>=0?savedLevel:1,p:PRESETS[3],dominoes:[],selected:null,over:null,help:false,hint:[],message:null};
  const s=state,recent=[[],[s.p.grid.join('')],[]];
  let msgTimer,partyTimer;
  function clearHint(){clearTimeout(s.timeout);s.hint=[];R.$('hints').innerHTML=''}
@@ -548,6 +548,10 @@ const GAME=(()=>{
   s.p=ENGINE.generate(CONFIG.levels[level],keys);
   keys.push(s.p.grid.join(''));if(keys.length>(level===0?3:12))keys.shift();
   R.top(s);reset();AUDIO.play('shuffle');E.animate('grid','pop')
+ }
+ function setDiff(key){
+  const i=KEYS.indexOf(key);if(i<0||i===s.level)return;
+  store?.set('diff',key);change(i);if(window.KPBDiffPicker)KPBDiffPicker.refresh()
  }
  function select(i){clearHint();s.selected=i;s.over=null;R.preview(s)}
  function over(i){
@@ -581,8 +585,8 @@ const GAME=(()=>{
    ENGINE.cells(s.p,d).forEach(i=>E.animate('btn-tile'+i,'pop'))
   }else if(id.startsWith('card')){
    select(null);E.hint(s,+id.slice(4))
-  }else if(id.startsWith('level')){
-   let i=+id.slice(5);if(i!==s.level)change(i);else AUDIO.play('tap')
+  }else if(id==='diff'){
+   AUDIO.play('tap');if(window.KPBDiffPicker)KPBDiffPicker.open()
   }else if(id==='sound'){AUDIO.toggle();R.top(s)}
   else if(id==='help'||id==='close'){s.help=id==='help';R.modal(s.help);AUDIO.play('tap')}
   else if(id==='shuffle'||id==='next')change(s.level);
@@ -592,8 +596,12 @@ const GAME=(()=>{
  function resize(){
   R.layout();clearHint();R.draw(s)
  }
- function start(){R.init();R.top(s);reset();INPUT.init()}
- return {state,start,resize,reset,act,select,over,tap,pair,say,clearHint,shortReset}
+ function start(){
+  if(s.level!==1){s.p=ENGINE.generate(CONFIG.levels[s.level],recent[s.level]);recent[s.level]=[s.p.grid.join('')]}
+  R.init();R.top(s);reset();INPUT.init();
+  if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[s.level],setDiff})
+ }
+ return {state,start,resize,reset,act,select,over,tap,pair,say,clearHint,shortReset,setDiff}
 })();
 // 9. SELF_CHECK
 const SELF_CHECK=(()=>{
