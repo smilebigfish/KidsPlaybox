@@ -22,30 +22,10 @@ const PIECES = [
   piece([[1,0],[1,1],[1,2],[0,0]], [[0,1]], [0,1], [1,1]),
   piece([[0,0],[0,1],[0,2]], [[1,0],[1,1]], [0,1], [0,2])
 ];
-// PRESETS — [morph, clockwise turns, row, column] per ice floe, followed by locked IDs.
-const PRESETS = {
-  easy: [
-    [[[0,0,0,0],[0,0,0,3],[0,1,1,1],[1,0,3,0],[0,3,2,3]],[1,2,3,4]],
-    [[[0,1,2,2],[0,1,0,2],[1,2,3,1],[0,1,2,0],[0,0,0,0]],[0,1,2,4]],
-    [[[0,0,0,0],[0,0,0,3],[1,0,3,0],[0,0,1,1],[0,2,3,2]],[0,1,3,4]],
-    [[[0,0,0,0],[0,0,0,3],[0,0,1,1],[0,0,3,0],[1,0,3,2]],[0,1,2,3]],
-    [[[1,0,2,1],[0,2,2,0],[0,3,2,3],[0,2,0,2],[1,2,0,0]],[1,3,4]],
-    [[[0,3,2,0],[1,3,1,1],[0,2,3,2],[1,3,0,3],[0,0,0,0]],[0,2,3]],
-    [[[0,0,2,0],[0,1,0,2],[1,0,3,1],[1,3,2,3],[0,0,0,0]],[0,1,4]],
-    [[[1,1,1,0],[0,3,0,0],[0,1,0,3],[0,0,3,0],[1,1,2,3]],[2,3,4]]
-  ],
-  hard: [
-    [[[0,3,2,0],[0,2,2,3],[1,3,1,1],[1,2,0,0],[0,1,0,3]],[0]],
-    [[[0,0,0,0],[1,0,1,1],[0,3,2,0],[1,0,3,2],[0,1,0,3]],[2]],
-    [[[1,0,0,1],[0,3,3,0],[1,3,0,0],[0,3,0,3],[0,2,3,2]],[]],
-    [[[0,0,0,0],[1,2,1,1],[1,2,0,2],[1,3,2,3],[1,2,3,0]],[]],
-    [[[0,0,2,0],[0,3,3,1],[0,0,0,0],[1,3,2,3],[1,0,0,2]],[]],
-    [[[0,1,0,2],[0,0,1,2],[0,1,0,0],[1,0,3,2],[1,1,2,0]],[]],
-    [[[0,1,0,2],[0,1,3,2],[1,1,0,0],[0,1,1,2],[0,3,2,0]],[]],
-    [[[0,0,0,2],[0,2,2,0],[1,1,0,0],[1,0,3,2],[1,3,1,3]],[]],
-    [[[0,1,0,2],[1,3,1,1],[0,1,0,0],[1,0,3,0],[0,3,2,3]],[]],
-    [[[0,3,2,0],[0,3,0,0],[1,2,0,2],[1,3,2,3],[1,2,2,1]],[]]
-  ]
+const DIFFS={
+  easy:{mode:'easy',locks:[3,4],label:'簡單'},
+  normal:{mode:'hard',locks:[2,2],label:'普通'},
+  hard:{mode:'hard',locks:[0,1],label:'困難'}
 };
 // ENGINE — all coordinates and bitsets in this section are independent of the UI.
 const ENGINE = (() => {
@@ -200,15 +180,15 @@ const ENGINE = (() => {
   }
   const key=lv=>lv.targetPenguinMask+'|'+lv.fixedPlacements.map(p=>[p.pieceId,p.coverMask,p.penguinBit].join('.')).sort().join('|');
   const targetOf=arr=>arr.reduce((mask,p)=>mask|p.penguinBit,0);
-  function generateUniqueLevel(mode,seed,existingKeys=new Set()){
-    const random=mulberry32(seed);
-    for(let k=0;k<64;k++){
+  function generateUniqueLevel(diff,seed,existingKeys=new Set()){
+    const spec=DIFFS[diff]||DIFFS.easy, random=mulberry32(seed);
+    for(let k=0;k<80;k++){
       const solution=randomTiling(random);
       if(!solution) continue;
       const order=shuffle(solution.slice(),random);
-      const start=(mode==='easy'?3:0)+(random()<.34?1:0);
-      for(let n=start;n<=(mode==='easy'?4:1);n++){
-        const level={mode, targetPenguinMask:targetOf(solution),fixedPlacements:order.slice(0,n),solution};
+      const start=spec.locks[0]+(spec.locks[1]>spec.locks[0]&&random()<.34?1:0);
+      for(let n=start;n<=spec.locks[1];n++){
+        const level={mode:spec.mode, diff, targetPenguinMask:targetOf(solution),fixedPlacements:order.slice(0,n),solution};
         if(existingKeys.has(key(level))||existingKeys.has('t'+level.targetPenguinMask)) break;
         if(solveBoard(level.targetPenguinMask,level.fixedPlacements,2).solutionCount===1) return level;
       }
@@ -303,8 +283,24 @@ const icon=(name,attrs='')=>'<use href="#'+name+'" '+attrs+'/>';
 const use=(el,id)=>el.setAttribute('href','#'+id);
 const say=message=>$('live').textContent=message;
 const names=['天藍','薄荷綠','淡紫','冰藍','蜜桃'];
-const state={mode:'easy',level:3,current:null,active:null,items:[],won:false,help:false,random:false,busy:false,epoch:0,
-             keys:{easy:new Set(),hard:new Set()},last:{easy:3,hard:0}};
+const state={diff:'easy',mode:'easy',level:0,current:null,active:null,items:[],won:false,help:false,random:false,busy:false,epoch:0,
+             keys:{easy:new Set(),normal:new Set(),hard:new Set()},last:{easy:0,normal:0,hard:0}};
+const banks={easy:[],normal:[],hard:[]};
+function puzzleAt(diff,index){
+  const bank=banks[diff];
+  while(bank.length<=index){
+    const seed=Math.floor(Math.random()*4294967296);
+    let lv=ENGINE.generateUniqueLevel(diff,seed,state.keys[diff]);
+    if(!lv){state.keys[diff].clear();lv=ENGINE.generateUniqueLevel(diff,seed+1,state.keys[diff])}
+    if(!lv) lv=bank[bank.length-1]||ENGINE.generateUniqueLevel('easy',1,new Set());
+    remember(lv);bank.push(lv);
+  }
+  return bank[index];
+}
+function syncDiffs(){
+  const bar=document.getElementById('diffs');
+  if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===state.diff)));
+}
 let layout={}, gesture=null, spinId=0, winTimer=0, activeReset=null;
 const ease=t=>1-Math.pow(1-t,3);
 const smooth=t=>t*t*(3-2*t);
@@ -651,7 +647,7 @@ function hud(){
 }
 function hudState(){
   const easy=state.mode==='easy';
-  $('levelNo').textContent=state.random?'?':String(state.level+1).padStart(2,'0');
+  $('levelNo').textContent=String(state.level+1).padStart(2,'0');
   $('modeSlide').setAttribute('transform','translate('+(easy?-35.5:35.5)+' 0)');
   for(const name of ['easy','hard']){
     const on=name===state.mode;
@@ -978,10 +974,9 @@ function activate(action,keyboard=false){
     case 'sound': AUDIO.set(!AUDIO.on);AUDIO.play('on');hudState();break;
     case 'help': AUDIO.play();toggleHelp(true,keyboard);break;
     case 'close': AUDIO.play();toggleHelp(false,keyboard);break;
-    case 'level': case 'next': AUDIO.play();nextLevel(action==='next');break;
+    case 'level': case 'next': AUDIO.play();nextLevel();break;
     case 'easy': case 'hard':
-      if(state.mode!==action){AUDIO.play('rotate');loadLevel(action,state.last[action]);}
-      else AUDIO.play();
+      chooseDiff(action==='easy'?'easy':'hard');
       break;
     case 'random': randomLevel();break;
     case 'hint': hint();break;
@@ -1219,13 +1214,14 @@ function checkWin(){
   $('reward').innerHTML=(state.mode==='easy'?[-28]:[-66,-26,14]).map(x=>icon('star','transform="'+move(x,0,state.mode==='easy'?1.13:.87)+'"')).join('');
   winTimer=setTimeout(()=>show($('next'),true),780);
 }
-function loadLevel(mode,index,special=null){
+function loadLevel(diff,index,special=null){
   state.epoch++;clearTimeout(winTimer);
   if(activeReset)activeReset();
   $('hold').setAttribute('stroke-dashoffset',100);
-  const level=special||bank[mode][index];
-  Object.assign(state,{mode,level:index,current:level,active:null,won:false,busy:false,random:!!special});
-  state.last[mode]=index;
+  const level=special||puzzleAt(diff,index);
+  Object.assign(state,{diff,mode:DIFFS[diff].mode,level:index,current:level,active:null,won:false,busy:false,random:!!special});
+  state.last[diff]=index;
+  syncDiffs();
   show($('next'),false);show($('dock'),true);
   $('fx').replaceChildren();$('guides').replaceChildren();
   document.querySelectorAll('.spray').forEach(a=>a.remove());
@@ -1239,29 +1235,32 @@ function loadLevel(mode,index,special=null){
     if(!p.locked&&state.active===null)state.active=p.id;
   }
   repack();redrawTargets();hudState();
-  say((mode==='easy'?'簡單模式':'挑戰模式')+(special?'，隨機關卡':'，第 '+(index+1)+' 關'));
+  say(DIFFS[state.diff].label+'，第 '+(index+1)+' 關');
 }
 function resetGame(){
-  AUDIO.play('reset');loadLevel(state.mode,state.level,state.random?state.current:null);
+  AUDIO.play('reset');loadLevel(state.diff,state.level,state.current);
   burst({x:layout.bx,y:layout.by,s:layout.bs},12);
 }
-function nextLevel(afterWin){
-  if(afterWin&&state.random){randomLevel();return}
-  loadLevel(state.mode,(state.level+1)%bank[state.mode].length);
+function nextLevel(){
+  loadLevel(state.diff,state.level+1);
 }
 function remember(level){
-  const set=state.keys[level.mode];set.add(ENGINE.key(level));set.add('t'+level.targetPenguinMask);
+  const set=state.keys[level.diff||state.diff];set.add(ENGINE.key(level));set.add('t'+level.targetPenguinMask);
 }
 function randomLevel(){
-  const mode=state.mode,seed=Math.floor(Math.random()*4294967296);
-  let lv=ENGINE.generateUniqueLevel(mode,seed,state.keys[mode]);
+  const diff=state.diff,seed=Math.floor(Math.random()*4294967296);
+  let lv=ENGINE.generateUniqueLevel(diff,seed,state.keys[diff]);
   if(!lv){
-    const previous=state.current;
-    state.keys[mode].clear();bank[mode].forEach(remember);remember(previous);
-    lv=ENGINE.generateUniqueLevel(mode,seed+1,state.keys[mode]);
+    state.keys[diff].clear();
+    lv=ENGINE.generateUniqueLevel(diff,seed+1,state.keys[diff]);
   }
-  if(!lv){nextLevel(false);return;}
-  remember(lv);AUDIO.play('rotate');loadLevel(mode,state.level,lv);
+  if(!lv){nextLevel();return;}
+  remember(lv);banks[diff][state.level]=lv;AUDIO.play('rotate');loadLevel(diff,state.level,lv);
+}
+function chooseDiff(next){
+  if(!DIFFS[next]||next===state.diff)return;
+  banks[next]=[];state.keys[next].clear();
+  loadLevel(next,state.level+1);
 }
 // SELF_CHECK
 function SELF_CHECK(){
@@ -1279,17 +1278,18 @@ function SELF_CHECK(){
     }
     console.assert(distinct.size===list.length,'重複佔格');
   }
-  for(const mode of ['easy','hard']){
-    const levels=bank[mode]=PRESETS[mode].map(p=>ENGINE.readPreset(mode,p)),seen=new Set();
-    console.assert(levels.length===(mode==='easy'?8:10),'關卡數量錯誤');
-    for(const lv of levels){
+  for(const diff of Object.keys(DIFFS)){
+    const seen=new Set();
+    for(let i=0;i<4;i++){
+      const lv=ENGINE.generateUniqueLevel(diff,1000+i*97+diff.length,seen);
+      console.assert(lv,'產生關卡失敗',diff,i);
+      if(!lv) continue;
       const key=ENGINE.key(lv), locks=lv.fixedPlacements.length;
       const result=solveBoard(lv.targetPenguinMask,lv.fixedPlacements,2);
-      console.assert((mode==='easy'?[3,4]:[0,1]).includes(locks),'固定浮冰數量錯誤');
+      console.assert(DIFFS[diff].locks[0]<=locks&&locks<=DIFFS[diff].locks[1],'固定浮冰數量錯誤');
       console.assert(validateLevel(lv).valid&&result.solutionCount===1,'每個關卡需要唯一解');
-      console.assert(result.solutions[0].every((p,i)=>same(p,lv.solution[i])),'預設解答不符');
       console.assert(!seen.has(key),'關卡重複');
-      seen.add(key);remember(lv);
+      seen.add(key);
     }
   }
   const impossible=solveBoard(0b11111,[]);
@@ -1300,5 +1300,6 @@ makeIce();
 makeScenery();
 hud();
 measure();
-loadLevel('easy',3);
+document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+loadLevel('easy',0);
 input();
