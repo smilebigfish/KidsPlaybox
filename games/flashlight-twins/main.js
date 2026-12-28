@@ -1,6 +1,21 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const game=$('game'),board=$('board'),friend=$('friend'),goal=$('goal'),bubble=$('bubble'),buttons=[...$('choices').children];
+const game=$('game'),board=$('board'),friend=$('friend'),goal=$('goal'),bubble=$('bubble'),choices=$('choices');
+const DIFFS=['easy','normal','hard'], DIFF_NAMES=['簡單','普通','困難'];
+const store=window.KPBStorage('flashlight-twins');
+function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 1}
+function persistMode(){try{store.set('diff',DIFFS[mode])}catch{}}
+function paintDiff(){
+ const name=DIFF_NAMES[mode];
+ choices.textContent=name;
+ choices.setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');
+ window.KPBDiffPicker?.refresh();
+}
+function setDiff(key){
+ const i=DIFFS.indexOf(key);
+ if(i<0||i===mode)return;
+ stopHold();mode=i;persistMode();clickSound();start()
+}
 const CONFIG=[
  {cols:2,rows:2,show:3000,poses:[0,1]},
  {cols:3,rows:2,show:3500,poses:[0,1,2,3]},
@@ -93,7 +108,7 @@ function tone(hz,dur,vol,delay=0,end=hz){
 }
 function clickSound(){tone(470,.105,.18,0,785);tone(890,.09,.08,.016,920)}
 function success(){[523.25,659.25,783.99,1046.5].forEach((n,i)=>tone(n,.84,.16,.12+i*.052))}
-let mode=1,p,total=0,phase='boot',tiles=[],peekTimer,roundTimer,hintTimer,previewFrame,holdFrame,holding=null,bag=[];
+let mode=readMode(),p,total=0,phase='boot',tiles=[],peekTimer,roundTimer,hintTimer,previewFrame,holdFrame,holding=null,bag=[];
 const track=$('memoryTrack'),reset=$('reset'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function layout(){
  const w=game.clientWidth,h=game.clientHeight,tall=w/h<1.12;
@@ -177,9 +192,9 @@ function start(first=false){
  const id=first?0:bag.pop(),color=first?colors[0]:pick(colors.filter(c=>c!==p?.color));
  const pose=first||mode===0?0:mode===1?pick([0,4]):Math.floor(Math.random()*8);
  p=puzzle(mode,id,pose,color);
- if(first)p.windows=shuffle([face(0,3,color),p.target,face(1,0,color),face(2,0,color),face(0,2,color),face(0,1,color)],Math.random);
+ if(first&&mode===1)p.windows=shuffle([face(0,3,color),p.target,face(1,0,color),face(2,0,color),face(0,2,color),face(0,1,color)],Math.random);
  verify(p);
- buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ paintDiff();
  goal.innerHTML=animal(p.target);
  $('target').setAttribute('aria-label','尋找目標，'+shapes[id][0]);
  const boardFocused=board.contains(document.activeElement);
@@ -255,10 +270,7 @@ function connect(){
  document.addEventListener('pointerdown',unlock,{passive:true});
  document.addEventListener('keydown',unlock);
  document.addEventListener('contextmenu',e=>e.preventDefault());
- buttons.forEach((b,i)=>b.onclick=()=>{
-  if(i===mode)return;
-  stopHold();mode=i;clickSound();start()
- });
+ choices.onclick=()=>{window.KPBDiffPicker?.open()};
  $('hint').onclick=hint;
  $('sound').onclick=()=>{
   muted=!muted;
@@ -292,6 +304,7 @@ try{
  for(const [x,y,size] of [[8,43,25],[12,40,10],[16,72,16],[5,78,10],[90,29,17],[95,75,20],[76,13,11],[24,27,14]]){
   game.insertAdjacentHTML('beforeend','<svg class="twinkle" aria-hidden="true" viewBox="0 0 32 40" style="top:'+y+'%;left:'+x+'%;width:'+size+'rem;animation-delay:-'+(x%4)+'s"><use href="#spark"/></svg>')
  }
+ window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[mode],setDiff});
  start(true);connect()
 }catch(e){
  $('diagnostic').hidden=false;$('diagnostic').textContent='遊戲啟動檢查失敗，請重新開啟檔案。'+e.message;

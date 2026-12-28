@@ -45,7 +45,7 @@
  <rect x="22.5" y="32" width="7" height="10" rx="3.5" fill="#ffc04b"/>
  <path stroke="#f7a628" stroke-width="4" stroke-linecap="round" d="M26 3V-5M15 5L11 0M37 5L41 0"/>
  </g></svg>手電筒找雙胞胎</h1>
-<div id="choices" role="group" aria-label="難度"><button aria-pressed="false">簡單</button><button aria-pressed="true">普通</button><button aria-pressed="false">困難</button></div>
+<button id="choices" type="button" aria-haspopup="dialog" aria-label="目前難度普通，點一下選擇難度">普通</button>
 </header>
 <div id="controls">
  <button id="sound" class="tool" aria-label="關閉音效" aria-pressed="false">
@@ -113,6 +113,8 @@
 </aside>
 </main>
 <div id="diagnostic" role="alert" hidden></div>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
 </body>
