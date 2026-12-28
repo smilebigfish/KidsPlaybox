@@ -188,13 +188,12 @@ function backdrop(){
  E(31,H-83,5,'fffa')+E(66,H-53,3,'fffd')
 }
 const pill=(w,h)=>R(0,0,w,h,h/2,'fffefa',cream,2.4),
-stage=i=>'第 '+i+' 關',
 circleBtn=(g,edge,body)=>C('shadow',E(0,0,43,white)+
  E(0,2,37,edge)+E(0,-1,36,g,36,edge,2)+P('M-26-12Q-22-23-11-26','',white+'6',4)+body);
 function topUI(){
  let size=mobile?Math.min(1.25,(W-46)/560):side,x=mobile?W/2-275*size:(W-B)/2*.09,y=mobile?((H-B)/2-138*size)/2:Math.min(40,H*.052);
- let stageBtn=btn('levels',C('press',pill(137,46)+loop(4,i=>R(15+i%2*11,13+Math.floor(i/2)*11,8.5,8.5,2.5,'69b8b9'))+T(83,31,stage(level),21)),stage(level));
- put('head',F(x,y,size,C('shadow',pill(315,65)+U('arch',43,35,.96)+T(185,43,'彩虹滑梯接接樂',30)+F(1,80,1,stageBtn)+symbol('stars',''))));
+ let diffTag=C('shadow',pill(137,46)+T(68,31,DIFFS[diff].label,21));
+ put('head',F(x,y,size,C('shadow',pill(315,65)+U('arch',43,35,.96)+T(185,43,'彩虹滑梯接接樂',30)+F(1,80,1,diffTag)+symbol('stars',''))));
  let ring=E(0,0,48,'',48,'eddfcb',6)+'<circle id="ring" transform="rotate(-90)" r="48" pathLength="100" stroke="#ffb543" stroke-width="7" stroke-dasharray="100" stroke-dashoffset="100" fill="none"/>';
  put('tools',F(mobile?W-x-56*size:W-x-55*size,y+49*size,size,
  F(-111,0,1,btn('hint',C('press',circleBtn('@aqua','59a8ae',T(0,17,'?',49,white)))+hidden(-49,-49,98,98),'?'))+
@@ -204,8 +203,7 @@ function lowerUI(){
  let size=mobile?Math.min(1.15,(W-48)/548,((H-B)/2-15)/293):side,
  x=mobile?W/2-274*size:(W-B)*.041,y=H-293*size;
  let bubble=P('M21 0H148Q170 0 170 22V62Q170 84 148 84H49Q43 98 19 102Q26 94 24 84Q0 84 0 62V22Q0 0 21 0Z','fffefa',cream,2.6)+T(85,35,'撥動動物滑到',21)+T(85,64,'同色軟墊！',21);
- let track=btn('levels',C('press',pill(249,37)+loop(10,i=>E(17+16*i,18.5,5,i<Math.min(10,level)?'68bfc3':'d9e3e6'))+T(202,26,stage(level),16)),stage(level));
- put('friend',F(x,y,size,C('shadow',F(135,0,1,G('aria-label="撥動動物滑到同色軟墊！"',bubble))+F(5,65,1,C('buoy',U('otter')))+F(0,227,1,track))+F(205,130,1,P('M0 0Q14-38 26-26Q35-16 0 0','9bdfe7')+P('M7 11Q23 1 28 10Q32 19 7 11','c3bbef'))));
+ put('friend',F(x,y,size,C('shadow',F(135,0,1,G('aria-label="撥動動物滑到同色軟墊！"',bubble))+F(5,65,1,C('buoy',U('otter'))))+F(205,130,1,P('M0 0Q14-38 26-26Q35-16 0 0','9bdfe7')+P('M7 11Q23 1 28 10Q32 19 7 11','c3bbef'))));
  let undo=btn('undo',C('press',pill(148,53)+P('M27 22Q52 15 47 38M35 12L23 23L36 30','','59b3b4',5)+T(96,34,'退一步',21)), '退一步','id="undo"');
  let sound=btn('sound',C('press',E(0,0,26,white,26,cream,2.3)+P('M-15-6H-9L0-14V14L-9 6H-15Z','5bb4b6')+P(muted?'M6 8L15-8':'M6-6Q12 0 6 6M11-11Q21 0 11 11','','5bb4b6',3)),'音效','aria-pressed="'+!muted+'"');
  put('back',F(mobile?W-x-217*size:W-(W-B)*.25-107*size,mobile?H-74*size:H-114*size,size,C('shadow',undo+F(190,26,1,sound))))
@@ -230,7 +228,7 @@ let b,state,level,finished=false,moves=[],selected=-1,hint=-1,timeout,hold=0,poi
 try{save=JSON.parse(KPBStorage('rainbow-slide-catch').get(key))||{}}catch{}
 if(typeof save!='object'||Array.isArray(save))save={};
 let muted=!!save.muted,record=()=>{try{KPBStorage('rainbow-slide-catch').set(key,JSON.stringify(save))}catch{}},
- done=i=>!!(save.cleared&&save.cleared[i]),pos=(i,k=state)=>k>>i*5&31,dx=[1,0,-1,0],dy=[0,1,0,-1],
+ pos=(i,k=state)=>k>>i*5&31,dx=[1,0,-1,0],dy=[0,1,0,-1],
  diff=['easy','normal','hard'].includes(save.diff)?save.diff:'easy';
 if(!save.cleared||typeof save.cleared!='object')save.cleared={};
 if(save.badges){for(let i=1;i<=30;i++)if(save.badges&1<<i-1)save.cleared[i]=1}
@@ -358,40 +356,26 @@ function travel(i,k){
 }
 function nextLevel(){return level+1}
 function overlay(){
- let menu=panel=='levels',content;
  if(!panel)return put('dialog','');
- if(menu){
-  let last=Math.max(level,...Object.keys(save.cleared).map(Number),1),from=Math.max(1,last-11),count=last-from+1;
-  let cols=mobile?4:6,rows=Math.ceil(count/cols),w=cols*106,h=rows*74;
-  let buttons=loop(count,i=>{
-   let l=from+i,x=(i%cols)*106-w/2,y=(i/cols|0)*74-h/2;
-   return F(x,y,1,btn('l'+l,C('press',R(4,6,98,62,19,l==level?'@aqua':done(l)?'fff1c6':'e3f3fc',l==level?'55acb3':done(l)?'ffd477':'c2dfed',2)+T(53,44,stage(l),16)+(done(l)?U('sb',90,12,.44):'')),stage(l)))
-  });
-  content=F(0,0,Math.min(1.2,(W-32)/(w+40),(H-52)/(h+40)),C('shadow',R(-w/2-16,-h/2-16,w+32,h+32,32,'fffefa',cream,3)+buttons))
- }else{
-  let next='下一關';
-  content=G('style="animation:rise .35s"',C('shadow',R(-176,-118,352,232,36,'fffdf7',cream,3)+
+ let next='下一題';
+ let content=G('style="animation:rise .35s"',C('shadow',R(-176,-118,352,232,36,'fffdf7',cream,3)+
   loop(3,i=>U('sb',(i-1)*79,i==1?-105:-84,i==1?2.14:1.62,(i-1)*14))+
-  T(0,-4,stage(level),35)+
-  btn('next',C('press',R(-106,26,212,67,34,'50a1ab')+R(-106,21,212,65,34,'@aqua','55a6ab',2)+T(0,64,next,30,white)),next)))
- }
- let bits=menu?'':loop(70,i=>{
+  T(0,-4,DIFFS[diff].label,35)+
+  btn('next',C('press',R(-106,26,212,67,34,'50a1ab')+R(-106,21,212,65,34,'@aqua','55a6ab',2)+T(0,64,next,30,white)),next)));
+ let bits=loop(70,i=>{
   let x=(Math.random()-.5)*W*1.1,y=H*(.36+Math.random()*.48);
   return F(W/2+(Math.random()-.5)*B,H*.12+Math.random()*H*.3,1,G('class="fall" style="--x:'+x+'px;--y:'+y+'px;animation-delay:-'+Math.random()*.4+'s"',R(0,0,9,18,3,rain[i%6])),0)
  });
- put('dialog',G(menu?'data-a="close"':'',R(0,0,W,H,0,'63564640'))+G('pointer-events="none"',bits)+F(W/2,H/2,1,content));
+ put('dialog',R(0,0,W,H,0,'63564640')+G('pointer-events="none"',bits)+F(W/2,H/2,1,content));
  $('dialog').querySelector('[role=button]').focus({preventScroll:true})
 }
 function act(a){
  if(!a||locked)return;
  if(panel){
-  if(a=='close'&&panel=='levels'){panel='';overlay();arrows()}
-  else if(a=='next')start(nextLevel());
-  else if(a[0]=='l'&&a!='levels')start(+a.slice(1));
+  if(a=='next')start(nextLevel());
   return
  }
- if(a=='levels'){panel=a;select();overlay()}
- else if(a=='hint'){let m=search(b,state)[1];if(m>=0){select(m>>2,m&3);ping(659)}}
+ if(a=='hint'){let m=search(b,state)[1];if(m>=0){select(m>>2,m&3);ping(659)}}
  else if(a=='undo'&&moves.length){
   save.turns.pop();let k=moves.pop(),i=b.start.findIndex((_,j)=>pos(j)!=pos(j,k));travel(i,k)
  }
