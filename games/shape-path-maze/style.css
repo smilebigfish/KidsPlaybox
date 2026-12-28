@@ -21,14 +21,10 @@ h1{position:absolute;top:.26em;margin:0;width:100%;font-size:2.13em;letter-spaci
 #stars .on{fill:url(#starGold);stroke:#da9529;animation:pop .44s ease-out}
 @keyframes pop{50%{transform:scale(1.25) rotate(10deg)}}
 .top{position:absolute;top:9.1%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.55em;white-space:nowrap}
-.plate{display:flex;align-items:center;justify-content:center;background:#f9ecd3;border:var(--line) solid #e3c59f;border-radius:1em;box-shadow:0 .12em 0 #e6c49b,0 .32em .42em #b1885721,inset 0 .15em #fffaeb;padding:.46em .52em;gap:.53em}
+.plate{display:flex;align-items:center;justify-content:center;background:#f9ecd3;border:var(--line) solid #e3c59f;border-radius:1em;box-shadow:0 .12em 0 #e6c49b,0 .32em .42em #b1885721,inset 0 .15em #fffaeb;padding:.46em .52em;gap:.53em;cursor:pointer}
 .plate>span{padding-left:.47em;font-size:1.04em}
-.diff{font-size:1.03em;min-width:6.93em;display:flex;align-items:center;justify-content:center;gap:.3em;padding:0 .73em;height:2.45em;border-radius:.7em;background:linear-gradient(#fffef9,#fff9ec);border:var(--line) solid #dcbf97;box-shadow:0 .13em 0 #d9ba92}
-.diff small{font:inherit;font-size:.91em;letter-spacing:.015em;color:#896647}
-.diff[aria-pressed=true],#next{border-color:#dea133;background:linear-gradient(#ffe999,#ffd35c);box-shadow:0 .13em 0 #dc9c34,inset 0 .13em #fff2ba;color:#70421d}
-.diff[aria-pressed=true] small{color:inherit}
-.diff svg{width:1.1em;height:1.1em;display:none;fill:#9d591e;stroke:#9d591e}
-.diff[aria-pressed=true] svg{display:block}
+.diff{font-size:1.03em;min-width:4.6em;display:flex;align-items:center;justify-content:center;gap:.3em;padding:0 .73em;height:2.45em;border-radius:.7em;border-color:#dea133;background:linear-gradient(#ffe999,#ffd35c);box-shadow:0 .13em 0 #dc9c34,inset 0 .13em #fff2ba;color:#70421d}
+#next{border-color:#dea133;background:linear-gradient(#ffe999,#ffd35c);box-shadow:0 .13em 0 #dc9c34,inset 0 .13em #fff2ba;color:#70421d}
 .actions{position:absolute;right:2.8%;top:9%;transform:translateY(-50%);display:flex;align-items:center;gap:1.02em}
 .round{background:linear-gradient(#fffdfa,#ffefbc);border:var(--line) solid #d4ac7c;border-radius:50%;width:4.68em;aspect-ratio:1;box-shadow:inset 0 .18em #fff9,0 .18em #d7ad80,0 .4em .56em #a56d3029;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.2}
 .round strong{font-weight:900;font-size:1.09em}

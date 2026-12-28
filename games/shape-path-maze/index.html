@@ -34,11 +34,7 @@
 <div id="stars" role="img" aria-label="進度"></div>
 </div>
 <div class="top">
-<div class="plate" aria-label="難度" role="group"><span>難度</span>
-<button class="diff" aria-pressed="true"><svg viewBox="0 0 100 100"><use href="#star"/></svg>簡單 <small>6×4</small></button>
-<button class="diff" aria-pressed="false"><svg viewBox="0 0 100 100"><use href="#star"/></svg>普通 <small>8×5</small></button>
-<button class="diff" aria-pressed="false"><svg viewBox="0 0 100 100"><use href="#star"/></svg>挑戰 <small>8×6</small></button>
-</div></div>
+<button class="plate" id="diffPlaque" type="button" aria-haspopup="dialog" aria-label="目前難度簡單，點一下選擇難度"><span>難度</span><span class="diff" id="diffLabel">簡單</span></button></div>
 <div class="actions">
 <button class="round" id="sound" aria-label="音效" aria-pressed="true">
 <svg viewBox="0 0 44 44" fill="none" stroke="#916439" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 16H12L22 7V37L12 28H5Z" fill="#f9c763"/><path class="on" d="M28 15Q34 22 28 29M34 9Q45 22 34 35"/><path class="off" d="M29 16L40 28M40 16L29 28"/></svg>
@@ -130,6 +126,8 @@
 <button id="next">下一個迷宮</button>
 </div>
 </main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
 </body>

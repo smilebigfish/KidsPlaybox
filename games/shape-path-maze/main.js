@@ -96,7 +96,17 @@ const types=[
  ['橢圓形','#8fa8de','#627fbb','<ellipse cx="50" cy="50" rx="46" ry="29"/>'],
  ['星形','#fce07e','#dda431','<use href="#star"/>']
 ];
-let mode=0,mono=false,goal=0,maze,tiles,values=[],route=[],won=false,hintIndex=-1,misses=0;
+const DIFFS=['easy','normal','hard'], DIFF_NAMES=['簡單','普通','困難'];
+const store=window.KPBStorage('shape-path-maze');
+function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 0}
+function persistMode(){try{store.set('diff',DIFFS[mode])}catch{}}
+function paintDiff(){
+ const name=DIFF_NAMES[mode];
+ $('#diffLabel').textContent=name;
+ $('#diffPlaque').setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');
+ window.KPBDiffPicker?.refresh();
+}
+let mode=readMode(),mono=false,goal=0,maze,tiles,values=[],route=[],won=false,hintIndex=-1,misses=0;
 let histories=[[],[],[]],pointer=null,completion,step,ctx,enabled=true;
 const circumference=2*Math.PI*52;
 ring.style.strokeDasharray=String(circumference);
@@ -172,7 +182,7 @@ function newMaze(){
  grid.innerHTML='<div class="tile" role="img"></div>'.repeat(w*h);
  tiles=Array.from(grid.children);
  trail.setAttribute('viewBox','0 0 '+w*100+' '+h*100);
- document.querySelectorAll('.diff').forEach((el,i)=>el.setAttribute('aria-pressed',i===mode));
+ paintDiff();
  paint();resetRoute();layout();
 }
 function say(text){$('#message').innerHTML=text}
@@ -359,10 +369,12 @@ document.addEventListener('keydown',e=>{
  const d={ArrowUp:-maze.w,ArrowDown:maze.w,ArrowLeft:-1,ArrowRight:1}[e.key];
  if(d&&!e.repeat&&!won&&!pointer){e.preventDefault();attempt(last(route)+d)}
 });
-document.querySelectorAll('.diff').forEach((el,i)=>el.onclick=()=>{
- if(i===mode)return;
- mode=i;newMaze();plink(495);
-});
+$('#diffPlaque').onclick=()=>{window.KPBDiffPicker?.open()};
+function setDiff(key){
+ const i=DIFFS.indexOf(key);
+ if(i<0||i===mode)return;
+ mode=i;persistMode();newMaze();plink(495);
+}
 document.querySelectorAll('#colors button').forEach((el,i)=>el.onclick=()=>{mono=!!i;paint();plink(640)});
 $('#sound').onclick=()=>{
  enabled=!enabled;$('#sound').setAttribute('aria-pressed',enabled);
@@ -384,4 +396,5 @@ window.SELF_CHECK=function(){
   resetRingIdle:hold===null&&Math.abs(parseFloat(ring.style.strokeDashoffset)-circumference)<.001
  };
 };
+window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[mode],setDiff});
 newMaze();
