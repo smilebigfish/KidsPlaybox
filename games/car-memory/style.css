@@ -265,3 +265,8 @@
     .preview-bar-fill {
       transition: width linear;
     }
+
+    /* 避開左上角返回膠囊 */
+    header {
+      padding-top: 48px;
+    }

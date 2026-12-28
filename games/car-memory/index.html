@@ -67,11 +67,10 @@
   <!-- =========================================================================
        頂部去文字化控制列 (Icon-First Top Control Bar)
        ========================================================================= -->
-  <header class="relative z-20 w-full px-2 sm:px-4 pt-2 pb-1 flex flex-wrap items-center justify-between gap-2 max-w-6xl mx-auto shrink-0">
+  <header class="relative z-20 w-full px-2 sm:px-4 pt-12 pb-1 flex flex-wrap items-center justify-between gap-2 max-w-6xl mx-auto shrink-0">
 
-    <!-- 左側：車輛圖示 + 張數選擇 (12 ~ 40) -->
-    <div class="flex items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-sm border-[3px] border-sky-400 rounded-full px-2 py-1 shadow-md overflow-x-auto max-w-full">
-      <!-- 迷你汽車標誌 -->
+    <!-- 左側：車輛圖示 + 難度銘牌 -->
+    <button id="diffPlaque" type="button" class="flex items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-sm border-[3px] border-sky-400 rounded-full px-3 py-1 shadow-md" aria-label="目前難度簡單，點一下選擇難度">
       <div class="hidden sm:flex items-center justify-center w-8 h-8 rounded-full bg-red-100 border-2 border-red-400 shrink-0" aria-hidden="true">
         <svg viewBox="0 0 36 28" class="w-6 h-5">
           <path d="M4,18 L7,10 L13,6 L23,6 L28,11 L32,13 L32,20 L4,20 Z" fill="#EF4444" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
@@ -80,12 +79,8 @@
           <circle cx="26" cy="21" r="4" fill="#334155" stroke="#1E293B" stroke-width="1.8"/>
         </svg>
       </div>
-
-      <!-- 卡牌數量選擇鈕：12, 16, 20, 24, 32, 40 -->
-      <div id="countSelector" class="flex items-center gap-1" role="group" aria-label="卡牌數量">
-        <!-- 由 JS 動態生成與更新狀態 -->
-      </div>
-    </div>
+      <span id="diffLabel" class="text-sm sm:text-base font-extrabold text-sky-800 px-1">簡單</span>
+    </button>
 
     <!-- 記憶時間選擇（開場預覽秒數） -->
     <div class="flex items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-sm border-[3px] border-amber-400 rounded-full px-2 py-1 shadow-md overflow-x-auto max-w-full">
@@ -199,6 +194,7 @@
        遊戲主程式邏輯 (Game Logic, 20 Inline SVGs, Web Audio & Self-Test)
        ========================================================================= -->
   <script src="../../shared/utils/storage.js"></script>
+  <script src="../../shared/shell/diff-picker.js"></script>
   <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>

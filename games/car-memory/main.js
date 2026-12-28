@@ -580,7 +580,12 @@
       /* -----------------------------------------------------------------------
          3. 遊戲狀態管理 (State Machine & Configuration)
          ----------------------------------------------------------------------- */
-      const CARD_COUNTS = [12, 16, 20, 24, 32, 40];
+      const DIFFS = {
+        easy: { label: '簡單', cards: 12 },
+        normal: { label: '普通', cards: 20 },
+        hard: { label: '困難', cards: 32 }
+      };
+      const CARD_COUNTS = [12, 20, 32];
       // 記憶時間：preview = 開場／偷看秒數，mismatchMs = 翻錯後停留時間
       const MEMORY_TIMES = [
         { preview: 3, mismatchMs: 1200 },
@@ -593,6 +598,7 @@
 
       const gameState = {
         phase: 'IDLE', // 'PREVIEW' | 'IDLE' | 'ONE_FLIPPED' | 'CHECKING' | 'WIN'
+        diff: DIFFS[store.get('diff', null)] ? store.get('diff', null) : 'easy',
         cardCount: 12,
         memory: MEMORY_TIMES.find((t) => String(t.preview) === store.get('preview', null)) || MEMORY_TIMES[1],
         deck: [],
@@ -609,7 +615,8 @@
 
       /* DOM 參照 */
       const els = {
-        countSelector: document.getElementById('countSelector'),
+        diffPlaque: document.getElementById('diffPlaque'),
+        diffLabel: document.getElementById('diffLabel'),
         timeSelector: document.getElementById('timeSelector'),
         progressText: document.getElementById('progressText'),
         progressBar: document.getElementById('progressBar'),
@@ -706,26 +713,20 @@
       /* -----------------------------------------------------------------------
          5. 介面繪製與特效 (UI Renderers, Star Burst, Mascot & Balloons)
          ----------------------------------------------------------------------- */
-      function renderCountSelector() {
-        els.countSelector.innerHTML = '';
-        CARD_COUNTS.forEach((cnt) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = String(cnt);
-          btn.setAttribute('aria-label', `${cnt}張卡牌`);
-          btn.className = `toy-btn h-9 sm:h-10 min-w-[38px] sm:min-w-[44px] px-2 text-sm sm:text-base font-extrabold ${
-            cnt === gameState.cardCount ? 'active-gold' : 'text-sky-800'
-          }`;
-          btn.addEventListener('click', () => {
-            SoundFX.unlock();
-            if (gameState.cardCount !== cnt) {
-              gameState.cardCount = cnt;
-              renderCountSelector();
-              startNewGame();
-            }
-          });
-          els.countSelector.appendChild(btn);
-        });
+      function refreshDiffPlaque() {
+        const label = DIFFS[gameState.diff].label;
+        els.diffLabel.textContent = label;
+        els.diffPlaque.setAttribute('aria-label', `目前難度${label}，點一下選擇難度`);
+        if (window.KPBDiffPicker) KPBDiffPicker.refresh();
+      }
+
+      function setDiff(key) {
+        if (!DIFFS[key] || key === gameState.diff) return;
+        gameState.diff = key;
+        gameState.cardCount = DIFFS[key].cards;
+        store.set('diff', key);
+        refreshDiffPlaque();
+        startNewGame();
       }
 
       function renderTimeSelector() {
@@ -1177,7 +1178,7 @@
         const checks = [];
         const assert = (name, cond) => checks.push({ name, pass: Boolean(cond) });
 
-        // 1. 驗證車輛數量達 20 款且 ID 不重複（滿足最高 40 張卡）
+        // 1. 驗證車輛數量達 20 款且 ID 不重複（滿足最高 32 張卡）
         const uniqueIds = new Set(VEHICLES.map((v) => v.id));
         assert('20 distinct vehicle SVGs available', VEHICLES.length === 20 && uniqueIds.size === 20);
 
@@ -1185,7 +1186,7 @@
         const hasDuplicateProneId = VEHICLES.some((v) => /\sid=|<defs/i.test(v.svg));
         assert('No SVG id/defs collision risk', !hasDuplicateProneId);
 
-        // 3. 驗證 12~40 各種張數組牌皆精準成對
+        // 3. 驗證 12／20／32 張數組牌皆精準成對
         CARD_COUNTS.forEach((cnt) => {
           const testDeck = buildDeck(cnt);
           const countsById = {};
@@ -1212,7 +1213,15 @@
       /* 啟動遊戲 */
       window.addEventListener('load', () => {
         runSelfTests();
-        renderCountSelector();
+        gameState.cardCount = DIFFS[gameState.diff].cards;
+        refreshDiffPlaque();
+        els.diffPlaque.addEventListener('click', () => {
+          SoundFX.unlock();
+          if (window.KPBDiffPicker) KPBDiffPicker.open();
+        });
+        if (window.KPBDiffPicker) {
+          KPBDiffPicker.mount({ getDiff: () => gameState.diff, setDiff });
+        }
         renderTimeSelector();
         startNewGame();
       });
