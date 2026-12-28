@@ -243,14 +243,11 @@ function renderControls(){
  g(btn('reset','按住 0.8 秒重置',`<g class="press">${roundControl(circ(0,-1,34,'none','#b77d43',6)+circ(0,-1,34,'none','#f8dfac',3)+circ(0,0,34,'none','#ffb632',6,'id="holdArc" transform="translate(0 -1) rotate(-90)" stroke-dasharray="213.63" stroke-dashoffset="213.63" opacity="0"')+txt('重置',0,-2,22,ink,1.6),41)}</g>`+txt('按住 0.8 秒',0,60,16,chocolate,.8),-48,-48,96,119,39),100,0);
 }
 function renderModes(){
- let base=`<g ${shadow('shade')}>`+box(-218,-41,436,85,36,paper)+box(-212,-35,424,73,31,url('honey'),edge,2.6)+box(-212,-35,424,73,31,url('wood'))+box(-206,-29,412,61,26,'#a36236','#94552a',2)+'</g>';
- MODES.forEach((cfg,i)=>{
-   const active=mode===i;
-   const stars=Array.from({length:i+1},(_,j)=>star((j-i/2)*21,14,.62)).join('');
-   const face=box(-65,-27,130,57,22,active?'#486938':'#c68c51',active?'#485828':'#97592e',1.6)+box(-65,-29,130,55,22,active?url('green'):url('light'),active?'#536834':'#9c6036',2)+box(-62,-26,124,49,19,'none',active?'#cde998':'#fff9e4',2.4)+txt(cfg.name,0,-11,23,active?'#fffdef':chocolate,1.2,'letter-spacing="2"')+stars;
-   if(layout==='tall'&&i===0)base='<g '+shadow('shade')+'>'+box(-75,-105,150,213,29,url('maple'),paper,7)+box(-72,-102,144,207,25,'#a36236',edge,2)+'</g>';
-   base+=g(btn('mode'+i,cfg.name,`<g class="press">${face}</g>`,-67,-32,134,65,22,`aria-pressed="${active}"`),layout==='tall'?0:(i-1)*137,layout==='tall'?(i-1)*67:1);
- });
+ const cfg=MODES[mode];
+ const stars=Array.from({length:mode+1},(_,j)=>star((j-mode/2)*21,14,.62)).join('');
+ const face=box(-92,-27,184,57,22,'#486938','#485828',1.6)+box(-92,-29,184,55,22,url('green'),'#536834',2)+box(-89,-26,178,49,19,'none','#cde998',2.4)+txt(cfg.name,0,-11,23,'#fffdef',1.2,'letter-spacing="2"')+stars;
+ const base=`<g ${shadow('shade')}>`+box(-118,-41,236,85,36,paper)+box(-112,-35,224,73,31,url('honey'),edge,2.6)+box(-112,-35,224,73,31,url('wood'))+box(-106,-29,212,61,26,'#a36236','#94552a',2)+'</g>'+
+  g(btn('diff','目前難度'+cfg.name+'，點一下選擇難度',`<g class="press">${face}</g>`,-94,-32,188,65,22),0,1);
  $('modes').innerHTML=base;
 }
 
@@ -575,7 +572,14 @@ function celebrate(){
 
 
 
-let mode=0,game=null,layout='',hintTimer,petTimer,resetState,progressFrame,allowNextAt=0;
+const DIFFS=['easy','normal','hard'];
+const store=KPBStorage('wooden-magnet-board');
+function readMode(){
+ try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}
+ return 0;
+}
+function persistMode(){try{store.set('diff',DIFFS[mode])}catch{}}
+let mode=readMode(),game=null,layout='',hintTimer,petTimer,resetState,progressFrame,allowNextAt=0;
 const sessions=[],pools=MODES.map((_,i)=>createPool(i,(Date.now()^Math.round(Math.random()*1e9))|0));
 function newGame(demo=false){
  const target=pools[mode](demo?preset(example):null),n=MODES[mode].size;
@@ -767,11 +771,7 @@ function action(el){
    if(performance.now()<allowNextAt)return;
    loadSession(mode,true);playSound('new');return;
  }
- if(id.startsWith('mode')){
-   const index=Number(id.slice(4));
-   if(index!==mode){loadSession(index);playSound('new')}
-   return;
- }
+ if(id==='diff'){window.KPBDiffPicker?.open();return}
  if(el.hasAttribute('data-cell'))return inputCell(Number(el.dataset.cell));
  if('shape' in el.dataset||'color' in el.dataset){
    if('shape' in el.dataset){game.s=Number(el.dataset.shape);playSound('shape')}
@@ -845,6 +845,10 @@ prepareArt();makeStamps();drawTitle();renderControls();renderSound();
 $('caseLeft').innerHTML=renderCase(false);$('caseRight').innerHTML=renderCase(true);
 $('bridges').innerHTML=g(hinge(),0,-108)+g(hinge(),0,108);
 hedgehog();makeBubble();makeCounter();
-sessions[0]=newGame(true);
-loadSession(0);bindControls();
+if(mode===0)sessions[0]=newGame(true);
+loadSession(mode);bindControls();
+window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[mode],setDiff:key=>{
+ const index=DIFFS.indexOf(key);
+ if(index>=0&&index!==mode){loadSession(index);persistMode();playSound('new')}
+}});
 })();
