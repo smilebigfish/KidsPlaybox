@@ -129,7 +129,6 @@ const RENDERER=(()=>{
  const soft=html=>'<g class="soft">'+html+'</g>';
  const spark=(x,y,s,c=honey)=>group(x,y,'<g class="twinkle">'+use('spark',0,0,1,c)+'</g>',s);
  const star=(x,y,on,s=1)=>use('star',x,y,s,on?'#f3b63c':'#eabe69',on?'url(#gold)':'#fffcf6');
- const gridIcon=(x,y,c)=>group(x,y,seq(4).map(i=>box(i%2*18-9,(i>>1)*18-9,14,14,4,c)).join(''));
  let portrait=false,extra=0,scale=1,geo={},rootT='',modalT='';
  function layout(g){
    const ratio=svg.clientWidth/svg.clientHeight;
@@ -157,11 +156,10 @@ const RENDERER=(()=>{
  }
  function badge(g){
    const p=g.p,stars=seq(3).map(i=>star((i-1)*61,0,i<g.stars,1.02)).join('');
-   const label=`第 ${g.levelIndex+1} 關`,size=p.size+'×'+p.size+' 圖案';
-   const select=btn('album','選關',portrait?265:0,portrait?0:137,165,66,soft(box(0,0,165,66,33,milk,rim,3))+gridIcon(-42,0,'#dc6952')+txt(22,11,'選關',29,brown),9);
+   const label=DIFFS[g.diff].label,size=p.size+'×'+p.size+' 圖案';
    put('badge',portrait?
-     soft(box(-90,0,495,79,36,milk,rim,3))+txt(-248,10,label,24)+txt(-106,10,size,23,brown)+group(58,0,stars,.84)+select:
-     soft(box(0,0,316,134,31,milk,rim,3.5))+txt(-76,-16,label,24)+rect(6,-39,2.5,30,1,'#c9b6a3')+txt(81,-16,size,25)+group(0,27,stars)+select);
+     soft(box(-90,0,495,79,36,milk,rim,3))+txt(-248,10,label,24)+txt(-106,10,size,23,brown)+group(58,0,stars,.84):
+     soft(box(0,0,316,134,31,milk,rim,3.5))+txt(-76,-16,label,24)+rect(6,-39,2.5,30,1,'#c9b6a3')+txt(81,-16,size,25)+group(0,27,stars));
  }
  function utility(g){
    let html='';
@@ -190,7 +188,7 @@ const RENDERER=(()=>{
  function modes(g){
    if(g.revealed){
     put('modes',btn('replay','再畫一次',-145,0,210,76,soft(box(0,0,210,76,38,milk,rim,3))+use('again',-66,0,.73,brown)+txt(24,10,'再畫一次',28,brown),9)+
-     btn('next','下一關',106,0,246,78,soft(box(0,0,246,78,39,'url(#red)'))+use('brush',-68,0,1,'white')+txt(26,12,'下一關',34,'white'),10));
+     btn('next','下一題',106,0,246,78,soft(box(0,0,246,78,39,'url(#red)'))+use('brush',-68,0,1,'white')+txt(26,12,'下一題',34,'white'),10));
     return;
    }
    let html=soft(box(0,0,436,86,45,milk,rim,3.3));
@@ -340,38 +338,20 @@ const RENDERER=(()=>{
    $('stage').toggleAttribute('inert',active);
    $('stage').setAttribute('aria-hidden',String(active));
    if(!active){el.innerHTML='';return}
-   let html='',help=g.modal==='help',w=portrait?750:1010,h=help?672:portrait?960:736;
+   let html='',w=portrait?750:1010,h=672;
    const close=btn('close','關閉',w/2-63,-h/2+61,62,62,box(0,0,62,62,31,'#f1e7da')+use('x',0,0,.8,brown),5);
    html+=soft(box(0,0,w,h,52,milk,rim,4))+close;
-   if(help){
-     html+=txt(0,-245,'怎麼玩？',46,'#d65c49');
-     const examples=[['3',[1,1,1],'連著塗三格'],['1   1',[1,0,1],'中間留一格'],['0',[0,0,0],'整排留空白']];
-     examples.forEach(([num,arr,desc],i)=>{
-       const y=-148+i*108;
-       html+=box(-249,y,134,63,32,i===2?'#e8e2d8':'url(#gold)')+txt(-249,y+13,num,36,ink,'class="n" xml:space="preserve"');
-       arr.forEach((on,j)=>{const x=-117+80*j;html+=box(x,y,66,66,11,on?CONFIG.red:'#eee4d5')+(on?'':use('x',x,y,.91,CONFIG.grey))});
-       html+=txt(205,y+11,desc,31);
-     });
-     html+=txt(0,169,'上下、左右都要對。再點一下就能擦掉！',29,brown)+
-       btn('close','繼續畫',0,247,268,80,box(0,0,268,80,40,'url(#red)')+use('brush',-71,0,1,'white')+txt(28,11,'繼續畫',34,'white'));
-   }else{
-     const y=-h/2;
-     html+=txt(0,y+78,'我的畫冊',44,'#d65c49')+txt(0,y+126,'已完成 '+g.cleared.size,26,brown);
-     const step=portrait?134:175,start=Math.max(0,g.page-2);
-     seq(5).forEach(i=>{
-       const pg=start+i,selected=g.page===pg,lab=(pg*10+1)+'–'+(pg*10+10);
-       html+=btn('page'+pg,'第 '+lab+' 關',(i-2)*step,y+191,step-14,60,box(0,0,step-14,60,30,selected?'url(#red)':'#f1e7d7')+txt(0,10,lab,28,selected?'white':brown,'class="n"'),4);
-     });
-     let cols=portrait?3:5,dx=portrait?214:179,dy=portrait?162:195;
-     seq(10).forEach(j=>{
-       let idx=g.page*10+j,pic=g.pics?.[idx],ok=g.cleared.has(idx),active=g.levelIndex===idx,x=portrait&&j===9?0:(j%cols-(cols-1)/2)*dx,y0=y+(portrait?319:343)+Math.floor(j/cols)*dy;
-       let tile=box(0,0,dx-19,dy-18,24,active?'#fff1d4':'#fffefa',active?honey:'#e3d4c0',active?5:2.5);
-       if(ok&&pic)tile+=group(0,-15,art(pic),portrait?.96:1.15)+txt(0,dy/2-33,String(idx+1),22,brown);
-       else tile+=txt(0,4,idx+1,48,active?'#cf5846':ink,'class="n"')+txt(0,45,(pic?.size||DIFFS[g.diff].size)+'×'+(pic?.size||DIFFS[g.diff].size),23,brown);
-       html+=btn('level'+idx,'第 '+(idx+1)+' 關'+(ok?'，已完成':''),x,y0,dx-19,dy-18,tile,6);
-     });
-   }
-   el.innerHTML=rect(0,0,1600,900,0,'#49322266','none',0,'data-act="close"')+group(0,0,'<g role="dialog" aria-modal="true" aria-label="'+(help?'怎麼玩':'選關')+'">'+html+'</g>');
+   html+=txt(0,-245,'怎麼玩？',46,'#d65c49');
+   const examples=[['3',[1,1,1],'連著塗三格'],['1   1',[1,0,1],'中間留一格'],['0',[0,0,0],'整排留空白']];
+   examples.forEach(([num,arr,desc],i)=>{
+     const y=-148+i*108;
+     html+=box(-249,y,134,63,32,i===2?'#e8e2d8':'url(#gold)')+txt(-249,y+13,num,36,ink,'class="n" xml:space="preserve"');
+     arr.forEach((on,j)=>{const x=-117+80*j;html+=box(x,y,66,66,11,on?CONFIG.red:'#eee4d5')+(on?'':use('x',x,y,.91,CONFIG.grey))});
+     html+=txt(205,y+11,desc,31);
+   });
+   html+=txt(0,169,'上下、左右都要對。再點一下就能擦掉！',29,brown)+
+     btn('close','繼續畫',0,247,268,80,box(0,0,268,80,40,'url(#red)')+use('brush',-71,0,1,'white')+txt(28,11,'繼續畫',34,'white'));
+   el.innerHTML=rect(0,0,1600,900,0,'#49322266','none',0,'data-act="close"')+group(0,0,'<g role="dialog" aria-modal="true" aria-label="怎麼玩">'+html+'</g>');
    el.lastElementChild.setAttribute('transform',modalT);
    if(svg.matches(':focus-within'))el.querySelector('[role=button]').focus({preventScroll:true});
  }
@@ -579,7 +559,6 @@ const GAME=(()=>{
    g.message=wrong?['點一下亮亮的格子，','擦掉這一格吧！']:['點一下亮亮的格子，','把它塗上顏色吧！'];
    R.prompt(g);R.speech(g);R.modes(g);R.hintBook(g);AUDIO.play('hint');
  }
- function album(){g.modal='album';g.page=Math.floor(g.levelIndex/10);g.pics=cache.pics;R.modal(g)}
  function paintDiffs(){document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===g.diff)))}
  function mountDiffs(){
    const bar=document.createElement('div');
@@ -608,15 +587,10 @@ const GAME=(()=>{
      g.mode=cmd;g.message=cmd==='mark'?CONFIG.tips[2]:null;
      g.hint=-1;
      R.prompt(g);R.hintBook(g);R.speech(g);R.modes(g);
-   }else if(cmd==='album')album();
-   else if(cmd==='next'){
+   }else if(cmd==='next'){
      const next=g.levelIndex+1;load(next,g.cleared.has(next));
    }else if(cmd==='close'){g.modal='';R.modal(g)}
    else if(cmd==='help'){g.modal='help';R.modal(g)}
-   else if(cmd.startsWith('page')){g.page=Number(cmd.slice(4));R.modal(g)}
-   else if(cmd.startsWith('level')){
-     const idx=Number(cmd.slice(5));load(idx,g.cleared.has(idx));
-   }
  }
  function init(){
    try{cache=JSON.parse(KPBStorage('block-painter').get(key))||{}}catch{}
