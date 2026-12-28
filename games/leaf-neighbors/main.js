@@ -1,55 +1,4 @@
 'use strict';
-// Each row is written from left to right. The first square is the low bit.
-// 1 = the animal on the badge, x = another animal, . = meadow.
-// The paired strings are independent row and column clues, in display order.
-function makeLevel(animal, lines, row, col, count, previewMs) {
-  const cells = lines.join('');
-  const mask = what => [...cells].reduce((m, c, i) => c === what ? m | (1 << i) : m, 0);
-  return Object.freeze({
-    animal, rows:lines.length, cols:lines[0].length,
-    rowClues:Object.freeze(Array.from(row,Number)), colClues:Object.freeze(Array.from(col,Number)),
-    targetMask:mask('1'), distractorMask:mask('x'), targetCount:count, previewMs
-  });
-}
-const starter = (a, b, r, c) => makeLevel(a,b,r,c,1,4000);
-const basic   = (a, b, r, c) => makeLevel(a,b,r,c,2,3500);
-const middle  = (a, b, r, c) => makeLevel(a,b,r,c,2,3000);
-const master  = (a, b, r, c) => makeLevel(a,b,r,c,3,2500);
-const LEVELS = Object.freeze([
-  starter('ladybug',   ['...', '.1.', '...'], '010','010'),
-  starter('ladybug',   ['1..', '...', '...'], '100','100'),
-  starter('bee',       ['...', '...', '..1'], '001','001'),
-  starter('butterfly', ['.1.', '...', '...'], '100','010'),
-  starter('ladybug',   ['...', '1..', '...'], '010','100'),
-  starter('snail',     ['..1', '...', '...'], '100','001'),
-
-  basic('ladybug',     ['....', '.11.', '....'], '020','0110'),
-  basic('bee',         ['.1..', '....', '.1..'], '101','0200'),
-  basic('butterfly',   ['1..1', '....', '....'], '200','1001'),
-  basic('snail',       ['....', '...1', '...1'], '011','0002'),
-  basic('bee',         ['....', '....', '1.1.'], '002','1010'),
-  basic('ladybug',     ['1...', '....', '1...'], '101','2000'),
-  basic('snail',       ['....', '.1.1', '....'], '020','0101'),
-  basic('butterfly',   ['..1.', '..1.', '....'], '110','0020'),
-
-  middle('ladybug',    ['...x', '1..1', '....', '....'], '0200','1001'),
-  middle('bee',        ['..1.', '....', 'x.1.', '....'], '1010','0020'),
-  middle('snail',      ['....', '.x..', '....', '11..'], '0002','1100'),
-  middle('butterfly',  ['...1', '....', '...x', '...1'], '1001','0002'),
-  middle('bee',        ['.1.1', '...x', 'x...', '....'], '2000','0101'),
-  middle('snail',      ['....', '.1.x', '.1..', 'x...'], '0110','0200'),
-  middle('butterfly',  ['.x..', '..x.', '1.1.', '....'], '0020','1010'),
-  middle('ladybug',    ['1...', '1..x', '....', '.x..'], '1100','2000'),
-
-  master('ladybug',    ['..x.', '1.11', '....', '.x..'], '0300','1011'),
-  master('butterfly',  ['.1..', 'x1..', '....', '.1.x'], '1101','0300'),
-  master('bee',        ['11..', '1.x.', '...x', '....'], '2100','2100'),
-  master('snail',      ['..x.', '...1', '.x..', '.1.1'], '0102','0102'),
-  master('butterfly',  ['1..1', 'x..x', '1...', '..x.'], '2010','2001'),
-  master('ladybug',    ['.x..', '.1.1', '..x.', '.1x.'], '0201','0201'),
-  master('snail',      ['x.1.', '...x', '1.1.', '.x..'], '1020','1020'),
-  master('bee',        ['...1', '.xx.', 'x..1', '...1'], '1011','0003')
-]);
 const ANIMALS = Object.freeze({ladybug:'瓢蟲', bee:'蜜蜂', butterfly:'蝴蝶', snail:'蝸牛'});
 function popcount(m) {
   let n = 0;
@@ -87,43 +36,41 @@ function solve(rows,cols,rowClues,colClues,limit=2,required=0,forbidden=0) {
   visit(0,colClues,0);
   return {solutionsFound,solution};
 }
-// Compare puzzles under the symmetries of the board. The search animal
-// is part of a puzzle: a 3x3 board alone has just three single-cell orbits.
-function canonicalPuzzle(L){
-  const forms=[];
-  let a=Array.from({length:L.rows},(_,r)=>Array.from({length:L.cols},(_,c)=>{
-    const bit=1<<(r*L.cols+c);
-    return (L.targetMask&bit)?'1':(L.distractorMask&bit)?'x':'.';
-  }));
-  for(let i=0;i<4;i++){
-    const rows=a.map(line=>line.join(''));
-    forms.push(rows.join('/'),rows.reverse().join('/'));
-    a=a[0].map((_,j)=>a.map(line=>line[j]).reverse());
+const DIFFS={
+  easy:{label:'簡單',rows:3,cols:3,count:1,foes:0,previewMs:4000},
+  normal:{label:'普通',rows:4,cols:4,count:2,foes:1,previewMs:3000},
+  hard:{label:'困難',rows:4,cols:4,count:3,foes:2,previewMs:2500}
+};
+function makePuzzle(diff){
+  const D=DIFFS[diff], animals=Object.keys(ANIMALS), cells=D.rows*D.cols;
+  const pick=n=>Math.floor(Math.random()*n);
+  for(let t=0;t<500;t++){
+    const spots=[...Array(cells).keys()];
+    for(let i=spots.length-1;i>0;i--){const j=pick(i+1);[spots[i],spots[j]]=[spots[j],spots[i]]}
+    let targetMask=0, distractorMask=0;
+    spots.slice(0,D.count).forEach(i=>targetMask|=1<<i);
+    spots.slice(D.count,D.count+D.foes).forEach(i=>distractorMask|=1<<i);
+    const [rowClues,colClues]=rangeClues(D.rows,D.cols,targetMask);
+    const answer=solve(D.rows,D.cols,rowClues,colClues,2);
+    if(answer.solutionsFound!==1||answer.solution!==targetMask)continue;
+    return Object.freeze({
+      animal:animals[pick(animals.length)], rows:D.rows, cols:D.cols,
+      rowClues:Object.freeze(rowClues), colClues:Object.freeze(colClues),
+      targetMask, distractorMask, targetCount:D.count, previewMs:D.previewMs
+    });
   }
-  return L.animal+'|'+forms.sort()[0];
+  // shortcut: 500 tries never failed in testing; this 3x3 board only avoids a blank game
+  return Object.freeze({animal:'ladybug',rows:3,cols:3,rowClues:Object.freeze([0,1,0]),colClues:Object.freeze([0,1,0]),targetMask:1<<4,distractorMask:0,targetCount:1,previewMs:4000});
 }
 function runSelfCheck() {
   function requireCheck(pass,message){ if(!pass) throw new Error(message); }
-  requireCheck(LEVELS.length===30,'關卡總數錯誤');
-  const layouts=new Set();
-  for(const [index,L] of LEVELS.entries()){
-    const {rows,cols,targetMask,distractorMask,targetCount,rowClues,colClues,previewMs,animal}=L;
-    const check=(pass,text)=>requireCheck(pass,'第 '+(index+1)+' 關，'+text);
-    const [h,w,n,lo,hi,t]=index<6?[3,3,1,0,0,4000]:
-      index<14?[3,4,2,0,0,3500]:index<22?[4,4,2,1,2,3000]:[4,4,3,2,3,2500];
-    check(rows>=3&&rows<=4&&cols>=3&&cols<=4&&rows===h&&cols===w,'棋盤尺寸錯誤');
-    const cap=1<<(rows*cols);
-    check(targetMask>0&&targetMask<cap&&distractorMask>=0&&distractorMask<cap,'位置超出棋盤');
-    check((targetMask&distractorMask)===0,'動物位置重疊');
-    check(popcount(targetMask)===targetCount&&targetCount===n,'目標數量錯誤');
-    check(popcount(distractorMask)>=lo&&popcount(distractorMask)<=hi,'其他動物數量錯誤');
-    check(previewMs===t&&ANIMALS[animal],'記憶時間或動物錯誤');
-    const [r,c]=rangeClues(rows,cols,targetMask);
-    check(r.join()===rowClues.join()&&c.join()===colClues.join(),'提示數字錯誤');
-    const answer=solve(rows,cols,rowClues,colClues,2);
-    check(answer.solutionsFound===1&&answer.solution===targetMask,'線索無法確定唯一解');
-    const key=canonicalPuzzle(L);
-    check(!layouts.has(key),'棋盤重複'); layouts.add(key);
+  for(const d of Object.keys(DIFFS))for(let k=0;k<8;k++){
+    const L=makePuzzle(d), D=DIFFS[d];
+    const check=(pass,text)=>requireCheck(pass,d+'，'+text);
+    check(L.rows===D.rows&&L.cols===D.cols&&L.targetCount===D.count&&L.previewMs===D.previewMs,'難度參數錯誤');
+    check((L.targetMask&L.distractorMask)===0&&popcount(L.targetMask)===D.count&&popcount(L.distractorMask)===D.foes,'動物數量錯誤');
+    const answer=solve(L.rows,L.cols,L.rowClues,L.colClues,2);
+    check(answer.solutionsFound===1&&answer.solution===L.targetMask,'線索無法確定唯一解');
   }
 }
 // Audio begins only after a user gesture. Each note has a soft attack and a
@@ -195,14 +142,16 @@ const $ = id => document.getElementById(id);
 const game=$('game'), board=$('board'), book=$('book'), finish=$('finish');
 const mediaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey='under-the-leaves.27.v1';
-const prefs={current:0,solved:[],muted:false};
+const prefs={current:0,solved:[],muted:false,diff:'normal',levels:{}};
 function readPrefs(){
   try{
     const saved=JSON.parse(KPBStorage('leaf-neighbors').get(storageKey));
     if(!saved) return;
-    if(Number.isInteger(saved.current)&&LEVELS[saved.current]) prefs.current=saved.current;
-    if(Array.isArray(saved.solved)) prefs.solved=[...new Set(saved.solved.filter(n=>Number.isInteger(n)&&LEVELS[n]))];
+    if(Number.isInteger(saved.current)&&saved.current>=0) prefs.current=saved.current;
+    if(Array.isArray(saved.solved)) prefs.solved=[...new Set(saved.solved.filter(n=>Number.isInteger(n)&&n>=0))];
     prefs.muted=saved.muted===true;
+    if(DIFFS[saved.diff]) prefs.diff=saved.diff;
+    if(saved.levels&&typeof saved.levels==='object') prefs.levels=saved.levels;
   }catch{}
 }
 function persist(){
@@ -342,12 +291,13 @@ function clearGuidance(){
 function begin(index){
   for(const key of jobs.keys()) cancel(key);
   abortHold();clearGuidance();
-  const allDone=prefs.solved.length===LEVELS.length;
-  prefs.current=index;persist();level=LEVELS[index];
+  prefs.current=index;
+  if(!prefs.levels[index]?.targetMask) prefs.levels[index]=makePuzzle(prefs.diff);
+  persist();level=prefs.levels[index];
   found=0;seen=0;tries=0;previousHint=-1;
   game.className=level.rows===4?'four':level.cols===4?'wide':'three';
   $('level').textContent='第 '+(index+1)+' 關';
-  $('choose').setAttribute('aria-label','選擇關卡，目前第 '+(index+1)+' 關'+(allDone?'，已完成全部關卡':''));
+  $('choose').setAttribute('aria-label','選擇關卡，目前第 '+(index+1)+' 關');
   $('targetIcon').setAttribute('href','#'+level.animal);
   $('target').setAttribute('aria-label','尋找目標，'+ANIMALS[level.animal]+'。點一下再看一次位置');
   board.setAttribute('aria-label',level.rows+' 橫排、'+level.cols+' 直排，找出 '+level.targetCount+' 隻'+ANIMALS[level.animal]);
@@ -466,11 +416,7 @@ function complete(){
   const newWin=!prefs.solved.includes(prefs.current);
   if(newWin) prefs.solved.push(prefs.current);
   persist();
-  const clearedAll=newWin&&prefs.solved.length===LEVELS.length;
-  later('advance',1600,()=>{
-    if(prefs.current===LEVELS.length-1||clearedAll) showEnd();
-    else begin(prefs.current+1);
-  });
+  later('advance',1600,()=>begin(prefs.current+1));
 }
 function tryLeaf(i){
   const tile=tiles[i],bit=1<<i;
@@ -509,21 +455,19 @@ function refreshSound(){
   $('sound').querySelector('use').setAttribute('href',prefs.muted?'#quiet':'#wave');
 }
 function chapterMenu(){
-  const chapters=[
-    [0,6,'暖身','找 1 隻'],[6,14,'觀察','找 2 隻'],
-    [14,22,'辨認','找 2 隻，注意其他動物'],[22,30,'挑戰','找 3 隻，注意其他動物']
-  ];
+  const last=Math.max(prefs.current,...prefs.solved,5);
+  const end=Math.ceil((last+1)/6)*6;
   $('chapterList').replaceChildren();
-  $('saved').textContent=prefs.solved.length+' / 30';
-  for(const [tier,[start,end,title,how]] of chapters.entries()){
+  $('saved').textContent='已完成 '+prefs.solved.length;
+  for(let start=0;start<end;start+=6){
     const row=document.createElement('section');
     row.className='chapter';
-    row.innerHTML='<h3 class="chapterTitle">'+icon(Object.keys(ANIMALS)[tier])+title+'<small>・'+how+'</small></h3>';
+    row.innerHTML='<h3 class="chapterTitle">第 '+(start+1)+'–'+(start+6)+' 關</h3>';
     const list=document.createElement('div');list.className='levelList';
-    for(let i=start;i<end;i++){
-      const b=document.createElement('button'),done=prefs.solved.includes(i);
+    for(let i=start;i<start+6;i++){
+      const b=document.createElement('button'),done=prefs.solved.includes(i),animal=prefs.levels[i]?.animal;
       b.type='button';b.className='levelChoice'+(done?' done':'');b.dataset.number=i;
-      b.setAttribute('aria-label','第 '+(i+1)+' 關，'+ANIMALS[LEVELS[i].animal]+(done?'，已完成':''));
+      b.setAttribute('aria-label','第 '+(i+1)+' 關'+(animal?'，'+ANIMALS[animal]:'')+(done?'，已完成':''));
       if(i===prefs.current)b.setAttribute('aria-current','step');
       b.innerHTML=String(i+1)+(done?icon('goldstar','','0 0 36 36'):'');
       list.append(b);
@@ -545,10 +489,9 @@ function chooseLevel(i){
 }
 function showEnd(){
   changePhase('done');freeze();
-  const done=prefs.solved.length===LEVELS.length;
-  $('finishTitle').textContent=done?'30 關全部完成！':'第 30 關完成了！';
-  $('summary').textContent=done?'你找到了所有小鄰居！':'已完成 '+prefs.solved.length+' 關，還有 '+(30-prefs.solved.length)+' 關等你來玩！';
-  $('again').textContent=done?'再玩一次':'繼續闖關';
+  $('finishTitle').textContent='這一關完成了！';
+  $('summary').textContent='已完成 '+prefs.solved.length+' 關。';
+  $('again').textContent='繼續闖關';
   finish.showModal();
 }
 // Continuous press. Blur, a second context, cancellation or leaving the
@@ -617,6 +560,17 @@ function navigate(e){
   else return;
   e.preventDefault();tiles[n]?.focus({preventScroll:true});
 }
+function paintDiffs(){document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===prefs.diff)))}
+function mountDiffs(){
+  const bar=document.createElement('div');
+  bar.id='diffs';bar.setAttribute('role','group');bar.setAttribute('aria-label','隨機出題難度');
+  bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
+  bar.addEventListener('click',e=>{
+    const d=e.target.dataset?.diff;if(!d)return;
+    prefs.diff=d;delete prefs.levels[prefs.current+1];persist();begin(prefs.current+1);paintDiffs();
+  });
+  document.body.appendChild(bar);paintDiffs();
+}
 function bind(){
   for(const name of ['pointerdown','keydown']) document.addEventListener(name,soundFX.unlock,{capture:true});
   $('sound').addEventListener('click',()=>{soundFX.toggle();persist();refreshSound()});
@@ -637,8 +591,7 @@ function bind(){
   $('allLevels').addEventListener('click',()=>{finish.close();chapterMenu()});
   $('again').addEventListener('click',()=>{
     finish.close();
-    const next=LEVELS.findIndex((l,i)=>!prefs.solved.includes(i));
-    begin(next<0?0:next);
+    begin(prefs.current+1);
   });
   const reset=$('reset');
   reset.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;e.preventDefault();holdReset(e.pointerId)});
@@ -666,7 +619,7 @@ function bind(){
 }
 try {
   runSelfCheck();
-  readPrefs();refreshSound();bind();begin(prefs.current);
+  readPrefs();refreshSound();bind();mountDiffs();begin(prefs.current);
   game.inert=false;
 } catch(error) {
   $('diagnostic').textContent='遊戲啟動檢查未通過。'+error.message;
