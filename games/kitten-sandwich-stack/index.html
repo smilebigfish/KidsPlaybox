@@ -25,7 +25,7 @@
 <main id="board" aria-label="小貓咪疊三明治">
 <h1><svg viewBox="0 0 60 60" aria-hidden="true" fill="#da9251"><ellipse cx="9" cy="24" rx="6" ry="8" transform="rotate(-30 9 24)"/><ellipse cx="22" cy="13" rx="6.5" ry="9" transform="rotate(-10 22 13)"/><ellipse cx="39" cy="13" rx="6.5" ry="9" transform="rotate(10 39 13)"/><ellipse cx="52" cy="24" rx="6" ry="8" transform="rotate(30 52 24)"/><path d="M16 34Q30 13 44 34C58 49 46 58 36 54Q30 51 24 54C10 58 4 46 16 34"/></svg>小貓咪疊三明治</h1>
 <header>
-<div class="modes" role="group" aria-label="選擇難度"><button aria-pressed="true">簡單</button><button aria-pressed="false">普通</button><button aria-pressed="false">困難</button></div>
+<button class="modes" id="diff" type="button" aria-label="目前難度簡單，點一下選擇難度">簡單</button>
 <button class="round" id="sound" aria-pressed="true" aria-label="音效">
 <svg viewBox="0 0 60 60" stroke="currentColor" stroke-linecap="round" stroke-width="5" fill="none"><path d="M5 24Q5 21 8 21H15L28 10Q31 8 31 12V48Q31 52 28 50L15 39H8Q5 39 5 36Z" fill="currentColor" stroke-width="3"/><path class="waves" d="M40 21Q48 30 40 39M48 13Q63 30 48 47"/><path class="mute" d="M40 23L54 37M54 23L40 37"/></svg>
 </button>
@@ -117,6 +117,8 @@
 <div id="dock" role="group" aria-label="選擇食材"></div>
 <div id="party" aria-hidden="true"></div>
 </main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>

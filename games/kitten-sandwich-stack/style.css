@@ -13,9 +13,7 @@ h1,.ticket,.tile,#prompt,.modes,.round{border:var(--edge);box-shadow:var(--depth
 h1{position:absolute;top:52px;left:55px;display:flex;align-items:center;gap:13px;font-size:57px;margin:0;letter-spacing:1px;border-radius:32px;padding:14px 28px 19px 24px;white-space:nowrap}
 h1 svg{width:62px;height:62px;transform:rotate(-14deg)}
 header{position:absolute;top:48px;right:58px;display:flex;align-items:center;gap:30px;height:112px;z-index:5}
-.modes{padding:6px;display:flex;gap:2px;background:#f1dcc2;border-radius:65px;box-shadow:var(--depth),inset 0 3px 8px #97591922}
-.modes button{min-width:143px;font-size:36px;line-height:1;padding:13px 18px 17px;border-radius:50px;transition:background .2s,box-shadow .2s}
-.modes button[aria-pressed=true]{background:#fff3d7;box-shadow:0 5px 9px #8d4c233d,inset 0 3px #fff9e9}
+.modes{min-width:168px;font-size:36px;line-height:1;padding:19px 28px 22px;border-radius:50px;background:#fff3d7;box-shadow:0 5px 9px #8d4c233d,inset 0 3px #fff9e9}
 .round{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;color:#93613e;position:relative;background:linear-gradient(#ffedc8,#ffdaa0);box-shadow:var(--depth),inset 0 -6px #ecaf6490}
 .round>svg:first-child{width:54%;height:54%}
 #reset{width:109px;height:109px}
@@ -23,7 +21,7 @@ header{position:absolute;top:48px;right:58px;display:flex;align-items:center;gap
 #reset .caption{position:absolute;top:calc(100% + 15px);font-size:29px;white-space:nowrap;line-height:1.2}
 .caption small{display:block;font-weight:500;font-size:21px;color:#8c654d;margin-top:3px}
 #sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
-#sound:active,.modes button:active,.tile:active{transform:translateY(3px) scale(.96)}
+#sound:active,.modes:active,.tile:active{transform:translateY(3px) scale(.96)}
 .ticket{position:absolute;top:198px;left:81px;bottom:calc(var(--floor) + 41px);width:299px;border-radius:31px;display:flex;flex-direction:column;padding:12px 15px;background:linear-gradient(120deg,#fff8ed,#fff5e7)}
 .ticket h2{display:flex;align-items:center;gap:13px;justify-content:center;margin:7px 10px 2px;font-size:26px;font-weight:600;color:#906847}
 .ticket h2::before,.ticket h2::after{height:3px;border-radius:3px;content:"";flex:1;background:#efdec3}

@@ -186,9 +186,19 @@ const transitions={
  READY:['STACKING','NEXT_ROUND'],STACKING:['STACKING','WIN','NEXT_ROUND'],
  WIN:['NEXT_ROUND'],NEXT_ROUND:['READY']
 };
-let state='NEXT_ROUND',difficulty=0,currentOrder=[],currentLayerIndex=0,wrongAttempts=0;
+const KEYS=['easy','normal','hard'],LABELS=['簡單','普通','困難'],store=window.KPBStorage?.('kitten-sandwich-stack');
+let state='NEXT_ROUND',difficulty=Math.max(0,KEYS.indexOf(store?.get('diff'))),currentOrder=[],currentLayerIndex=0,wrongAttempts=0;
 let timer,catTimer,burstTimer;
-const cards={},modes=Array.from(document.querySelectorAll('.modes button'));
+const cards={},diffBtn=$('diff');
+function paintDiff(){
+ const label=LABELS[difficulty];
+ diffBtn.textContent=label;diffBtn.setAttribute('aria-label','目前難度'+label+'，點一下選擇難度');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
+function setDiff(key){
+ const i=KEYS.indexOf(key);if(i<0||i===difficulty)return;
+ difficulty=i;store?.set('diff',key);round();effect('pop');paintDiff()
+}
 const stack=$('stack'),ticket=$('order'),cat=$('mascot'),ghost=$('ghost');
 const tick=svg('<circle cx="20" cy="20" r="19" fill="#85bc70" stroke="#fffcf1" stroke-width="2"/><path d="M11 20L17 26L29 14" stroke="white" stroke-width="5"/>','0 0 40 40');
 function move(to){
@@ -239,7 +249,7 @@ function round(reset=false){
  stack.replaceChildren();stack.className='';stack.style.animation='';cat.className='';
  stack.removeAttribute('tabindex');stack.removeAttribute('role');stack.removeAttribute('aria-label');
  $('party').replaceChildren();$('burst').replaceChildren();
- modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===difficulty)));
+ paintDiff();
  ticket.innerHTML=currentOrder.map(t=>'<li data-type="'+t+'"><span class="mini">'+getIngredientSVG(t,'ticket')+'</span></li>').join('');
  $('prompt').textContent='照著左邊點餐單，把三明治疊起來吧！';
  move('READY');highlight();
@@ -305,10 +315,8 @@ types.forEach(type=>{
  card.onclick=()=>take(type);
  cards[type]=card;$('dock').append(card);
 });
-modes.forEach((btn,i)=>btn.onclick=()=>{
- if(i===difficulty)return;
- difficulty=i;round();effect('pop');
-});
+diffBtn.onclick=()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()};
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[difficulty],setDiff});
 $('hat').onclick=()=>{animate($('hatArt'),'hop',.57);effect('hat')};
 $('plate').onclick=()=>{effect('tink');animate($('plate'),'jelly',.31)};
 stack.onclick=()=>{if(state==='WIN'){animate(stack,'jelly',.5);effect('pop')}};
