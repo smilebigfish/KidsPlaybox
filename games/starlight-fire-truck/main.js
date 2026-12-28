@@ -363,6 +363,9 @@ function bonfire(parent){
 }
 const targets=[],spare=[[],[],[]],screen=$('fx');
 let time=0,wave=0,total=0,combo=0,points=0,lastHit=-10,remaining=0,between=0,charge=0;
+const store=window.KPBStorage('starlight-fire-truck');
+const DIFFS={easy:{label:'簡單',keep:0.55,stack:1},normal:{label:'普通',keep:1,stack:1},hard:{label:'困難',keep:1,stack:2}};
+let diff=DIFFS[store.get('diff')]?store.get('diff'):'easy';
 // 每個點依序存放地面 X、Z 和木箱層數，B 代表泡泡桶，S 代表星環。
 const patterns=[
  [[-11.26,.36],[-6.72,-3.7],[-3.63,-10.72],[6.55,-6.86],[11.42,4.48],[6.45,9.73],[-1.31,11.83],
@@ -393,14 +396,29 @@ function spawn(kind,x,z,n=0){
 }
 function nextWave(){
  targets.splice(0).forEach(recycle);wave++;between=0;remaining=0;
- $('wave').textContent=String(wave).padStart(2,'0');
  const k=(wave-1)%3,mirror=Math.floor((wave-1)/3)%2?-1:1;
- for(let [x,z,t=1] of patterns[k]){
-  if(typeof t==='number')for(let j=0;j<t;j++)spawn(0,x*mirror,z,j);
+ const cfg=DIFFS[diff],spots=patterns[k],keep=Math.max(4,Math.round(spots.length*cfg.keep));
+ for(let i=0;i<keep;i++){
+  const [x,z,t=1]=spots[i];
+  if(typeof t==='number')for(let j=0;j<t*cfg.stack;j++)spawn(0,x*mirror,z,j);
   else spawn(t==='B'?1:2,x*mirror,z)
  }
- if(wave>1)say('第 '+wave+' 波　'+['環形陣','積木高塔','十字陣'][k],1050)
+ if(wave>1)say(['環形陣','積木高塔','十字陣'][k]+'　'+points+' 分',1050)
 }
+function refreshDiffBar(){
+ $('diffLabel').textContent=DIFFS[diff].label;
+ $('diffChip').setAttribute('aria-label','目前難度'+DIFFS[diff].label+'，點一下選擇難度');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
+function setDiff(key){
+ if(!DIFFS[key]||key===diff)return;
+ diff=key;store.set('diff',key);refreshDiffBar();
+ wave=0;points=0;combo=0;$('out').textContent='0';$('combo').textContent='×0';
+ nextWave()
+}
+$('diffChip').onclick=()=>{unlock();if(window.KPBDiffPicker)KPBDiffPicker.open()};
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>diff,setDiff});
+refreshDiffBar();
 
 let ctx,master,jet,noise,muted=false,held=null;
 function gain(dest,vol){
@@ -627,7 +645,7 @@ function tickTargets(dt){
  }
  if(combo&&time-lastHit>3.25){combo=0;$('combo').textContent='×0'}
  if(remaining===0&&!between){
-  between=time+2.33;chord();say('第 '+wave+' 波完成　'+points+' 分',1670);
+  between=time+2.33;chord();say('這一陣滅完了　'+points+' 分',1670);
   for(let x of [-7,0,7])burst(x,x?4.69:6.93,-3.9,72)
  }
  if(between&&time>=between){reclaimShots();nextWave()}

@@ -5,8 +5,9 @@ canvas,#sky,#fx{position:fixed;inset:0;width:100%;height:100%;display:block}
 canvas{cursor:crosshair;touch-action:none}
 #sky,#fx,#panel,#message{pointer-events:none}
 #panel,button{position:fixed;border:3px solid #fffe;background:#ffffffe0;border-radius:26px;box-shadow:0 4px 0 #6094b533,0 9px 22px #35668c1f}
-#panel{top:max(18px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left));display:flex;padding:11px 2px;align-items:center}
+#panel{top:max(48px,calc(env(safe-area-inset-top) + 40px));left:max(20px,env(safe-area-inset-left));display:flex;padding:11px 2px;align-items:center;pointer-events:auto}
 .stat{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 9px;line-height:1.02;padding:0 18px}
+#diffChip{position:static;border:0;background:transparent;box-shadow:none;border-radius:0;cursor:pointer;color:inherit;font:inherit}
 .stat+.stat{border-left:2px solid #daeaf2}
 .stat svg{grid-row:span 2;width:34px;height:38px;filter:drop-shadow(0 2px 0 #284a6e12)}
 .stat small{font-weight:900;font-size:12px;letter-spacing:1px;color:#53718c}
@@ -29,7 +30,7 @@ button:focus-visible{outline:4px solid #1671c0}
 @keyframes rise{0%{transform:translate(-50%,0) scale(.6)}25%{transform:translate(-50%,-22px) scale(1.16)}100%{transform:translate(-50%,-80px);opacity:0}}
 @keyframes ready{to{filter:drop-shadow(0 0 13px #ffbc17) drop-shadow(0 0 5px white)}}
 @media(max-width:1160px),(max-height:570px){
-#panel{top:max(10px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));padding:8px 0;border-radius:20px;border-width:2px}
+#panel{top:max(44px,calc(env(safe-area-inset-top) + 36px));left:max(8px,env(safe-area-inset-left));padding:8px 0;border-radius:20px;border-width:2px}
 .stat{padding:0 9px;gap:0 5px}.stat svg{width:24px;height:29px}.stat small{font-size:10px;letter-spacing:0}.stat b{font-size:20px}
 #sound{width:44px;height:44px;top:max(10px,env(safe-area-inset-top));right:max(9px,env(safe-area-inset-right))}
 #message{top:18%}#power{width:clamp(67px,12vh,112px);bottom:max(7px,env(safe-area-inset-bottom))}

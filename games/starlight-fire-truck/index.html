@@ -18,9 +18,9 @@
 <canvas id="view" aria-label="星光一號消防車，按住並拖曳噴水，集滿水壓後按蓄力水球"></canvas>
 <div id="fx"></div>
 <div id="panel">
-<div class="stat">
+<button type="button" class="stat" id="diffChip" aria-label="目前難度簡單，點一下選擇難度">
 <svg viewBox="0 0 40 42"><path d="M7 38V5" stroke="#315685" stroke-width="5" stroke-linecap="round"/><path d="M7 6Q15 1 23 6Q29 9 36 5V25Q29 29 22 26Q15 21 7 26Z" fill="#26b8f5" stroke="#1281d6" stroke-width="2.4" stroke-linejoin="round"/><path d="m20 9 2 4 5 1-4 3 1 5-4-2.5-4 2.5 1-5-4-3 5-1" fill="white"/></svg>
-<small>波次</small><b id="wave">01</b></div>
+<small>難度</small><b id="diffLabel">簡單</b></button>
 <div class="stat">
 <svg viewBox="0 0 40 44"><path d="M18 2Q20 10 11 18Q8 21 8 14C-7 37 16 46 28 39Q41 33 34 16L30 21Q30 10 18 2Z" fill="#ff7140" stroke="#e95029" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 17Q20 22 14 27C4 42 37 45 26 25L24 29Z" fill="#ffde46"/></svg>
 <small>熄滅</small><b id="out">0</b></div>
@@ -50,6 +50,8 @@
 </button>
 <div id="message" role="status"></div>
 <script src="../../shared/vendor/three.r128.min.js"></script>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>
