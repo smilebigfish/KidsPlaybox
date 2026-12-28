@@ -77,10 +77,16 @@ const createContentItem = (item, cat) => {
   });
 
   const thumb = document.createElement('img');
-  thumb.src = `assets/thumbs/${item.id}.jpg`;
+  const thumbSrc = `assets/thumbs/${item.id}.jpg`;
   thumb.alt = '';
   thumb.loading = 'lazy';
   thumb.className = 'content-thumb';
+  thumb.addEventListener('error', () => {
+    if (thumb.dataset.retried) return;
+    thumb.dataset.retried = '1';
+    thumb.src = `${thumbSrc}?r=1`;
+  });
+  thumb.src = thumbSrc;
 
   const textBox = document.createElement('div');
   textBox.className = 'content-text';
@@ -105,13 +111,8 @@ const createContentItem = (item, cat) => {
   ageLabel.className = 'content-age';
   ageLabel.textContent = item.ageRange;
 
-  const arrow = document.createElement('span');
-  arrow.className = 'content-arrow';
-  arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '→';
-
   textBox.append(title, description);
-  metaBox.append(ageLabel, arrow);
+  metaBox.append(ageLabel);
   link.append(thumb, textBox, metaBox);
   listItem.append(link);
   return listItem;
