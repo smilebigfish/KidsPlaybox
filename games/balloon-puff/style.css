@@ -14,9 +14,14 @@ html, body {
   .ui svg { width: 56px; height: 56px; display: block; pointer-events: none; }
   #btnSound { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); }
   #btnReset { top: max(10px, env(safe-area-inset-top)); right: calc(max(10px, env(safe-area-inset-right)) + 80px); opacity: .75; }
-  #btnReplay {
-    width: 160px; height: 160px; left: 50%; bottom: max(4vh, 24px);
-    margin-left: -80px; display: none; animation: breathe 1.6s ease-in-out infinite;
+  /* difficulty pills: under the progress row on the left, clear of the back pill and the pump */
+  #diffBar {
+    position: fixed; z-index: 2; top: max(92px, calc(env(safe-area-inset-top) + 80px)); left: max(12px, env(safe-area-inset-left));
+    display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.6);
   }
-  #btnReplay svg { width: 160px; height: 160px; }
-  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  #diffBar button {
+    min-width: 52px; height: 40px; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer;
+    font: 700 18px/1 "PingFang TC", "Noto Sans TC", system-ui, sans-serif; color: #7A7A7A; background: transparent;
+    touch-action: none;
+  }
+  #diffBar button[aria-pressed="true"] { color: #fff; background: #2A9D8F; }

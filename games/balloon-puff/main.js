@@ -25,25 +25,20 @@
   // SVG namespace assembled at runtime so the source holds no URL text
   var SVG_NS = ['ht', 'tp:', '//www.w3.org/2000/svg'].join('');
 
-  // 10 progressive rounds. Radii are design units (1 unit = 1px on a 720px-tall screen).
-  var LEVELS = [
-    { minRadius: 40, targetRadius: 120, tolerance: 30, maxRadius: 185, speed: 52 },
-    { minRadius: 40, targetRadius: 135, tolerance: 29, maxRadius: 195, speed: 56 },
-    { minRadius: 40, targetRadius: 150, tolerance: 28, maxRadius: 205, speed: 60 },
-    { minRadius: 38, targetRadius: 128, tolerance: 26, maxRadius: 188, speed: 64 },
-    { minRadius: 40, targetRadius: 165, tolerance: 26, maxRadius: 215, speed: 62 },
-    { minRadius: 38, targetRadius: 142, tolerance: 24, maxRadius: 198, speed: 68 },
-    { minRadius: 40, targetRadius: 175, tolerance: 24, maxRadius: 222, speed: 66 },
-    { minRadius: 36, targetRadius: 132, tolerance: 22, maxRadius: 186, speed: 72 },
-    { minRadius: 40, targetRadius: 160, tolerance: 21, maxRadius: 210, speed: 74 },
-    { minRadius: 40, targetRadius: 180, tolerance: 20, maxRadius: 225, speed: 76 }
-  ];
-  var ROUNDS = LEVELS.length;
+  // Endless random rounds. Radii are design units (1 unit = 1px on a 720px-tall screen).
+  // tol = how far from the target still counts; speed = inflation per second.
+  var DIFFS = {
+    easy:   { label: '簡單', tol: [30, 36], speed: [48, 58], target: [115, 150] },
+    normal: { label: '普通', tol: [22, 28], speed: [58, 70], target: [125, 170] },
+    hard:   { label: '困難', tol: [14, 19], speed: [70, 82], target: [135, 185] }
+  };
+  var store = window.KPBStorage('balloon-puff');
+  var diff = DIFFS[store.get('diff', null)] ? store.get('diff', null) : 'normal';
+  var SHOWN = 10; // progress row shows the last rounds in groups of ten
 
   var T_TOO_SMALL = 0.75;   // seconds of gentle wobble
   var T_DEFLATE = 1.0;      // seconds of "pffft"
   var T_SUCCESS = 2.4;      // seconds of float-up
-  var T_REPLAY_READY = 1.5; // replay button appears after this (avoids accidental taps)
 
   /* ======================================================================
      Small helpers
@@ -211,7 +206,7 @@
      ====================================================================== */
   var S = {
     state: 'IDLE', t: 0, round: 0, r: 40, pointerId: null, ignoredPointer: null,
-    done: [], doneAt: [], trophies: [], idleTime: 0, presses: 0,
+    level: null, done: [], doneAt: [], trophies: [], idleTime: 0, presses: 0,
     bounceY: 0, bounceV: 0, spawnT: 1, deflateFrom: 40, flyX: 0, flyY: 0,
     stats: { deflates: 0, successes: 0, tooSmall: 0 },
     resetHold: false, resetProg: 0, celebrateSpawn: 0
@@ -219,7 +214,12 @@
   var G = 0;              // global clock (s)
   var particles = [];
 
-  function lvl() { return LEVELS[S.round]; }
+  function lvl() { return S.level; }
+  function makeLevel() {
+    var D = DIFFS[diff], ri = function (a) { return Math.round(rand(a[0], a[1])); };
+    var tol = ri(D.tol), target = ri(D.target);
+    return { minRadius: 40, targetRadius: target, tolerance: tol, maxRadius: target + tol + 30, speed: ri(D.speed) };
+  }
   function colorOf(i) { return COLORS[i % COLORS.length]; }
   function band() { var L = lvl(); return [L.targetRadius - L.tolerance, L.targetRadius + L.tolerance]; }
   function inBand() { var b = band(); return S.r >= b[0] && S.r <= b[1]; }
@@ -230,21 +230,19 @@
     return { color: colorOf(i), x: rand(0.08, 0.92), y: rand(0.1, 0.36), ph: rand(0, TAU), vx: rand(6, 14) * (Math.random() < 0.5 ? -1 : 1), s: rand(0.8, 1.15) };
   }
 
-  function resetGame(round, done) {
+  function resetGame() {
     A.humStop();
-    S.round = round || 0;
-    S.done = done ? done.slice() : [];
-    for (var i = 0; i < ROUNDS; i++) if (S.done[i] !== true) S.done[i] = false;
+    S.round = 0;
+    S.level = makeLevel();
+    S.done = [];
     S.doneAt = [];
     S.trophies = [];
-    for (var j = 0; j < ROUNDS; j++) if (S.done[j]) S.trophies.push(makeTrophy(j));
     S.r = lvl().minRadius;
     S.pointerId = null; S.ignoredPointer = null;
     S.bounceY = 0; S.bounceV = 0; S.spawnT = 0; S.idleTime = 0;
     S.resetHold = false; S.resetProg = 0;
     particles.length = 0;
     setState('IDLE');
-    showReplay(false);
   }
 
   /* ---------------- transitions ---------------- */
@@ -300,14 +298,8 @@
 
   function nextRound() {
     S.trophies.push(makeTrophy(S.round));
-    if (S.round >= ROUNDS - 1) {
-      setState('CELEBRATE');
-      S.celebrateSpawn = 0;
-      A.fanfare();
-      burst(CX, H * 0.42, 70, 120 * U);
-      return;
-    }
     S.round++;
+    S.level = makeLevel();
     S.r = lvl().minRadius;
     S.spawnT = 0; S.idleTime = 0;
     S.bounceY = 0; S.bounceV = 0;
@@ -354,14 +346,6 @@
         break;
       case 'SUCCESS':
         if (S.t >= T_SUCCESS) nextRound();
-        break;
-      case 'CELEBRATE':
-        S.celebrateSpawn -= dt;
-        if (S.celebrateSpawn <= 0) {
-          S.celebrateSpawn = 0.12;
-          for (var k = 0; k < 3; k++) confetti(rand(0, W), -20, rand(-60, 60) * U, rand(40, 140) * U, 3.2);
-        }
-        if (S.t >= T_REPLAY_READY && !replayShown) showReplay(true);
         break;
     }
 
@@ -831,7 +815,6 @@
       drawBalloon(x, y, S.r * U * s * pump, col, { hot: hot, mood: 'happy', angle: Math.sin(t * 2.4) * 0.06 });
       return;
     }
-    if (S.state === 'CELEBRATE') return;
     var o = balloonOffset(), R = S.r * U * o.scale;
     var x0 = CX + o.x, y0 = CY + o.y;
     drawBalloon(x0, y0, R, col, { mood: moodNow(), angle: o.angle, sx: o.sx, sy: o.sy });
@@ -953,13 +936,15 @@
 
   function drawProgress() {
     var c = ctx, s = Math.max(U, 0.72), x0 = 34 * s + 8, y0 = 46 * s + 8, gap = 37 * s;
-    for (var i = 0; i < ROUNDS; i++) {
-      var x = x0 + i * gap, col = colorOf(i);
+    var base = Math.floor(S.round / SHOWN) * SHOWN; // endless: the row refills every ten wins
+    for (var k = 0; k < SHOWN; k++) {
+      var i = base + k;
+      var x = x0 + k * gap, col = colorOf(i);
       if (S.done[i]) {
         var at = S.doneAt[i], pop = at != null ? clamp((G - at) / 0.5, 0, 1) : 1;
         var sc = at != null ? easeOutBack(pop) : 1;
         drawBalloon(x, y0 - 3 * s, 13 * s * Math.max(0.01, sc), col, { mood: 'none', stringLen: 9 * s, ph: i });
-      } else if (i === S.round && S.state !== 'CELEBRATE') {
+      } else if (i === S.round) {
         var pl = 1 + 0.12 * Math.sin(G * 4);
         c.fillStyle = rgba(col, 0.55);
         c.beginPath(); c.arc(x, y0, 10 * s * pl, 0, TAU); c.fill();
@@ -972,68 +957,19 @@
     }
   }
 
-  function drawCelebration() {
-    var c = ctx, t = S.t;
-    // rainbow
-    var cols = ['#F4A58E', '#F1D48C', '#9FD8B4', '#94C7EC', '#C9A8EE'];
-    var rx = CX, ry = H * 0.98, base = Math.min(W * 0.42, H * 0.78), bw = 24 * U;
-    var sweep = easeOut(clamp(t / 1.2, 0, 1));
-    c.save();
-    c.lineWidth = bw; c.lineCap = 'round';
-    for (var i = 0; i < cols.length; i++) {
-      c.strokeStyle = cols[i]; c.globalAlpha = 0.75;
-      c.beginPath(); c.arc(rx, ry, base - i * bw, Math.PI, Math.PI + Math.PI * sweep); c.stroke();
-    }
-    c.restore();
-    // sun-burst behind the star
-    var sx = CX, sy = H * 0.4, pop = easeOutBack(clamp(t / 0.7, 0, 1)), sr = 92 * U * pop;
-    c.save();
-    c.translate(sx, sy); c.rotate(G * 0.25);
-    c.fillStyle = 'rgba(233,196,106,0.18)';
-    for (var k = 0; k < 12; k++) {
-      c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, sr * 2.6, k * TAU / 12, k * TAU / 12 + TAU / 24); c.closePath(); c.fill();
-    }
-    c.restore();
-    // big happy star
-    if (sr > 1) {
-      c.save();
-      c.translate(sx, sy); c.rotate(Math.sin(G * 1.8) * 0.08);
-      starPath(0, 6 * U, sr, 5, 0.55); c.fillStyle = '#D9AE48'; c.fill();
-      starPath(0, 0, sr, 5, 0.55); c.fillStyle = '#E9C46A'; c.fill();
-      c.globalAlpha = 0.45; c.fillStyle = '#FFFFFF';
-      c.beginPath(); c.ellipse(-sr * 0.22, -sr * 0.3, sr * 0.14, sr * 0.07, -0.6, 0, TAU); c.fill();
-      c.globalAlpha = 1;
-      drawFace(sr * 0.08, sr * 0.62, '#E9C46A', 'happy');
-      c.restore();
-    }
-    // parade of all ten hot-air balloons
-    for (var j = 0; j < ROUNDS; j++) {
-      var a = Math.PI + (j + 0.5) / ROUNDS * Math.PI;
-      var rr = Math.min(W * 0.4, H * 0.58);
-      var delay = j * 0.08, pp = easeOut(clamp((t - delay) / 1.1, 0, 1));
-      var bx = CX + Math.cos(a) * rr, by = H * 0.62 + Math.sin(a) * rr * 0.75;
-      by = lerp(H + 80 * U, by, pp) + Math.sin(G * 1.7 + j) * 8 * U;
-      drawBalloon(bx, by, 30 * Math.max(U, 0.7), colorOf(j), { hot: 1, mood: 'happy', angle: Math.sin(G * 1.3 + j) * 0.06 });
-    }
-  }
-
   function render() {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     drawSky();
-    if (S.state !== 'CELEBRATE') drawTrophies();
+    drawTrophies();
     drawClouds();
     drawHills();
-    if (S.state === 'CELEBRATE') {
-      drawCelebration();
-    } else {
-      drawSparkles();
-      drawTargetZone();
-      drawHose();
-      drawMainBalloon();
-      drawRingOverlay();
-      drawPump();
-      drawHint();
-    }
+    drawSparkles();
+    drawTargetZone();
+    drawHose();
+    drawMainBalloon();
+    drawRingOverlay();
+    drawPump();
+    drawHint();
     drawParticles();
     drawProgress();
   }
@@ -1050,9 +986,8 @@
 
   var btnSound = document.getElementById('btnSound');
   var btnReset = document.getElementById('btnReset');
-  var btnReplay = document.getElementById('btnReplay');
+  var diffBar = document.getElementById('diffBar');
   var soundWaves, soundMute, resetArc;
-  var replayShown = false;
 
   function buildUI() {
     // sound toggle
@@ -1073,22 +1008,32 @@
     resetArc = svg('circle', { cx: 32, cy: 32, r: 27, fill: 'none', stroke: RING, 'stroke-width': 4, 'stroke-linecap': 'round',
       'stroke-dasharray': '169.6', 'stroke-dashoffset': '169.6', transform: 'rotate(-90 32 32)' }, s2);
 
-    // replay
-    var s3 = svg('svg', { viewBox: '0 0 160 160', 'aria-hidden': 'true' }, btnReplay);
-    svg('circle', { cx: 80, cy: 86, r: 70, fill: '#3F9B6C' }, s3);
-    svg('circle', { cx: 80, cy: 80, r: 70, fill: '#52B788' }, s3);
-    svg('circle', { cx: 80, cy: 82, r: 55, fill: '#D7AE4E' }, s3);
-    svg('circle', { cx: 80, cy: 80, r: 55, fill: '#E9C46A' }, s3);
-    svg('path', { d: 'M104 66 A28 28 0 1 0 108 86', fill: 'none', stroke: '#2F7A55', 'stroke-width': 9, 'stroke-linecap': 'round' }, s3);
-    svg('path', { d: 'M92 62 L108 62 L106 46', fill: 'none', stroke: '#2F7A55', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s3);
+    // difficulty
+    Object.keys(DIFFS).forEach(function (key) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.dataset.diff = key; b.textContent = DIFFS[key].label;
+      b.setAttribute('aria-label', '難度' + DIFFS[key].label);
+      b.addEventListener('pointerdown', function (e) { if (e.cancelable) e.preventDefault(); A.unlock(); });
+      b.addEventListener('pointerup', function () { setDiff(key); });
+      diffBar.appendChild(b);
+    });
+    refreshDiffBar();
+  }
+
+  function refreshDiffBar() {
+    Array.prototype.forEach.call(diffBar.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.diff === diff)); });
+  }
+  function setDiff(key) {
+    if (!DIFFS[key] || key === diff) return;
+    diff = key;
+    store.set('diff', key);
+    refreshDiffBar();
+    resetGame();
+    A.pop();
   }
 
   function setResetProgress(p) {
     if (resetArc) resetArc.setAttribute('stroke-dashoffset', String(169.6 * (1 - p)));
-  }
-  function showReplay(v) {
-    replayShown = !!v;
-    if (btnReplay) btnReplay.style.display = v ? 'flex' : 'none';
   }
   function refreshSoundIcon() {
     soundWaves.setAttribute('display', A.muted ? 'none' : 'inline');
@@ -1101,11 +1046,6 @@
   function onDown(e) {
     if (e.cancelable) e.preventDefault();
     A.unlock();
-    if (S.state === 'CELEBRATE') {
-      var x = e.clientX || CX, y = e.clientY || CY;
-      burst(x, y, 18, 10 * U); A.sparkle();
-      return;
-    }
     if (S.pointerId !== null) return;                      // one finger at a time
     if (S.state === 'IDLE' || S.state === 'TOO_SMALL') {
       try { if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
@@ -1144,11 +1084,6 @@
     btnReset.addEventListener('pointerleave', stopReset);
     btnReset.addEventListener('pointercancel', stopReset);
 
-    btnReplay.addEventListener('pointerdown', function (e) { if (e.cancelable) e.preventDefault(); A.unlock(); });
-    btnReplay.addEventListener('pointerup', function () {
-      if (S.state === 'CELEBRATE' && S.t >= T_REPLAY_READY) { resetGame(0); A.pop(); }
-    });
-
     document.addEventListener('touchmove', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
     document.addEventListener('gesturestart', function (e) { if (e.cancelable) e.preventDefault(); });
     document.addEventListener('visibilitychange', function () {
@@ -1179,9 +1114,9 @@
     var results = [];
     function add(name, pass, detail) { results.push({ name: name, pass: !!pass, detail: detail }); }
     var wasPaused = paused, wasSilent = A.silent;
-    var savedRound = S.round, savedDone = S.done.slice();
+    var savedDiff = diff;
     paused = true; A.silent = true;
-    var VALID = { IDLE: 1, INFLATING: 1, TOO_SMALL: 1, DEFLATE: 1, SUCCESS: 1, CELEBRATE: 1 };
+    var VALID = { IDLE: 1, INFLATING: 1, TOO_SMALL: 1, DEFLATE: 1, SUCCESS: 1 };
     var thrown = [];
 
     function makeEvent(type, id, x, y) {
@@ -1212,21 +1147,25 @@
         'http=' + hits[needles[0]] + ' https=' + hits[needles[1]] + ' link=' + hits[needles[2]] + ' script-src=' + hits[needles[3]] + ' emoji=' + em + ' (scanned ' + src.length + ' chars)');
     } catch (e) { thrown.push(e); add('1. Zero external links & emoji', false, String(e)); }
 
-    // 2. level integrity
+    // 2. level integrity: 200 random rounds per difficulty
     try {
-      var bad = [];
-      LEVELS.forEach(function (L, i) {
-        var ok = L.minRadius < L.targetRadius - L.tolerance &&
-          L.targetRadius - L.tolerance < L.targetRadius + L.tolerance &&
-          L.targetRadius + L.tolerance < L.maxRadius && L.speed > 0 && L.tolerance > 0;
-        if (!ok) bad.push(i + 1);
+      var bad = 0, keys = Object.keys(DIFFS);
+      keys.forEach(function (key) {
+        diff = key;
+        for (var n = 0; n < 200; n++) {
+          var L = makeLevel();
+          var ok = L.minRadius < L.targetRadius - L.tolerance &&
+            L.targetRadius + L.tolerance < L.maxRadius && L.speed > 0 && L.tolerance > 0;
+          if (!ok) bad++;
+        }
       });
-      add('2. Level integrity (10 rounds)', LEVELS.length === 10 && bad.length === 0, LEVELS.length + ' rounds, invalid: ' + (bad.length ? bad.join(',') : 'none'));
-    } catch (e) { thrown.push(e); add('2. Level integrity (10 rounds)', false, String(e)); }
+      diff = savedDiff;
+      add('2. Level integrity (3 difficulties x 200 random rounds)', bad === 0, 'invalid: ' + bad);
+    } catch (e) { diff = savedDiff; thrown.push(e); add('2. Level integrity (3 difficulties x 200 random rounds)', false, String(e)); }
 
     // 3a. rapid tapping: 20 down/up pairs inside 200ms
     try {
-      resetGame(0);
+      resetGame();
       var okStates = true;
       for (var k = 0; k < 20; k++) {
         fire('pointerdown', 1); run(5, 5); okStates = okStates && valid();
@@ -1245,7 +1184,7 @@
 
     // 3b. extreme long hold 10000ms
     try {
-      resetGame(0);
+      resetGame();
       var d0 = S.stats.deflates;
       fire('pointerdown', 2);
       run(10000);
@@ -1262,7 +1201,7 @@
 
     // 3c. pointer leave / cancel mid-hold
     try {
-      resetGame(0);
+      resetGame();
       fire('pointerdown', 4); run(400);
       fire('pointerleave', 4); run(16);
       var leaveOk = S.state !== 'INFLATING' && S.pointerId === null;
@@ -1280,33 +1219,34 @@
         'leave resolved=' + leaveOk + ', cancel resolved=' + cancelOk + ', capture lost resolved=' + lostOk + ', input never locked=' + (reOk1 && reOk2));
     } catch (e) { thrown.push(e); add('3c. Pointer leave / cancel mid-hold', false, String(e)); }
 
-    // 3d. win all 10 rounds, celebrate, replay
+    // 3d. win 12 rounds in a row on each difficulty: play never ends
     try {
-      resetGame(0);
       var wins = 0, flow = true;
-      for (var r = 0; r < ROUNDS; r++) {
-        var L = lvl();
-        if (S.round !== r) { flow = false; break; }
-        fire('pointerdown', 10 + r);
-        var guard = 0;
-        while (S.r < L.targetRadius && guard++ < 2000) tick(16);
-        fire('pointerup', 10 + r);
-        if (S.state !== 'SUCCESS') { flow = false; break; }
-        wins++;
-        run(T_SUCCESS * 1000 + 200);
-      }
-      var celebrated = S.state === 'CELEBRATE' && S.done.every(Boolean);
-      run(T_REPLAY_READY * 1000 + 300);
-      var replayVisible = replayShown;
-      fire('pointerdown', 50, btnReplay); fire('pointerup', 50, btnReplay); run(50);
-      var clean = S.state === 'IDLE' && S.round === 0 && S.done.every(function (v) { return !v; }) &&
-        S.r === lvl().minRadius && !replayShown && S.trophies.length === 0;
+      Object.keys(DIFFS).forEach(function (key) {
+        diff = key;
+        resetGame();
+        for (var r = 0; r < 12 && flow; r++) {
+          var L = lvl();
+          if (S.round !== r) { flow = false; break; }
+          fire('pointerdown', 10 + r);
+          var guard = 0;
+          while (S.r < L.targetRadius && guard++ < 2000) tick(16);
+          fire('pointerup', 10 + r);
+          if (S.state !== 'SUCCESS') { flow = false; break; }
+          wins++;
+          run(T_SUCCESS * 1000 + 200);
+        }
+        flow = flow && S.state === 'IDLE' && S.round === 12;
+      });
+      diff = savedDiff;
+      resetGame();
+      var clean = S.state === 'IDLE' && S.round === 0 && S.trophies.length === 0;
       fire('pointerdown', 60); run(200);
       var playable = S.state === 'INFLATING';
       fire('pointerup', 60); run(2000);
-      add('3d. Win all 10 rounds -> celebrate -> replay', flow && wins === 10 && celebrated && replayVisible && clean && playable,
-        'wins=' + wins + '/10, celebration=' + celebrated + ', replay button shown=' + replayVisible + ', clean reset=' + clean + ', playable again=' + playable);
-    } catch (e) { thrown.push(e); add('3d. Win all 10 rounds -> celebrate -> replay', false, String(e)); }
+      add('3d. Endless play: 12 wins per difficulty', flow && wins === 36 && clean && playable,
+        'wins=' + wins + '/36, clean reset=' + clean + ', playable again=' + playable);
+    } catch (e) { diff = savedDiff; thrown.push(e); add('3d. Endless play: 12 wins per difficulty', false, String(e)); }
 
     // 4. zero runtime errors
     try { render(); } catch (e) { thrown.push(e); }
@@ -1315,7 +1255,7 @@
       'uncaught=' + ERR.uncaught + ', console.error=' + ERR.consoleErr + ', thrown in check=' + thrown.length + (ERR.list.length ? ' [' + ERR.list.slice(0, 3).join(' | ') + ']' : ''));
 
     // restore the player's game
-    resetGame(savedRound, savedDone);
+    resetGame();
     paused = wasPaused; A.silent = wasSilent;
 
     var log = results.map(function (x) { return (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + '  (' + x.detail + ')'; }).join('\n');
@@ -1325,8 +1265,8 @@
 
   // test hooks (read-only peeks for external harnesses)
   window.__BALLOON__ = {
-    state: function () { return { state: S.state, round: S.round, r: S.r, t: S.t, done: S.done.slice() }; },
-    tick: tick, render: render, setPaused: function (v) { paused = !!v; }, levels: LEVELS
+    state: function () { return { state: S.state, round: S.round, r: S.r, t: S.t, done: S.done.slice(), diff: diff, level: S.level }; },
+    tick: tick, render: render, setPaused: function (v) { paused = !!v; }, setDiff: setDiff
   };
 
   /* ======================================================================
@@ -1336,7 +1276,7 @@
   buildUI();
   refreshSoundIcon();
   bindInput();
-  resetGame(0);
+  resetGame();
   S.spawnT = 0;
   render();
   window.requestAnimationFrame(frame);
