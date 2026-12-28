@@ -122,7 +122,7 @@ License: GPL-3+
 <defs id="assets"></defs>
 <g id="art"></g>
 <g id="title" aria-label="車車鋪路連連樂"></g>
-<g id="modes" role="radiogroup" aria-label="難度"></g>
+<g id="modes" class="control" role="button" tabindex="0" aria-label="目前難度簡單，點一下選擇難度"></g>
 <g id="board">
   <g id="slots"></g><g id="roads"></g><g id="guides"></g><g id="dots"></g><g id="extras" pointer-events="none"></g>
   <g id="trucks"></g><rect id="input" fill="transparent" x="4" y="4" width="612" height="552" rx="26" tabindex="0" role="application" aria-label="從彩色圓點出發，拖曳或點選相鄰格子，連起同色圓點並鋪滿所有格子。鍵盤用方向鍵移動，空白鍵選擇或收筆。"/>
@@ -145,6 +145,7 @@ License: GPL-3+
 <div id="live" role="status" aria-live="polite"></div>
 </main>
 <script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>
