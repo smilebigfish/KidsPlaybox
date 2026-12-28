@@ -444,7 +444,7 @@ function shutters(f,amount){
 
 // 遊戲參數集中在這裡。floors 為可抽到的樓層數，memory 為開門毫秒數，secPerFloor 為移動一層的秒數。
 const DIFFICULTIES = {
- easy:   {label:'簡易', floors:[3],   targetCount:1, memory:4000, secPerFloor:.85, silhouettes:true,  dots:false},
+ easy:   {label:'簡單', floors:[3],   targetCount:1, memory:4000, secPerFloor:.85, silhouettes:true,  dots:false},
  normal: {label:'普通', floors:[4],   targetCount:2, memory:3500, secPerFloor:.80, silhouettes:false, dots:false},
  hard:   {label:'困難', floors:[5,6], targetCount:3, memory:3000, secPerFloor:.70, silhouettes:false, dots:true}
 };
@@ -529,24 +529,19 @@ window.runSelfCheck=runSelfCheck;
 const report=runSelfCheck();
 window.__SELF_CHECK__=Object.assign(runSelfCheck,report,{toJSON:()=>report});
 function drawSelector(mode){
+ const label=DIFFICULTIES[mode].label;
  const shell=box(-158,-40,316,80,19,edge,edge,9)+timber(-157,-39,314,76,19,false,'wood')+
   box(-149,-32,298,62,13,ref('cocoa'),'#90512b',2);
- put('selector',shaded(shell)+modes.map((name,i)=>{
-  const active=mode===name,label=DIFFICULTIES[name].label;
-  const fill=active?ref('go'):ref('sheet'),outline=active?'#456631':'#89572e';
-  const lettering=active?'#fffef2':dark;
-  const paws=seq(i+1,j=>stamp((j-i/2)*21,-15,.36,0,active?'#fff7cc':'#ad7139',1));
-  const cap=box(-47,-26,94,55,11,active?'#486d31':'#ca8c4c',outline,1.6)+
-    box(-47,-30,94,54,11,fill,outline,1.8)+
-    box(-45,-29,90,52,10,ref('vein'),null,0,opacity(.39))+
-    l('M-41 -18Q-41 -26 -33 -26H33Q39 -26 41 -20',active?'#d5ef98':'#fffefa',2)+paws+
-    (active?txt(0,15.6,label,22,'','#477035',0,'aria-hidden="true"'):'')+
-    txt(0,14,label,22,'',lettering,0)+
-    (active?at(39,-25,use('checkStar'),.47,-8):'');
-  return at((i-1)*98,0,`<g class="modeCap">${cap}</g>`+
-   box(-49,-34,98,68,11,'transparent')+box(-49,-34,98,68,12,'none',null,0,'class="focus"'),
-   1,0,`id="${name}" role="button" aria-label="${label}" aria-pressed="${active}" tabindex="0"`);
- }).join(''));
+ const cap=box(-92,-26,184,55,11,'#486d31','#456631',1.6)+
+   box(-92,-30,184,54,11,ref('go'),'#456631',1.8)+
+   box(-90,-29,180,52,10,ref('vein'),null,0,opacity(.39))+
+   l('M-84 -18Q-84 -26 -76 -26H76Q82 -26 84 -20','#d5ef98',2)+
+   txt(0,15.6,label,22,'','#477035',0,'aria-hidden="true"')+
+   txt(0,14,label,22,'','#fffef2',0);
+ put('selector',shaded(shell)+at(0,0,`<g class="modeCap">${cap}</g>`+
+  box(-98,-34,196,68,11,'transparent')+box(-98,-34,196,68,12,'none',null,0,'class="focus"'),
+  1,0,`id="diffPlaque" role="button" aria-label="目前難度${label}，點一下選擇難度" tabindex="0"`));
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh();
 }
 
 let level,found,phase='boot',floor=1,direction=1,glowing=0,travel,portrait=false;
@@ -698,7 +693,7 @@ function change(s){
  const ready=s==='ready',complete=s==='clear';
  $('call').classList.toggle('ready',ready);
  $('guidingHand').classList.toggle('show',ready&&firstRide);
- for(const id of [...modes,'reroll']){
+ for(const id of ['diffPlaque','reroll']){
   $(id).setAttribute('aria-disabled',complete);
   $(id).setAttribute('tabindex',complete?'-1':'0');
  }
@@ -920,8 +915,8 @@ function press(id,key){
   return;
  }
  if(modePress)return;
- if(modes.includes(id)||id==='reroll'){
-  if(rideKey!==null||resetKey!==null||phase==='won'||id===level.mode)return;
+ if(id==='diffPlaque'||id==='reroll'){
+  if(rideKey!==null||resetKey!==null||phase==='won')return;
   modePress={id,key};$(id).classList.add('down');return;
  }
  if(id==='reset'){
@@ -940,7 +935,9 @@ function release(key,cancel=false){
  if(modePress&&key===modePress.key){
   const {id}=modePress;modePress=null;$(id).classList.remove('down');
   if(!cancel&&phase!=='clear'&&phase!=='won'){
-   audio.wood();nextRound(id==='reroll'?level.mode:id);
+   audio.wood();
+   if(id==='diffPlaque'){if(window.KPBDiffPicker)KPBDiffPicker.open()}
+   else nextRound(level.mode);
   }
   return;
  }
@@ -977,8 +974,8 @@ window.addEventListener('keydown',ev=>{
  const active=document.activeElement?.id;
  let id;
  if(ev.code==='Space'||ev.code==='Enter'){
-  id=phase==='clear'?'next':['help','reset','cab','call','reroll',...modes].includes(active)?active:'call';
- }else if(/^Digit[123]$/.test(ev.code))id=modes[Number(ev.code.slice(-1))-1];
+  id=phase==='clear'?'next':['help','reset','cab','call','reroll','diffPlaque'].includes(active)?active:'call';
+ }else if(ev.code==='KeyD')id='diffPlaque';
  else if(ev.code==='KeyR')id='reset';
  else if(ev.code==='KeyH'||ev.key==='?')id='help';
  else return;
@@ -996,5 +993,9 @@ document.addEventListener('visibilitychange',()=>{
  }
 });
 nextRound(saved());
+if(window.KPBDiffPicker)KPBDiffPicker.mount({
+ getDiff:()=>level.mode,
+ setDiff:key=>{if(!DIFFICULTIES[key]||key===level.mode)return;nextRound(key)}
+});
 
 })();
