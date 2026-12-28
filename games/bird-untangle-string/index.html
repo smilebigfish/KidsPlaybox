@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#faf5ea">
 <title>小鳥解紅線</title>
 <link rel="stylesheet" href="style.css">
+<style>
+#diffs{position:fixed;z-index:3;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,250,236,.82);box-shadow:0 2px 6px rgba(80,50,20,.25)}
+#diffs button{min-width:58px;height:40px;border:2px solid #b87a3e;border-radius:999px;background:#fff3d0;color:#4c2c18;font:700 18px/1 "PingFang TC","Noto Sans TC",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#diffs button[aria-pressed=true]{background:#ffd166;border-color:#904719}
+</style>
 </head>
 <body>
 <svg id="forest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="小鳥解紅線，交換小鳥，讓紅線變成金線" role="group">

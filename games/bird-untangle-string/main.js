@@ -88,6 +88,50 @@ const PRESETS=(()=>{
   ];
 })();
 
+// 2b. GENERATOR — after the 30 drawn levels, endless random puzzles per difficulty.
+// Birds start on stumps 0..n-1 in an order where no strings cross; the shuffle must be untanglable.
+const DIFFS={easy:{label:'簡單',birds:[4,5],edges:[4,6],swaps:[1,2]},normal:{label:'普通',birds:[5,6],edges:[6,8],swaps:[2,3]},hard:{label:'困難',birds:[6,7],edges:[8,11],swaps:[3,5]}};
+const GENERATOR=(()=>{
+  const between=([a,b])=>a+Math.floor(Math.random()*(b-a+1));
+  const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  function stumps(n){
+    for(let t=0;t<300;t++){
+      const pts=[];
+      while(pts.length<n){
+        const p={x:250+Math.random()*880,y:290+Math.random()*470};
+        if(pts.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>215))pts.push(p);
+      }
+      if(pts.length===n)return pts.map(({x,y},id)=>({x:Math.round(x),y:Math.round(y),id}));
+    }
+    return null;
+  }
+  function make(diff){
+    const D=DIFFS[diff];
+    for(let t=0;t<300;t++){
+      const n=between(D.birds),pts=stumps(n);if(!pts)continue;
+      const all=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)all.push([i,j]);
+      const edges=[],want=between(D.edges);
+      for(const e of shuffled(all)){
+        if(edges.length>=want)break;
+        if(edges.every(([a,b])=>!ENGINE.segmentsIntersect(pts[e[0]],pts[e[1]],pts[a],pts[b])))edges.push(e);
+      }
+      if(edges.length<D.edges[0]||new Set(edges.flat()).size<n)continue;
+      const types=shuffled([0,1,2,3,4,5,6]).slice(0,n);
+      const preset={key:'gen-'+diff,scale:n>6?.86:.92,stumps:pts,
+        birds:types.map((type,id)=>({id,type,color:CONFIG.plumage[type][0],species:CONFIG.species[type]})),
+        initialAssignment:[...Array(n).keys()],edges,expectedCrossings:0,minRange:[0,0]};
+      for(let k=0;k<80;k++){
+        const a=shuffled(preset.initialAssignment),crossings=ENGINE.evaluateBoard(preset,a).crossings;
+        if(!crossings)continue;
+        const m=ENGINE.findMinSwapsToUntangle(preset,a);
+        if(m>=D.swaps[0]&&m<=D.swaps[1])return {...preset,initialAssignment:a,expectedCrossings:crossings,minRange:[m,m]};
+      }
+    }
+    return PRESETS[0]; // ponytail: 300 tries never failed in testing; the fallback only avoids a blank board
+  }
+  return {make};
+})();
+
 // 3. ENGINE — operations on geometry and permutations, independent of the UI.
 const ENGINE=(()=>{
   const same=(a,b)=>a.x===b.x && a.y===b.y;
@@ -406,7 +450,7 @@ const RENDERER=(()=>{
       E(x,y,24,6,'#7bb75b','#487c4a',2)+U('daisy0',x,y-9,i%2?.46:.63,-14)).join('');
   }
   function scenery(stage){
-    const page=Math.floor(stage/CONFIG.pageSize),season=seasons[page];
+    const page=Math.floor(stage/CONFIG.pageSize)%CONFIG.chapters.length,season=seasons[page];
     paintSeason(season);
     seed=541+page*23;
     const {w,h,portrait}=cam;
@@ -604,7 +648,7 @@ const RENDERER=(()=>{
       ink(`M${-x+9} -7 l21 -2 M${-x+9} 1 h9 M${x-10} 8 l-26 -3 M${x-11} 14 l-14 -2`,2,'#d7984a');
   }
   function counter(n,won,stage){
-    const last=stage===PRESETS.length-1;
+    const last=false;
     const key=n+':'+won;
     if($('count').dataset.value===key)return;
     $('count').dataset.value=key;
@@ -614,7 +658,7 @@ const RENDERER=(()=>{
       btn('hint',n?`還有 ${n} 個結，提示下一步`:'已經解開所有的結','class="woodButton"'));
     $('advance').innerHTML=won?G(T(cam.portrait?185:141,0,cam.portrait?1.05:.83),G('',woodDisc(last?rep(4,i=>R(-22+i%2*25,-22+Math.floor(i/2)*25,19,19,5,'#96ba51','#514624',3)):
       P('M-28 -9 H-3 V-25 Q-2 -32 5 -26 L32 -3 Q35 0 32 3 L5 26 Q-2 32 -3 25 V9 H-28Z','#83b341','#4e4722',4)+
-      ink('M-20 -3 H5 V-17 L19 -5',3.5,'#d3ed75')),'class="ready"'),btn('next',last?'回到選關':'下一關','class="woodButton"')):'';
+      ink('M-20 -3 H5 V-17 L19 -5',3.5,'#d3ed75')),'class="ready"'),btn('next','下一關','class="woodButton"')):'';
   }
   function woodDisc(icon){
     return G('',C(0,6,57,'#824925',edge,4)+C(0,0,58,fill('woodrim'),edge,4)+C(0,-1,53,'none','#f7c77f',2.8)+
@@ -854,7 +898,7 @@ const RENDERER=(()=>{
          G('translate(69 -5) scale(.34)',woodDisc(ink('M18 -14 A23 23 0 1 0 22 4 M20 -22 L19 -7 L6 -10',9)))+
          label(214,3,'按住 0.8 秒可重置',24,font,.55))+
        button(-246,212,'sound',AUDIO.enabled?'音效開啟':'音效關閉')+button(0,212,'stages','選擇關卡')+
-       (state.won?button(246,212,'next',stage===PRESETS.length-1?'選擇關卡':'下一關'):button(246,212,'hint','提示下一步'));
+       (state.won?button(246,212,'next','下一關'):button(246,212,'hint','提示下一步'));
     }
     if(portrait && h/w>1.22){
       const boxH=1040;
@@ -870,7 +914,7 @@ const RENDERER=(()=>{
         G('translate(-175 286) scale(.33)',woodDisc(ink('M18 -14 A23 23 0 1 0 22 4 M20 -22 L19 -7 L6 -10',9)))+
         label(20,295,'按住 0.8 秒可重置',28,font,.7)+
         button(-124,360,'sound',AUDIO.enabled?'音效開啟':'音效關閉')+button(124,360,'stages','選擇關卡')+
-        (state.won?button(0,450,'next',stage===PRESETS.length-1?'選擇關卡':'下一關'):button(0,450,'hint','提示下一步'));
+        (state.won?button(0,450,'next','下一關'):button(0,450,'hint','提示下一步'));
       el.innerHTML=R(0,0,w,h,0,'#30200f','none',0,'opacity=".51" data-act="close"')+G(T(w/2,h/2,Math.min((w-68)/660,(h-90)/(boxH+28))),G('',frame+head+detail+shut,
         `class="reveal" role="dialog" aria-modal="true" aria-label="怎麼玩"`));
       return;
@@ -1063,27 +1107,42 @@ const EASTER_EGGS=(()=>{
 // 8. GAME
 const GAME=(()=>{
   const V=RENDERER,{$}=V,storeKey='little-birds-cleared-1';
-  const state={stage:0,page:0,preset:PRESETS[0],assignment:[],selected:-1,drag:null,won:false,modal:null,cleared:new Set()};
+  const state={stage:0,page:0,diff:'normal',preset:PRESETS[0],assignment:[],selected:-1,drag:null,won:false,modal:null,cleared:new Set()};
   let raf=0,animating=false,commit=null,lastTap={id:-1,time:0},lastFocus=null;
   const coords=()=>ENGINE.positions({stumps:V.layout.pts},state.assignment);
   const evaluate=points=>ENGINE.evaluateBoard(state.preset,state.assignment,points);
   const clearHint=()=>{$('hints').innerHTML=''};
   // Save each unfinished board separately so changing chapters never erases a puzzle.
   const trailKey='little-birds-last',boardKey=p=>`little-birds-board-${p.key}`;
-  function recall(k){try{return JSON.parse(KPBStorage('bird-untangle-string').get(k))}catch{return null}}
-  function save(k,v){try{KPBStorage('bird-untangle-string').set(k,JSON.stringify(v))}catch{}}
-  function level(i,restart=false){
-    const preset=PRESETS[i];if(!preset)return;
+  const stageKey='little-birds-stage',diffKey='little-birds-diff',genKey='little-birds-generated';
+  // Preset boards keep their own saves; a generated board is saved whole, with its stage number.
+  function enter(i,preset,restart){
     cancelAnimationFrame(raf);animating=false;commit=null;state.modal=null;
     const previous=restart?null:recall(boardKey(preset));
     const useSaved=Array.isArray(previous)&&previous.length===preset.stumps.length&&
       preset.initialAssignment.every(id=>previous.includes(id))&&!ENGINE.evaluateBoard(preset,previous).isWin;
     const assignment=useSaved?previous:preset.initialAssignment.slice();
-    Object.assign(state,{stage:i,page:Math.floor(i/CONFIG.pageSize),preset,assignment,won:false,selected:-1,drag:null});
+    Object.assign(state,{stage:i,page:Math.floor(i/CONFIG.pageSize)%CONFIG.chapters.length,preset,assignment,won:false,selected:-1,drag:null});
     lastTap={id:-1,time:0};V.svg.classList.remove('carrying');
-    save(trailKey,preset.key);
-    if(restart)save(boardKey(preset),null);
+    save(stageKey,i);
+    if(i<PRESETS.length){save(trailKey,preset.key);if(restart)save(boardKey(preset),null)}
+    else save(genKey,{stage:i,preset,assignment:restart?null:assignment});
     V.draw(state);V.modal(state);V.announce(`第 ${i+1} 關，有 ${ENGINE.evaluateBoard(preset,assignment).crossings} 個結`);
+  }
+  function generated(i,restart=false){
+    const saved=restart?null:recall(genKey);
+    const preset=saved&&saved.stage===i&&saved.preset?saved.preset:GENERATOR.make(state.diff);
+    enter(i,preset,restart);
+    if(saved&&saved.stage===i&&Array.isArray(saved.assignment)&&!ENGINE.evaluateBoard(preset,saved.assignment).isWin){
+      state.assignment=saved.assignment;V.draw(state);
+    }
+  }
+  function recall(k){try{return JSON.parse(KPBStorage('bird-untangle-string').get(k))}catch{return null}}
+  function save(k,v){try{KPBStorage('bird-untangle-string').set(k,JSON.stringify(v))}catch{}}
+  function level(i,restart=false){
+    if(i>=PRESETS.length){generated(i,restart);return}
+    const preset=PRESETS[i];if(!preset)return;
+    enter(i,preset,restart);
   }
   function reset(){
     AUDIO.pluck(392);level(state.stage,true);
@@ -1091,7 +1150,7 @@ const GAME=(()=>{
   }
   function showModal(kind){
     if(!state.modal&&kind)lastFocus=document.activeElement;
-    if(kind==='stages')state.page=Math.floor(state.stage/CONFIG.pageSize);
+    if(kind==='stages')state.page=Math.floor(state.stage/CONFIG.pageSize)%CONFIG.chapters.length;
     state.modal=kind;V.modal(state);
     if(kind){const dialog=$('dialog').querySelector('[role=dialog]');dialog.setAttribute('tabindex',-1);dialog.focus({preventScroll:true})}
     else if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
@@ -1129,13 +1188,18 @@ const GAME=(()=>{
       state.page=n;AUDIO.pluck(450+32*n);V.modal(state);
       $('dialog').querySelector(`[data-act="${a}"]`)?.focus({preventScroll:true});return;
     }
+    if(a.startsWith('diff-')&&state.modal==='stages'){
+      const d=a.slice(5);if(!DIFFS[d])return;
+      state.diff=d;save(diffKey,d);AUDIO.pluck(560);
+      level(Math.max(state.stage+1,PRESETS.length));paintDiffs();return;
+    }
     if(a.startsWith('level-')){
       const i=Number(a.slice(6));AUDIO.pluck(640);
       if(i===state.stage&&!state.won){showModal(null);return}
       level(i);return;
     }
     if(a==='hint'){if(state.modal)showModal(null);helpMove();return}
-    if(a==='next'&&state.won){AUDIO.pluck(659);if(state.stage===PRESETS.length-1)showModal('stages');else level(state.stage+1);return}
+    if(a==='next'&&state.won){AUDIO.pluck(659);level(state.stage+1);return}
     if(a==='owl')EASTER_EGGS.owl();
     if(a==='basket')EASTER_EGGS.basket();
   }
@@ -1199,12 +1263,13 @@ const GAME=(()=>{
     if(i===j)return;
     const cleared=[...before.intersectingEdgeSet].some(k=>!after.intersectingEdgeSet.has(k));
     if(after.crossings<before.crossings)V.burst(before.crossingPoints.filter(p=>!after.crossingPoints.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<10)));
-    save(boardKey(state.preset),after.isWin?null:state.assignment);
+    if(state.stage<PRESETS.length)save(boardKey(state.preset),after.isWin?null:state.assignment);
+    else save(genKey,{stage:state.stage,preset:state.preset,assignment:after.isWin?null:state.assignment});
     if(after.isWin){
       state.cleared.add(state.stage);
       save(storeKey,[...state.cleared]);
-      save(trailKey,PRESETS[state.stage+1]?.key||null);
-      V.announce('全部解開了！'+(state.stage===PRESETS.length-1?'已完成最後一關。':'可以前往下一關。'));EASTER_EGGS.win();
+      if(state.stage<PRESETS.length)save(trailKey,PRESETS[state.stage+1]?.key||null);
+      V.announce('全部解開了！可以前往下一關。');EASTER_EGGS.win();
     }else{
       V.announce(`還有 ${after.crossings} 個結`);
       if(cleared)AUDIO.clear();else AUDIO.pluck(339);
@@ -1234,12 +1299,31 @@ const GAME=(()=>{
     }
     raf=requestAnimationFrame(step);
   }
+  // Difficulty buttons sit on the page, clear of the SVG HUD; picking one starts a fresh random level.
+  function mountDiffs(){
+    const bar=document.createElement('div');
+    bar.id='diffs';bar.setAttribute('role','group');bar.setAttribute('aria-label','隨機出題難度');
+    bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
+    bar.addEventListener('click',e=>{
+      const d=e.target.dataset?.diff;if(!d||GAME.busy)return;
+      state.diff=d;save(diffKey,d);AUDIO.pluck(560);
+      level(Math.max(state.stage+1,PRESETS.length));paintDiffs();
+    });
+    document.body.appendChild(bar);paintDiffs();
+  }
+  function paintDiffs(){
+    document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===state.diff)));
+  }
   function init(){
     const saved=recall(storeKey);
     if(Array.isArray(saved))state.cleared=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<PRESETS.length));
     const key=recall(trailKey),last=PRESETS.findIndex(p=>p.key===key);
     const unplayed=PRESETS.findIndex((p,i)=>!state.cleared.has(i));
-    V.init();level(last>=0?last:Math.max(0,unplayed));INPUT.init();EASTER_EGGS.init();
+    const savedDiff=recall(diffKey);if(DIFFS[savedDiff])state.diff=savedDiff;
+    const savedStage=recall(stageKey);
+    V.init();
+    level(Number.isInteger(savedStage)&&savedStage>=PRESETS.length?savedStage:last>=0?last:Math.max(0,unplayed));
+    INPUT.init();EASTER_EGGS.init();mountDiffs();
     let resizeFrame=0;
     window.addEventListener('resize',()=>{
       cancelAnimationFrame(resizeFrame);
@@ -1251,7 +1335,8 @@ const GAME=(()=>{
   }
   return {init,reset,seatOf,action,tap,pick,dragTo,cancelDrag,drop,
     canDrag:i=>!state.won&&!state.modal&&state.assignment[i]>=0,
-    get busy(){return animating},get preset(){return state.preset},get modal(){return state.modal}};
+    get busy(){return animating},get preset(){return state.preset},get modal(){return state.modal},
+    get stage(){return state.stage},get diff(){return state.diff},get assignment(){return state.assignment.slice()}};
 })();
 
 // 9. SELF_CHECK — verify all levels before drawing the first bird.
@@ -1271,6 +1356,12 @@ const SELF_CHECK=(()=>{
     check(n>=1&&n===p.expectedCrossings,key+' initial crossings');
     check(m>=1&&m<Infinity&&m>=minRange[0]&&m<=minRange[1],key+' min swaps');
     results.push([n,m]);
+  }
+  for(const d of Object.keys(DIFFS))for(let k=0;k<12;k++){
+    const p=GENERATOR.make(d),D=DIFFS[d],m=ENGINE.findMinSwapsToUntangle(p);
+    check(p.key!==PRESETS[0].key,d+' generated');
+    check(p.birds.length>=D.birds[0]&&p.birds.length<=D.birds[1]&&p.edges.length>=D.edges[0],d+' size');
+    check(ENGINE.evaluateBoard(p,p.initialAssignment).crossings>=1&&m>=D.swaps[0]&&m<=D.swaps[1],d+' solvable in range');
   }
   if(pass)console.info('小鳥解紅線｜'+PRESETS.length+' 關驗證通過（初始交點／最少交換） '+results.map(v=>v.join('/')).join(' · '));
   return {pass,results};
