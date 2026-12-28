@@ -117,71 +117,48 @@ const SOLVER = (()=>{
   return {countSolutions:(clues,size)=>search(clues,size).count, solvePuzzle,search,allows,locate};
 })();
 const {countSolutions,solvePuzzle}=SOLVER;
-function makeLevels(){
-  const rand=randomStream(0xCAFE2026), signatures=new Set(), result={2:[],3:[]};
-  const classic=[0,4,8,7,2,3,5,6,1], exact=id=>requirement(id);
-  function add(n,no,answer,stock,cards){
-    const key=answer.join('');
-    if(signatures.has(key)||(n===3&&no!==5&&key===classic.join('')))return false;
+const DIFFS={
+  easy:{n:2,free:2,cards:1,exact:.7,label:'簡單'},
+  normal:{n:3,free:4,cards:3,exact:.35,label:'普通'},
+  hard:{n:3,free:6,cards:3,exact:.12,label:'困難'}
+};
+function makePuzzle(diff,no){
+  const spec=DIFFS[diff]||DIFFS.easy, n=spec.n, rand=Math.random;
+  for(let attempt=0;attempt<1000;attempt++){
+    let ids=range(9);
+    if(n===2){
+      const shapes=shuffled([0,3,6],rand).slice(0,2), colors=shuffled([0,1,2],rand).slice(0,2);
+      ids=shapes.flatMap(s=>colors.map(c=>s+c));
+    }
+    const answer=shuffled(ids,rand);
+    const stock=shuffled(ids,rand).slice(0,spec.free);
+    const cards=[];
+    if(n===2){
+      const groups=Array.from({length:spec.cards},()=>Array(4).fill(null));
+      stock.forEach((id,j)=>{
+        const how=rand()<spec.exact?'exact':(rand()<.5?'shape':'color');
+        groups[j%spec.cards][answer.indexOf(id)]=requirement(id,how);
+      });
+      for(const group of groups)cards.push(pattern(2,2,group));
+    }else{
+      const layout=[[0,0,2,2],[0,1,2,2],[2,0,1,3]];
+      for(const [r,c,h,w] of shuffled(layout,rand).slice(0,spec.cards)){
+        const group=range(w*h).map(i=>answer[(r+Math.floor(i/w))*n+c+i%w]);
+        if(!group.some(id=>stock.includes(id)))break;
+        const anchor=Math.floor(rand()*group.length);
+        const reqs=group.map((id,j)=>requirement(id,(j===anchor||rand()<spec.exact)?'exact':rand()<.51?'color':'shape'));
+        cards.push(pattern(h,w,reqs));
+      }
+      if(cards.length!==spec.cards)continue;
+    }
     const fixed=answer.map(id=>stock.includes(id)?null:id);
     const clues={ids:answer.slice().sort((a,b)=>a-b),fixed,cards};
     const test=SOLVER.search(clues,n,2);
-    if(test.count!==1 || test.first.join('')!==key)return false;
-    signatures.add(key);
-    const highlights=cards.map(card=>SOLVER.locate(card,answer,n));
-    result[n].push({n,no,answer,fixed,stock,cards,clues,highlights});
-    return true;
+    if(test.count!==1 || test.first.join('')!==answer.join(''))continue;
+    return {n,no,answer,fixed,stock,cards,clues,highlights:cards.map(card=>SOLVER.locate(card,answer,n)),diff};
   }
-  for(let n of [2,3])for(let no=1;no<=(n===2?10:12);no++){
-    if(n===3 && no===5){
-      const cards=[pattern(1,3,[{color:'pink'},{shape:'square'},exact(8)]),
-        pattern(2,2,[exact(7),exact(2),exact(5),{color:'pink'}]),
-        pattern(1,3,[{shape:'triangle'},{color:'brown'},exact(3)])];
-      if(!add(3,5,classic,[8,7,3,6],cards))throw Error('Invalid reference level');
-      continue;
-    }
-    for(let attempt=0;attempt<1000;attempt++){
-      let ids=range(9);
-      if(n===2){
-        const shapes=shuffled([0,3,6],rand).slice(0,2), colors=shuffled([0,1,2],rand).slice(0,2);
-        ids=shapes.flatMap(s=>colors.map(c=>s+c));
-      }
-      const answer=shuffled(ids,rand);
-      const free=n===2?(no<5?2:3):(no<6?4:no<10?5:6);
-      const stock=shuffled(ids,rand).slice(0,free);
-      const cards=[];
-      if(n===2){
-        const count=no<=3?1:2, groups=Array.from({length:count},()=>Array(4).fill(null));
-        stock.forEach((id,j)=>{
-          const how=(no<=2 || (no<8 && j===0))?'exact':(rand()<.5?'shape':'color');
-          groups[j%count][answer.indexOf(id)]=requirement(id,how);
-        });
-        if(no>=5 && no<8)groups[1][answer.indexOf(stock[2])]=requirement(stock[2],groups[0][answer.indexOf(stock[2])].shape?'color':'shape');
-        for(const group of groups)cards.push(pattern(2,2,group));
-      }else{
-        const rows=[[0,0,1,3],[1,0,1,3],[2,0,1,3]];
-        const corners=[[0,0,2,2],[0,1,2,2],[1,0,2,2],[1,1,2,2]];
-        let layout=no<=3?rows:no===4||no===7||no===9||no===12?corners:
-          no===6||no===11?[rows[0],corners[2],corners[3]]:[corners[0],corners[1],rows[2]];
-        for(const [r,c,h,w] of shuffled(layout,rand)){
-          const group=range(w*h).map(i=>answer[(r+Math.floor(i/w))*n+c+i%w]);
-          if(!group.some(id=>stock.includes(id)))break;
-          const anchor=Math.floor(rand()*group.length);
-          const reqs=group.map((id,j)=>{
-            const showExact=j===anchor || rand()<(no<=2?.54:no<=6?.24:.10);
-            return requirement(id,showExact?'exact':rand()<.51?'color':'shape');
-          });
-          cards.push(pattern(h,w,reqs));
-        }
-        if(cards.length!==layout.length)continue;
-      }
-      if(add(n,no,answer,stock,cards))break;
-    }
-    if(result[n].length!==no)throw Error('Puzzle generation exhausted');
-  }
-  return result;
+  throw Error('Puzzle generation exhausted');
 }
-const LEVELS=makeLevels();
 function findSlot(x,y,spec,pad=12){
   const {cx,cy,step,n}=spec;
   const left=cx-step*n/2,top=cy-step*n/2;
@@ -191,13 +168,13 @@ function findSlot(x,y,spec,pad=12){
 function SELF_CHECK(){
   const check=(ok,what)=>{if(!ok)throw Error('SELF_CHECK: '+what)};
   const keys=new Set();
-  for(const n of [2,3]){
-    check(LEVELS[n].length===(n===2?10:12),'level count');
+  for(const diff of Object.keys(DIFFS)){
+    const n=DIFFS[diff].n;
     check(countSolutions([],n)>1,'empty board');
-    for(const p of LEVELS[n]){
-      const key=p.answer.join('');
-      check(!keys.has(key),'duplicate');keys.add(key);
-      check(countSolutions(p.clues,n)===1,'unique '+n+'-'+p.no);
+    for(let no=1;no<=6;no++){
+      const p=makePuzzle(diff,no), key=p.answer.join('');
+      keys.add(diff+key);
+      check(countSolutions(p.clues,n)===1,'unique '+diff+'-'+no);
       check(new Set(p.fixed.filter(x=>x!==null).concat(p.stock)).size===n*n,'inventory');
       const b=p.fixed.slice();
       for(let k=0;k<p.stock.length;k++){
@@ -501,13 +478,13 @@ function helpSheet(){
       (i<3?line('M-232 95H232','#c8a276',2,'stroke-dasharray="3 8" opacity=".65"'):'')+
       trans(diagrams[i],0,-47,.79)+svgText(0,20,29,copy[i][0])+
       svgText(0,61,23,['也可以先點甜點，再點空位。','看顏色、虛線形狀，或找一樣的甜點。','點線索卡，看看哪些格子會亮起來。','點燈泡看下一步，點星星選關。'][i]),0,-292+192*i))+
-    svgText(0,399,23,'九宮格第 05 關有三張線索。')+
+    svgText(0,399,23,'簡單是四格，普通和困難是九宮格。')+
     svgText(0,434,23,'配上盒內的甜點，只有一種排法。');
   const wide=svgText(0,-242,40,'甜點九宮格推理')+
     join(4,i=>trans(
       (i<3?line('M-358 57H358','#c8a276',2,'stroke-dasharray="3 8" opacity=".65"'):'')+
       trans(diagrams[i],-239,0)+label(-7,copy[i][0])+svgText(105,29,21.2,copy[i][1],'font-weight="500"'),0,-158+114*i))+
-    svgText(0,275,20,'九宮格第 05 關的三張線索，配上盒內的甜點，只有一種排法。');
+    svgText(0,275,20,'簡單是四格，普通和困難是九宮格，每一關都只有一種排法。');
   return group('helpWide',frame(...sheetDims.help,33,'cream',16)+wide)+
     group('helpTall',frame(...sheetDims.tall,33,'cream',16)+tall);
 }
@@ -576,10 +553,22 @@ const saved=(()=>{
 })();
 const completed=new Set(Array.isArray(saved.done)?saved.done:[]);
 let sound=saved.sound!==false;
-const current={2:clamp(parseInt(saved.easy)||1,1,10),3:clamp(parseInt(saved.hard)||5,1,12)};
-let size=saved.mode===2?2:3,level,board,won=false,picked=null,modal=null;
+let diff=['easy','normal','hard'].includes(saved.diff)?saved.diff:'easy';
+let stageNo=Math.max(1,parseInt(saved.level)||1);
+const banks={easy:[],normal:[],hard:[]};
+if(saved.banks&&typeof saved.banks==='object') for(const name of Object.keys(banks)) if(Array.isArray(saved.banks[name])) banks[name]=saved.banks[name];
+function puzzleAt(no){
+  const bank=banks[diff];
+  while(bank.length<no) bank.push(makePuzzle(diff,bank.length+1));
+  return bank[no-1];
+}
+function syncDiffs(){
+  const bar=document.getElementById('diffs');
+  if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)));
+}
+let size=DIFFS[diff].n,level,board,won=false,picked=null,modal=null;
 let layout,modeSnapshot={},modalFocus,liveHint=null,input=null;
-const save=()=>{try{KPBStorage('dessert-grid-logic').set('sweet-cups-v1',JSON.stringify({easy:current[2],hard:current[3],mode:size,done:[...completed],sound}))}catch{}};
+const save=()=>{try{KPBStorage('dessert-grid-logic').set('sweet-cups-v1',JSON.stringify({diff,level:stageNo,mode:size,done:[...completed],sound,banks}))}catch{}};
 const idKey=(n,no)=>n+'-'+no;
 const pos=(x,y,s=1)=>({x,y,s});
 const place=(node,p)=>put(node,p.x,p.y,p.s);
@@ -910,7 +899,7 @@ function settle(id,index,start,returnHome=false){
   gliding(id,start);
   audio.play('drop');
   if(board.every((value,k)=>value===level.answer[k])){
-    won=true;completed.add(idKey(size,level.no));save();celebrate(true);
+    won=true;completed.add(idKey(diff,level.no));save();celebrate(true);
   }else if(!board.includes(null)){
     for(let i=0;i<board.length;i++)if(board[i]!==level.answer[i]){
       pulse($('peek'+i),2);
@@ -968,14 +957,18 @@ function openModal(type){
     $('pickerText').firstChild.nodeValue=name;
     put($('pickerMode'),size===2?-56:-69,-170,.85);
     show($('label2'),size===2);show($('label3'),size===3);
+    const from=Math.max(1,Math.max(stageNo,banks[diff].length)-11);
     for(let i=0;i<12;i++){
-      const node=$('choose'+(i+1)),row=Math.floor(i/4);
-      show(node,i<LEVELS[size].length);
-      const cleared=completed.has(idKey(size,i+1)),sel=level.no===i+1;
-      put(node,(i%4-1.5+(size===2&&row===2?1:0))*174,row*122-69);
+      const node=$('choose'+(i+1)),row=Math.floor(i/4), no=from+i;
+      show(node,true);
+      const cleared=completed.has(idKey(diff,no)),sel=level.no===no;
+      put(node,(i%4-1.5)*174,row*122-69);
       show($('starDone'+i),cleared);
       attr($('selected'+i),{visibility:sel?'visible':'hidden'});
-      attr(node,{'aria-label':`第 ${i+1} 關${cleared?'，已過關':''}${sel?'，目前關卡':''}`});
+      attr(node,{'aria-label':`第 ${no} 關${cleared?'，已過關':''}${sel?'，目前關卡':''}`});
+      node.dataset.i=String(no);
+      const numNode=$('chooseArt'+i).querySelector('.newnum');
+      if(numNode)numNode.textContent=String(no).padStart(2,'0');
     }
   }
   show($('modal'),true);positionDialog();
@@ -995,15 +988,21 @@ function loadLevel(n,no,resume=false){
   for(const [g] of clips)halt(g);
   for(let i=0;i<63;i++)show($('fx'+i),false);
   show($('following'),false);
-  size=n;current[n]=no;level=LEVELS[n][no-1];
-  board=resume&&modeSnapshot[n]?.no===no?modeSnapshot[n].board.slice():level.fixed.slice();
+  size=DIFFS[diff].n;stageNo=no;level=puzzleAt(no);
+  board=resume&&modeSnapshot[diff]?.no===no?modeSnapshot[diff].board.slice():level.fixed.slice();
   won=board.every((v,i)=>v===level.answer[i]);show($('next'),won);
-  drawScene();lidOpen();save();
+  syncDiffs();drawScene();lidOpen();save();
 }
 function switchMode(n){
-  if(n===size){transforms($('mode'+n),[rest,'scale(.91)',rest],210);audio.play('click');return}
-  modeSnapshot[size]={no:level.no,board:board.slice()};
-  loadLevel(n,current[n],true);
+  const next=n===2?'easy':'hard';
+  if(next===diff){transforms($('mode'+n),[rest,'scale(.91)',rest],210);audio.play('click');return}
+  modeSnapshot[diff]={no:level.no,board:board.slice()};
+  diff=next;loadLevel(DIFFS[diff].n,stageNo,true);
+}
+function chooseDiff(next){
+  if(!DIFFS[next]||next===diff)return;
+  diff=next;banks[diff]=[];
+  loadLevel(DIFFS[diff].n,stageNo+1);
 }
 
 
@@ -1086,13 +1085,7 @@ function activate(name,i){
   else if(name==='sound'){sound=!sound;audio.mute();soundIcon();save();if(sound)audio.play('click')}
   else if(name==='mode')switchMode(i);
   else if(name==='play' && won){
-    const count=LEVELS[size].length;
-    let next=level.no%count+1;
-    if(level.no===count){
-      const fresh=LEVELS[size].find(p=>!completed.has(idKey(size,p.no)));
-      if(fresh)next=fresh.no;
-    }
-    loadLevel(size,next);
+    loadLevel(size,level.no+1);
   }else if(name==='blank') {choosePiece(null);clearHint()}
 }
 let pressFrame=0;
@@ -1227,4 +1220,5 @@ function installInput(){
 
 buildScene();
 installInput();
-loadLevel(size,current[size]);
+document.getElementById('diffs')?.addEventListener('click',e=>{const b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+loadLevel(size,stageNo);
