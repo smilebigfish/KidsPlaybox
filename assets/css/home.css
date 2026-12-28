@@ -94,9 +94,15 @@ body {
 
 .category-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
   margin-bottom: 0.85rem;
+}
+
+@media (min-width: 720px) {
+  .category-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .category-btn {
@@ -255,6 +261,11 @@ body {
   }
 }
 
+.content-card {
+  position: relative;
+  height: 100%;
+}
+
 .content-link {
   display: flex;
   flex-direction: column;
@@ -268,7 +279,8 @@ body {
   box-shadow: var(--shadow);
 }
 
-.content-link:hover {
+.content-link:hover,
+.content-card:hover .content-link {
   border-color: var(--crayon);
 }
 
@@ -277,9 +289,53 @@ body {
 .pill-btn:focus,
 .underline-btn:focus,
 .search-input:focus,
+.fav-btn:focus,
 .printable-label:focus-within {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--board) 92%, white);
+  color: var(--ink-soft);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.fav-btn svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.fav-btn:hover {
+  border-color: var(--crayon);
+  color: var(--crayon);
+}
+
+.fav-btn.is-active {
+  border-color: var(--crayon-deep);
+  background: var(--crayon);
+  color: #fff8ec;
+}
+
+.fav-btn.is-active svg {
+  fill: currentColor;
+  stroke: currentColor;
 }
 
 .content-thumb {

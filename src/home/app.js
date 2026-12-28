@@ -1,14 +1,43 @@
 import { CATEGORY_LIST, CONTENT_ITEMS } from '../data/index.js';
 
 const DEFAULT_CATEGORY = CATEGORY_LIST[0];
+const FAVORITES_TAB = { id: 'favorites', label: '最愛' };
+const VALID_IDS = new Set(CONTENT_ITEMS.map((item) => item.id));
+const favoriteStore = window.KPBStorage?.('home');
 
 const getCategoryDef = (categoryId) => CATEGORY_LIST.find((c) => c.id === categoryId) || DEFAULT_CATEGORY;
+
+const parseFavoriteIds = (raw) => {
+  try {
+    const list = JSON.parse(raw || '[]');
+    if (!Array.isArray(list)) return [];
+    return [...new Set(list.filter((id) => VALID_IDS.has(id)))];
+  } catch {
+    return [];
+  }
+};
+
+let favoriteIds = parseFavoriteIds(favoriteStore?.get('favorites'));
+
+const saveFavoriteIds = () => {
+  favoriteStore?.set('favorites', JSON.stringify(favoriteIds));
+};
+
+const isFavorite = (itemId) => favoriteIds.includes(itemId);
+
+const toggleFavorite = (itemId) => {
+  favoriteIds = isFavorite(itemId)
+    ? favoriteIds.filter((id) => id !== itemId)
+    : [itemId, ...favoriteIds];
+  saveFavoriteIds();
+};
 
 const buildInitialState = () => {
   const params = new URLSearchParams(window.location.search);
   const rawCategory = params.get('category');
   const categoryId = CATEGORY_LIST.some((c) => c.id === rawCategory) ? rawCategory : DEFAULT_CATEGORY.id;
   const keyword = params.get('q') || '';
+  const favoritesOnly = params.get('fav') === '1';
   const filters = {};
   const toggles = {};
 
@@ -24,7 +53,7 @@ const buildInitialState = () => {
     });
   });
 
-  return { categoryId, keyword, filters, toggles };
+  return { categoryId, keyword, favoritesOnly, filters, toggles };
 };
 
 const filterState = buildInitialState();
@@ -33,16 +62,19 @@ const syncUrlQuery = () => {
   const params = new URLSearchParams();
   const cat = getCategoryDef(filterState.categoryId);
 
-  if (cat.id !== DEFAULT_CATEGORY.id) params.set('category', cat.id);
+  if (filterState.favoritesOnly) {
+    params.set('fav', '1');
+  } else {
+    if (cat.id !== DEFAULT_CATEGORY.id) params.set('category', cat.id);
+    (cat.filters || []).forEach((f) => {
+      const val = filterState.filters[cat.id][f.key];
+      if (val && val !== 'all') params.set(f.query, val);
+    });
+    (cat.toggles || []).forEach((t) => {
+      if (filterState.toggles[cat.id][t.key]) params.set(t.query, '1');
+    });
+  }
   if (filterState.keyword.trim()) params.set('q', filterState.keyword);
-
-  (cat.filters || []).forEach((f) => {
-    const val = filterState.filters[cat.id][f.key];
-    if (val && val !== 'all') params.set(f.query, val);
-  });
-  (cat.toggles || []).forEach((t) => {
-    if (filterState.toggles[cat.id][t.key]) params.set(t.query, '1');
-  });
 
   const qs = params.toString();
   const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
@@ -61,8 +93,37 @@ const getItemTagList = (item, cat) => {
   return activeToggleLabels;
 };
 
-const createContentItem = (item, cat) => {
+const createFavoriteButton = (item) => {
+  const button = document.createElement('button');
+  const favored = isFavorite(item.id);
+  button.type = 'button';
+  button.className = favored ? 'fav-btn is-active' : 'fav-btn';
+  button.setAttribute('aria-pressed', String(favored));
+  button.setAttribute('aria-label', favored ? `取消最愛：${item.title}` : `加入最愛：${item.title}`);
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 14.5 9l6 .5-4.6 3.9 1.4 5.8L12 16.8 6.7 19.2l1.4-5.8L3.5 9.5l6-.5L12 3.6z"/></svg>';
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleFavorite(item.id);
+    if (filterState.favoritesOnly) {
+      renderCategoryTabs();
+      renderContentList();
+      return;
+    }
+    const nowFavored = isFavorite(item.id);
+    button.className = nowFavored ? 'fav-btn is-active' : 'fav-btn';
+    button.setAttribute('aria-pressed', String(nowFavored));
+    button.setAttribute('aria-label', nowFavored ? `取消最愛：${item.title}` : `加入最愛：${item.title}`);
+    renderCategoryTabs();
+  });
+  return button;
+};
+
+const createContentItem = (item) => {
+  const cat = getCategoryDef(item.category);
   const listItem = document.createElement('li');
+  const card = document.createElement('div');
+  card.className = 'content-card';
 
   const link = document.createElement('a');
   link.href = item.href;
@@ -114,17 +175,21 @@ const createContentItem = (item, cat) => {
   textBox.append(title, description);
   metaBox.append(ageLabel);
   link.append(thumb, textBox, metaBox);
-  listItem.append(link);
+  card.append(link, createFavoriteButton(item));
+  listItem.append(card);
   return listItem;
 };
 
-const isItemMatched = (item, cat) => {
-  if (item.category !== cat.id) return false;
-
+const isItemMatched = (item) => {
   const keyword = filterState.keyword.trim().toLowerCase();
   if (keyword && !`${item.title} ${item.description}`.toLowerCase().includes(keyword)) {
     return false;
   }
+
+  if (filterState.favoritesOnly) return isFavorite(item.id);
+
+  const cat = getCategoryDef(filterState.categoryId);
+  if (item.category !== cat.id) return false;
 
   for (const f of cat.filters || []) {
     const selected = filterState.filters[cat.id][f.key];
@@ -136,16 +201,34 @@ const isItemMatched = (item, cat) => {
   return true;
 };
 
+const getMatchedItems = () => {
+  const matchedItems = CONTENT_ITEMS.filter((item) => isItemMatched(item));
+  if (!filterState.favoritesOnly) return matchedItems;
+  return favoriteIds
+    .map((id) => matchedItems.find((item) => item.id === id))
+    .filter(Boolean);
+};
+
 const renderContentList = () => {
   const cat = getCategoryDef(filterState.categoryId);
   const listElement = document.getElementById('game-list');
   const emptyElement = document.getElementById('empty-message');
   const countElement = document.getElementById('result-count');
-  const matchedItems = CONTENT_ITEMS.filter((item) => isItemMatched(item, cat));
+  const matchedItems = getMatchedItems();
+  const keyword = filterState.keyword.trim();
 
-  listElement.replaceChildren(...matchedItems.map((item) => createContentItem(item, cat)));
+  listElement.replaceChildren(...matchedItems.map((item) => createContentItem(item)));
   emptyElement.classList.toggle('hidden', matchedItems.length > 0);
-  countElement.textContent = `共 ${matchedItems.length} ${cat.unit}`;
+  if (filterState.favoritesOnly && favoriteIds.length === 0 && !keyword) {
+    emptyElement.textContent = '還沒有最愛。點封面星星就能加入。';
+    countElement.textContent = '共 0 個最愛';
+  } else if (filterState.favoritesOnly) {
+    emptyElement.textContent = '找不到符合的內容，換個關鍵字或篩選條件試試。';
+    countElement.textContent = `共 ${matchedItems.length} 個最愛`;
+  } else {
+    emptyElement.textContent = '找不到符合的內容，換個關鍵字或篩選條件試試。';
+    countElement.textContent = `共 ${matchedItems.length} ${cat.unit}`;
+  }
 };
 
 const createButtonList = (optionList, activeId, baseClass, onClick, getCount) => optionList.map((option) => {
@@ -176,25 +259,43 @@ const updateButtonGroupActive = (container, activeId, baseClass) => {
 
 const renderCategoryTabs = () => {
   const container = document.getElementById('category-tabs');
+  const activeId = filterState.favoritesOnly ? FAVORITES_TAB.id : filterState.categoryId;
+  const tabs = [
+    ...CATEGORY_LIST,
+    FAVORITES_TAB,
+  ];
   const buttons = createButtonList(
-    CATEGORY_LIST,
-    filterState.categoryId,
+    tabs,
+    activeId,
     'category-btn',
-    (categoryId) => {
-      if (filterState.categoryId === categoryId) return;
-      filterState.categoryId = categoryId;
+    (tabId) => {
+      if (tabId === FAVORITES_TAB.id) {
+        if (filterState.favoritesOnly) return;
+        filterState.favoritesOnly = true;
+      } else {
+        if (!filterState.favoritesOnly && filterState.categoryId === tabId) return;
+        filterState.favoritesOnly = false;
+        filterState.categoryId = tabId;
+      }
       syncUrlQuery();
-      updateButtonGroupActive(container, categoryId, 'category-btn');
+      updateButtonGroupActive(container, tabId, 'category-btn');
       renderDynamicFilters();
       renderContentList();
     },
-    (cat) => CONTENT_ITEMS.filter((item) => item.category === cat.id).length,
+    (tab) => (tab.id === FAVORITES_TAB.id
+      ? favoriteIds.length
+      : CONTENT_ITEMS.filter((item) => item.category === tab.id).length),
   );
   container.replaceChildren(...buttons);
 };
 
 const renderDynamicFilters = () => {
   const container = document.getElementById('dynamic-filters');
+  if (filterState.favoritesOnly) {
+    container.replaceChildren();
+    return;
+  }
+
   const cat = getCategoryDef(filterState.categoryId);
   const rows = [];
   const pills = (cat.filters || []).filter((f) => f.style === 'pill');
