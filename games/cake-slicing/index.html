@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
 #diffs{position:fixed;z-index:3;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,249,238,.9);box-shadow:0 2px 6px rgba(116,62,46,.22)}
+@media (max-aspect-ratio:1/1){#diffs{top:max(168px,calc(env(safe-area-inset-top) + 156px));bottom:auto}}
 #diffs button{min-width:58px;height:40px;border:2px solid #f1a080;border-radius:999px;background:#fff9ee;color:#743e2e;font:700 18px/1 "PingFang TC","Noto Sans TC",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 #diffs button[aria-pressed=true]{background:#E64A57;border-color:#c93a47;color:#fff}
 </style>

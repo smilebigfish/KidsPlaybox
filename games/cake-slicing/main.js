@@ -360,7 +360,6 @@ const RENDERER = (() => {
     }
   }
   function ribbon(state){
-    const level=state.index+1;
     const title=Array.from('切塊分蛋糕').map((ch,i)=>{
       const r=i-2;return g(r*57,-5+r*r*2.6,txt(0,21,ch,55,'#fff3d2','stroke="#fff8db" stroke-width="6"')+txt(0,18,ch,55,'#743c27','stroke="#743c27" stroke-width="2.8"'),1,5*r);
     }).join('');
@@ -375,13 +374,13 @@ const RENDERER = (() => {
       pen('M-161 -25Q0 -68 161 -25M-145 39Q0 9 145 39','#edab62',2.5,'stroke-dasharray="6 8"')+title;
     const tab=rect(-111,55,222,69,34,'#c9545c')+rect(-111,49,222,69,34,'url(#band)')+pen('M-84 57H82','#ffb5b0',3)+
       g(-75,83,[-12,3].map(x=>[-12,3].map(y=>rect(x,y,10,10,2.6,'#fff8ec')).join('')).join(''))+
-      pen('M-51 68V99','#ffb2b4',2.5)+txt(22,96,'第 '+level+' 關',33,'#fff9ef','stroke="#fff9ef" stroke-width="1.2"');
+      pen('M-51 68V99','#ffb2b4',2.5)+txt(22,96,DIFFS[state.diff].label,33,'#fff9ef','stroke="#fff9ef" stroke-width="1.2"');
     let stars='';
     for(let i=0;i<3;i++) {
       stars+=use('sweetStar',(i-1)*67,172+(i===1?-7:0),i===1?1.07:.86,(i-1)*9);
     }
     stars+=spark(-122,160,.5,'#ffca4f',1.6)+spark(124,173,.6,'#ffcb56',.7);
-    html('ribbon',`<g aria-hidden="true" filter="url(#lift)">${art}</g>${button('choose','levels','選擇關卡，目前第 '+level+' 關',-111,48,222,76,tab,38)}<g id="stars">${stars}</g>`);
+    html('ribbon',`<g aria-hidden="true" filter="url(#lift)">${art}${g(0,0,tab)}</g><g id="stars">${stars}</g>`);
   }
   function roundBase(r){
     return dot(0,6,r,'#eac19b','opacity=".54"')+dot(0,2,r,'#efc799')+dot(0,-2,r-1,'#ffdeb1')+dot(0,-2,r-4,'url(#butter)')+pen(`M${-r*.62} ${-r*.53} Q0 ${-r*1.13} ${r*.55} ${-r*.59}`,'#fff',3.2,'opacity=".9"');
@@ -410,10 +409,9 @@ const RENDERER = (() => {
   }
   function hintBubble(state) {
     if(state.win){
-      const next=false;
       const a=rect(-122,-52,244,113,52,'#d5465d')+rect(-122,-60,244,113,52,'url(#band)')+pen('M-75 -51H71','#ffb5b2',4)+
-        (next?g(0,0,use('sweetStar',0,-5,1.18)):g(0,-3,pen('M-37 0H34M5 -28L35 0L5 28','#fffced',15)));
-      html('bubble',`<g class="pop">${button('next','next',next?'全部完成，查看關卡':'下一關',-122,-60,244,121,a,55)}${spark(-144,-36,.88)}${spark(152,33,1.12)}</g>`);return;
+        g(0,-3,pen('M-37 0H34M5 -28L35 0L5 28','#fffced',15));
+      html('bubble',`<g class="pop">${button('next','next','下一題',-122,-60,244,121,a,55)}${spark(-144,-36,.88)}${spark(152,33,1.12)}</g>`);return;
     }
     const bg='M-120 -66 H120 Q162 -66 162 -25 V19 Q162 60 120 60 H42 Q42 78 61 93 Q24 88 5 60 H-120 Q-162 60 -162 19 V-25 Q-162 -66 -120 -66';
     const tile=rect(-86,-36,206,66,17,'#9bd5b1')+rect(-86,-40,206,66,17,'#d2efd9')+
@@ -759,30 +757,6 @@ const RENDERER = (() => {
       txt(12,215,'按住右上角的圓形重置鍵 0.8 秒，就能重來。',23,'#a36647')+
       g(0,291,bigButton('知道了','ok','close'));
   }
-  function levelsContent(state){
-    const tall=layout.portrait, PAGE=12;
-    const cleared=Object.keys(state.done).filter(k=>state.done[k]).length;
-    const tabs=[Math.max(0,state.page-(state.page?1:0)), Math.max(1,state.page)];
-    let out=txt(0,tall?-456:-282,'選擇關卡',tall?48:45,C.ink,strokeText)+
-      g(tall?-276:-347,tall?-469:-295,use('sweetStar',-39,-1,.6)+txt(24,9,'已完成 '+cleared,26,'#aa673c','class="numeral"'));
-    tabs.forEach((pg,i)=>{
-      const label=(pg*PAGE+1)+' – '+(pg*PAGE+PAGE), a=state.page===pg;
-      out+=g(i?150:-150,tall?-360:-207,button('page'+pg,'page'+pg,label,-136,-31,272,62,rect(-136,-31,272,62,31,a?'url(#band)':'#ffebcd')+txt(0,10,label,28,a?'white':C.ink),31,`aria-pressed="${a}"`));
-    });
-    for(let k=0;k<PAGE;k++){
-      const i=state.page*PAGE+k, rec=state.cakes?.[i], p=rec?.cake, current=i===state.index, won=state.done[i], num=i+1;
-      const cols=tall?4:6, row=Math.floor(k/cols);
-      const x=(k%cols-(cols-1)/2)*(tall?168:137);
-      const y=tall?-230+row*160:-100+row*98;
-      const w=tall?140:106, h=tall?130:70;
-      const face=rect(-w/2,-h/2+5,w,h,23,current?'#d55068':won?'#89be9a':'#efc895')+rect(-w/2,-h/2,w,h,23,current?'url(#band)':won?'#d5efdd':'#fff0ce');
-      let art=face+txt(0,tall?8:12,num,tall?40:36,current?'white':C.ink,'class="numeral"');
-      if(p)art+=txt(0,h/2-16,p.rows+'×'+p.cols,18,current?'#fff6dc':'#a46c4c','class="numeral"');
-      if(won)art+=use('sweetStar',w/2-11,-h/2+9,.47,12);
-      out+=g(x,y,button('lv'+i,'stage-'+i,'第 '+num+' 關'+(p?'，'+p.rows+' 乘 '+p.cols:'')+(won?'，已完成':''),-w/2,-h/2,w,h,art,22));
-    }
-    return out;
-  }
   function modal(state,focus=true){
     const open=!!state.modal;
     const panel=$('panel');
@@ -798,14 +772,13 @@ const RENDERER = (() => {
     if(!panel.childElementCount)priorFocus=document.activeElement;
     const {w,h,vw,vh}=layout;
     const dim=rect((w-vw)/2-20,(h-vh)/2-20,vw+40,vh+40,0,'#562b25','opacity=".42" data-action="close"');
-    const help=state.modal==='help';
     const {portrait:tall}=layout;
     const W=tall?790:940,H=tall?1124:737;
     const close=g(tall?318:399,tall?-476:-298,button('close','close','關閉',-32,-32,64,64,dot(0,0,32,'#ffe8c8')+pen('M-11 -11L11 11 M-11 11L11 -11','#a16543',6),32));
     const body=rect(-W/2,8-H/2,W,H,52,'#d9a26c')+rect(-W/2,-3-H/2,W,H,52,'url(#butter)')+
       rect(13-W/2,10-H/2,W-26,H-26,44,'none','stroke="#f5d9ae" stroke-width="3.5" stroke-dasharray="11 9"')+
-      (help?helpContent():levelsContent(state))+close;
-    panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',help?'怎麼玩':'選擇關卡');
+      helpContent()+close;
+    panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','怎麼玩');
     for(const group of $('scene').children)if(group!==panel)group.setAttribute('inert','');
     html('panel',dim+g(w/2,h/2,`<g class="ease">${body}</g>`,Math.min((w-46)/W,(h-62)/(H+13))));
     if(focus)$('close').focus({preventScroll:true});
@@ -1154,7 +1127,7 @@ const GAME = (() => {
     if(!ev.overlap)AUDIO.play('tick');
   }
   function report(){
-    say(state.win?`第 ${state.index+1} 關完成！`:`已切好 ${state.slices.length} 塊，還剩 ${state.p.clues.length-state.slices.length} 塊。`);
+    say(state.win?'這塊蛋糕切好了！':`已切好 ${state.slices.length} 塊，還剩 ${state.p.clues.length-state.slices.length} 塊。`);
   }
   function remove(i){
     const [q]=state.slices.splice(i,1);
@@ -1192,7 +1165,7 @@ const GAME = (() => {
   }
   function reset(){
     cancel();state.slices=[];state.win=false;keyPos={r:0,c:0};
-    R.refresh(state); tutorial();AUDIO.play('reset');save();say('這一關重新開始。');
+    R.refresh(state); tutorial();AUDIO.play('reset');save();say('這一題重新開始。');
   }
   function popup(name){
     cancel();state.modal=name;state.page=Math.floor(state.index/12);
@@ -1208,7 +1181,7 @@ const GAME = (() => {
     state.slices=ENGINE.evaluateSlices(state.p,history).isWin?[]:history.slice();
     state.win=false;keyPos={r:0,c:0};
     R.refresh(state);save();tutorial();
-    say(`第 ${i+1} 關，${state.p.rows} 排，每排 ${state.p.cols} 格。`);
+    say(`${state.p.rows} 排，每排 ${state.p.cols} 格。`);
   }
   function action(id){
     if(!id)return;
@@ -1221,10 +1194,8 @@ const GAME = (() => {
     }
     if(id==='hint'){hint();return;}
     AUDIO.play('click');
-    if(id==='levels'||id==='help'){popup(id);return;}
+    if(id==='help'){popup(id);return;}
     if(id==='close'){popup('');return;}
-    if(id.startsWith('page')){const n=Number(id.slice(4));if(Number.isInteger(n)&&n>=0){state.page=n;R.modal(state,false);R.$(id).focus({preventScroll:true})}return;}
-    if(id.startsWith('stage-')){stage(Number(id.slice(6)));return;}
     if(id==='next'&&state.win) {
       stage(state.index+1);
     }
