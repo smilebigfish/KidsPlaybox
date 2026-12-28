@@ -33,9 +33,7 @@
 </div>
 <main id="game" aria-label="挖土機裝石頭，點一下彩色石頭就能裝車"></main>
 <nav id="levels" aria-label="選擇難度">
- <button class="range" aria-label="初級 1 到 5" aria-pressed="true"></button>
- <button class="range" aria-label="中級 1 到 10" aria-pressed="false"></button>
- <button class="range" aria-label="挑戰 11 到 20" aria-pressed="false"></button>
+ <button id="diffChip" class="range" type="button" aria-label="目前難度簡單，點一下選擇難度">簡單</button>
 </nav>
 <button id="sound" aria-label="靜音" aria-pressed="false">
  <svg viewBox="0 0 40 40" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -72,6 +70,8 @@ THE SOFTWARE.
 -->
 <script src="../../shared/vendor/three.r128.min.js"></script>
 <script src="../../shared/vendor/OrbitControls.r128.js"></script>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>

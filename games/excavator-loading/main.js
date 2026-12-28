@@ -570,9 +570,19 @@ function digitSVG(s){
  for(const c of s){uses+='<use href="#d'+c+'" x="'+x+'"/>';x+=c==='1'?15:c==='-'?19:21}
  return '<svg viewBox="-1 0 '+x+' 28" class="digit" style="aspect-ratio:'+x+'/28;--digit-width:'+(x*1.23/28)+'em" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.3" aria-hidden="true">'+uses+'</svg>'
 }
-const ranges=[...document.querySelectorAll('.range')];
-ranges.forEach((b,i)=>b.innerHTML=digitSVG(['1-5','1-10','11-20'][i])+'<svg viewBox="0 0 40 40" class="check" aria-hidden="true"><use href="#tick"/></svg>');
-let difficulty=0,goal=5,loaded=0,clock=0,worldScale=1,viewW=1,viewH=1;
+const DIFF_KEYS=['easy','normal','hard'];
+const DIFF_LABELS=(window.KPBDiffPicker&&KPBDiffPicker.labels)||{easy:'簡單',normal:'普通',hard:'困難'};
+const store=window.KPBStorage?KPBStorage('excavator-loading'):null;
+const savedDiff=store&&store.get('diff');
+let difficulty=Math.max(0,DIFF_KEYS.indexOf(savedDiff)),goal=5,loaded=0,clock=0,worldScale=1,viewW=1,viewH=1;
+if(difficulty<0)difficulty=0;
+function paintDiff(){
+ const name=DIFF_LABELS[DIFF_KEYS[difficulty]]||'簡單';
+ const chip=$('#diffChip');
+ chip.textContent=name;
+ chip.setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
 function meter(){
  $('#meter').innerHTML=digitSVG(loaded)+'<svg viewBox="0 0 10 28" class="sep"><path d="M8 3L2 25" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></svg>'+digitSVG(goal);
  $('#progress').setAttribute('aria-label','已裝 '+loaded+' 顆，目標 '+goal+' 顆')
@@ -975,11 +985,19 @@ function resetLevel(i){
  for(const b of birds)b.start=-100;
  for(const g of gardens)g.start=-100;
  pumpUntil=-1;rest={...home};restAt=-8;putArm(home.a,home.r,home.h,home.p);
- travelView(0);resetVehicle();refill(true);freshGoal(true);ranges.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ travelView(0);resetVehicle();refill(true);freshGoal(true);paintDiff()
 }
-ranges.forEach((b,i)=>b.addEventListener('click',()=>{
- unlock();if(i!==difficulty)resetLevel(i);xylo([3,5,8][i])
-}));
+$('#diffChip').addEventListener('click',()=>{
+ unlock();if(window.KPBDiffPicker)KPBDiffPicker.open()
+});
+if(window.KPBDiffPicker)KPBDiffPicker.mount({
+ getDiff:()=>DIFF_KEYS[difficulty]||'easy',
+ setDiff:key=>{
+  const i=DIFF_KEYS.indexOf(key);
+  if(i<0||i===difficulty)return;
+  store&&store.set('diff',key);resetLevel(i);xylo([3,5,8][i])
+ }
+});
 function pick(o){
  if(phase==='full'||phase==='launch'&&clock-since<.39){overload();return}
  if(phase!=='play'||o.state!=='free'||loaded+queue.length+(job?1:0)>=goal)return;
@@ -1300,5 +1318,5 @@ function loopFrame(now){
  }
  requestAnimationFrame(loopFrame)
 }
-resetLevel(0);advance(0);requestAnimationFrame(loopFrame);
+resetLevel(difficulty);advance(0);requestAnimationFrame(loopFrame);
 })();
