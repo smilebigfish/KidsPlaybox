@@ -434,11 +434,10 @@ const RENDERER=(()=>{
   $('board').style.pointerEvents=type?'none':'';
   for(const b of svg.querySelectorAll('[role=button]'))b.setAttribute('tabindex',type?-1:0);
   if(!type){$('dialog').innerHTML='';return}
-  const help=type==='help',width=help?825:650,height=help?568:600,x=width/2,y=height/2;
+  const width=825,height=568,x=width/2,y=height/2;
   let art=R(-x,-y+10,width,height,47,'#154b4466')+R(-x,-y,width,height,47,'#fff8e2')+
-   T(0,-y+78,help?'怎麼玩？':'選擇難度',43,teal)+
+   T(0,-y+78,'怎麼玩？',43,teal)+
    button('close','關閉',x-51,-y+51,56,56,C(0,0,28,'#e1ebc8')+L('M-9-9L9 9M9-9L-9 9',teal,6));
-  if(help){
    const demo=(id,x)=>G(x,0,.59,R(-66,-66,132,132,20,id==='flower'?'#ffea99':'#cfe8bc')+U(id));
    const arrow=L('M-13 0H13M4-9L13 0 4 9','#e9942c',6);
    art+=G(0,-104,1,demo('stump',-307)+G(-307,-11,.47,U('face'))+G(-243,0,1,arrow)+demo('leaf',-181)+G(-117,0,1,arrow)+demo('flower',-58)+
@@ -447,13 +446,6 @@ const RENDERER=(()=>{
     G(0,125,1,many(4,i=>C(-305+i*48,0,27,['#61bd78','#29b09a','#ffbd4e','#a1cb52'][i]))+U('face',-112,0,.72)+L('M-171-40H-267M-252-52L-267-40-252-28','#e29429',6)+
     T(31,-11,'用手拖曳或點相鄰格。',23,teal,'style="text-anchor:start"')+T(31,25,'想退一步，就往回走。',23,teal,'style="text-anchor:start"'))+
     G(0,222,1,R(-365,-30,730,60,28,'#f7e9c5')+G(-316,4,.79,hintArt())+T(21,8,'點燈泡看下一步，按住重置鍵 0.8 秒重新開始。',23,'#845529'))
-  }else{
-   art+=CONFIG.levels.map(({name},i)=>button('level'+i,'選擇'+name,0,-114+i*139,526,110,
-    R(-263,-51,526,110,28,'#d5c699')+R(-263,-56,526,110,28,i===GAME.level?ink('sign'):'#e0efc6')+
-    many(i+1,j=>star(-218+j*38,0,.71,'#f9b635'))+
-    T(-48,12,name,33,i===GAME.level?cream:teal)+T(127,9,['3 × 3  /  3 × 4','4 × 4  /  4 × 5','5 × 5'][i],26,i===GAME.level?cream:teal)
-   )).join('')
-  }
   $('dialog').innerHTML=R(0,0,W,H,0,'#113e40a6','data-act="close"')+G(W/2,H/2,Math.min((W-56)/width,(H-70)/height,1.15),'<g class="open">'+art+'</g>',0,'role="dialog" aria-modal="true"')
  }
  function position(x,y){
@@ -494,8 +486,8 @@ const INPUT=(()=>{
  }
  function run(a){
   if(a==='close')GAME.show('');
-  else if(a==='help'||a==='levels')GAME.show(a);
-  else if(a.startsWith('level'))GAME.change(+a.slice(-1));
+  else if(a==='help')GAME.show(a);
+  else if(a==='levels'){AUDIO.play('tap');window.KPBDiffPicker?.open()}
   else if(a==='sound'){AUDIO.toggle();R.sound()}
   else if(a==='next')GAME.change(GAME.level,true);
   else if(a==='hint')GAME.hint();
@@ -596,18 +588,23 @@ const EASTER_EGGS=(()=>{
 })();
 // 8. GAME
 const GAME=(()=>{
- const R=RENDERER,history=[[],[],[]],state={level:0,p:PRESETS[0],path:[],visitedMask:0,won:false,modal:''};
+ const DIFFS=['easy','normal','hard'];
+ const store=window.KPBStorage('caterpillar-one-stroke');
+ function readLevel(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 0}
+ function persistLevel(){try{store.set('diff',DIFFS[state.level])}catch{}}
+ const startLevel=readLevel();
+ const R=RENDERER,history=[[],[],[]],state={level:startLevel,p:startLevel?ENGINE.generate(startLevel,[]):PRESETS[0],path:[],visitedMask:0,won:false,modal:''};
  function reset(silent=false){
   state.path=[ENGINE.idx(state.p,state.p.start)];state.visitedMask=ENGINE.bit(state.path[0]);state.won=false;
   if(!silent){AUDIO.play('back');R.$('fx').replaceChildren();R.update()}
  }
  function change(level,fresh=false){
   if(!fresh&&state.level===level){show('');return}
-  state.modal='';state.level=level;
+  state.modal='';state.level=level;persistLevel();
   const seen=history[level];
   state.p=seen.length?ENGINE.generate(level,seen):PRESETS[CONFIG.levels[level].first];
   seen.push(ENGINE.key(state.p));if(seen.length>32)seen.shift();
-  reset(true);R.mount();AUDIO.play('tap')
+  reset(true);R.mount();window.KPBDiffPicker?.refresh();AUDIO.play('tap')
  }
  function show(name){
   state.modal=name;R.modal(name);AUDIO.play('tap');
@@ -635,7 +632,12 @@ const GAME=(()=>{
   if(state.won)EASTER_EGGS.win();
   return true
  }
- function init(){history[0].push(ENGINE.key(state.p));reset(true);R.mount();INPUT.bind()}
+ function init(){
+  history[state.level].push(ENGINE.key(state.p));reset(true);R.mount();INPUT.bind();
+  window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[state.level],setDiff:key=>{
+   const i=DIFFS.indexOf(key);if(i>=0)GAME.change(i);
+  }});
+ }
  return Object.assign(state,{reset,change,show,hint,step,init})
 })();
 // 9. SELF_CHECK
