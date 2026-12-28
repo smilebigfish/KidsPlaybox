@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#FFF9EE">
 <title>切塊分蛋糕</title>
 <link rel="stylesheet" href="style.css">
+<style>
+#diffs{position:fixed;z-index:3;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,249,238,.9);box-shadow:0 2px 6px rgba(116,62,46,.22)}
+#diffs button{min-width:58px;height:40px;border:2px solid #f1a080;border-radius:999px;background:#fff9ee;color:#743e2e;font:700 18px/1 "PingFang TC","Noto Sans TC",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#diffs button[aria-pressed=true]{background:#E64A57;border-color:#c93a47;color:#fff}
+</style>
 </head>
 <body>
 <svg id="game" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="application" aria-label="切塊分蛋糕，將蛋糕切成長方形">

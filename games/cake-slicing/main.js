@@ -8,69 +8,43 @@ const CONFIG = Object.freeze({
     sugar:['#ff8597','#90d6b5','#ffc55b','#ffffff','#f99a74','#b7a4de','#fffbeb']},
   store:'sugar-bunny-cake.1', nudge:8, hintDuration:6700
 });
-// 2. PRESETS · Six main recipes, followed by an optional practice book.
-const PRESETS = [
-  {rows:3,cols:3,
-   clues:[{r:0,c:0,value:3},{r:2,c:1,value:4},{r:1,c:2,value:2}],
-   solution:[{r1:0,c1:0,r2:0,c2:2,clueIdx:0},{r1:1,c1:0,r2:2,c2:1,clueIdx:1},{r1:1,c1:2,r2:2,c2:2,clueIdx:2}]},
-  {rows:3,cols:4,
-   clues:[{r:2,c:0,value:3},{r:0,c:2,value:3},{r:1,c:1,value:4},{r:2,c:3,value:2}],
-   solution:[{r1:0,c1:0,r2:2,c2:0,clueIdx:0},{r1:0,c1:1,r2:0,c2:3,clueIdx:1},{r1:1,c1:1,r2:2,c2:2,clueIdx:2},{r1:1,c1:3,r2:2,c2:3,clueIdx:3}]},
-  {rows:4,cols:4,
-   clues:[{r:0,c:1,value:4},{r:2,c:0,value:4},{r:2,c:2,value:3},{r:1,c:3,value:3},{r:3,c:1,value:2}],
-   solution:[{r1:0,c1:0,r2:0,c2:3,clueIdx:0},{r1:1,c1:0,r2:2,c2:1,clueIdx:1},{r1:1,c1:2,r2:3,c2:2,clueIdx:2},{r1:1,c1:3,r2:3,c2:3,clueIdx:3},{r1:3,c1:0,r2:3,c2:1,clueIdx:4}]},
-  {rows:4,cols:4,
-   clues:[{r:0,c:1,value:2},{r:1,c:2,value:4},{r:2,c:0,value:2},{r:2,c:1,value:2},{r:2,c:3,value:2},{r:3,c:2,value:4}],
-   solution:[{r1:0,c1:0,r2:0,c2:1,clueIdx:0},{r1:0,c1:2,r2:1,c2:3,clueIdx:1},{r1:1,c1:0,r2:2,c2:0,clueIdx:2},{r1:1,c1:1,r2:2,c2:1,clueIdx:3},{r1:2,c1:2,r2:2,c2:3,clueIdx:4},{r1:3,c1:0,r2:3,c2:3,clueIdx:5}]},
-  {rows:5,cols:5,
-   clues:[{r:0,c:0,value:2},{r:0,c:3,value:3},{r:1,c:1,value:4},{r:2,c:2,value:2},{r:2,c:4,value:4},{r:3,c:0,value:3},{r:4,c:2,value:3},{r:4,c:4,value:4}],
-   solution:[{r1:0,c1:0,r2:0,c2:1,clueIdx:0},{r1:0,c1:2,r2:0,c2:4,clueIdx:1},{r1:1,c1:0,r2:2,c2:1,clueIdx:2},{r1:1,c1:2,r2:2,c2:2,clueIdx:3},{r1:1,c1:3,r2:2,c2:4,clueIdx:4},{r1:3,c1:0,r2:3,c2:2,clueIdx:5},{r1:4,c1:0,r2:4,c2:2,clueIdx:6},{r1:3,c1:3,r2:4,c2:4,clueIdx:7}]},
-  {rows:6,cols:6,
-   clues:[{r:0,c:1,value:6},{r:2,c:0,value:6},{r:2,c:3,value:4},{r:1,c:5,value:2},{r:4,c:0,value:3},{r:3,c:2,value:4},{r:3,c:5,value:3},{r:5,c:1,value:4},{r:5,c:4,value:4}],
-   solution:[{r1:0,c1:0,r2:0,c2:5,clueIdx:0},{r1:1,c1:0,r2:2,c2:2,clueIdx:1},{r1:1,c1:3,r2:2,c2:4,clueIdx:2},{r1:1,c1:5,r2:2,c2:5,clueIdx:3},{r1:3,c1:0,r2:5,c2:0,clueIdx:4},{r1:3,c1:1,r2:3,c2:4,clueIdx:5},{r1:3,c1:5,r2:5,c2:5,clueIdx:6},{r1:4,c1:1,r2:5,c2:2,clueIdx:7},{r1:4,c1:3,r2:5,c2:4,clueIdx:8}]}
-];
-// Each six-digit group is top, left, bottom, right, berry row, berry column.
-const EXTRAS = [
-  [3,3,'002020 010201 112212'],
-  [3,3,'000202 102010 112221'],
-  [3,3,'002020 012101 022222'],
-  [3,3,'001010 011202 202221'],
-  [3,3,'001110 022202 202121'],
-  [3,4,'001010 011212 032303 202221'],
-  [3,4,'001100 021212 032303 202221'],
-  [3,4,'001000 011202 031313 202321'],
-  [3,4,'002000 011111 021303 212322'],
-  [3,4,'000201 032323 102020 112212'],
-  [4,4,'000202 032313 102110 122222 303331'],
-  [4,4,'002020 010302 112211 132323 303332'],
-  [4,4,'002010 010301 112121 122313 303332'],
-  [4,4,'001100 020302 122313 202121 303332'],
-  [4,4,'000200 032323 102020 112212 303331'],
-  [4,4,'001100 022212 031303 202121 233323 303232'],
-  [4,4,'000100 021202 033313 102111 223222 303131'],
-  [4,4,'003030 011101 022212 032323 213121 323332'],
-  [4,4,'000201 032323 102110 122212 303130 323332'],
-  [4,4,'002020 011201 031313 212322 303131 323333'],
-  [5,5,'000100 022202 032323 043414 104040 112111 313332 414443'],
-  [5,5,'002010 010201 033313 041404 112221 244424 303232 404343'],
-  [5,5,'002000 010202 033313 042404 112221 303232 344434 404341'],
-  [5,5,'001010 013131 023222 031303 041404 204040 233424 414443'],
-  [5,5,'000301 042404 101110 123212 134323 203131 344434 404240'],
-  [6,6,'003020 010402 052515 113211 132423 333534 404342 445555 505353'],
-  [6,6,'000501 101313 143525 202120 224222 235333 304141 445555 505252'],
-  [6,6,'001200 033313 044434 052525 205020 213222 355555 414341 515453'],
-  [6,6,'001110 023222 030505 133333 143414 155525 204131 424444 505453'],
-  [6,6,'000101 020505 102010 113222 132514 305040 334533 415251 535553']
-].map(([rows,cols,code])=>{
-  const clues=[], solution=[];
-  code.split(" ").forEach((s,clueIdx)=>{
-    const [r1,c1,r2,c2,r,c]=[...s].map(Number);
-    clues.push({r,c,value:(r2-r1+1)*(c2-c1+1)});
-    solution.push({r1,c1,r2,c2,clueIdx});
-  });
-  return {rows,cols,clues,solution};
-});
-const BOARDS = PRESETS.concat(EXTRAS);
+// 2. GENERATOR · Endless random cakes with exactly one way to cut them.
+const DIFFS={easy:{label:'簡單',sizes:[[3,4],[4,4]]},normal:{label:'普通',sizes:[[4,5],[5,5]]},hard:{label:'困難',sizes:[[5,6],[6,6]]}};
+const FALLBACK={rows:3,cols:3,
+  clues:[{r:0,c:0,value:3},{r:2,c:1,value:4},{r:1,c:2,value:2}],
+  solution:[{r1:0,c1:0,r2:0,c2:2,clueIdx:0},{r1:1,c1:0,r2:2,c2:1,clueIdx:1},{r1:1,c1:2,r2:2,c2:2,clueIdx:2}]};
+function makeCake(diff){
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  for(let t=0;t<400;t++){
+    const [rows,cols]=pick(DIFFS[diff].sizes), owner=Array(rows*cols).fill(-1), rects=[];
+    let stuck=false;
+    while(!stuck&&owner.includes(-1)){
+      const free=owner.indexOf(-1), r0=Math.floor(free/cols), c0=free%cols, options=[];
+      for(let h=1;r0+h<=rows;h++)for(let w=1;c0+w<=cols;w++){
+        if(h*w<2||h*w>Math.max(rows,cols)+1)continue;
+        let fits=true;
+        for(let r=r0;r<r0+h;r++)for(let c=c0;c<c0+w;c++)if(owner[r*cols+c]>=0)fits=false;
+        if(fits)options.push([h,w]);
+      }
+      if(!options.length){stuck=true;break}
+      const [h,w]=pick(options), id=rects.length;
+      for(let r=r0;r<r0+h;r++)for(let c=c0;c<c0+w;c++)owner[r*cols+c]=id;
+      rects.push({r1:r0,c1:c0,r2:r0+h-1,c2:c0+w-1});
+    }
+    if(stuck)continue;
+    const clues=[],solution=[];
+    rects.forEach((q,clueIdx)=>{
+      const cells=[];
+      for(let r=q.r1;r<=q.r2;r++)for(let c=q.c1;c<=q.c2;c++)cells.push([r,c]);
+      const [r,c]=pick(cells);
+      clues.push({r,c,value:(q.r2-q.r1+1)*(q.c2-q.c1+1)});
+      solution.push({...q,clueIdx});
+    });
+    const cake={rows,cols,clues,solution};
+    if(ENGINE.countSolutions(cake,2)===1)return cake;
+  }
+  return structuredClone(FALLBACK); // shortcut: 400 tries never failed in testing; fallback only avoids a blank cake
+}
 // 3. ENGINE · Rectangular exact cover. All indices are zero-based and inclusive.
 const ENGINE = (() => {
   function rectMask(r1, c1, r2, c2, cols) {
@@ -436,7 +410,7 @@ const RENDERER = (() => {
   }
   function hintBubble(state) {
     if(state.win){
-      const next=state.index===BOARDS.length-1;
+      const next=false;
       const a=rect(-122,-52,244,113,52,'#d5465d')+rect(-122,-60,244,113,52,'url(#band)')+pen('M-75 -51H71','#ffb5b2',4)+
         (next?g(0,0,use('sweetStar',0,-5,1.18)):g(0,-3,pen('M-37 0H34M5 -28L35 0L5 28','#fffced',15)));
       html('bubble',`<g class="pop">${button('next','next',next?'全部完成，查看關卡':'下一關',-122,-60,244,121,a,55)}${spark(-144,-36,.88)}${spark(152,33,1.12)}</g>`);return;
@@ -786,28 +760,26 @@ const RENDERER = (() => {
       g(0,291,bigButton('知道了','ok','close'));
   }
   function levelsContent(state){
-    const isBonus=state.page===1, tall=layout.portrait;
+    const tall=layout.portrait, PAGE=12;
     const cleared=Object.keys(state.done).filter(k=>state.done[k]).length;
-    let out=txt(0,tall?-456:-282,cleared===BOARDS.length?'全部完成！':'選擇關卡',tall?48:45,C.ink,strokeText)+
-      g(tall?-276:-347,tall?-469:-295,use('sweetStar',-39,-1,.6)+txt(24,9,cleared+' / 36',26,'#aa673c','class="numeral"'));
-    for(let i=0;i<2;i++) {
-      const names=['主線  1 – 6','挑戰  7 – 36'];
-      const label=names[i],a=state.page===i;
-      out+=g(i?150:-150,tall?-360:-207,button('page'+i,'page'+i,label,-136,-31,272,62,rect(-136,-31,272,62,31,a?'url(#band)':'#ffebcd')+txt(0,10,label,28,a?'white':C.ink),31,`aria-pressed="${a}"`));
-    }
-    for(let i=isBonus?6:0;i<(isBonus?BOARDS.length:6);i++){
-      const p=BOARDS[i], current=i===state.index,won=state.done[i], num=i+1;
-      const k=isBonus?i-6:i, cols=isBonus?(tall?5:6):(tall?2:3);
-      const row=Math.floor(k/cols);
-      const x=(k%cols-(cols-1)/2)*(isBonus?(tall?143:137):(tall?337:280));
-      const y=isBonus?(tall?-230+row*135:-100+row*98):(tall?-163+row*261:-44+row*230);
-      const w=isBonus?(tall?114:106):(tall?298:245),h=isBonus?(tall?105:70):(tall?220:194);
+    const tabs=[Math.max(0,state.page-(state.page?1:0)), Math.max(1,state.page)];
+    let out=txt(0,tall?-456:-282,'選擇關卡',tall?48:45,C.ink,strokeText)+
+      g(tall?-276:-347,tall?-469:-295,use('sweetStar',-39,-1,.6)+txt(24,9,'已完成 '+cleared,26,'#aa673c','class="numeral"'));
+    tabs.forEach((pg,i)=>{
+      const label=(pg*PAGE+1)+' – '+(pg*PAGE+PAGE), a=state.page===pg;
+      out+=g(i?150:-150,tall?-360:-207,button('page'+pg,'page'+pg,label,-136,-31,272,62,rect(-136,-31,272,62,31,a?'url(#band)':'#ffebcd')+txt(0,10,label,28,a?'white':C.ink),31,`aria-pressed="${a}"`));
+    });
+    for(let k=0;k<PAGE;k++){
+      const i=state.page*PAGE+k, rec=state.cakes?.[i], p=rec?.cake, current=i===state.index, won=state.done[i], num=i+1;
+      const cols=tall?4:6, row=Math.floor(k/cols);
+      const x=(k%cols-(cols-1)/2)*(tall?168:137);
+      const y=tall?-230+row*160:-100+row*98;
+      const w=tall?140:106, h=tall?130:70;
       const face=rect(-w/2,-h/2+5,w,h,23,current?'#d55068':won?'#89be9a':'#efc895')+rect(-w/2,-h/2,w,h,23,current?'url(#band)':won?'#d5efdd':'#fff0ce');
-      let art=face;
-      if(!isBonus)art+=berry(0,-35,0,.48,(i%2?12:-10))+txt(0,31,'第 '+num+' 關',33,current?'white':C.ink)+txt(0,72,`${p.rows} × ${p.cols}`,26,current?'#fff6dc':'#a46c4c','class="numeral"');
-      else art+=txt(0,tall?16:12,num,tall?46:36,current?'white':C.ink,'class="numeral"');
-      if(won)art+=use('sweetStar',w/2-11,-h/2+9,isBonus?.47:.73,12);
-      out+=g(x,y,button('lv'+i,'stage-'+i,'第 '+num+' 關，'+p.rows+' 乘 '+p.cols+(won?'，已完成':''),-w/2,-h/2,w,h,art,22));
+      let art=face+txt(0,tall?8:12,num,tall?40:36,current?'white':C.ink,'class="numeral"');
+      if(p)art+=txt(0,h/2-16,p.rows+'×'+p.cols,18,current?'#fff6dc':'#a46c4c','class="numeral"');
+      if(won)art+=use('sweetStar',w/2-11,-h/2+9,.47,12);
+      out+=g(x,y,button('lv'+i,'stage-'+i,'第 '+num+' 關'+(p?'，'+p.rows+' 乘 '+p.cols:'')+(won?'，已完成':''),-w/2,-h/2,w,h,art,22));
     }
     return out;
   }
@@ -1085,7 +1057,22 @@ const EASTER_EGGS = (() => {
 // 8. GAME · Main game and optional challenge book share one ruleset.
 const GAME = (() => {
   const R=RENDERER, E=EASTER_EGGS;
-  const state={index:0,p:PRESETS[0],slices:[],drag:null,anchor:null,win:false,modal:'',page:0,done:{},book:{}};
+  const state={index:0,diff:'normal',cakes:{},p:null,slices:[],drag:null,anchor:null,win:false,modal:'',page:0,done:{}};
+  function cakeOf(i){
+    if(!state.cakes[i]?.cake)state.cakes[i]={cake:makeCake(state.diff),slices:[]};
+    return state.cakes[i];
+  }
+  function paintDiffs(){document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===state.diff)))}
+  function mountDiffs(){
+    const bar=document.createElement('div');
+    bar.id='diffs';bar.setAttribute('role','group');bar.setAttribute('aria-label','隨機出題難度');
+    bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
+    bar.addEventListener('click',e=>{
+      const d=e.target.dataset?.diff;if(!d)return;
+      state.diff=d;delete state.cakes[state.index+1];stage(state.index+1);paintDiffs();
+    });
+    document.body.appendChild(bar);paintDiffs();
+  }
   const same=(a,b)=>a && b && a.r===b.r && a.c===b.c;
   let clearHint, keyPos={r:0,c:0};
   function say(s){R.$('status').textContent=s;}
@@ -1093,22 +1080,29 @@ const GAME = (() => {
     try {
       const data=JSON.parse(KPBStorage('cake-slicing').get(CONFIG.store)||'{}');
       if(data.audio===false)AUDIO.set(false);
-      if(Number.isInteger(data.index)&&BOARDS[data.index])state.index=data.index;
-      BOARDS.forEach((p,i)=>{
-        if(data.done?.[i]===true)state.done[i]=true;
-        const s=data.book?.[i];
-        if(!Array.isArray(s)||!s.length||s.length>p.clues.length)return;
-        if(!s.every(q=>q&&Number.isInteger(q.clueIdx)&&p.clues[q.clueIdx]))return;
-        if(ENGINE.evaluateSlices(p,s).allValid)state.book[i]=s.map(({r1,c1,r2,c2,clueIdx})=>({r1,c1,r2,c2,clueIdx}));
-      });
+      if(DIFFS[data.diff])state.diff=data.diff;
+      if(data.cakes&&typeof data.cakes==='object'){
+        for(const [k,rec] of Object.entries(data.cakes)){
+          const cake=rec?.cake;
+          if(!cake?.solution||!cake.clues)continue;
+          const slices=Array.isArray(rec.slices)?rec.slices.filter(q=>q&&Number.isInteger(q.clueIdx)&&cake.clues[q.clueIdx]):[];
+          state.cakes[k]={cake,slices};
+        }
+      }
+      if(Number.isInteger(data.index)&&data.index>=0)state.index=data.index;
+      if(data.done&&typeof data.done==='object'){
+        for(const [k,v] of Object.entries(data.done))if(v===true)state.done[k]=true;
+      }
     } catch {}
-    state.p=BOARDS[state.index];
-    state.slices=state.book[state.index]||[];
+    const rec=cakeOf(state.index);
+    state.p=rec.cake;
+    state.slices=rec.slices||[];
     state.win=ENGINE.evaluateSlices(state.p,state.slices).isWin;
   }
   function save(){
-    state.book[state.index]=state.slices.slice();
-    try{KPBStorage('cake-slicing').set(CONFIG.store,JSON.stringify({index:state.index,done:state.done,book:state.book,audio:AUDIO.enabled}));}catch{}
+    const rec=cakeOf(state.index);
+    rec.slices=state.slices.slice();
+    try{KPBStorage('cake-slicing').set(CONFIG.store,JSON.stringify({index:state.index,done:state.done,audio:AUDIO.enabled,diff:state.diff,cakes:state.cakes}));}catch{}
   }
   function clearGuide(){clearTimeout(clearHint);R.showGuide(null);}
   function tutorial(){
@@ -1201,15 +1195,16 @@ const GAME = (() => {
     R.refresh(state); tutorial();AUDIO.play('reset');save();say('這一關重新開始。');
   }
   function popup(name){
-    cancel();state.modal=name;state.page=state.index>=6?1:0;
+    cancel();state.modal=name;state.page=Math.floor(state.index/12);
     R.modal(state);
     if(!name)tutorial();
   }
   function stage(i){
-    if(!BOARDS[i])return;
+    if(!Number.isInteger(i)||i<0)return;
     cancel();state.modal='';R.modal(state);
-    state.index=i;state.p=BOARDS[i];
-    const history=state.book[i]||[];
+    const rec=cakeOf(i);
+    state.index=i;state.p=rec.cake;
+    const history=rec.slices||[];
     state.slices=ENGINE.evaluateSlices(state.p,history).isWin?[]:history.slice();
     state.win=false;keyPos={r:0,c:0};
     R.refresh(state);save();tutorial();
@@ -1228,11 +1223,10 @@ const GAME = (() => {
     AUDIO.play('click');
     if(id==='levels'||id==='help'){popup(id);return;}
     if(id==='close'){popup('');return;}
-    if(id==='page0'||id==='page1'){state.page=Number(id.at(-1));R.modal(state,false);R.$(id).focus({preventScroll:true});return;}
+    if(id.startsWith('page')){const n=Number(id.slice(4));if(Number.isInteger(n)&&n>=0){state.page=n;R.modal(state,false);R.$(id).focus({preventScroll:true})}return;}
     if(id.startsWith('stage-')){stage(Number(id.slice(6)));return;}
     if(id==='next'&&state.win) {
-      if(state.index===BOARDS.length-1)popup('levels');
-      else stage(state.index+1);
+      stage(state.index+1);
     }
   }
   function arrow(key) {
@@ -1246,32 +1240,25 @@ const GAME = (() => {
   }
   function tapKey(){begin(keyPos);end(keyPos,false);R.cursor(keyPos);}
   function boot(){
-    load();R.mount(state);INPUT.bind();tutorial();
+    load();R.mount(state);INPUT.bind();tutorial();mountDiffs();
   }
   return {state,boot,reset,cancel,action,begin,move,end,say,arrow,tapKey};
 })();
 // 9. SELF_CHECK · Run on every launch, including offline launches.
 const SELF_CHECK = (() => {
-  const keys=new Set();
   let passed=true;
   function check(condition,label) {
     console.assert(condition,label);
     if(!condition)passed=false;
   }
-  check(PRESETS.length===6,'Six main levels');
-  BOARDS.forEach((p,i)=>{
-    const tag='Level '+(i+1)+' · ';
-    check(p.clues.reduce((n,b)=>n+b.value,0)===p.rows*p.cols,tag+'area sum');
-    const points=p.clues.map(b=>b.r*p.cols+b.c);
-    check(new Set(points).size===points.length&&p.clues.every(b=>Number.isInteger(b.value)&&b.value>=2&&b.r>=0&&b.c>=0&&b.r<p.rows&&b.c<p.cols),tag+'clue positions');
-    const result=ENGINE.evaluateSlices(p,p.solution);
-    check(result.isWin&&!result.overlap&&result.coveredCount===p.rows*p.cols&&p.solution.every((q,k)=>q.clueIdx===result.entries[k].clueIdx),tag+'embedded exact cover');
-    check(ENGINE.countSolutions(p,2)===1,tag+'one solution');
-    const key=p.rows+'x'+p.cols+'|'+p.clues.map(b=>[b.r,b.c,b.value].join(',')).sort().join('|');
-    check(!keys.has(key),tag+'distinct puzzle');keys.add(key);
-  });
   check(ENGINE.rectMask(5,5,5,5,6)===(1n<<35n),'Bottom-right high bit');
-  if(passed)console.info(`SELF_CHECK · ${PRESETS.length} main + ${EXTRAS.length} bonus levels passed. All ${BOARDS.length} exact covers are distinct and unique.`);
+  check(ENGINE.evaluateSlices(FALLBACK,FALLBACK.solution).isWin&&ENGINE.countSolutions(FALLBACK,2)===1,'Fallback cake has one solution');
+  for(const d of Object.keys(DIFFS))for(let k=0;k<8;k++){
+    const cake=makeCake(d), D=DIFFS[d];
+    const size=D.sizes.some(([r,c])=>r===cake.rows&&c===cake.cols);
+    check(size&&ENGINE.evaluateSlices(cake,cake.solution).isWin&&ENGINE.countSolutions(cake,2)===1,'Generated '+d+' cake has one solution');
+  }
+  if(passed)console.info('SELF_CHECK · random cakes passed. Each difficulty has one exact cover.');
   return passed;
 })();
 GAME.boot();
