@@ -17,78 +17,7 @@ const CONFIG=Object.freeze({
     ['#8cd5cf','#419b9d','#398c95','#266773','#fff8eb','#ffd1b2','#c9f7e8']
   ]
 });
-// 2. PRESETS — the list order also supplies each stump's stable ID.
-const PRESETS=(()=>{
-  function stage(key,scale,coords,types,initialAssignment,edges,expectedCrossings,minRange){
-    return {key,scale,stumps:coords.map(([x,y],id)=>({x,y,id})),
-      birds:types.map((type,id)=>({id,type,color:CONFIG.plumage[type][0],species:CONFIG.species[type]})),
-      initialAssignment,edges,expectedCrossings,minRange};
-  }
-  return [
-    stage('first',1.17,[[268,595],[620,315],[1107,435],[881,750]],[2,0,1,3],
-      [0,1,2,3],[[0,1],[0,2],[0,3],[1,2],[1,3]],1,[1,1]),
-    stage('orchard',1.04,[[251,516],[638,302],[1097,399],[972,748],[411,748]],[4,0,1,5,2],
-      [0,1,2,3,4],[[0,1],[0,2],[0,4],[1,3],[2,3],[2,4]],2,[1,2]),
-    stage('hollow',.95,[[236,490],[558,347],[904,301],[1110,551],[859,766],[363,741]],[0,3,5,2,1],
-      [-1,0,1,2,3,4],[[0,1],[0,2],[0,3],[0,4],[1,2],[1,4],[3,4]],2,[2,2]),
-    stage('hexagon',.94,[[236,514],[552,340],[932,281],[1151,509],[929,751],[443,753]],[3,5,0,2,1,4],
-      [0,1,2,3,4,5],[[0,1],[0,5],[1,2],[1,3],[1,4],[2,4],[2,5],[3,4]],3,[2,2]),
-    stage('grove',.91,[[238,493],[607,293],[996,289],[1125,511],[931,760],[395,756],[704,555]],[4,0,1,3,2,5],
-      [0,1,2,-1,3,4,5],[[0,1],[0,2],[0,3],[0,4],[1,4],[1,5],[2,3],[2,5],[4,5]],4,[2,3]),
-    stage('family',.89,[[241,508],[557,303],[973,281],[1132,507],[927,759],[423,754],[675,510]],[2,0,1,5,3,4,6],
-      [0,1,2,3,4,5,6],[[0,4],[0,5],[1,2],[1,3],[1,6],[2,3],[2,6],[3,5],[4,5],[4,6],[5,6]],4,[3,3]),
-    stage('petal1',0.92,[[231,520],[574,312],[1012,317],[1132,656],[712,761],[342,741]],[0,3,2,4,1,6],
-      [0,1,2,3,4,5],[[0,2],[0,5],[1,3],[1,5],[2,3],[2,4],[3,4]],3,[2,2]),
-    stage('petal2',0.92,[[265,476],[672,282],[1097,447],[922,755],[428,740],[604,532]],[0,2,5,6,4],
-      [-1,0,1,2,3,4],[[0,1],[0,2],[0,4],[1,2],[1,3],[1,4],[2,4],[3,4]],3,[2,2]),
-    stage('petal3',0.92,[[267,619],[564,335],[1098,330],[850,746],[517,764],[849,525]],[4,3,2,6,0,5],
-      [0,1,2,3,4,5],[[0,2],[0,4],[1,3],[1,4],[1,5],[2,3],[2,5],[3,5]],3,[2,2]),
-    stage('petal4',0.92,[[242,470],[583,307],[1087,372],[969,752],[526,745],[803,503]],[0,4,2,3,6],
-      [0,1,2,-1,3,4],[[0,1],[0,2],[0,3],[1,3],[1,4],[2,4],[3,4]],2,[2,2]),
-    stage('petal5',0.92,[[241,505],[637,283],[923,337],[1140,532],[884,760],[400,758]],[0,2,3,6,5,1],
-      [0,1,2,3,4,5],[[0,2],[0,3],[0,5],[1,3],[1,5],[2,4],[4,5]],5,[3,3]),
-    stage('petal6',0.83,[[237,549],[547,325],[844,285],[1143,450],[1040,736],[676,765],[333,749]],[6,2,1,5,0,3,4],
-      [0,1,2,3,4,5,6],[[0,1],[0,3],[0,6],[1,5],[1,6],[2,3],[2,4],[2,5],[4,5]],4,[3,3]),
-    stage('brook1',0.865,[[253,507],[565,275],[988,306],[1133,594],[858,740],[425,772],[657,522]],[0,2,5,1,6,3],
-      [0,1,2,3,4,5,-1],[[0,2],[1,3],[1,5],[2,3],[2,4],[2,5],[3,4],[4,5]],4,[3,3]),
-    stage('brook2',0.865,[[274,491],[697,284],[1089,424],[1135,729],[770,751],[366,741],[559,484]],[6,4,2,5,1,3],
-      [0,1,2,3,-1,4,5],[[0,3],[0,4],[1,2],[1,3],[1,5],[2,3],[2,4],[2,5],[4,5]],4,[3,3]),
-    stage('brook3',0.865,[[238,460],[565,330],[1036,272],[1134,545],[1009,769],[478,752],[696,544]],[0,2,3,6,4,5,1],
-      [0,1,2,3,4,5,6],[[0,1],[0,5],[0,6],[1,3],[1,5],[2,3],[2,4],[2,6],[3,4],[5,6]],3,[3,3]),
-    stage('brook4',0.865,[[244,584],[588,313],[1061,280],[1137,594],[880,749],[474,715],[803,523]],[0,6,4,3,5,1],
-      [0,1,2,3,4,5,-1],[[0,1],[0,2],[0,5],[1,3],[1,4],[1,5],[2,4],[3,4],[4,5]],4,[3,3]),
-    stage('brook5',0.865,[[243,485],[599,331],[1072,283],[1121,687],[801,745],[313,737],[757,527]],[2,5,4,1,6,3,0],
-      [0,1,2,3,4,5,6],[[0,4],[0,6],[1,5],[1,6],[2,3],[2,4],[3,4],[3,6],[4,5],[5,6]],4,[3,3]),
-    stage('brook6',0.865,[[254,500],[614,311],[963,300],[1135,719],[819,743],[332,756],[550,510]],[0,1,4,6,2,3,5],
-      [0,1,2,3,4,5,6],[[0,4],[0,5],[1,2],[1,3],[1,4],[1,6],[2,4],[2,6],[3,4],[4,6],[5,6]],4,[4,4]),
-    stage('maple1',0.865,[[243,524],[580,280],[1035,319],[1132,757],[431,744],[607,507],[877,557]],[0,4,6,5,2,1],
-      [0,1,2,3,4,5,-1],[[0,1],[0,3],[0,4],[1,5],[2,3],[2,4],[3,5],[4,5]],3,[3,3]),
-    stage('maple2',0.865,[[267,503],[611,314],[1056,291],[1076,746],[529,756],[835,502],[330,744]],[0,4,2,6,5,1,3],
-      [0,1,2,3,4,5,6],[[0,2],[0,3],[0,5],[0,6],[1,5],[1,6],[2,3],[2,5],[4,5],[4,6]],5,[4,4]),
-    stage('maple3',0.865,[[228,470],[550,286],[990,309],[1115,569],[916,762],[347,719],[585,535]],[2,3,0,4,6,1],
-      [0,1,2,3,4,5,-1],[[0,1],[0,2],[0,5],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]],3,[4,4]),
-    stage('maple4',0.85,[[224,494],[574,273],[1071,302],[1059,746],[344,758],[489,494],[799,531]],[2,5,6,4,3,1,0],
-      [0,1,2,3,4,5,6],[[0,3],[0,4],[0,5],[1,2],[1,5],[2,3],[2,6],[3,5],[3,6],[4,5],[4,6]],3,[4,4]),
-    stage('maple5',0.865,[[224,470],[595,288],[1033,286],[1121,742],[273,755],[762,734],[569,496]],[4,3,2,5,6,1],
-      [0,1,2,3,4,5,-1],[[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,5]],5,[4,4]),
-    stage('maple6',0.865,[[226,517],[592,304],[1019,321],[1131,628],[767,742],[394,750],[524,553]],[2,5,6,3,0,1],
-      [0,1,2,3,4,5,-1],[[0,1],[0,2],[0,5],[1,2],[1,3],[1,4],[2,3],[2,4],[2,5],[3,4]],5,[4,4]),
-    stage('moon1',0.865,[[227,504],[576,302],[1056,299],[1106,683],[711,767],[281,742],[817,501]],[4,5,2,1,0,3,6],
-      [0,1,2,3,4,5,6],[[0,4],[0,5],[0,6],[1,4],[1,5],[2,3],[2,6],[3,6],[4,5],[4,6],[5,6]],5,[4,4]),
-    stage('moon2',0.865,[[250,463],[568,270],[944,285],[1134,579],[866,753],[364,709],[700,516]],[2,4,0,6,5,1],
-      [0,1,2,3,4,5,-1],[[0,1],[0,2],[0,4],[0,5],[1,3],[2,3],[2,4],[2,5],[4,5]],4,[4,4]),
-    stage('moon3',0.865,[[222,500],[550,272],[1012,315],[1117,667],[714,731],[245,755],[806,521]],[0,5,2,4,6,3,1],
-      [0,1,2,3,4,5,6],[[0,1],[0,2],[0,5],[0,6],[1,4],[1,5],[1,6],[2,3],[3,6],[4,5],[4,6]],5,[5,5]),
-    stage('moon4',0.865,[[221,474],[545,277],[976,330],[1115,750],[621,735],[304,757],[675,497]],[0,1,2,4,6,5],
-      [0,1,-1,2,3,4,5],[[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,3],[2,5],[3,4],[3,5],[4,5]],5,[5,5]),
-    stage('moon5',0.865,[[253,477],[634,303],[1049,279],[1124,746],[739,733],[275,742],[825,496]],[4,2,5,6,0,3,1],
-      [0,1,2,3,4,5,6],[[0,2],[0,4],[0,5],[0,6],[1,5],[1,6],[2,3],[3,4],[4,5],[4,6],[5,6]],5,[5,5]),
-    stage('moon6',0.835,[[232,522],[562,282],[1033,304],[1122,749],[692,733],[263,741],[775,514]],[0,6,1,3,4,5,2],
-      [0,1,2,3,4,5,6],[[0,1],[0,2],[0,4],[0,6],[1,2],[1,4],[1,5],[1,6],[2,6],[3,4],[3,6],[4,6]],6,[6,6])
-  ];
-})();
-
-// 2b. GENERATOR — after the 30 drawn levels, endless random puzzles per difficulty.
+// 2. GENERATOR — endless random puzzles per difficulty.
 // Birds start on stumps 0..n-1 in an order where no strings cross; the shuffle must be untanglable.
 const DIFFS={easy:{label:'簡單',birds:[4,5],edges:[4,6],swaps:[1,2]},normal:{label:'普通',birds:[5,6],edges:[6,8],swaps:[2,3]},hard:{label:'困難',birds:[6,7],edges:[8,11],swaps:[3,5]}};
 const GENERATOR=(()=>{
@@ -127,7 +56,12 @@ const GENERATOR=(()=>{
         if(m>=D.swaps[0]&&m<=D.swaps[1])return {...preset,initialAssignment:a,expectedCrossings:crossings,minRange:[m,m]};
       }
     }
-    return PRESETS[0]; // ponytail: 300 tries never failed in testing; the fallback only avoids a blank board
+    // shortcut: 300 tries never failed in testing; this tiny tangled board only avoids a blank screen
+    const types=[2,0,1,3];
+    return {key:'gen-'+diff,scale:1.17,
+      stumps:[[268,595],[620,315],[1107,435],[881,750]].map(([x,y],id)=>({x,y,id})),
+      birds:types.map((type,id)=>({id,type,color:CONFIG.plumage[type][0],species:CONFIG.species[type]})),
+      initialAssignment:[0,1,2,3],edges:[[0,1],[0,2],[0,3],[1,2],[1,3]],expectedCrossings:1,minRange:[1,1]};
   }
   return {make};
 })();
@@ -842,30 +776,30 @@ const RENDERER=(()=>{
     const head=U('leaf',-141,top+79,.69,-61)+U('bud',-141,top+79,.58,-16)+
       label(0,top+80,'選擇關卡',48)+U('bud',139,top+77,.64,45);
     const step=tall?126:174,tW=step-28;
+    const windowStart=Math.max(0,page-2);
     const tabs=CONFIG.chapters.map((title,i)=>{
-      const on=page===i,lo=i*CONFIG.pageSize+1,hi=Math.min(lo+CONFIG.pageSize-1,PRESETS.length);
+      const pg=windowStart+i,on=page===pg,lo=pg*CONFIG.pageSize+1,hi=lo+CONFIG.pageSize-1,tone=pg%colors.length;
       return G(T((i-2)*step,top+145),
         R(-tW/2,-31,tW,67,19,on?'#90552e':'#ca975a',on?edge:'#996338',2.8)+
-        R(-tW/2,-33,tW,62,18,on?colors[i]:'#fff3d0',on?edge:'#b87a3e',on?4:2.5)+
+        R(-tW/2,-33,tW,62,18,on?colors[tone]:'#fff3d0',on?edge:'#b87a3e',on?4:2.5)+
         label(0,8,lo+'–'+hi,tall?25:29,'#4c2c18',1.25)+hitBox(-tW/2,-33,tW,68,17),
-        btn('page-'+i,`第 ${lo} 到 ${hi} 關，${title}`,`aria-pressed="${on}"`));
+        btn('page-'+pg,`第 ${lo} 到 ${hi} 關，${CONFIG.chapters[pg%CONFIG.chapters.length]}`,`aria-pressed="${on}"`));
     }).join('');
-    const current=PRESETS.slice(first,first+CONFIG.pageSize);
     const titleY=top+(tall?244:236),header=G(T(0,titleY),ink('M-204 -10 h86 M118 -10 h86',2.6,'#c58d4a')+
-      label(0,0,CONFIG.chapters[page],33,'#59331e',1.2)+C(-105,-10,5,'#be7336')+C(105,-10,5,'#be7336'));
-    const grid=current.map((p,n)=>{
+      label(0,0,CONFIG.chapters[page%CONFIG.chapters.length],33,'#59331e',1.2)+C(-105,-10,5,'#be7336')+C(105,-10,5,'#be7336'));
+    const grid=Array.from({length:CONFIG.pageSize},(_,n)=>{
       const i=first+n,done=state.cleared.has(i),active=state.stage===i,cols=tall?2:3;
       const x=(n%cols-(cols-1)/2)*(tall?292:274),y=top+(tall?391:355)+Math.floor(n/cols)*(tall?224:189);
       const height=tall?184:154,hh=height/2,bd=active?'#904719':'#b37b40';
-      const birdType=[0,4,2,3,5,1,6][(page*3+n)%7];
+      const birdType=[0,4,2,3,5,1,6][(page*3+n)%7],tone=page%colors.length;
       return G(T(x,y),R(-116,-hh+6,232,height,21,'#d49858',bd,3)+
-        R(-116,-hh,232,height,21,active?colors[page]:'#fffae3',bd,active?4.5:2.5)+
+        R(-116,-hh,232,height,21,active?colors[tone]:'#fffae3',bd,active?4.5:2.5)+
         U('bird'+birdType,5,hh-63,tall?.62:.5)+label(0,hh-19,`第 ${i+1} 關`,28)+
         (done?U('littleStar',86,27-hh,.6):'')+hitBox(-116,-hh,232,height+6,21),
         btn('level-'+i,`第 ${i+1} 關${done?'，已過關':''}`,active?'aria-current="true"':''));
     }).join('');
     const footer=G(T(0,H/2-(tall?62:55)),U('littleStar',-118,-9,.53)+
-      label(18,1,count===PRESETS.length?'全部通關！':`已過關 ${count} / ${PRESETS.length}`,28,'#603919',.92));
+      label(18,1,`已過關 ${count}`,28,'#603919',.92));
     return R(0,0,w,h,0,'#30200f','none',0,'opacity=".51" data-act="close"')+
       G(T(w/2,h/2,fit),G('',paper+head+tabs+header+grid+footer+close,'role="dialog" aria-modal="true" aria-label="選擇關卡"'));
   }
@@ -1107,42 +1041,32 @@ const EASTER_EGGS=(()=>{
 // 8. GAME
 const GAME=(()=>{
   const V=RENDERER,{$}=V,storeKey='little-birds-cleared-1';
-  const state={stage:0,page:0,diff:'normal',preset:PRESETS[0],assignment:[],selected:-1,drag:null,won:false,modal:null,cleared:new Set()};
+  const state={stage:0,page:0,diff:'normal',preset:null,assignment:[],selected:-1,drag:null,won:false,modal:null,cleared:new Set()};
   let raf=0,animating=false,commit=null,lastTap={id:-1,time:0},lastFocus=null;
   const coords=()=>ENGINE.positions({stumps:V.layout.pts},state.assignment);
   const evaluate=points=>ENGINE.evaluateBoard(state.preset,state.assignment,points);
   const clearHint=()=>{$('hints').innerHTML=''};
   // Save each unfinished board separately so changing chapters never erases a puzzle.
-  const trailKey='little-birds-last',boardKey=p=>`little-birds-board-${p.key}`;
-  const stageKey='little-birds-stage',diffKey='little-birds-diff',genKey='little-birds-generated';
-  // Preset boards keep their own saves; a generated board is saved whole, with its stage number.
+  const stageKey='little-birds-stage',diffKey='little-birds-diff',boardsKey='little-birds-boards';
+  function boards(){const b=recall(boardsKey);return b&&typeof b==='object'&&!Array.isArray(b)?b:{}}
+  function remember(i,preset,assignment){const b=boards();b[i]={preset,assignment};save(boardsKey,b)}
   function enter(i,preset,restart){
     cancelAnimationFrame(raf);animating=false;commit=null;state.modal=null;
-    const previous=restart?null:recall(boardKey(preset));
+    const previous=restart?null:boards()[i]?.assignment;
     const useSaved=Array.isArray(previous)&&previous.length===preset.stumps.length&&
       preset.initialAssignment.every(id=>previous.includes(id))&&!ENGINE.evaluateBoard(preset,previous).isWin;
     const assignment=useSaved?previous:preset.initialAssignment.slice();
-    Object.assign(state,{stage:i,page:Math.floor(i/CONFIG.pageSize)%CONFIG.chapters.length,preset,assignment,won:false,selected:-1,drag:null});
+    Object.assign(state,{stage:i,page:Math.floor(i/CONFIG.pageSize),preset,assignment,won:false,selected:-1,drag:null});
     lastTap={id:-1,time:0};V.svg.classList.remove('carrying');
-    save(stageKey,i);
-    if(i<PRESETS.length){save(trailKey,preset.key);if(restart)save(boardKey(preset),null)}
-    else save(genKey,{stage:i,preset,assignment:restart?null:assignment});
+    save(stageKey,i);remember(i,preset,restart?null:assignment);
     V.draw(state);V.modal(state);V.announce(`第 ${i+1} 關，有 ${ENGINE.evaluateBoard(preset,assignment).crossings} 個結`);
-  }
-  function generated(i,restart=false){
-    const saved=restart?null:recall(genKey);
-    const preset=saved&&saved.stage===i&&saved.preset?saved.preset:GENERATOR.make(state.diff);
-    enter(i,preset,restart);
-    if(saved&&saved.stage===i&&Array.isArray(saved.assignment)&&!ENGINE.evaluateBoard(preset,saved.assignment).isWin){
-      state.assignment=saved.assignment;V.draw(state);
-    }
   }
   function recall(k){try{return JSON.parse(KPBStorage('bird-untangle-string').get(k))}catch{return null}}
   function save(k,v){try{KPBStorage('bird-untangle-string').set(k,JSON.stringify(v))}catch{}}
   function level(i,restart=false){
-    if(i>=PRESETS.length){generated(i,restart);return}
-    const preset=PRESETS[i];if(!preset)return;
-    enter(i,preset,restart);
+    if(!Number.isInteger(i)||i<0)return;
+    const saved=boards()[i];
+    enter(i,saved?.preset||GENERATOR.make(state.diff),restart);
   }
   function reset(){
     AUDIO.pluck(392);level(state.stage,true);
@@ -1150,7 +1074,7 @@ const GAME=(()=>{
   }
   function showModal(kind){
     if(!state.modal&&kind)lastFocus=document.activeElement;
-    if(kind==='stages')state.page=Math.floor(state.stage/CONFIG.pageSize)%CONFIG.chapters.length;
+    if(kind==='stages')state.page=Math.floor(state.stage/CONFIG.pageSize);
     state.modal=kind;V.modal(state);
     if(kind){const dialog=$('dialog').querySelector('[role=dialog]');dialog.setAttribute('tabindex',-1);dialog.focus({preventScroll:true})}
     else if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
@@ -1184,14 +1108,14 @@ const GAME=(()=>{
     if(a==='close'){showModal(null);return}
     if(a.startsWith('page-')&&state.modal==='stages'){
       const n=Number(a.slice(5));
-      if(!CONFIG.chapters[n]||state.page===n)return;
+      if(!Number.isInteger(n)||n<0||state.page===n)return;
       state.page=n;AUDIO.pluck(450+32*n);V.modal(state);
       $('dialog').querySelector(`[data-act="${a}"]`)?.focus({preventScroll:true});return;
     }
     if(a.startsWith('diff-')&&state.modal==='stages'){
       const d=a.slice(5);if(!DIFFS[d])return;
       state.diff=d;save(diffKey,d);AUDIO.pluck(560);
-      level(Math.max(state.stage+1,PRESETS.length));paintDiffs();return;
+      const next=state.stage+1,b=boards();delete b[next];save(boardsKey,b);level(next);paintDiffs();return;
     }
     if(a.startsWith('level-')){
       const i=Number(a.slice(6));AUDIO.pluck(640);
@@ -1263,12 +1187,10 @@ const GAME=(()=>{
     if(i===j)return;
     const cleared=[...before.intersectingEdgeSet].some(k=>!after.intersectingEdgeSet.has(k));
     if(after.crossings<before.crossings)V.burst(before.crossingPoints.filter(p=>!after.crossingPoints.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<10)));
-    if(state.stage<PRESETS.length)save(boardKey(state.preset),after.isWin?null:state.assignment);
-    else save(genKey,{stage:state.stage,preset:state.preset,assignment:after.isWin?null:state.assignment});
+    remember(state.stage,state.preset,after.isWin?null:state.assignment);
     if(after.isWin){
       state.cleared.add(state.stage);
       save(storeKey,[...state.cleared]);
-      if(state.stage<PRESETS.length)save(trailKey,PRESETS[state.stage+1]?.key||null);
       V.announce('全部解開了！可以前往下一關。');EASTER_EGGS.win();
     }else{
       V.announce(`還有 ${after.crossings} 個結`);
@@ -1307,7 +1229,7 @@ const GAME=(()=>{
     bar.addEventListener('click',e=>{
       const d=e.target.dataset?.diff;if(!d||GAME.busy)return;
       state.diff=d;save(diffKey,d);AUDIO.pluck(560);
-      level(Math.max(state.stage+1,PRESETS.length));paintDiffs();
+      const next=state.stage+1,b=boards();delete b[next];save(boardsKey,b);level(next);paintDiffs();
     });
     document.body.appendChild(bar);paintDiffs();
   }
@@ -1316,13 +1238,11 @@ const GAME=(()=>{
   }
   function init(){
     const saved=recall(storeKey);
-    if(Array.isArray(saved))state.cleared=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<PRESETS.length));
-    const key=recall(trailKey),last=PRESETS.findIndex(p=>p.key===key);
-    const unplayed=PRESETS.findIndex((p,i)=>!state.cleared.has(i));
+    if(Array.isArray(saved))state.cleared=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0));
     const savedDiff=recall(diffKey);if(DIFFS[savedDiff])state.diff=savedDiff;
     const savedStage=recall(stageKey);
     V.init();
-    level(Number.isInteger(savedStage)&&savedStage>=PRESETS.length?savedStage:last>=0?last:Math.max(0,unplayed));
+    level(Number.isInteger(savedStage)&&savedStage>=0?savedStage:0);
     INPUT.init();EASTER_EGGS.init();mountDiffs();
     let resizeFrame=0;
     window.addEventListener('resize',()=>{
@@ -1342,28 +1262,18 @@ const GAME=(()=>{
 // 9. SELF_CHECK — verify all levels before drawing the first bird.
 const SELF_CHECK=(()=>{
   let pass=true;
-  const seen=new Set(),results=[];
+  const results=[];
   const check=(test,message)=>{console.assert(test,message);if(!test)pass=false};
-  check(PRESETS.length===CONFIG.chapters.length*CONFIG.pageSize,'stage count');
-  for(const p of PRESETS){
-    const {key,stumps,birds,edges,initialAssignment:a,minRange}=p;
-    check(!seen.has(key),key+' duplicated');seen.add(key);
-    check(stumps.length<=7&&stumps.every(({id,x,y},i)=>id===i&&Number.isFinite(x)&&Number.isFinite(y)&&x>0&&x<1600&&y>0&&y<900),key+' coordinates');
-    check(new Set(stumps.map(pt=>pt.x+','+pt.y)).size===stumps.length,key+' overlapping stumps');
-    check(a.length===stumps.length&&new Set(a).size===a.length&&a.every(id=>id===-1||birds[id]?.id===id)&&birds.every((b,i)=>b.id===i&&a.includes(i)),key+' assignment');
-    check(edges.every(([i,j])=>i!==j&&birds[i]&&birds[j])&&new Set(edges.map(e=>[...e].sort().join(','))).size===edges.length,key+' edges');
-    const n=ENGINE.evaluateBoard(p,a).crossings,m=ENGINE.findMinSwapsToUntangle(p);
-    check(n>=1&&n===p.expectedCrossings,key+' initial crossings');
-    check(m>=1&&m<Infinity&&m>=minRange[0]&&m<=minRange[1],key+' min swaps');
-    results.push([n,m]);
-  }
   for(const d of Object.keys(DIFFS))for(let k=0;k<12;k++){
     const p=GENERATOR.make(d),D=DIFFS[d],m=ENGINE.findMinSwapsToUntangle(p);
-    check(p.key!==PRESETS[0].key,d+' generated');
+    const a=p.initialAssignment,n=ENGINE.evaluateBoard(p,a).crossings;
+    check(p.stumps.length<=7&&p.stumps.every(({id,x,y},i)=>id===i&&Number.isFinite(x)&&Number.isFinite(y)&&x>0&&x<1600&&y>0&&y<900),d+' coordinates');
+    check(a.length===p.stumps.length&&new Set(a).size===a.length,d+' assignment');
     check(p.birds.length>=D.birds[0]&&p.birds.length<=D.birds[1]&&p.edges.length>=D.edges[0],d+' size');
-    check(ENGINE.evaluateBoard(p,p.initialAssignment).crossings>=1&&m>=D.swaps[0]&&m<=D.swaps[1],d+' solvable in range');
+    check(n>=1&&m>=1&&m<Infinity&&m>=D.swaps[0]&&m<=D.swaps[1],d+' solvable in range');
+    results.push([n,m]);
   }
-  if(pass)console.info('小鳥解紅線｜'+PRESETS.length+' 關驗證通過（初始交點／最少交換） '+results.map(v=>v.join('/')).join(' · '));
+  if(pass)console.info('小鳥解紅線｜隨機出題驗證通過（初始交點／最少交換） '+results.map(v=>v.join('/')).join(' · '));
   return {pass,results};
 })();
 GAME.init();
