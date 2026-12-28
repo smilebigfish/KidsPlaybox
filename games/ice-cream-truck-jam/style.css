@@ -36,8 +36,5 @@ button{font:inherit;font-weight:bold;border:none;color:inherit;background:#e5f3e
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:12px 6px;margin-top:16px}
 .tools>div{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
 .tools svg{width:34px;height:34px;flex:none}
-#tiers{display:flex;gap:10px;margin-top:16px}
-#tiers button{flex:1;border-radius:16px;height:auto;min-height:54px;padding:8px}
-#tiers [aria-pressed=true]{background:#488f81;color:white}
 @media(max-width:520px){.tools{grid-template-columns:1fr}.guide>div{padding:8px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}

@@ -259,7 +259,9 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const tint=(name,a,b)=>`<linearGradient id="${name}" x2=".3" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const url=id=>'url(#'+id+')';
 const set=(e,t)=>e.setAttribute('transform',t);
-let n=6,S=W/n,mode='hard',current,number=4,vehicles=[],historyMoves=[],drag=null,press=null;
+const store=window.KPBStorage?KPBStorage('ice-cream-truck-jam'):null;
+const savedDiff=store&&store.get('diff');
+let n=5,S=W/n,mode=MODES[savedDiff]?savedDiff:'easy',current,number=1,vehicles=[],historyMoves=[],drag=null,press=null;
 let won=false,busy=false,epoch=0,view,tip=null;
 const colors={
   O:['#ffb762','#fb8749'],P:['#8fcfff','#4489c7'],G:['#a7eac9','#60c6a6'],T:['#dec8f3','#a58cd4'],
@@ -484,7 +486,7 @@ const icons={
     [-17,18].map(x=>circ(x,8,8.5,ink,'stroke="#eafaee" stroke-width="2"')+circ(x,8,3,'#eafaee')).join(''),
   next:line('M-20 0H20M4-16L20 0 4 16',white,8)
 };
-const labels={sound:'音效',hint:'提示下一步',undo:'退回一步',reset:'長按 0.8 秒重來',help:'玩法說明',dice:'隨機新題',index:'換下一題',next:'再玩一題'};
+const labels={sound:'音效',hint:'提示下一步',undo:'退回一步',reset:'長按 0.8 秒重來',help:'玩法說明',dice:'隨機新題',diff:'選擇難度',next:'再玩一題'};
 function glass(w,h=62){
   return rect(-w/2,-h/2,w,h,h/2,url('glass'),'stroke="#ffffff" stroke-opacity=".9" stroke-width="3.5" class="glass" filter="url(#float)"')
 }
@@ -498,7 +500,6 @@ function stars(num,step=20,scale=.43){
 function digit(id,x,val){
   return `<text id="${id}" x="${x}" y="15" text-anchor="middle" font-family="ui-rounded,Arial Rounded MT Bold,Trebuchet MS,Arial,sans-serif" font-size="42" font-weight="bold" fill="${ink}">${val}</text>`
 }
-const numStr=()=>String(number).padStart(2,'0');
 function hud(){
   const {l,r,t,h,w}=view;
   const wide=w>=1150&&h<1000,small=w<1440;
@@ -506,17 +507,10 @@ function hud(){
   const margin=wide?Math.min(50,(X-l)*.106):22;
   const y=t+(wide?79:68)*k;
   const rk=wide?Math.min(small?Math.max(k,.79):1.04,(r-margin-1176)/(small?226:390)):k;
-  let levels=glass(234,61);
-  Object.entries(MODES).forEach(([key,cfg],i)=>{
-    const active=mode===key;
-    levels+=button(key,-76+76*i,0,67,
-      (active?rect(-36,-26,72,52,25,'#509c87')+rect(-34,-24,68,47,23,'#69b59c'):'')+
-      group(at(0,-10),repeat(3,j=>repeat(3,u=>rect(j*8-11,u*8-10,6.5,6.5,1.7,active?white:'#638176'))))+
-      group(at(0,12),stars(i+1,16,.35)),cfg.label+'，'+cfg.size+' 乘 '+cfg.size,false)
-  });
-  const lgroup=button('index',72,0,144,use('star',-33,-2,.92)+digit('num',24,numStr()))+
+  const name=(window.KPBDiffPicker&&KPBDiffPicker.label(mode))||MODES[mode].label;
+  const lgroup=button('diff',72,0,144,'<text x="0" y="12" text-anchor="middle" font-family="ui-rounded,Arial Rounded MT Bold,Trebuchet MS,Arial,sans-serif" font-size="32" font-weight="bold" fill="'+ink+'">'+name+'</text>', '目前難度'+name+'，點一下選擇難度')+
     group(at(235,0),glass(142)+group(at(-30,0,.89),icons.car)+digit('count',29,historyMoves.length))+
-    group(at(116,82),levels)+button('dice',275,82,62,group(at(0,0,.84),icons.dice));
+    button('dice',72,82,62,group(at(0,0,.84),icons.dice));
   let rgroup='';
   for(const [i,key] of ['sound','hint','undo','reset','help'].entries()){
     const shift=wide&&small&&i>2;
@@ -526,13 +520,11 @@ function hud(){
   }
   $('hud').innerHTML=group(at(l+margin,y,k),lgroup)+group(at(r-margin,y,rk),rgroup);
   $('btn-sound').setAttribute('aria-pressed',sound);
-  for(const key in MODES)$('btn-'+key).setAttribute('aria-pressed',key===mode);
   updateCount()
 }
 function updateCount(){
   const counter=$('count');
   counter.textContent=historyMoves.length;counter.setAttribute('font-size',historyMoves.length>99?27:historyMoves.length>9?37:42);
-  $('num').setAttribute('font-size',number>=100?30:42);
   $('btn-undo').setAttribute('opacity',historyMoves.length&&!won?1:.66);
   $('btn-undo').setAttribute('aria-disabled',!historyMoves.length||won)
 }
@@ -541,13 +533,8 @@ function helpContent(){
   const arrows=line('M15 52H215M27 40L15 52 27 64M203 40L215 52 203 64','#509c87',7);
   $('guide').innerHTML='<div>'+pic(230,100,arrows+group(at(115,52,.65),compact('O')))+'順著車身滑，拖幾格都算 1 步。</div><div>'+
     pic(230,100,group(at(72,50,.62),heroArt())+line('M149 50H197M181 34L197 50 181 66','#509c87',7)+group(at(217,50,.45),use('cone')))+'讓出車道，把冰淇淋車往右推。</div>';
-  $('tools').innerHTML=[['hint','看下一步怎麼移'],['undo','退回上一步'],['dice','隨機換一題'],['reset','長按 0.8 秒重來'],['index','點星星編號換下一題'],['sound','開啟或關閉音效']].map(([key,msg])=>'<div>'+pic(56,56,group(at(28,28),key==='index'?use('star'):icons[key]))+msg+'</div>').join('');
-  $('tiers').innerHTML=Object.entries(MODES).map(([key,cfg],i)=>`<button data-mode="${key}" aria-pressed="${mode===key}">${pic(94,23,group(at(47,10),stars(i+1)))}${cfg.label}</button>`).join('');
+  $('tools').innerHTML=[['hint','看下一步怎麼移'],['undo','退回上一步'],['dice','隨機換一題'],['reset','長按 0.8 秒重來'],['diff','點難度牌選擇簡單、普通或困難'],['sound','開啟或關閉音效']].map(([key,msg])=>'<div>'+pic(56,56,group(at(28,28),key==='diff'?'<text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#45607a">難</text>':icons[key]))+msg+'</div>').join('');
 }
-$('tiers').onclick=e=>{
-  const key=e.target.closest('button')?.dataset.mode;
-  if(key){$('help').close();action(key)}
-};
 $('help').onclick=e=>{if(e.target===$('help')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}};
 function showHint(){
   const q=solveBoard(vehicles,n),m=q.nextMove;
@@ -823,10 +810,14 @@ function loadLevel(q,num){
   const warm=()=>{if(!pending[mode])prepare(mode)};
   if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:1500});else setTimeout(warm,200)
 }
-function advance(shuffle=false){
-  const num=number+1;
-  const q=shuffle?fresh():presets[mode][num-1]||fresh();
-  loadLevel(q,num);bells([587,784])
+function setDiff(key){
+  if(!MODES[key]||key===mode)return;
+  mode=key;store&&store.set('diff',key);
+  loadLevel(presets[mode][0]||fresh(),1);bells([587,784]);
+  if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
+function advance(){
+  loadLevel(fresh(),number+1);bells([587,784])
 }
 function action(key){
   if(key==='help'){helpContent();$('help').showModal();return}
@@ -837,10 +828,8 @@ function action(key){
   }
   if(key==='hint'){if(!won)showHint();return}
   if(key==='undo'){undo();return}
-  if(key==='next'||key==='index'||key==='dice'){advance(key==='dice');return}
-  if(MODES[key]&&mode!==key){
-    mode=key;loadLevel(presets[mode][0],1);bells([587,784])
-  }
+  if(key==='diff'){if(window.KPBDiffPicker)KPBDiffPicker.open();return}
+  if(key==='next'||key==='dice'){advance();return}
 }
 
 // SELF_CHECK
@@ -862,6 +851,7 @@ function SELF_CHECK(){
   console.assert(!validateMove(stuck,5,'I',3,1).legal&&!validateMove(stuck,5,'I',2,3).legal);
 }
 initPresets();SELF_CHECK();
-current=presets.hard[3];vehicles=copy(current.vehicles);
-layout();loadLevel(current,4);
+current=presets[mode][0];vehicles=copy(current.vehicles);
+layout();loadLevel(current,1);
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>mode,setDiff});
 window.addEventListener('resize',layout);
