@@ -200,7 +200,11 @@ const label=(x,y,txt,size,a='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'"
 const hit=(w,h=w)=>rect(-w/2-12,-h/2-12,w+24,h+24,15,'transparent','class="hit"');
 const btn=(act,name,body,w=62,h=w)=>'<g data-act="'+act+'" role="button" tabindex="0" aria-label="'+name+'"><title>'+name+'</title>'+body+hit(w,h)+'</g>';
 const cream='#fff8e8',green='#609f85',ink='#284c4e',yellow='#f6b959',coral='#ee8262';
-let mode='easy',puzzle,state,historyStack=[],wins=0,busy=false,won=false,modal=false,hint=null,session=0;
+const DIFFS=['easy','normal','hard'];
+const store=window.KPBStorage('sliding-tile-maze');
+function readMode(){try{const v=store.get('diff');if(DIFFS.includes(v))return v}catch{}return 'easy'}
+function persistMode(){try{store.set('diff',mode)}catch{}}
+let mode=readMode(),puzzle,state,historyStack=[],wins=0,busy=false,won=false,modal=false,hint=null,session=0;
 const credited=new WeakSet(),known=new Set(),banksUsed={easy:0,normal:0,hard:0};
 const pitch=()=>588/state.size,pos=i=>506+(i+.5)*pitch(),xy=p=>[pos(p.c),pos(p.r)-348];
 function tween(ms,fn){
@@ -313,12 +317,7 @@ function hud(){
  const count=String(wins).padStart(2,'0'),num=historyStack.length;
  $('left').innerHTML=group(56,0,btn('another','完成題數，點一下換題',plate(112)+use('star',-26,0,.82)+label(19,11,count,count.length>2?23:32),112,62))+
  group(180,0,plate(98)+group(-19,0,icon('count'),.85)+label(18,11,num,num>99?22:32))+
- group(343,0,plate(190)+['easy','normal','hard'].map((k,i)=>{
-   const selected=k===mode;
-   let b=(selected?rect(-29,-27,58,54,22,'#f2e3bd'):'')+dots(CONFIG[k].size,selected);
-   for(let j=0;j<=i;j++)b+=use('star',(j-i/2)*14,18,.246);
-   return group((i-1)*60,0,btn(k,CONFIG[k].name,b,36,38));
- }).join(''))+group(488,0,btn('dice','隨機換題',plate()+icon('dice')));
+ group(343,0,plate(190)+btn('diff','目前難度'+CONFIG[mode].name+'，點一下選擇難度',label(0,10,CONFIG[mode].name,28),150,46))+group(488,0,btn('dice','隨機換題',plate()+icon('dice')));
  $('right').innerHTML=['sound','hint','undo','reset','help'].map((k,i)=>group((i-4)*81,0,
  btn(k,[AUDIO.on?'關閉音效':'開啟音效','提示下一步','上一步','按住 0.8 秒重來','玩法說明'][i],plate()+
  '<g opacity="'+(k==='undo'&&!num ? .48 : 1)+'">'+icon(k)+'</g>'+(k==='reset'?circle(0,0,28,'none','id="ring" stroke="#efa748" stroke-width="5" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176" transform="rotate(-90)"'):''))
@@ -382,7 +381,7 @@ svg.addEventListener('pointerdown',e=>{
  AUDIO.unlock();const p=coord(e),q=local(p,$('maze')),item=e.target.closest('[data-act],[data-egg]');
  const action=item?.dataset.act;
  if(modal&&action!=='close')return;
- if(won&&!['another','dice','easy','normal','hard','sound','help','close','reset','undo','next'].includes(action)&&!item?.dataset.egg)return;
+ if(won&&!['another','dice','diff','sound','help','close','reset','undo','next'].includes(action)&&!item?.dataset.egg)return;
  touch={id:e.pointerId,p,q,item,action,start:performance.now()};
  svg.setPointerCapture(e.pointerId);
  if(action==='reset')hold();
@@ -425,7 +424,7 @@ function activate(k){
  if(k==='help'){help();return}
  if(k==='sound'){AUDIO.toggle();hud();return}
  if(k==='undo'){undo();return}
- if(['easy','normal','hard'].includes(k)){if(k!==mode||won)newPuzzle(k,false);return}
+ if(k==='diff'){window.KPBDiffPicker?.open();return}
  if(['next','another','dice'].includes(k)){newPuzzle(mode,k==='dice');return}
  if(won)return;
  if(['cw','turn','ccw'].includes(k))turn(k==='ccw'?-1:1);
@@ -635,4 +634,8 @@ function SELF_CHECK(){
  console.info('SELF_CHECK PASS | '+count+' checks | 8 easy, 8 normal, 10 hard');
 }
 window.ENGINE=ENGINE;
-landscape();layout();SELF_CHECK();newPuzzle('easy',false);
+landscape();layout();SELF_CHECK();
+window.KPBDiffPicker?.mount({getDiff:()=>mode,setDiff:key=>{
+ if(DIFFS.includes(key)&&(key!==mode||won)){mode=key;persistMode();newPuzzle(key,false)}
+}});
+newPuzzle(mode,false);
