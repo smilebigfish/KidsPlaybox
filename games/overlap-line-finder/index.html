@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
+<meta name="theme-color" content="#fff9ed">
+<title>重疊線條找一找</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scene">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs id="defs">
+<linearGradient id="banner" x2="0" y2="1"><stop stop-color="#f5c68a"/><stop offset=".13" stop-color="#ffe8b8"/><stop offset=".65" stop-color="#ffdda7"/><stop offset="1" stop-color="#e6aa6f"/></linearGradient>
+<pattern id="timber" width="282" height="29" patternUnits="userSpaceOnUse"><g fill="none" stroke-linecap="round">
+<path d="M-1 5Q35 6 52 4T124 5T222 4T284 5M-1 24Q80 25 120 21T189 21T284 24M52 17q20-1 44-4t56 1M183 8q38-3 75 0" stroke="#a66835" opacity=".33" stroke-width="1.3"/>
+<path d="M13 10q26 1 58-1M131 26q20-5 94 0M188 13q26-3 60-1" stroke="#fff0bf" stroke-width="2.2" opacity=".64"/>
+<path d="M1 19q17-1 24-4t41-2M172 17q21-3 87 0" stroke="#a9703e" opacity=".38"/>
+</g></pattern>
+<pattern id="sidewood" href="#timber" patternTransform="rotate(90)"/>
+<filter id="tooth"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="paper" width="155" height="155" patternUnits="userSpaceOnUse"><rect width="155" height="155" filter="url(#tooth)"/></pattern>
+<path id="star" d="M12 1Q13 1 13.8 3L16 7.6 21.4 8.4Q24 8.8 22.1 11L18.1 15 19 20.4Q19.6 23.5 17 22L12 19.5 7 22Q4.4 23.5 5 20.4L5.9 15 1.9 11Q0 8.8 2.6 8.4L8 7.6 10.2 3Q11 1 12 1Z"/>
+<path id="glint" d="M0-12Q2-2 9 0Q2 2 0 12Q-2 2-9 0Q-2-2 0-12Z"/>
+</defs></svg>
+<header>
+<div class="brand">
+<div class="score pill"><span>無限模式｜找到 <span id="count">0/3</span></span><span id="stars" aria-hidden="true"></span></div>
+<svg class="ribbon" viewBox="0 0 430 106" preserveAspectRatio="none" aria-hidden="true">
+<g stroke="#935d37" stroke-width="2.6" stroke-linejoin="round">
+<path fill="#e8b57b" d="M53 29Q30 29 6 36Q2 37 6 43L21 65 8 92Q6 98 12 97L66 90 64 48ZM377 29Q400 29 424 36Q428 37 424 43L409 65 422 92Q424 98 418 97L364 90 366 48Z"/>
+<path fill="#b47a48" d="M41 80L66 90 65 66ZM389 80L364 90 365 66Z"/>
+<path id="flag" fill="url(#banner)" d="M37 18C78 3 353 3 393 18Q402 21 400 31L392 75Q391 82 383 80C325 69 105 69 47 80Q39 82 38 75L30 31Q28 21 37 18Z"/>
+<use href="#flag" fill="none" style="fill:url(#timber);opacity:.22"/>
+<path d="M39 24C92 9 342 9 391 24" fill="none" stroke="#fff1c8" stroke-width="3" stroke-linecap="round"/>
+<path d="M41 34l17-3M44 65l16-2M390 32l-17-2M386 65l-14-2M14 43l16-3M24 84l10-2M416 43l-16-3M406 84l-10-2" fill="none" stroke="#b57943" opacity=".48" stroke-linecap="round"/>
+</g></svg>
+<h1>重疊線條找一找</h1>
+</div>
+<nav class="difficulty" aria-label="難度"><span>難度</span><button class="mode" data-n="2">簡單 2個</button><button class="mode" data-n="3">普通 3個</button><button class="mode" data-n="4">挑戰 4個</button></nav>
+<div class="tools">
+<button class="tool" id="sound" aria-pressed="true" aria-label="音效"><span class="disk"><svg viewBox="0 0 40 40" fill="none" stroke="#91633f" stroke-width="3.5" stroke-linecap="round"><path d="M5 14H11L20 6Q22 4 22 8V32Q22 36 20 34L11 26H5Q3 26 3 24V16Q3 14 5 14" stroke-width="2" fill="#bb8958"/><path class="wave" d="M28 14Q33 20 28 26M33 8Q43 20 33 32"/><path class="silent" d="M28 15L37 25M37 15L28 25"/></svg></span>音效</button>
+<button class="tool" id="hint"><span class="disk"><svg viewBox="0 0 40 40"><path d="M10 12C11 0 32 1 30 13C29 19 20 18 20 25" stroke="#a57144" stroke-width="6.4" stroke-linecap="round" fill="none"/><circle cx="20" cy="34.5" r="3.7" fill="#a57144"/></svg></span>提示</button>
+<button class="tool" id="reset" aria-label="長按零點八秒重置"><span class="disk"><b style="font-size:1.25em">重置</b><svg class="full" id="timer" viewBox="0 0 100 100"><circle id="ring" cx="50" cy="50" r="45" stroke="white" fill="none" stroke-width="8"/></svg></span>按住 0.8 秒</button>
+</div></header>
+<main>
+<div class="board wood"><div class="canvas">
+<svg class="full" id="puzzle" viewBox="-160 -144 320 288" role="img" aria-label="找一找重疊的物品"></svg>
+<button class="next" hidden>下一題<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M4 15H25M16 6L25 15 16 24"/></svg></button>
+</div></div>
+<section class="side" aria-label="找一找">
+<div class="guide">
+<div class="bubble"><svg class="full" viewBox="0 0 320 135" preserveAspectRatio="none"><path fill="#fffef9" stroke="#cdac82" stroke-width="3" d="M45 5Q157-2 269 5Q315 7 316 56Q320 103 285 112Q286 121 300 132Q276 132 260 117Q159 124 49 118Q4 116 3 64Q2 9 45 5Z"/></svg><span id="say" aria-live="polite"></span></div>
+<svg class="bunny" viewBox="0 0 282 298" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs>
+<radialGradient id="fur" cx=".42" cy=".35" r=".7"><stop stop-color="#fff3ac"/><stop offset=".75" stop-color="#ffe18a"/><stop offset="1" stop-color="#efb660"/></radialGradient>
+<radialGradient id="blush"><stop stop-color="#fa9277"/><stop offset="1" stop-color="#ffa17c" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x2=".9" y2="1"><stop stop-color="#9cd6dd"/><stop offset=".64" stop-color="#d7f0ec"/><stop offset="1" stop-color="#98cbd0"/></linearGradient>
+<pattern id="dots" width="23" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="3.6" fill="#fff0e8" opacity=".75"/><circle cx="17" cy="17" r="3" fill="#ffeafd" opacity=".7"/></pattern>
+</defs>
+<g stroke="#975e34" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+<g fill="#ffcf56" stroke="#ce8e36" stroke-width="1.6"><use href="#glint" transform="translate(92 78) scale(1.18)"/><use href="#glint" transform="translate(263 120) scale(.82)"/><use href="#glint" transform="translate(12 140) scale(.82)"/></g>
+<path d="M205 258Q222 253 244 268C267 260 269 276 260 279Q256 292 244 286Q217 285 201 274Z" fill="url(#fur)"/>
+<path d="M105 247Q86 260 64 236L52 251Q80 285 117 269Z" fill="url(#fur)"/>
+<g stroke="#89517c">
+<path id="dress" d="M107 304L117 269Q101 279 97 269L90 250Q88 241 112 235L140 224L199 227Q232 237 235 251L223 276Q219 281 207 273L215 304Z" fill="url(#plum)"/>
+<path fill="url(#dots)" d="M107 304L117 269Q101 279 97 269L90 250Q88 241 112 235L140 224L199 227Q232 237 235 251L223 276Q219 281 207 273L215 304Z"/>
+<path d="M128 228Q137 258 163 238Q188 258 199 228" fill="#fff6e4"/>
+</g>
+<g transform="rotate(6 163 162)">
+<path d="M102 113C76 62 89 4 111 5C134 5 137 66 133 95Q165 83 192 93C202 37 238 0 255 19C274 42 232 83 219 111Q243 132 243 161C264 207 217 231 165 231C106 231 65 207 84 161Q84 129 102 113Z" fill="url(#fur)"/>
+<path d="M113 98C96 68 99 21 110 22Q121 23 122 94M204 94Q220 36 245 31C253 39 222 78 214 101" fill="url(#peach)" stroke="#de9858" stroke-width="2"/>
+<ellipse cx="163" cy="196" rx="35" ry="27" fill="#fff2cf" stroke="none"/>
+<g fill="url(#blush)" stroke="none"><ellipse cx="109" cy="186" rx="23" ry="17"/><ellipse cx="217" cy="186" rx="23" ry="17"/></g>
+<path d="M83 185L70 183M85 193L74 197M245 184L258 182M243 193L255 198M119 136Q124 131 129 135M197 135Q202 131 207 136" fill="none" stroke="#ab6b3b" stroke-width="2.3"/>
+<g id="eyes" stroke="none" fill="#57331e">
+<ellipse cx="126" cy="163" rx="9.4" ry="12.7"/><ellipse cx="199" cy="163" rx="9.4" ry="12.7"/>
+<g fill="white"><circle cx="129" cy="159" r="3"/><circle cx="202" cy="159" r="3"/></g></g>
+<g stroke="#7c422b" stroke-width="2.5">
+<path d="M149 191Q161 188 176 191C173 218 152 218 149 191Z" fill="#874238"/>
+<path d="M154 201Q164 195 171 201Q164 216 154 201" fill="#ff9381" stroke="none"/>
+<path d="M142 186Q145 197 162 187Q176 197 183 186" fill="#fff2cf"/>
+<path d="M162 187V178M155 177Q154 172 162 172Q174 172 168 179Q162 185 155 177" fill="#ed8877"/>
+</g>
+<g stroke="#844e74" fill="url(#plum)">
+<path d="M110 105C86 123 80 116 80 97S89 77 110 94Q134 71 137 88L139 108Q139 121 110 105Z"/>
+<path d="M95 96L107 99 95 103M124 93L113 99 125 101" fill="none" stroke-width="2" stroke="#ba76a7"/><circle cx="109" cy="99" r="9"/></g></g>
+<g id="paw">
+<path d="M48 211L60 205 82 257Q85 265 77 267Q72 268 69 263Z" fill="url(#wood)"/>
+<circle cx="44" cy="183" r="35" fill="url(#wood)"/><circle cx="44" cy="183" r="28" fill="url(#glass)"/>
+<path d="M25 185Q23 174 34 167M42 164H43" stroke="#fff" stroke-width="5.6" fill="none" opacity=".9"/>
+<path d="M55 222L65 218M57 227L67 223" stroke="#ffd782" stroke-width="3"/>
+<path d="M62 255C49 254 43 230 55 230Q62 229 66 240C65 228 80 236 79 245" fill="url(#fur)"/>
+</g>
+</g></svg>
+</div>
+<div class="shelf wood">
+<div class="badge pill"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#sun)" stroke="#b47632" stroke-width="1.6"/></svg><span id="badge"></span></div>
+<div class="cubby"><div class="row"></div><div class="row"></div></div>
+</div></section></main>
+<svg class="full dust" aria-hidden="true"><rect width="100%" height="100%" fill="url(#paper)"/></svg>
+<svg id="party" class="full" aria-hidden="true"></svg>
+</div>
+<script src="main.js"></script><script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body></html>

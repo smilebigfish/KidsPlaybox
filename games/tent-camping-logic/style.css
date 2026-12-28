@@ -1,0 +1,36 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body,html{width:100%;height:100%;margin:0;overflow:hidden;background:#faf5ea}
+svg{display:block;width:100%;height:100%;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;isolation:isolate}
+text.title{font-weight:500}text.start{text-anchor:start}text{fill:#52331f;pointer-events:none;font-weight:700;text-anchor:middle;paint-order:stroke fill;stroke-linejoin:round}
+[data-act]{cursor:pointer;outline:none}
+.target{fill:transparent;pointer-events:all}
+[data-act]:focus-visible>.target{stroke:#2c6a90;stroke-width:4;stroke-dasharray:6 6}
+.btn,.anim,.flame,.sprout,.ear,.eye,.bell,.shine,.flag{transform-box:fill-box;transform-origin:center}
+.btn{transition:transform .16s}
+@media (hover:hover){[data-act]:hover>.btn{transform:translateY(-3px)}}
+[data-act]:active>.btn{transform:translateY(2px) scale(.96)}
+.pop{animation:pop .35s ease-out}
+.wave{animation:wave .6s ease-in-out;transform-origin:50% 88%}
+.bounce{animation:bounce .59s ease-in-out}
+.wiggle{animation:wiggle .4s ease-out}
+.flame{transform-origin:50% 98%;animation:flicker 1.35s ease-in-out infinite alternate}
+.wake .eye{animation:blink .59s}
+.wake .ear{animation:wave .57s}
+.sprout{opacity:0}.peek .sprout{animation:peek 1.85s both}
+.shine{animation:pulse 1.35s ease-in-out infinite alternate}
+.bell{animation:pop .37s both}
+.rope{animation:rope 3.6s forwards;pointer-events:none}
+.petal{animation:fall var(--duration) ease-in var(--delay) both}
+.spark{animation:spark .85s ease-out both}
+@keyframes pop{0%{transform:scale(.58);opacity:.5}58%{transform:scale(1.1)}82%{transform:scale(.96)}}
+@keyframes bounce{35%{transform:translateY(-23px) rotate(4deg)}75%{transform:translateY(1px) scale(1.045,.95)}}
+@keyframes wave{20%,60%{transform:rotate(-5deg)}40%,80%{transform:rotate(5deg)}}
+@keyframes wiggle{20%,65%{transform:translateX(-4px)}42%,82%{transform:translateX(4px)}}
+@keyframes blink{15%,64%{transform:scaleY(.08)}43%,100%{transform:scaleY(1)}}
+@keyframes peek{0%,100%{opacity:0;transform:translateY(5px) scale(.3)}14%,85%{opacity:1;transform:translateY(-3px)}}
+@keyframes flicker{0%{transform:scale(.95,1.02) skewX(2deg)}52%{transform:scale(1,.91) skewX(-3deg)}100%{transform:scale(.95,1.08)}}
+@keyframes pulse{from{opacity:.52}to{opacity:1}}
+@keyframes rope{0%,100%{opacity:0}15%,78%{opacity:1;stroke-dashoffset:-35}}
+@keyframes fall{from{transform:translate(0,-80px) rotate(0)}to{transform:translate(var(--dx),1100px) rotate(680deg)}}
+@keyframes spark{from{opacity:1}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important;animation-iteration-count:1!important}}

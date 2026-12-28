@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>餅乾印章對對碰</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div id="live" aria-live="polite"></div>
+<svg xmlns="http://www.w3.org/2000/svg" id="game" viewBox="0 0 1600 900" role="group" aria-label="餅乾印章對對碰">
+<defs id="defs">
+  <radialGradient id="cream" cx=".48" cy=".38" r=".79"><stop stop-color="#fff6df"/><stop offset="1" stop-color="#f5e3c3"/></radialGradient>
+  <radialGradient id="paper" cx=".44" cy=".25" r=".82"><stop stop-color="#fffdf2"/><stop offset=".84" stop-color="#fff5e3"/><stop offset="1" stop-color="#f1d8af"/></radialGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe39a"/><stop offset=".45" stop-color="#ffca5a"/><stop offset="1" stop-color="#f9a138"/></linearGradient>
+  <linearGradient id="wood" x2=".12" y2="1"><stop stop-color="#e9ba86"/><stop offset=".26" stop-color="#f3cf9e"/><stop offset=".6" stop-color="#e8b984"/><stop offset="1" stop-color="#f4cd98"/></linearGradient>
+  <linearGradient id="side" x2="0" y2="1"><stop stop-color="#e7b777"/><stop offset="1" stop-color="#b57540"/></linearGradient>
+  <radialGradient id="toast" cx=".46" cy=".4" r=".62"><stop stop-color="#fcd388"/><stop offset=".63" stop-color="#f4b766"/><stop offset=".85" stop-color="#e99948"/><stop offset=".97" stop-color="#cc742e"/><stop offset="1" stop-color="#bc6327"/></radialGradient>
+  <linearGradient id="crust" x2="0" y2="1"><stop stop-color="#ebaa54"/><stop offset=".85" stop-color="#c47232"/><stop offset="1" stop-color="#a85425"/></linearGradient>
+  <linearGradient id="icing" x2=".15" y2="1"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#ffedbe"/></linearGradient>
+  <radialGradient id="fur" cx=".43" cy=".26" r=".8"><stop stop-color="#f8c782"/><stop offset=".7" stop-color="#dda05e"/><stop offset="1" stop-color="#b97842"/></radialGradient>
+  <radialGradient id="blush"><stop stop-color="#ff9175"/><stop offset="1" stop-color="#ff9581" stop-opacity="0"/></radialGradient>
+  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9b6a"/><stop offset="1" stop-color="#d85433"/></linearGradient>
+  <pattern id="gingham" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" fill="#fff6e6"/><path d="M0 0H48V96H0Z M0 0H96V48H0Z" fill="#d98951" opacity=".24" fill-rule="evenodd"/><rect width="48" height="48" fill="#d68f5e" opacity=".52"/>
+    <path stroke="#fff" stroke-opacity=".5" stroke-width="2" d="M0 7H96M7 0V96M0 42H96M42 0V96"/>
+  </pattern>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter>
+  <pattern id="dust" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" filter="url(#grain)" opacity=".22"/></pattern>
+  <filter id="lift" x="-35%" y="-35%" width="175%" height="190%"><feDropShadow dx="1" dy="7" stdDeviation="5" flood-color="#743a19" flood-opacity=".29"/></filter>
+  <filter id="small" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#7e3e12" flood-opacity=".32"/></filter>
+  <filter id="shine" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
+  <path id="spark" d="M0 -20 Q3 -3 16 0Q3 3 0 20Q-3 3 -16 0Q-3 -3 0 -20" fill="#fff7aa" stroke="#efac36" stroke-width="2"/>
+  <path id="star" d="M-4 -26Q0 -33 4 -26L11 -13L26 -11Q33 -10 28 -4L17 7L20 22Q21 30 14 26L0 19L-14 26Q-21 30 -20 22L-17 7L-28 -4Q-33 -10 -26 -11L-11 -13Z"/>
+  <path id="crumb" d="M-13 1L-8 -7Q-5 -10 2 -7L10 -4Q15 2 10 5L1 9L-9 6Z" fill="url(#toast)" stroke="#b77d48" stroke-width="2"/>
+  <path id="boardShape" d="M267 252Q572 249 899 253L1131 252Q1208 250 1218 318L1280 767Q1289 832 1216 835Q712 841 193 835Q115 834 125 767L193 317Q202 252 267 252Z"/>
+  <clipPath id="boardClip"><use href="#boardShape"/></clipPath>
+  <path id="titleShape" d="M-263 -44Q-251 -70 -220 -62Q-197 -73 -175 -63Q-146 -74 -124 -62Q-97 -73 -73 -62Q-42 -76 -21 -63Q3 -72 26 -63Q53 -74 82 -63Q104 -74 130 -62Q160 -73 183 -61Q209 -74 228 -62Q266 -65 273 -32Q287 -12 276 9Q287 36 263 52Q247 70 220 61Q194 72 167 61Q146 71 119 61Q91 74 64 62Q39 74 10 61Q-11 73 -39 61Q-62 72 -87 61Q-110 73 -140 61Q-166 71 -189 62Q-207 72 -235 62Q-267 63 -271 37Q-289 20 -277 -5Q-288 -30 -263 -44Z"/>
+</defs>
+<rect x="-1700" y="-1400" width="5000" height="4000" fill="url(#cream)"/>
+<g id="cloth"></g>
+<rect x="-1200" y="-900" width="4000" height="3300" fill="url(#dust)" opacity=".55" pointer-events="none"/>
+<g id="wooden">
+ <g filter="url(#lift)"><use href="#boardShape" transform="translate(0 24)" fill="url(#side)" stroke="#996035" stroke-width="5"/>
+ <path d="M137 820Q147 848 204 848L1207 850Q1260 848 1274 819" fill="none" stroke="#aa6630" stroke-width="3" opacity=".6"/>
+ <use href="#boardShape" fill="url(#wood)" stroke="#ae7142" stroke-width="5"/></g>
+ <g clip-path="url(#boardClip)" id="grainLines"></g>
+ <use href="#boardShape" fill="url(#dust)"/>
+ <use href="#boardShape" transform="translate(14 12) scale(.98 .978)" fill="none" stroke="#fff3c9" stroke-opacity=".57" stroke-width="6"/>
+</g>
+<g id="brand">
+ <g filter="url(#lift)"><use href="#titleShape" y="7" stroke-width="6" stroke="#9c6438" fill="#c6925b"/>
+ <use href="#titleShape" stroke-width="4" stroke="#ba865c" fill="url(#paper)"/>
+ <use href="#titleShape" transform="scale(.959 .843)" stroke-width="4.5" fill="none" stroke="#dfba8b"/>
+ <use href="#titleShape" fill="url(#dust)" opacity=".6"/></g>
+ <text y="21" font-size="63" letter-spacing="3" style="stroke-width:1.05">餅乾印章對對碰</text>
+</g>
+<g id="difficulty"></g>
+<g id="recipe">
+ <g filter="url(#lift)">
+ <rect x="-114" y="23" width="228" height="209" rx="25" fill="#cda272" stroke="#926038" stroke-width="4"/>
+ <rect x="-114" y="16" width="228" height="209" rx="25" fill="url(#paper)" stroke="#b58151" stroke-width="3"/>
+ <rect x="-103" y="27" width="206" height="187" rx="18" fill="url(#dust)" stroke="#dab686" stroke-width="3"/>
+ </g>
+ <g id="rope"></g>
+ <text y="72" font-size="32" letter-spacing="2">尋找目標</text>
+ <g transform="translate(0 142) scale(.60)"><g id="target"></g></g>
+ <g id="found" visibility="hidden" transform="translate(63 173)"><g id="foundMark"><circle r="26" fill="#74ab63" stroke="#fffbe9" stroke-width="5"/><path d="M-12 -1L-4 8L13 -10" fill="none" stroke="white" stroke-width="7"/></g></g>
+</g>
+<g id="controls"></g>
+<g id="guide">
+ <g id="speech" filter="url(#lift)">
+ <path d="M-113 46Q-142 40 -141 0L-140 -36Q-136 -80 -94 -81Q0 -87 97 -81Q139 -79 141 -38L142 6Q138 51 94 48L-24 49Q-35 79 -65 85Q-52 62 -59 48Z" fill="url(#paper)" stroke="#ba8658" stroke-width="4"/>
+ <text id="line1" y="-25" font-size="31">換一換，</text><text id="line2" y="17" font-size="30">接成完整餅乾！</text>
+ </g>
+</g>
+<g id="chef">
+ <g id="bear" stroke="#814b2c" stroke-width="4.6" fill="url(#fur)">
+ <g id="outline" filter="url(#lift)"><defs><path id="cutout" d="M-85 -54 Q-106 -102 -57 -103 Q-73 -147 -32 -157Q5 -188 42 -145Q67 -134 57 -103 Q105 -101 85 -51 Q89 -17 65 8Q121 64 75 74 L56 72 L56 109 Q43 141 0 111 Q-49 143 -57 110 L-55 69Q-93 97 -112 53L-133 -20Q-146 -70 -112 -53L-81 13L-60 11Q-86 -13 -85 -54Z"/></defs><use href="#cutout" stroke="#a3744c" stroke-width="24" fill="#fff8e7"/><use href="#cutout" stroke="#fff8e7" stroke-width="17" fill="#fff8e7"/></g>
+ <path d="M-37 3Q-57 29 -51 87Q-71 123 -39 122Q-13 122 -12 111L-10 99L9 99Q5 124 34 122Q63 125 51 99L48 64Q76 91 87 59Q94 40 44 6Z"/>
+ <path d="M-50 88Q-39 32 -28 15L-19 16L-24 35Q0 43 23 34L21 16L33 16Q44 52 49 89Q-2 104 -50 88Z" fill="url(#paper)" stroke-width="3"/>
+ <path d="M-22 59Q0 62 23 58Q23 84 0 83Q-22 82 -22 59Z" fill="#ffebc4" stroke-width="2.7" stroke="#cc9261"/>
+ <path d="M-36 11Q-1 40 34 13L43 4L-34 0Z M-1 23Q15 18 29 42Q7 46 -1 23Z" fill="url(#red)" stroke-width="3"/>
+ <g id="arm">
+ <path d="M-43 15Q-57 36 -80 28Q-109 38 -88 61Q-64 72 -42 54"/>
+ <g transform="translate(-98 8) rotate(-19)">
+ <rect x="-7" y="-65" rx="7" width="14" height="141" fill="#d99650" stroke-width="3.6"/>
+ <rect x="-17" y="-43" width="34" height="95" rx="9" fill="url(#wood)" stroke-width="4"/>
+ <path d="M-9 -36V40" fill="none" stroke="#ffedba" stroke-width="5"/><path d="M6 -40V42" stroke="#ce8a45" stroke-width="2"/>
+ <ellipse cy="44" rx="15" ry="9" fill="#cb8851" stroke-width="3"/>
+ </g>
+ <ellipse cx="-90" cy="46" rx="13" ry="16" transform="rotate(-25 -90 46)" stroke-width="3.8"/>
+ </g>
+ <g id="head">
+ <circle cx="-61" cy="-72" r="29"/><circle cx="61" cy="-72" r="29"/>
+ <circle cx="-61" cy="-72" r="16" fill="#ffde9e" stroke-width="3.2"/><circle cx="61" cy="-72" r="16" fill="#ffde9e" stroke-width="3.2"/>
+ <path d="M-77 -37Q-73 -101 -2 -100Q68 -101 77 -42Q89 22 0 21Q-86 22 -77 -37Z"/>
+ <g fill="url(#blush)" stroke="none"><ellipse cx="-49" cy="-20" rx="21" ry="13"/><ellipse cx="49" cy="-20" rx="21" ry="13"/></g>
+ <g fill="#60331d" stroke="none" id="eyes">
+ <ellipse cx="-32" cy="-36" rx="6.6" ry="8.5"/><ellipse cx="32" cy="-36" rx="6.6" ry="8.5"/>
+ <circle cx="-34" cy="-39" r="2" fill="white"/><circle cx="30" cy="-39" r="2" fill="white"/>
+ </g>
+ <ellipse cx="0" cy="-14" rx="29" ry="22" fill="#ffe2a9" stroke="none"/>
+ <path d="M-10 -24Q0 -31 10 -24Q8 -15 0 -17Q-6 -17 -10 -24" fill="#63351e" stroke="none"/>
+ <g stroke="#63351e" stroke-width="3.4">
+ <path d="M-10 -11Q-6 7 4 -1Q10 -4 10 -11Z" fill="#f27f67"/>
+ <path d="M0 -19Q0 -7 -13 -12M0 -18Q0 -7 13 -12" fill="none"/>
+ </g>
+ <g transform="rotate(7 0 -94)">
+ <path d="M-34 -94L-39 -114Q-67 -123 -49 -146Q-41 -157 -27 -154Q-9 -179 18 -165Q29 -161 34 -151Q57 -153 58 -128Q58 -115 39 -109L35 -89Q0 -82 -34 -94Z" fill="url(#paper)" stroke-width="4.2"/>
+ <path d="M-37 -109Q0 -99 38 -106M-23 -107L-27 -119M23 -106L27 -119" stroke="#c49467" fill="none" stroke-width="3"/>
+ </g></g></g></g>
+<g id="progress"></g>
+<g id="again"></g>
+<g id="rows"></g><g id="locked"></g><g id="pieces"></g>
+<g id="effects" pointer-events="none"></g>
+</svg>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body></html>

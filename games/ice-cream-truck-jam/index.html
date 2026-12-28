@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#b6dca8">
+<title>塞車救冰淇淋車</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main aria-label="塞車救冰淇淋車">
+<svg id="world" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="group" aria-label="移開車輛，讓冰淇淋車從右邊開出去">
+<defs id="defs">
+<linearGradient id="lawn" x2=".75" y2="1"><stop stop-color="#b6dca8"/><stop offset="1" stop-color="#8ec59b"/></linearGradient>
+<linearGradient id="lot" x2=".45" y2="1"><stop stop-color="#8096aa"/><stop offset="1" stop-color="#687f95"/></linearGradient>
+<linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#fcfff6" stop-opacity=".91"/><stop offset="1" stop-color="#e5f4e7" stop-opacity=".85"/></linearGradient>
+<linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#ffec95"/><stop offset="1" stop-color="#ffb94c"/></linearGradient>
+<linearGradient id="window" x2=".45" y2="1"><stop stop-color="#4b657d"/><stop offset="1" stop-color="#334e68"/></linearGradient>
+<linearGradient id="cream" x2=".3" y2="1"><stop stop-color="#fffef4"/><stop offset="1" stop-color="#ffe8b7"/></linearGradient>
+<linearGradient id="pink" x2=".32" y2="1"><stop stop-color="#ffaebb"/><stop offset="1" stop-color="#f57894"/></linearGradient>
+<linearGradient id="road" x2="0" y2="1"><stop stop-color="#fff3d6"/><stop offset="1" stop-color="#f9eccb"/></linearGradient>
+<filter id="float" x="-35%" y="-40%" width="180%" height="200%"><feDropShadow dx="1" dy="5" stdDeviation="4" flood-color="#305849" flood-opacity=".23"/></filter>
+<filter id="lit" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#ffe057" flood-opacity=".95"/></filter>
+<path id="star" d="M-3-17 Q0-23 3-17 L8-8 18-6 Q24-5 19 0 L12 7 13.5 17 Q14 23 9 20 L0 15 -10 20 Q-15 22-14 16 L-12 7 -20-1 Q-24-6-17-7 L-8-8Z" fill="url(#gold)" stroke="#df9943" stroke-width="2.3" stroke-linejoin="round"/>
+<g id="cone">
+<path d="M-19 6L-3 44Q0 49 3 44L19 6Z" fill="#cf8950"/>
+<path d="M-17 7L-1 43Q0 45 2 41L16 7Z" fill="#f5ba71"/>
+<path d="M-14 14L5 33M-6 10L9 25M5 10L13 18M14 14L-5 33M6 10L-9 25M-5 10L-13 18" stroke="#df9758" fill="none" stroke-width="2.5"/>
+<rect x="-20" y="4" width="40" height="8" rx="4" fill="#ffce89"/>
+<path d="M-21 6Q-31-3-17-13Q-19-21-7-28Q6-36 0-46Q17-43 16-28Q25-23 20-13Q31-3 21 6Z" fill="url(#pink)"/>
+<path d="M-20 6Q-31-4-15-12Q3-13 17-26Q29-9 4-3Z" fill="url(#cream)"/>
+<path d="M-16-12Q-24-23-7-29Q5-36 0-46Q12-43 14-34Q17-19-16-12" fill="#fff8dc"/>
+<path d="M-13-16Q-13-22-4-25Q8-29 8-38Q19-22-13-16M-19 1Q-22-4-14-8L5-13Q4-7-19 1" fill="#fff" opacity=".76"/>
+</g>
+</defs>
+<g id="park"></g><g id="asphalt"></g><g id="gate"></g>
+<g id="lane" pointer-events="none"></g><g id="cars"></g><g id="advice" pointer-events="none"></g>
+<g id="hud"></g><g id="particles" pointer-events="none"></g><g id="prize"></g>
+</svg>
+</main>
+<dialog aria-labelledby="helpTitle" id="help">
+<header><h1 id="helpTitle">塞車救冰淇淋車</h1><button aria-label="關閉說明" onclick="this.closest('dialog').close()"><svg width="24" height="24"><path d="M5 5L19 19M5 19L19 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></header>
+<div class="guide" id="guide"></div>
+<div class="tools" id="tools"></div><div id="tiers"></div>
+</dialog>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@ KidsPlaybox/
 │   └── engines/
 │       ├── sticker-book/       # 14 本主題貼紙書共用引擎
 │       └── story-sticker/      # 60 篇互動貼紙故事共用引擎
-├── games/<slug>/               # 53 款獨立遊戲（index.html + style.css + main.js）
+├── games/<slug>/               # 77 款獨立遊戲（index.html + style.css + main.js）
 ├── stories/<slug>/
 │   ├── scroll/index.html       # 3D 立體長卷（黑盒單檔 + back-pill.js）
 │   └── sticker/                # index.html (殼層) + sprites.js + story.js

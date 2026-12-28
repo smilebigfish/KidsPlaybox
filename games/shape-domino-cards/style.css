@@ -1,0 +1,30 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body,html{margin:0;width:100%;height:100%;overflow:hidden;background:#faf5ea;overscroll-behavior:none}
+svg{width:100%;height:100%;display:block;stroke-linejoin:round;stroke-linecap:round;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-weight:700;fill:#51301e}
+[data-act]{cursor:pointer;outline:none}
+[data-act]:focus-visible>.hit{stroke:#156e63;stroke-width:5;stroke-dasharray:10 7}
+text{pointer-events:none;paint-order:stroke fill}
+.pop,.wig,.bob,.flip,.blink,.pulse,.jump,.breathe,.press,.glint,.shine,.float{transform-box:fill-box;transform-origin:center}
+.pop{animation:pop .32s ease-out}
+.wig{animation:wig .42s ease-in-out}
+.bob{animation:bob .5s ease-in-out}
+.jump{animation:bob .6s ease-in-out 3}
+.flip{animation:flip .58s ease-in-out}
+.blink{animation:blink 5.4s infinite}
+.pulse{animation:pulse .75s ease-in-out 2 forwards;pointer-events:none}
+.breathe{animation:pulse 1.6s ease-in-out infinite}
+.glint{animation:glint 5s infinite}
+.shine{animation:shine .94s ease-out both}
+.float{animation:float 1.3s ease-in-out infinite}
+.press{transform:translateY(4px) scale(.96)}
+@keyframes pop{0%{transform:scale(.83);opacity:.35}55%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes wig{25%,75%{transform:rotate(-3deg) translateX(-4px)}50%{transform:rotate(3deg) translateX(4px)}}
+@keyframes bob{40%{transform:translateY(-18px) rotate(-6deg)}75%{transform:translateY(2px) scale(1.04,.96)}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@keyframes pulse{0%,100%{opacity:.22}50%{opacity:1}}
+@keyframes glint{0%,84%,100%{opacity:0;transform:scale(.1)}92%{opacity:1;transform:scale(1)}}
+@keyframes flip{50%{transform:rotate(180deg) scale(1.24)}100%{transform:rotate(360deg)}}
+@keyframes shine{0%,100%{opacity:0}38%{opacity:1}}
+@keyframes fall{to{transform:translate(var(--wind),var(--fall,1350px)) rotate(610deg)}}
+@media(prefers-reduced-motion:reduce){.blink,.float,.glint,.jump,.breathe{animation:none}.petal{display:none}}

@@ -1,0 +1,83 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#fbf6ec;color:#5b3e2b;overflow:hidden;font-family:"Arial Rounded MT Bold","Hiragino Maru Gothic ProN","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-weight:800}
+#game{position:absolute;top:50%;left:50%;width:1600px;height:900px;transform-origin:center;background:radial-gradient(ellipse closest-side,#fffaf0,#fbf6ec);isolation:isolate;touch-action:manipulation}
+#game>*{position:absolute}
+svg{display:block;overflow:visible}
+#art,#paper{width:100%;height:100%;inset:0}
+#paper{pointer-events:none;transform:translateZ(0);will-change:transform;contain:strict;opacity:.19;mask-image:linear-gradient(transparent,black 6%,black 94%,transparent);-webkit-mask-image:linear-gradient(transparent,black 6%,black 94%,transparent)}
+svg *{stroke-linecap:round;stroke-linejoin:round}
+button,[role=button]{cursor:pointer;touch-action:manipulation}
+button{font:inherit;border:0;color:inherit;background:none;display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+[role=button]:focus{outline:none}
+button:focus-visible,[role=button]:focus-visible{outline:5px solid #307c87;outline-offset:5px}
+.card,.round,.switch{box-shadow:0 6px 0 #cfb799,0 10px 12px #79502c32,0 0 6px #96744229;background:linear-gradient(167deg,#fffdf7,#fff6e5);border:3px solid #fffaf1;display:flex;align-items:center;justify-content:center}
+.card,.switch button[aria-pressed=true]{border-radius:25px}
+.card:before,.switch button[aria-pressed=true]:before,.round:before{content:"";position:absolute;inset:7px;border:3px dashed #d9c4a6;pointer-events:none;border-radius:18px}
+h1{font-size:59px;line-height:1;letter-spacing:3px;margin:0;top:53px;left:57px;height:119px;padding:0 31px 6px 33px;-webkit-text-stroke:1.4px}
+.switch{right:320px;top:59px;height:103px;border:6px solid #fff9ed;border-radius:60px;background:#ebd9bf;box-shadow:0 5px 0 #ccb296,0 9px 12px #79502c2b,inset 0 5px 8px #87655029;padding:5px}
+.switch button{width:145px;height:82px;border-radius:50px;font-size:38px;letter-spacing:2px;color:#805b42;padding-bottom:4px}
+.switch button[aria-pressed=true]{border-radius:50px;background:linear-gradient(#fffef8,#fff6e6);box-shadow:0 3px 8px #80573150;color:#583a28}
+.switch button[aria-pressed=true]:before,.round:before{inset:6px;border-radius:inherit}
+.round{border-radius:50%;width:96px;height:96px;top:62px;right:190px;color:#80583c}
+.round:active,.switch button:active{transform:translateY(3px)}
+#reset{width:116px;height:116px;top:52px;right:47px;}
+#reset .labels{position:absolute;top:125px;font-size:32px;line-height:1.2;white-space:nowrap;color:#68472e;letter-spacing:2px}
+#reset small{display:block;letter-spacing:0;font-size:22px;margin-top:6px;font-weight:600}
+#reset>svg{position:absolute;inset:-8px}
+#ring{stroke-linecap:butt}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .loud{display:none}
+#rule,#prompt{left:50%;transform:translateX(-50%);white-space:nowrap;font-size:38px;letter-spacing:1px;line-height:1;padding:0 32px}
+#rule{top:226px;height:113px;gap:9px;transition:top .25s}
+#game.dense #rule{top:193px}
+#prompt{top:777px;height:89px;font-size:36px;padding:0 34px 4px}
+#sequence{display:flex;align-items:center;gap:9px}
+.cue{position:relative;width:77px;height:77px;display:grid;place-items:center;border-radius:50%}
+.cue.now{background:#ffebac;box-shadow:0 0 0 3px #eab555,0 0 20px #fad87c;animation:beat 1.6s ease-in-out infinite}
+.cue.done:after{content:"";width:17px;height:9px;border:solid #fffef0;border-width:0 0 5px 5px;transform:rotate(-45deg);position:absolute;bottom:8px;right:0}
+.cue.done:before{content:"";width:32px;height:32px;background:#64985a;position:absolute;bottom:-3px;right:-6px;border-radius:50%;z-index:1}
+.cue.done:after{z-index:2}
+.cue svg{position:relative}
+@keyframes beat{50%{transform:scale(1.07)}}
+@keyframes flutter{to{transform:scaleY(.49) rotate(-8deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes breath{50%{transform:scale(1.016, .976)}}
+@keyframes drift{50%{transform:translate(4px,-8px) rotate(2deg)}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes glow{0%,100%{opacity:.68;transform:scale(.97)}50%{opacity:1;transform:scale(1.045)}}
+@keyframes wave{to{transform:skewY(9deg) scaleX(.9)}}
+@keyframes splash{from{opacity:1;transform:scale(.55)}to{opacity:0;transform:scale(1.65)}}
+@keyframes bob{35%{transform:translateY(11px) scaleY(.94)}70%{transform:translateY(-6px)}}
+@keyframes curious{40%,65%{transform:rotate(-11deg)}}
+@keyframes puff{40%,65%{transform:scale(1.45)}}
+@keyframes flyUp{0%{transform:translateY(26px);opacity:0}15%,75%{transform:translateY(0);opacity:1}100%{opacity:0;transform:translateY(24px)}}
+@keyframes cheer{50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes appear{from{opacity:.8;transform:translateY(5px)}}
+#eyes,.cheek,#head,#frogBody,.wings,#flag,.halo,.winghand{transform-box:fill-box;transform-origin:center}
+#eyes{animation:blink 4.9s infinite}
+#frogBody{animation:breath 3s ease-in-out infinite;transform-origin:center bottom}
+#head{transform-origin:55% 78%}
+#frog.tilt #head{animation:curious .65s}
+#frog.tilt #eyes{animation:blink .37s reverse 1}
+#frog.puff .cheek{animation:puff .6s}
+#frog.win #frogBody{animation:cheer .55s ease-in-out infinite}
+#bugFloat{animation:drift 3.5s ease-in-out infinite}
+.wings{transform-origin:80% 95%;animation:flutter .22s ease-in-out infinite alternate}
+#guide.excited .wings{animation-duration:.065s}
+#flag{animation:wave 1.8s ease-in-out alternate infinite;transform-origin:left}
+#game.win #flag,.winghand{animation:wave .18s infinite alternate}
+@keyframes hello{to{transform:rotate(-38deg)}}
+.winghand{animation-name:hello;transform-origin:bottom left}
+#lady{opacity:0}
+#lady.show{animation:flyUp 2s both}
+.halo,.glint{animation:glow 2s ease-in-out infinite;pointer-events:none}
+.pad .halo,.pad .gold{display:none}
+.pad.active .halo,.pad.hint .gold{display:inline}
+.pad.hint .leaf{animation:float .85s ease-in-out infinite}
+.pad.wrong .leaf,.pad.landed .leaf{animation:bob .47s ease-out}
+.pad.future .leaf{opacity:.86}
+.pad.past .leaf{opacity:.76}
+.pad.occupied .blossom{visibility:hidden}
+.pad:not(.active){cursor:default}
+.splash{animation:splash .85s ease-out both}
+#pads.fresh{animation:appear .36s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important}}

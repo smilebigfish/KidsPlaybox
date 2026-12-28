@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#dfb07d">
+<title>超市籃框買菜趣</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="game" viewBox="0 0 1280 720" aria-label="超市籃框買菜趣">
+<defs id="defs">
+<filter id="shadow" x="-45%" y="-45%" width="190%" height="200%" color-interpolation-filters="sRGB"><feDropShadow dx="1.5" dy="6" stdDeviation="4" flood-color="#683411" flood-opacity=".42"/></filter>
+<filter id="low" x="-45%" y="-45%" width="190%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx=".7" dy="3.6" stdDeviation="1.7" flood-color="#673613" flood-opacity=".46"/></filter>
+<filter id="halo" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/></filter>
+<pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+<path stroke="#fff6cf" stroke-width="1.3" d="M0 1H5 M1 0V5"/><path stroke="#b27f4a" stroke-width=".7" d="M0 3H5 M3 0V5"/>
+</pattern>
+<path id="star" d="M-3-14Q0-20 3-14L7-7 15-6Q20-5 16 0L10 6 11 14Q12 19 7 17L0 13-8 17Q-13 19-11 13L-10 6-16 0Q-20-5-15-6L-7-7Z" stroke="#aa5b1e" stroke-width="1.9" fill="url(#gold)" stroke-linejoin="round"/>
+<g id="shine" fill="#fffbcb"><path d="M0-12Q1-1 9 0Q1 2 0 12Q-2 2-9 0Q-2-2 0-12"/></g>
+<g id="pin"><circle r="6" fill="#9c6035"/><circle cy="-1" r="4.6" fill="#e6b976"/><path d="M-2 0L2-2" stroke="#97623d" stroke-width="1.6" stroke-linecap="round"/></g>
+<g id="basket" stroke="#75431f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-24-5L-19 17Q-18 21-14 21H14Q18 21 19 17L24-5Z" fill="url(#wood)" stroke-width="3"/>
+<path d="M-11 2L-9 13M0 2V13M11 2L9 13" stroke-width="3.5"/>
+<rect x="-27" y="-10" width="54" height="9" fill="#ecb565" stroke-width="3" rx="4"/>
+<path d="M-15-6L-5-24M15-6L5-24" stroke-width="7"/><path d="M-15-7L-5-25M15-7L5-25" stroke="#f8c875" stroke-width="3"/>
+</g>
+</defs>
+<g id="table"></g>
+<g id="header"></g>
+<g id="modes" role="group" aria-label="難度"></g>
+<g id="card"><g id="sign"></g><g id="list"></g></g>
+<g id="buttons"></g>
+<g id="shop"><g id="box"></g><g id="dog"></g><g id="score"></g><g id="speech"></g></g>
+<g id="play">
+<g id="crate"></g><g id="food"></g><g id="matches"></g>
+<g id="hint"></g><g id="frame"></g>
+<rect id="pad" tabindex="0" fill="#fff" fill-opacity="0" pointer-events="all" role="application" aria-label="蔬果箱，拖曳或點選兩個角落。也可以用方向鍵移動，空白鍵選取。"/>
+<g id="focusCell" pointer-events="none"></g>
+</g>
+<g id="party" pointer-events="none"></g>
+</svg>
+<div id="texture"></div>
+<div role="status" aria-live="polite" style="position:absolute;left:-10000px" id="status"></div>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>

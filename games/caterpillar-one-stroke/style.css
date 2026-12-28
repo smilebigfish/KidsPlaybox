@@ -1,0 +1,27 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body,svg{margin:0;width:100%;height:100%;display:block;overflow:hidden;overscroll-behavior:none}
+body{background:#fcf4db;font-family:"Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+svg{position:fixed;inset:0}
+text{font-weight:900;pointer-events:none}
+[role=button],[data-cell]{cursor:pointer;outline:none}
+[role=button]:focus-visible .hit{stroke:#eb9738;stroke-width:5;stroke-dasharray:8 8}
+[role=button] .press{transition:transform .14s;transform-box:fill-box;transform-origin:center}
+@media(hover:hover){[role=button]:hover .press{transform:translateY(-3px) scale(1.035)}}
+[role=button]:active .press{transform:scale(.95)}
+.float,.bob,.flap,.nod,.blink,.scuttle,.shake,.tilt,.bounce,.sway,.ripple,.bloom,.prompt,.open,.pulse{transform-origin:center;transform-box:fill-box}
+.float{animation:float 3s ease-in-out infinite}.bob{animation:float 2.2s -.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.blink{animation:blink 5.7s infinite}@keyframes blink{0%,45%,50%,100%{transform:scaleY(1)}47%,48%{transform:scaleY(.09)}}
+.sway{transform-origin:bottom center;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.bounce{animation:bounce .5s;transform-origin:center bottom}@keyframes bounce{21%{transform:scale(1.16,.76)}55%{transform:translateY(-14px) scale(.88,1.18)}80%{transform:scale(1.07,.94)}}
+.shake{animation:shake .4s}@keyframes shake{25%,75%{transform:translateX(-5px) rotate(-4deg)}50%{transform:translateX(6px) rotate(4deg)}}
+.tilt{animation:tilt .7s}@keyframes tilt{45%{transform:translate(-10px,-24px) rotate(-22deg)}}
+.scuttle{animation:scuttle .9s ease-in-out}@keyframes scuttle{40%{transform:translate(-46px,-24px) rotate(-35deg)}75%{transform:translate(-17px,-16px) rotate(15deg)}}
+.flap{animation:flap .14s 4}@keyframes flap{50%{transform:rotate(45deg) scaleY(.6)}}
+.nod{animation:nod .7s ease-in-out}@keyframes nod{50%{transform:translateY(-35px) rotate(8deg)}}
+.ripple{animation:ripple .53s ease-in-out both}@keyframes ripple{50%{transform:translateY(-13px) scale(1.09)}}
+.bloom{animation:bloom .7s ease-out both}@keyframes bloom{0%{transform:scale(.85)}55%{transform:rotate(24deg) scale(1.47)}100%{transform:rotate(15deg) scale(1.32)}}
+.prompt{animation:prompt 1.3s infinite ease-in-out}@keyframes prompt{50%{transform:translateX(8px)}}
+.pulse{animation:pulse .85s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.45;transform:scale(.91)}}
+.open{animation:appear .25s ease-out}@keyframes appear{from{opacity:0;transform:scale(.93)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}}

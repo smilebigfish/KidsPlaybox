@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffdf7">
+<title>形狀小迷宮</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="ribbonPaper" x2="0" y2="1"><stop stop-color="#fff5d8"/><stop offset="1" stop-color="#ffe6ae"/></linearGradient>
+<linearGradient id="starGold" x2="0" y2="1"><stop stop-color="#ffe976"/><stop offset="1" stop-color="#ffc539"/></linearGradient>
+<linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#fff2b4"/><stop offset="1" stop-color="#ffe291"/></linearGradient>
+<linearGradient id="dress" x2="0" y2="1"><stop stop-color="#d9b6ea"/><stop offset="1" stop-color="#b592d6"/></linearGradient>
+<linearGradient id="rain"><stop stop-color="#ef7583"/><stop offset=".23" stop-color="#ffac46"/><stop offset=".45" stop-color="#ffd74f"/><stop offset=".62" stop-color="#6fcf91"/><stop offset=".82" stop-color="#55bdfa"/><stop offset="1" stop-color="#b588f1"/></linearGradient>
+<path id="star" d="M50 6 Q52 6 54 10L65 33 91 37Q98 38 93 44L74 63 78 90Q79 96 73 93L50 81 26 93Q20 96 21 89L26 63 7 44Q2 38 9 37L35 33 46 10Q48 6 50 6Z" stroke-width="5" stroke-linejoin="round"/>
+<path id="shine" d="M0 -14 Q2 -2 10 0Q2 2 0 14Q-2 2 -10 0Q-2 -2 0 -14" fill="#ffca4d"/>
+<g id="arrow" stroke-linejoin="round"><path d="M7 19H38V5Q38 1 42 4L77 31Q82 35 77 39L42 66Q38 69 38 64V51H7Q3 51 3 47V23Q3 19 7 19Z" fill="#f58e68" stroke="#c76d4a" stroke-width="3.5"/><path d="M9 25H40Q44 25 44 21V12L71 33" fill="none" stroke="#ffb68a" stroke-width="4" stroke-linecap="round"/></g>
+<g id="flower"><path d="M0 1Q-6 14 0 30" fill="none" stroke="#93b570" stroke-width="3"/><path d="M-2 24Q-18 25 -17 13Q-5 12 -2 24M-2 20Q-1 10 11 11Q10 20 -2 20" fill="#97c479"/><path d="M-5-7C-8-20 9-20 6-7C20-13 21 4 9 3C18 15 2 18 0 8C-6 20-17 10-9 3C-23 1-15-13-5-7" fill="#fffdf5" stroke="#edcd90" stroke-width="1.5"/><circle r="5" fill="#ffca52"/></g>
+</defs></svg>
+<div class="brand">
+<svg class="ribbon" viewBox="0 0 370 105" aria-hidden="true">
+<g stroke="#c99662" stroke-width="3" stroke-linejoin="round">
+<path d="M43 38L6 48Q1 49 5 54L23 73 14 99Q13 104 18 102L79 88 77 47M327 38L364 48Q369 49 365 54L347 73 356 99Q357 104 352 102L291 88 293 47" fill="#ffdfa1"/>
+<path d="M44 77L79 88 75 61M326 77L291 88 295 61" fill="#e3af68"/>
+<path d="M37 20Q185 -15 333 20Q341 22 339 31L329 75Q328 80 321 78Q185 52 49 78Q42 80 41 75L31 31Q29 22 37 20Z" fill="url(#ribbonPaper)"/>
+</g>
+<path d="M41 26Q185 -6 329 26M49 71Q185 46 321 71" fill="none" stroke="#ebbc7e" stroke-dasharray="5 5" stroke-width="1.65"/>
+</svg>
+<h1>形狀小迷宮</h1>
+<div id="badge">無限模式<i></i>走<span id="kind"></span><span id="mini"></span></div>
+<div id="stars" role="img" aria-label="進度"></div>
+</div>
+<div class="top">
+<div class="plate" aria-label="難度" role="group"><span>難度</span>
+<button class="diff" aria-pressed="true"><svg viewBox="0 0 100 100"><use href="#star"/></svg>簡單 <small>6×4</small></button>
+<button class="diff" aria-pressed="false"><svg viewBox="0 0 100 100"><use href="#star"/></svg>普通 <small>8×5</small></button>
+<button class="diff" aria-pressed="false"><svg viewBox="0 0 100 100"><use href="#star"/></svg>挑戰 <small>8×6</small></button>
+</div></div>
+<div class="actions">
+<button class="round" id="sound" aria-label="音效" aria-pressed="true">
+<svg viewBox="0 0 44 44" fill="none" stroke="#916439" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 16H12L22 7V37L12 28H5Z" fill="#f9c763"/><path class="on" d="M28 15Q34 22 28 29M34 9Q45 22 34 35"/><path class="off" d="M29 16L40 28M40 16L29 28"/></svg>
+</button>
+<button id="hint" class="round" aria-label="提示">
+<svg viewBox="0 0 34 36"><path d="M7 10C8 0 28-1 27 10C27 17 17 16 17 22" stroke="#946335" stroke-width="6.8" fill="none" stroke-linecap="round"/><circle cx="17" cy="32" r="3.8" fill="#946335"/></svg>
+<strong>提示</strong></button>
+<button class="round" id="reset" aria-label="重置，按住零點八秒">
+<svg viewBox="0 0 112 112" fill="none" stroke-width="6"><circle cx="56" cy="56" r="52" stroke="#eedfca"/><circle id="ring" cx="56" cy="56" r="52" stroke="#f18d57"/></svg>
+<strong>重置</strong><small>按住 0.8 秒</small></button></div>
+<div id="colors" role="group" aria-label="圖形顏色">
+<button aria-pressed="true"><svg viewBox="0 0 32 32" stroke-width="1.8"><circle cx="10" cy="21" r="8.3" fill="#7db8e2" stroke="#528cb9"/><circle cx="22" cy="21" r="8.3" fill="#f2926e" stroke="#d16a44"/><circle cx="16" cy="10" r="8.3" fill="#f9d547" stroke="#d6a02a"/></svg>彩色</button>
+<button aria-pressed="false"><svg viewBox="0 0 32 32" fill="#f9d547" stroke="#d6a02a" stroke-width="1.8"><circle cx="10" cy="21" r="8.3"/><circle cx="22" cy="21" r="8.3"/><circle cx="16" cy="10" r="8.3"/></svg>同色</button>
+</div>
+<section id="board" aria-label="形狀迷宮">
+<div id="grid"></div>
+<svg id="trail" preserveAspectRatio="none" aria-hidden="true">
+<g id="glow"><path id="under" stroke="#fff8ce" stroke-width="13"/><path id="line" stroke="#f98e43" stroke-width="7"/></g>
+<g id="nodes"></g><path id="rainbow" stroke="url(#rain)" stroke-width="10" pathLength="1" style="display:none"/>
+</svg>
+<div class="arrow" id="entry"><svg viewBox="0 0 83 70"><use href="#arrow"/></svg></div>
+<div class="arrow" id="exit"><svg viewBox="0 0 83 70"><use href="#arrow"/></svg></div>
+</section>
+<div id="side">
+<div class="bubble"><div id="message" aria-live="polite"></div><div class="badgeLine">目標形狀<span id="target"></span><span id="name"></span></div></div>
+<svg id="bunny" viewBox="0 0 240 284" aria-hidden="true">
+<use href="#shine" transform="translate(24 122) scale(.92)"/><use href="#shine" transform="translate(205 72) scale(.7)"/><use href="#shine" transform="translate(215 92) scale(.45)"/>
+<g stroke="#b7824c" stroke-width="3.9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M58 206Q42 227 17 245C-1 259 16 273 33 264L77 235" fill="url(#fur)"/>
+<path id="wavePaw" d="M159 212Q187 205 200 183C203 175 209 170 215 178C228 167 236 184 230 196C224 215 203 230 179 236" fill="url(#fur)"/>
+<path d="M47 285L64 238 52 248Q35 236 32 222L65 193Q111 176 163 191L185 205Q187 225 169 238L161 233 180 291" fill="url(#dress)" stroke="#9270ac"/>
+<path d="M54 281L68 238M168 282L155 236" stroke="#aa84c4" stroke-width="6" fill="none"/>
+<path d="M77 198Q80 232 113 214Q140 231 146 198" fill="#fff8ec" stroke="#9874ad" stroke-width="3"/>
+<circle cx="113" cy="236" r="5.3" fill="#fffef4" stroke="none"/><circle cx="113" cy="258" r="5.3" fill="#fffef4" stroke="none"/>
+<g transform="rotate(-6 111 142)">
+<path d="M58 98C35 60 25 13 47 9C70 4 88 54 90 80Q111 75 130 80C132 40 147 -2 168 6C191 15 179 64 163 94C182 108 193 134 192 154C191 189 155 208 111 208C67 208 29 191 29 153Q29 120 58 98Z" fill="url(#fur)"/>
+<path d="M65 89C50 61 40 30 51 26Q64 23 80 82M140 81Q151 17 165 24C174 29 163 68 154 88" fill="#ffb49e" stroke="none"/>
+<path d="M40 166Q53 199 113 199Q161 199 180 174" stroke="#fad383" stroke-width="5" fill="none"/>
+<g fill="#69402c" stroke="none"><ellipse cx="74" cy="141" rx="8.3" ry="11.2"/><ellipse cx="148" cy="141" rx="8.3" ry="11.2"/></g>
+<g fill="#fffdfa" stroke="none"><circle cx="76" cy="137" r="3.1"/><circle cx="150" cy="137" r="3.1"/></g>
+<g fill="#f9a78c" opacity=".86" stroke="none"><ellipse cx="57" cy="158" rx="14" ry="9"/><ellipse cx="165" cy="158" rx="14" ry="9"/></g>
+<path d="M97 162Q111 163 111 156Q114 164 126 161C123 188 99 189 97 162Z" fill="#96543d" stroke="#884833" stroke-width="3"/>
+<path d="M103 175Q112 168 120 175Q112 187 103 175" fill="#ff9c97" stroke="none"/>
+<path d="M92 158Q100 167 111 156Q121 166 130 157" fill="none" stroke="#854a34" stroke-width="3.4"/>
+<path d="M104 150Q105 145 111 147Q120 145 118 151L111 157Z" fill="#f19175" stroke="none"/>
+</g></g></svg></div>
+<svg id="land" viewBox="0 0 1500 150" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 21Q90 2 186 67T441 96Q820 201 1096 86Q1194 50 1280 70Q1436 -14 1500 15V150H0" fill="#e1edbe"/>
+<path d="M0 75Q80 43 192 89T500 132H970Q1210 74 1346 107Q1428 68 1500 72V150H0Z" fill="#cde4a3"/>
+<path d="M0 127Q121 79 302 135L1159 150Q1391 149 1500 110V150H0" fill="#b9d98e"/>
+<use href="#flower" transform="translate(18 84) rotate(-16)"/><use href="#flower" transform="translate(1475 52) rotate(12) scale(1.2)"/>
+</svg>
+<svg id="cloud" viewBox="0 0 162 70" aria-hidden="true"><path d="M32 62C-3 62-2 21 34 26C47-5 92-6 104 24C119 16 133 26 133 36C164 31 169 61 141 62Z" fill="#fff" stroke="#f1dfc4" stroke-width="3"/></svg>
+<svg id="bee" viewBox="0 0 210 188" aria-hidden="true">
+<path d="M208 135C164 200 68 166 95 135S152 185 83 158C33 139 13 86 65 58" stroke="#e4b871" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 9" fill="none"/>
+<g transform="translate(97 40) rotate(-23)" stroke="#a06a35" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-4-12C-45-34-20-55-6-32C0-61 27-43 2-13" stroke="#87b6b1" fill="#d5f1ed"/>
+<path d="M-22-4L-37 2-24 6" fill="#916132"/>
+<ellipse rx="28" ry="20" fill="#ffdb66"/>
+<path d="M-13-15Q-22 0-13 15M0-17Q-7 0 0 17" stroke="#986134" stroke-width="6.3" fill="none"/>
+<path d="M11-17L14-24M19-13L26-19" fill="none"/>
+<circle cx="14" cy="-4" r="2.7" fill="#78492c" stroke="none"/><ellipse cx="11" cy="5" rx="5" ry="3.5" fill="#f59777" stroke="none"/>
+</g><use href="#shine" transform="translate(40 20) scale(.77)"/><use href="#shine" transform="translate(153 59) scale(.55)"/></svg>
+<svg id="cottage" viewBox="0 0 272 245" aria-hidden="true">
+<ellipse cx="141" cy="218" rx="122" ry="18" fill="#92b961" opacity=".45"/>
+<g stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25 205Q-3 192 20 166Q11 137 42 139Q61 116 84 142L216 152Q245 131 250 172Q278 180 250 206" fill="#abc974" stroke="#8baa5e"/>
+<path d="M172 78V37H204V100" fill="#ffcc95" stroke="#bd8153"/>
+<rect x="166" y="29" width="44" height="14" rx="5" fill="#eaa070" stroke="#bf8053"/>
+<path d="M50 112L135 48 222 112V207Q222 215 212 215H60Q50 215 50 206Z" fill="#fff0bb" stroke="#c08b57"/>
+<path d="M53 123L135 60 219 123V137L135 74 53 137Z" fill="#f8d398"/>
+<path d="M28 104Q68 61 121 27Q136 15 151 27Q206 63 244 104C255 118 239 134 224 124L136 56 47 124C32 133 15 117 28 104Z" fill="#f69473" stroke="#bc7049"/>
+<path d="M35 108Q75 66 127 33Q136 26 144 33Q196 66 236 108" stroke="#ffbc94" stroke-width="6" fill="none"/>
+<circle cx="136" cy="106" r="19" fill="#b4dfeb" stroke="#bc8856"/>
+<path d="M136 88V124M118 106H154" stroke="#bc8856"/>
+<path d="M106 216V169C106 128 166 128 166 169V216" fill="#cc9463" stroke="#a46d48"/>
+<path d="M119 157V212M136 152V212M152 157V212" stroke="#bb8052"/>
+<circle cx="151" cy="185" r="5" fill="#ffdb64" stroke="#996037"/>
+<rect x="93" y="211" width="86" height="11" rx="5" fill="#ffe3b6" stroke="#c38f5f"/>
+<path d="M24 217Q0 195 29 186Q27 161 53 170Q74 150 84 182Q104 180 97 209Q88 226 24 217M177 217Q166 189 184 187Q179 161 205 169Q213 145 232 166Q265 167 252 193Q270 217 230 220Z" fill="#a3ce7c" stroke="#81ac61"/>
+</g>
+<use href="#flower" transform="translate(54 185) scale(.82)"/><use href="#flower" transform="translate(209 179) scale(.8)"/><use href="#flower" transform="translate(234 193) rotate(11) scale(.65)"/>
+<use href="#shine" transform="translate(46 52)"/><use href="#shine" transform="translate(72 31) scale(.5)"/>
+</svg>
+<svg id="party" aria-hidden="true"></svg>
+<div class="win" role="dialog" aria-labelledby="cheer" aria-modal="true" hidden>
+<svg viewBox="0 0 300 105" fill="url(#starGold)" stroke="#d9982e"><use href="#star" transform="translate(8 18) scale(.85)"/><use href="#star" x="100"/><use href="#star" transform="translate(207 18) scale(.85)"/></svg>
+<h2 id="cheer">找到出口了！</h2>
+<button id="next">下一個迷宮</button>
+</div>
+</main>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body>
+</html>

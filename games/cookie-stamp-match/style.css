@@ -1,0 +1,29 @@
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overscroll-behavior:none;overflow:hidden;background:#f9e9cc}
+body{display:grid;place-items:center;background:radial-gradient(#fff5e2,#f7e6ca);touch-action:none}
+#game{width:100%;height:100%;display:block;overflow:hidden;touch-action:none}
+text{font-family:"Yuanti TC","Hiragino Maru Gothic ProN","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-weight:700;fill:#693818;stroke:#693818;stroke-width:.3px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;pointer-events:none}
+path,rect,circle,ellipse,polygon,line{stroke-linecap:round;stroke-linejoin:round}
+[role=button]{cursor:pointer;outline:0;touch-action:none}
+[role=button]:focus-visible .focus{stroke:#8d531d!important;stroke-dasharray:8 7;stroke-width:5;fill:none;opacity:1}
+.pusher{transition:transform .12s;transform-origin:0px 0px}
+[role=button]:active .pusher{transform:translateY(4px) scale(.97)}
+@media(hover:hover){[role=button]:hover .pusher{filter:brightness(1.04)}.piece:hover .art{transform:translateY(-3px)}}
+.piece .art{transition:transform .17s}
+.piece .halo{opacity:0}
+.selected .art,.dragging .art{transform:translateY(-7px) scale(1.05)!important}
+.selected .halo,.hinted .halo,.dragging .halo{opacity:1;animation:pulse .95s ease-in-out infinite alternate}
+.dragging{pointer-events:none}
+.rock{animation:rock .36s ease-in-out}
+.win{animation:pop .48s cubic-bezier(.3,.6,.3,1.2)}
+.wave{animation:wave .56s ease-in-out 3;transform-origin:-52px 45px}
+.dance{animation:dance .6s ease-in-out 3;transform-origin:0 98px}
+.float{animation:float 2s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.63}}
+@keyframes pop{0%{transform:scale(.79)}50%{transform:scale(1.13)}100%{transform:scale(1)}}
+@keyframes wave{25%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}}
+@keyframes dance{25%{transform:translateY(-10px) rotate(6deg)}75%{transform:rotate(-6deg)}}
+@keyframes float{to{transform:translateY(-5px)}}
+@keyframes rock{25%{transform:translateX(-6px) rotate(-2deg)}75%{transform:translateX(6px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+#live{position:fixed;left:-9999px}

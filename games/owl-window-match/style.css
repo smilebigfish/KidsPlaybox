@@ -1,0 +1,93 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;width:100%}body{margin:0;overflow:hidden;background:linear-gradient(#2d3b55,#3f5170);overscroll-behavior:none;color:#6b4c35;font:700 32px "PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+#game{background:linear-gradient(#2d3b55,#405777 58%,#657a9b);position:absolute;inset:0;overflow:hidden;touch-action:manipulation}
+#stage{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform-origin:0 0;transform:scale(var(--scale,1)) translate(-50%,-50%);isolation:isolate}
+svg{overflow:visible;display:block}
+#world,#effects,#sky{position:absolute;inset:0;pointer-events:none;width:1600px;height:900px}
+#effects{z-index:3}
+button{background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;position:relative;transition:transform .16s;outline-offset:6px}
+button:focus-visible{outline:5px dashed #ffe19b}
+button:active{transform:scale(.94)}
+button svg{width:100%;height:100%;pointer-events:none}
+#choices{position:absolute;inset:0;pointer-events:none}
+.win{position:absolute;pointer-events:auto;border-radius:36%;animation:appear .38s cubic-bezier(.17,.8,.35,1.3) backwards}
+@keyframes appear{from{opacity:0;transform:scale(.77)}}
+#title,#goal,#levels,#prompt,.tool{background:linear-gradient(175deg,#fffdf7,#fff1da);box-shadow:inset 0 3px 0 #fff9ec,0 5px 0 #b88862,0 12px 18px #121d3538;border:6px solid #eed3ac}
+#title{position:absolute;top:43px;left:46px;width:288px;height:164px;border-radius:33px;display:grid;align-content:center;text-align:center;font-size:54px;font-weight:900;line-height:1.22;letter-spacing:2px;color:#68452f;-webkit-text-stroke:.5px;transform:rotate(-2deg)}
+#title span{letter-spacing:5px;padding-left:5px}
+#title svg{position:absolute;width:24px;height:24px;bottom:36px}
+#goal{position:absolute;top:24px;left:610px;width:380px;height:133px;border-radius:24px 21px 25px 20px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:46px;letter-spacing:2px;-webkit-text-stroke:1px;z-index:2}
+#target{height:106px;width:106px;display:grid;place-items:center}
+#target svg{width:100%;height:100%}
+.rope{position:absolute;top:10px;left:18px;background:#62503a;border:4px solid #d2aa7d;border-radius:50%;width:20px;height:20px}
+.rope.r{left:auto;right:18px}
+.rope:before{content:"";position:absolute;bottom:5px;left:2px;width:9px;height:2700px;border-radius:5px;background:linear-gradient(90deg,#b58658,#f2ce99 42%,#c69260);box-shadow:2px 2px 3px #36251433}
+#levels{position:absolute;left:1062px;top:65px;display:flex;gap:3px;padding:6px;border-radius:52px;background:#e8c9a6;border-color:#ffecd0;box-shadow:inset 0 4px 8px #76563730,0 7px 11px #17253a44}
+#levels button{border-radius:42px;width:111px;height:65px;font-size:32px;color:#80573e;letter-spacing:1px}
+#levels [aria-pressed=true]{color:#70452a;background:linear-gradient(#fff4cf,#ffda93);box-shadow:inset 0 3px #fff7e1,0 4px 0 #c18c5c,0 6px 10px #6d422733}
+#reset{position:absolute;left:1441px;top:40px;width:128px;border-radius:64px;color:#fff6dc;text-shadow:0 2px 4px #16253d;line-height:1.2;letter-spacing:2px}
+#reset svg{width:120px;height:120px;margin:0 auto 10px;filter:drop-shadow(0 6px 4px #1d233b48)}
+#reset small{font-size:22px;font-weight:500;display:block;letter-spacing:.5px;margin-top:4px}
+#prompt{position:absolute;bottom:33px;left:50%;transform:translateX(-50%);padding:14px 38px 16px;line-height:1.35;border-radius:60px;border-width:4px;font-size:34px;letter-spacing:1px;white-space:nowrap;box-shadow:inset 0 3px #fffced,0 4px 0 #dfbb92,0 10px 14px #1b233d44}
+.tool{position:absolute;bottom:38px;width:72px;height:72px;border-radius:50%;padding:10px;border-width:4px}
+#sound{left:48px}#full{right:48px}
+#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .waves{display:none}
+#moonBtn,#birdBtn,#owlBtn{position:absolute;border-radius:48%}
+#moonBtn{left:354px;top:82px;width:153px;height:148px}
+#birdBtn{left:1140px;top:498px;width:191px;height:176px}
+#owlBtn{left:224px;top:402px;width:277px;height:272px}
+.pivot{transform-box:fill-box;transform-origin:center}
+.twinkle{animation:twinkle 3.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+.breathe{animation:breathe 3.9s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(3px) scaleY(.987)}}
+.eyes{animation:blink 5.7s linear infinite}
+@keyframes blink{0%,46%,49%,100%{transform:scaleY(1)}47.5%{transform:scaleY(.05)}}
+#lamp{transform-origin:460px 540px;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+#owl.happy .wing{animation:flap .34s ease-in-out 3;transform-origin:295px 566px}
+#owl.happy .lift{animation:lift .95s ease-in-out}
+@keyframes flap{50%{transform:rotate(54deg)}}
+@keyframes lift{40%{transform:translateY(-30px)}}
+.rock{animation:rock 1s ease-out}
+@keyframes rock{25%{transform:rotate(-20deg) scale(1.1)}65%{transform:rotate(12deg)}}
+.hop{animation:hop .68s ease-in-out}
+@keyframes hop{20%{transform:translateY(4px)}50%{transform:translateY(-31px) rotate(-8deg)}85%{transform:translateY(2px)}}
+.shutter{transition:transform .55s cubic-bezier(.15,.8,.2,1),opacity .56s;transform-origin:0 0}
+.open .left{transform:translateX(-82px) scaleX(.12);opacity:0}
+.open .right{transform:translateX(82px) scaleX(.12);opacity:0}
+.light,.inside,.halo{opacity:0}
+.light,.inside{transition:opacity .5s}
+.open .light,.open .inside{opacity:1}
+.animal{transform:translateY(90px);transition:transform .6s .12s cubic-bezier(.22,.8,.36,1.19)}
+.open .animal{transform:translateY(0)}
+.open .paw{animation:wave 1.7s .55s infinite;transform-box:fill-box;transform-origin:50% 85%}
+@keyframes wave{0%,65%,100%{transform:rotate(0)}20%,48%{transform:rotate(29deg)}34%{transform:rotate(-12deg)}}
+.again .face{animation:blink .55s}
+.again .paw{animation:wave .54s 2}
+.knock{animation:knock .4s ease}
+@keyframes knock{25%,75%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+.hint{z-index:1}.hint .halo{animation:hint 1.4s ease-in-out infinite alternate}
+@keyframes hint{from{opacity:.5;transform:scale(.98)}to{opacity:1;transform:scale(1.06)}}
+.spark{animation:scatter var(--life) ease-out forwards}
+@keyframes scatter{0%{opacity:0;transform:scale(.3)}18%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(130deg) scale(.65)}}
+#goal{top:calc(24px - var(--space) * .6)}
+#levels{top:calc(65px - var(--space))}
+#reset{top:calc(40px - var(--space))}
+#title{top:calc(43px - var(--space))}
+#prompt{bottom:calc(33px - var(--space) * .7)}
+.tool{bottom:calc(38px - var(--space))}
+.tall #title{left:307px;top:calc(-220px - var(--space));transform:rotate(-2deg) scale(1.07)}
+.tall #levels{left:700px;top:calc(-190px - var(--space));transform:scale(1.27)}
+.tall #reset{left:1182px;top:calc(-224px - var(--space))}
+.tall #goal{top:calc(-10px - var(--space)*.38);transform:scale(1.33)}
+.tall #title,.tall #levels{z-index:3}
+.tall #prompt{bottom:calc(-46px - var(--space)*.48);font-size:40px}
+.tall .tool{bottom:calc(-197px - var(--space));width:112px;height:112px;padding:19px}
+.tall #sound{left:610px}
+.tall #full{right:610px}
+.tall #owl{transform-origin:489px 661px;transform:scale(.82)}
+.tall #nest{transform-origin:1143px 653px;transform:scale(.9)}
+.tall #owlBtn{left:273px;top:438px;width:218px;height:228px}
+.tall #birdBtn{left:1135px;top:504px;width:190px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>比一比小劇場</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="say" aria-live="polite" class="sr"></div>
+<svg id="game" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linejoin="round" stroke-linecap="round" role="group" aria-label="比一比小劇場">
+<defs id="defs">
+<radialGradient id="paperBg" r=".73"><stop stop-color="#fffdf5"/><stop offset=".68" stop-color="#fbf6ec"/><stop offset="1" stop-color="#f9ecd1"/></radialGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="grainTile" width="180" height="180" patternUnits="userSpaceOnUse"><rect width="180" height="180" filter="url(#grain)"/></pattern>
+<filter id="shadow" x="-30%" y="-40%" width="160%" height="200%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#895021" flood-opacity=".2"/></filter>
+<filter id="sun" x="-55%" y="-70%" width="210%" height="240%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#ffbf32" flood-opacity=".85"/></filter>
+<pattern id="woodgrain" width="410" height="70" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#aa6c3c" opacity=".36" stroke-width="1.9">
+<path d="M-3 16Q41 10 123 16T288 16T415 16M51 42Q91 34 145 43T281 45Q337 39 395 44M130 62q50 3 78-2t89-2M342 24q28-3 52 1M20 54l66 1"/>
+<ellipse cx="97" cy="27" rx="27" ry="3"/><path d="M59 25q35-12 89 3t96-1M85 27h20"/></g>
+<path d="M177 10q54 3 122-2M229 53q76-9 135-5M7 38h52" fill="none" stroke="#fff4cd" stroke-width="3" opacity=".6"/></pattern>
+<path id="starPath" d="M0-46C6-46 12-22 16-18S46-17 46-10S27 7 26 13S35 43 28 45S6 32 0 32S-23 46-29 42S-24 19-26 12S-49-7-46-12S-23-14-16-19S-6-46 0-46Z"/>
+<path id="spark" d="M0-22Q3-3 16 0Q3 2 0 22Q-3 2-16 0Q-3-2 0-22" fill="#ffce59" stroke="#e6a143" stroke-width="1.4"/>
+<g id="tick" stroke="white" stroke-width="11" fill="none"><path d="M-11 0l8 8 15-19"/><path d="M-11 0l8 8 15-19" stroke="#ab6b29" stroke-width="7"/></g>
+<g id="leaf" stroke="#869451" stroke-width="2.6"><path fill="url(#green)" d="M0 0Q-7-29 32-35Q35 1 0 0Z"/><path d="M-6 6Q5-7 21-23" fill="none"/></g>
+</defs>
+<rect id="background" width="1600" height="900" fill="url(#paperBg)"/>
+<g id="scenery"></g>
+<g id="header"></g>
+<g id="promptBar"></g>
+<g id="difficulty"></g>
+<g id="stage">
+<g id="desk"></g>
+<g id="cards"></g>
+<g id="apparatus" class="noTap"></g>
+<g id="particles"></g>
+</g>
+<g id="guide"></g>
+<rect id="paper" width="1600" height="900" fill="url(#grainTile)" opacity=".14" style="mix-blend-mode:multiply"/>
+</svg>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body>
+</html>

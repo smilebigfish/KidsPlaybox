@@ -1,0 +1,30 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body,html{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#1e6b7b}
+svg{display:block;width:100%;height:100%;font-family:"Trebuchet MS","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;fill:#174f59;font-weight:800}
+[data-act],[data-fun],[data-animal]{cursor:pointer;outline:none}
+[data-piece]{cursor:grab;outline:none}
+[data-piece].held{cursor:grabbing}
+[data-act] .press{transform-box:fill-box;transform-origin:center;transition:transform .13s}
+[data-act]:active .press{transform:scale(.94)}
+[data-act]:focus-visible .press,[data-piece]:focus-visible .surface{filter:brightness(1.15)}
+.shadow{filter:url(#shade)}
+.no{pointer-events:none}
+@keyframes breathe{50%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes sway{from{transform:skewX(-2deg)}to{transform:skewX(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(3px) rotate(-5deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes bounce{0%{transform:scale(.3);opacity:0}65%{transform:scale(1.09)}100%{transform:scale(1);opacity:1}}
+@keyframes rise{0%{transform:translate(0,35px);opacity:0}20%,70%{opacity:.84}100%{transform:translate(20px,-115px);opacity:0}}
+@keyframes swim{from{transform:translateX(-26px)}to{transform:translateX(22px)}}
+@keyframes wave{0%,100%{transform:rotate(0deg)}30%{transform:rotate(12deg)}65%{transform:rotate(-10deg)}}
+@keyframes lift{45%{transform:translateY(-11px)}}
+@keyframes glow{0%,100%{opacity:0;transform:scale(.88)}40%{opacity:1;transform:scale(1.06)}}
+@keyframes sparkle{0%{opacity:0;transform:scale(.15)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+.drift{animation:rise 10s infinite linear}
+.leaf{animation:sway 4s infinite alternate ease-in-out}
+.idle{animation:breathe 4s infinite ease-in-out}
+.winner{animation:bob .8s infinite ease-in-out}
+.popin{animation:bounce .45s both}
+.twinkle{animation:glow .95s both}
+.fx{animation:sparkle 1.35s both ease-out}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.drift,.leaf,.idle,.school{animation:none!important}}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>七巧剪影拼圖</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><svg id="game" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="七巧剪影拼圖">
+<defs id="defs">
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#fce3b7"/><stop offset="1" stop-color="#ecc489"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffef7"/><stop offset="1" stop-color="#fff3db"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#fff8e8"/></linearGradient>
+<linearGradient id="fur" x2=".15" y2="1"><stop stop-color="#ffac42"/><stop offset="1" stop-color="#f47127"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#77c9f1"/><stop offset="1" stop-color="#3985c7"/></linearGradient>
+<pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.3" fill="white"/></pattern>
+<pattern id="stripes" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 11L11 0M10 12L12 10" stroke="white" stroke-width="4"/></pattern>
+<pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M0 56V0H56" stroke="#e0c79c" stroke-dasharray="4 5" stroke-width="2.2" fill="none" opacity=".53"/><circle r="2.7" fill="#dfc598" opacity=".65"/></pattern>
+<filter id="shadow" x="-40%" y="-40%" width="180%" height="195%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#90612d" flood-opacity=".2"/></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="0" dy="4" stdDeviation="2" flood-color="#714311" flood-opacity=".23"/></filter>
+</defs>
+<g id="stage"><g id="back"></g><g id="board"></g><g id="panel"></g><g id="pieces"></g><g id="tools"></g><g id="effects" pointer-events="none"></g><g id="modal"></g></g>
+</svg><script src="main.js"></script><script src="../../shared/shell/back-pill.js" defer data-pos="bottom-right"></script>
+</body></html>

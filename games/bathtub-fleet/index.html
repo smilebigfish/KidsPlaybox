@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>澡盆小船隊</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="application" aria-label="澡盆小船隊">
+<defs>
+<filter id="shade" x="-35%" y="-45%" width="170%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#714622" flood-opacity=".28"/></filter>
+<filter id="cut" x="-35%" y="-45%" width="170%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation=".6" flood-color="#936034" flood-opacity=".72"/><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#533418" flood-opacity=".25"/></filter>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="fiber" width="168" height="168" patternUnits="userSpaceOnUse"><rect width="168" height="168" filter="url(#noise)" stroke="none"/></pattern>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffdf9f"/><stop offset=".38" stop-color="#edba7b"/><stop offset="1" stop-color="#d99758"/></linearGradient>
+<linearGradient id="tan" x2="0" y2="1"><stop stop-color="#fff3d2"/><stop offset="1" stop-color="#f0cf96"/></linearGradient>
+<linearGradient id="teal" x2="0" y2="1"><stop stop-color="#86cebe"/><stop offset=".5" stop-color="#4cafa4"/><stop offset="1" stop-color="#349489"/></linearGradient>
+<linearGradient id="gold" x2=".22" y2="1"><stop stop-color="#fff5ac"/><stop offset=".5" stop-color="#ffcf52"/><stop offset="1" stop-color="#f09a32"/></linearGradient>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9881"/><stop offset="1" stop-color="#d55a46"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#c2edf6"/><stop offset="1" stop-color="#66adcf"/></linearGradient>
+<linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#d59961"/><stop offset=".6" stop-color="#b77449"/><stop offset="1" stop-color="#915334"/></linearGradient>
+<radialGradient id="cream" cy=".27" r=".73"><stop stop-color="#fff9df"/><stop offset="1" stop-color="#f4d6a6"/></radialGradient>
+<radialGradient id="water" r=".72"><stop stop-color="#bbe8ea"/><stop offset=".64" stop-color="#9ed7e5"/><stop offset="1" stop-color="#74b4ce"/></radialGradient>
+<linearGradient id="soap" x2=".48" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#bfeef8" stop-opacity=".08"/><stop offset=".8" stop-color="#c5e5f3" stop-opacity=".6"/><stop offset="1" stop-color="#ffdfca"/></linearGradient>
+<pattern id="grainWood" width="169" height="51" patternUnits="userSpaceOnUse"><g stroke="#975227" stroke-width="1.6" opacity=".32" fill="none"><path d="M0 5Q48 12 97 5T169 5M0 42Q58 31 102 39T169 42M0 24C45 25 55 11 99 19S147 27 169 24M13 16Q40 18 65 13M105 31Q140 34 158 31"/><ellipse cx="73" cy="26" rx="18" ry="3.3"/><path d="M64 26h16"/></g><path stroke="#ffedbc" opacity=".48" stroke-width="2.3" d="M4 46Q55 37 93 43M106 10l37 -2"/></pattern>
+<pattern id="zero" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="24" height="24" fill="#558fab" stroke="none" opacity=".17"/><path d="M6 0V24" stroke="#ebfcff" opacity=".32" stroke-width="9"/></pattern>
+<g id="nail"><circle cy="1" r="6.5" fill="#b6783b" stroke="#764422" stroke-width="2"/><circle cy="-1" r="5" fill="url(#gold)" stroke="none"/><path d="M-3 -2l2 -2" stroke="white" stroke-width="1.7"/></g>
+<g id="star"><path d="M-4 -18Q0 -26 4 -18L9 -9L20 -7Q27 -6 21 1L14 8L16 19Q17 25 10 22L0 17L-11 22Q-17 24 -16 17L-14 8L-22 0Q-26 -7 -19 -7L-9 -9Z" fill="url(#gold)" stroke="#935020" stroke-width="2.8"/><path d="M-15 -3L-6 -4L0 -15" fill="none" stroke="#fff6b5" stroke-width="3.6"/></g>
+<g id="spark" fill="#ffcf60" stroke="#d59340" stroke-width="1.7"><path d="M0 -16Q2 -2 12 0Q2 2 0 16Q-2 2 -12 0Q-2 -2 0 -16Z"/></g>
+<g id="bubble"><circle r="20" fill="url(#soap)" stroke="#fff" stroke-width="1.7"/><path d="M-14 -6Q-13 -11 -6 -14" stroke="white" stroke-width="4" fill="none"/><circle cx="-2" cy="-15" r="1.8" fill="#fff" stroke="none"/><path d="M8 13Q13 11 14 5" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g>
+<g id="check"><circle r="17" fill="#74ae64" stroke="#467440" stroke-width="2.8"/><path d="M-8 0l6 6 10 -12" stroke="#fffce6" stroke-width="5" fill="none"/></g>
+<g id="turn" fill="none" stroke="currentColor" stroke-width="4.5"><path d="M-17 -4A18 18 0 0 1 14 -11L18 -6M18 -17v11H7M17 4A18 18 0 0 1 -14 11L-18 6M-18 17V6H-7"/></g>
+<g id="wavelet" stroke="#fff" stroke-width="3.5" fill="none"><path d="M-31 0q10 6 21 0t21 0t20 0M-11 10q7 4 16 0t18 0"/></g>
+<g id="duck" stroke-width="3.6">
+ <path d="M-34 -10C-57 -21 -41 -29 -34 -29C-25 -60 18 -44 11 -14Q22 -9 33 -17Q48 -21 45 4Q44 18 34 24Q52 35 33 40Q23 39 15 41Q0 46 -14 41Q-20 39 -34 41Q-56 36 -39 24Q-44 7 -34 -10Z" fill="#fff1cc" stroke-width="2.5"/>
+ <path d="M-20 -7C-40 -17 -29 -41 -11 -40Q12 -38 5 -11Q19 -2 35 -11Q43 0 34 16Q25 33 -3 31Q-43 30 -32 4Q-30 -3 -20 -7Z" fill="url(#gold)"/>
+ <path d="M-28 9Q-15 30 15 21Q24 20 34 10Q23 31 -2 28Q-23 28 -28 9" fill="#e68b20" stroke="none" opacity=".7"/>
+ <path d="M-29 -24Q-34 -20 -41 -24Q-39 -11 -26 -14L-20 -18Z" fill="#f48c32" stroke-width="2.5"/>
+ <ellipse cx="-17" cy="-24" rx="3.8" ry="5.2" fill="#412512" stroke="none"/><circle cx="-18" cy="-26" r="1.3" fill="white" stroke="none"/>
+ <ellipse cx="-12" cy="-15" rx="5.8" ry="3.2" stroke="none" fill="#f59450"/>
+ <path d="M-5 5Q-4 -1 7 3Q19 8 25 2Q23 17 6 18Q-7 18 -5 5" fill="url(#gold)" stroke="#a25c20" stroke-width="2.4"/>
+ <path d="M-21 -32Q-15 -37 -7 -34M0 6Q3 4 10 7" stroke="#fff5ae" stroke-width="4" fill="none"/>
+ <path d="M-38 29Q-30 24 -17 29T6 30T29 29L39 29Q34 36 26 34Q15 32 7 37Q1 40 -13 35T-34 35Z" fill="url(#blue)" stroke="#648c99" stroke-width="1.9"/>
+</g>
+<g id="ferry" stroke-width="3.5">
+ <path d="M-103 0Q-102 -39 -88 -43Q12 -56 64 -35Q94 -22 106 0Q89 32 44 41Q3 50 -88 43Q-103 42 -103 0Z" fill="#fff1ce"/>
+ <path d="M-96 0Q-96 -33 -85 -36Q14 -49 63 -27Q83 -19 97 0Q64 51 -85 36Q-97 36 -96 0Z" fill="url(#red)"/>
+ <path d="M-86 -28Q57 -43 85 0Q51 42 -86 28Q-92 0 -86 -28Z" fill="url(#wood)" stroke-width="2.6"/>
+ <path d="M-83 -26Q52 -41 82 0Q51 38 -83 26Z" fill="url(#grainWood)" stroke="none"/>
+ <rect x="-52" y="-22" width="104" height="46" rx="9" fill="url(#cream)"/>
+ <rect x="-51" y="-21" width="95" height="42" rx="8" fill="url(#red)" stroke-width="2.6"/>
+ <path d="M-43 -15h78" stroke="#ffc0a1" stroke-width="3"/>
+ <g fill="url(#blue)" stroke="#653e26"><circle cx="-30" r="10.5"/><circle r="10.5"/><circle cx="30" r="10.5"/></g>
+ <path d="M-34 -3l3 -3M-4 -3l3 -3M26 -3l3 -3" stroke="#fff" stroke-width="3.2"/>
+ <circle cx="-69" r="10" fill="#e87850"/><circle cx="-69" r="5" fill="#543a2a"/><path d="M64 -8V8" stroke-width="5"/>
+</g>
+<g id="sail">
+ <path d="M-80 0Q-76 -42 -62 -42Q37 -56 82 0Q45 55 -64 42Q-78 40 -80 0Z" fill="#fff1cd"/>
+ <path d="M-72 0Q-70 -34 -59 -35Q34 -48 74 0Q34 47 -60 35Q-71 33 -72 0Z" fill="#579cc4"/>
+ <path d="M-61 -26Q30 -38 63 0Q29 37 -61 26Q-68 0 -61 -26Z" fill="url(#wood)"/>
+ <path d="M-55 0Q-27 -41 25 -29L7 0Z" fill="url(#blue)"/>
+ <path d="M-49 1Q-20 44 27 29L6 0Z" fill="#fff8db"/>
+ <path d="M-36 -4Q-13 -25 15 -24M-34 6Q-10 24 14 23" fill="none" stroke="#fff" opacity=".85" stroke-width="4"/>
+ <path d="M-56 0H52" stroke-width="6"/><path d="M-56 -1H52" stroke="#e6b476" stroke-width="2"/>
+ <path d="M10 0L39 -17L34 0L39 17Z" fill="url(#red)" stroke-width="2.5"/><circle cx="6" r="5.5" fill="url(#gold)"/>
+</g>
+</defs>
+<g id="decor"></g><g id="left"><g id="banner"></g><g id="modes"></g></g>
+<g id="playfield"><g id="tub"></g><g id="marks"></g><g id="clues"></g><g id="ships"></g><g id="guidance" pointer-events="none"></g><g id="preview" pointer-events="none"></g></g>
+<g id="dock"></g><g id="tools"></g>
+<g id="right"><g id="talk"></g>
+<g id="captain" data-action="otter" tabindex="0" role="button" aria-label="水獺船長，聽下一個小提示" transform="translate(1338 549) scale(1.04)">
+<ellipse cx="12" cy="139" rx="124" ry="13" fill="#a37142" opacity=".15" stroke="none"/>
+<g id="otter">
+<g class="cut" stroke="#4a3021" stroke-width="4">
+<path d="M-102 -25Q-107 -52 -85 -79Q-100 -109 -65 -111L-56 -146L-36 -143L-7 -175Q5 -187 26 -167L70 -146L58 -104Q98 -103 93 -67Q117 -24 87 4L64 24Q79 46 78 80Q102 107 143 98Q168 98 153 119Q125 146 52 137Q27 166 -7 140Q-42 144 -65 139Q-89 147 -105 121Q-130 90 -98 70L-84 66L-92 49Q-101 35 -87 23L-105 1Q-117 -10 -102 -25Z" stroke-width="2.5" stroke="#8b613e" fill="#ffebc5"/>
+<path d="M38 68Q92 125 148 106Q128 136 50 128Z" fill="url(#fur)"/>
+<path d="M41 106Q94 124 128 116" fill="none" stroke="#e49e64" stroke-width="3"/>
+<path d="M-49 0C-62 37 -89 54 -79 101Q-71 138 -15 131C48 139 85 104 65 48L42 1" fill="url(#fur)"/>
+<path d="M-40 13C-61 47 -77 96 -50 116Q-25 132 15 117Q46 92 22 45L8 10" fill="url(#cream)" stroke="none"/>
+<g fill="#9c623e">
+ <path d="M-59 116Q-82 143 -100 111Q-116 83 -103 85Q-109 68 -95 78Q-95 63 -84 78Q-76 67 -67 88Z"/>
+ <path d="M-7 114Q-11 82 1 92Q5 72 15 88Q27 69 28 91Q42 80 42 105Q42 143 17 141Q-1 141 -7 114Z"/>
+</g>
+<g stroke="none" fill="#d29769"><ellipse cx="-84" cy="106" rx="10" ry="14" transform="rotate(-29 -84 106)"/><ellipse cx="17" cy="117" rx="11" ry="15"/></g>
+<g transform="rotate(6 0 -40)">
+<path d="M-65 -69C-97 -60 -106 -104 -74 -103L-56 -94M65 -68C106 -62 99 -110 73 -99L56 -88" fill="url(#fur)"/>
+<path d="M-78 -79Q-89 -95 -68 -90M76 -79Q90 -98 69 -88" fill="#6f402a" stroke-width="2"/>
+<path d="M-88 -39C-88 -87 -42 -112 1 -109C48 -110 86 -85 87 -40Q96 14 32 28Q-13 43 -59 19Q-97 1 -88 -39Z" fill="url(#fur)"/>
+<path d="M-80 -52Q-60 -102 -7 -100Q37 -102 64 -77Q0 -110 -57 -70Z" fill="#e5ae74" stroke="none"/>
+<path d="M-86 -18C-82 -38 -52 -29 -36 -29Q-10 -42 8 -26C35 -29 71 -38 79 -15Q65 30 1 30Q-65 31 -86 -18" fill="url(#cream)" stroke="none"/>
+<path d="M-38 -69l7 -3M20 -70l6 3" stroke="#f4c288" stroke-width="5.5"/>
+<g id="eyes" fill="#3b2218" stroke="none"><ellipse cx="-43" cy="-43" rx="7.8" ry="10"/><ellipse cx="32" cy="-43" rx="7.8" ry="10"/><g fill="#fff"><circle cx="-45" cy="-46" r="2.7"/><circle cx="30" cy="-46" r="2.7"/></g></g>
+<g fill="#f49b80" opacity=".81" stroke="none"><ellipse cx="-58" cy="-27" rx="12" ry="6.5"/><ellipse cx="47" cy="-27" rx="12" ry="6.5"/></g>
+<path d="M-21 -7Q-8 26 6 -8Z" fill="#f38776" stroke-width="3"/>
+<path d="M-81 -18Q-96 -22 -103 -19M-76 -10Q-93 -8 -100 -2M67 -18Q84 -24 97 -20M64 -10Q81 -9 94 -3" stroke-width="2.5" fill="none"/>
+<path d="M-51 -14Q-40 -33 -8 -33Q24 -36 39 -14Q34 0 12 -4Q-11 -7 -24 -3Q-44 0 -51 -14Z" fill="#fff1d3" stroke="none"/>
+<path d="M-34 -12Q-23 1 -8 -14Q5 0 18 -12M-8 -14v-9" fill="none" stroke-width="3.8"/>
+<path d="M-23 -27C-23 -39 7 -40 7 -27Q-8 -10 -23 -27Z" fill="#583323" stroke-width="3"/>
+<path d="M-16 -30l6 -2" stroke="#bd8962" stroke-width="3.5"/>
+<g fill="#895538" stroke="none"><circle cx="-39" cy="-20" r="1.6"/><circle cx="-33" cy="-23" r="1.5"/><circle cx="20" cy="-23" r="1.6"/><circle cx="26" cy="-19" r="1.5"/></g>
+<g transform="translate(-4 -119) rotate(-10)" stroke="#475460" stroke-width="3.2">
+<path d="M-57 -13L-31 -14L4 -47L36 -15L60 -12L38 18Q4 28 -37 17Z" fill="#e9f6fa"/>
+<path d="M-40 -6L4 -47L-1 5Z" fill="#fffdfa"/><path d="M4 -47L13 -3L42 -9Z" fill="#b3d2e0"/>
+<path d="M-56 -13L38 18L-37 17Z" fill="#d0e4eb"/><path d="M-38 17L60 -12L38 18Z" fill="#fffefa"/>
+<path d="M-40 10L-47 -3L-21 5" fill="none" stroke="white" stroke-width="3.5"/>
+</g></g>
+<g id="paddle">
+<g transform="translate(-17 57) rotate(-40)">
+<rect x="-6" y="-101" width="12" height="173" rx="5" fill="url(#wood)" stroke-width="3.6"/>
+<path d="M-6 42Q-23 49 -22 73L-20 116Q0 127 20 116L22 72Q23 50 6 42Z" fill="url(#wood)" stroke-width="3.6"/>
+<path d="M-9 58Q-16 67 -10 109M3 66L6 112M12 74v24" fill="none" stroke="#ad6630" stroke-width="2" opacity=".7"/>
+</g>
+<path d="M-76 56Q-87 38 -66 19Q-48 4 -43 14L-33 27Q-31 39 -55 54Q-70 61 -76 56Z" fill="url(#fur)"/>
+<path d="M36 41Q24 61 -4 52Q-23 39 -26 54Q-42 59 -22 75Q21 96 52 64" fill="url(#fur)"/>
+<path d="M-56 15l7 6M-64 21l7 6M-26 55l7 6M-29 64l6 5" stroke-width="2.4"/>
+</g></g></g></g>
+<g id="status"></g></g>
+<g id="float"></g><g id="ghost"></g><g id="effects"></g><g id="modal"></g>
+<rect id="grain" x="-1500" y="-1800" width="4600" height="4500" fill="url(#fiber)" opacity=".082" stroke="none" style="mix-blend-mode:multiply"/>
+</svg>
+<script src="main.js"></script><script src="../../shared/shell/back-pill.js" defer></script>
+</body></html>

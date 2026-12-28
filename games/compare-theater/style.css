@@ -1,0 +1,39 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#fbf6ec}
+body{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;height:100dvh;background:radial-gradient(ellipse,#fffdf5,#f8eed9)}
+#game{width:100%;height:100%;display:block;overflow:hidden}
+text{font-family:"Yuanti TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;fill:#5b3e2b;font-weight:800;stroke:currentColor;stroke-width:0;text-anchor:middle;pointer-events:none}
+[role=button]{cursor:pointer;outline:none}
+[role=button]:focus-visible .focus{stroke:#33829b;stroke-width:6;stroke-dasharray:10 7}
+.press,.float,.hedge,.face,.target,.card,.tap,.mark{transform-box:fill-box;transform-origin:50% 50%}
+.press{transition:transform .12s}
+[role=button]:active .press{transform:translateY(3px) scale(.965)}
+.tab .selected,.level .selected,#off,.flash,.mark{opacity:0}
+[aria-pressed=true] .selected,.muted #off,.bad .mark{opacity:1}
+.muted #waves{opacity:0}
+.card{transition:fill .25s,stroke .25s}
+.choice:active .card{fill:#fff0c8}
+.glow .flash,.good .flash{animation:shine .6s ease-in-out 2}
+.good .flash{animation-duration:.45s}
+.good .target{animation:pop .56s ease-in-out}
+.bad .target{animation:jiggle .45s ease-in-out}
+.bad .card{fill:#ffebcd;stroke:#e7a972}
+.hedge{transform-origin:50% 94%}
+.happy .hedge{animation:hop .64s ease-out}
+.face{transform-origin:50% 78%}
+.puzzled .face{animation:tilt 1s ease}
+.happy .eyes,.smile{display:none}
+.happy .smile{display:inline}
+.float{animation:bob 4.3s ease-in-out infinite}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 6.8s infinite}
+#particles,.flash,.mark,#paper,.noTap{pointer-events:none}
+#arc{transform:rotate(-90deg);stroke-dasharray:100;stroke-dashoffset:100;opacity:0;pointer-events:none}
+@keyframes blink{0%,46%,49%,100%{transform:scaleY(1)}47.5%{transform:scaleY(.08)}}
+@keyframes shine{0%,100%{opacity:.28}45%,62%{opacity:1}}
+@keyframes pop{40%{transform:translateY(-16px) scale(1.06)}72%{transform:translateY(2px) scale(.98)}}
+@keyframes hop{38%{transform:translateY(-38px) rotate(-5deg)}74%{transform:scale(1.04,.95)}}
+@keyframes jiggle{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes tilt{40%,70%{transform:rotate(9deg)}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.float,.eyes,.hedge,.target,.face{animation:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

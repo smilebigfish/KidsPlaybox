@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF7">
+<title>數字小車站 100</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="star" viewBox="0 0 48 48"><path d="M20 6Q24-2 28 6L33 15L43 16Q50 17 45 23L38 30L39 41Q40 47 34 44L24 39L14 44Q7 47 9 40L10 30L3 23Q-2 17 6 16L16 15Z" fill="#ffcb46" stroke="#fffdf5" stroke-width="4" stroke-linejoin="round"/><path d="M20 6Q24-2 28 6L33 15L43 16Q50 17 45 23L38 30L39 41Q40 47 34 44L24 39L14 44Q7 47 9 40L10 30L3 23Q-2 17 6 16L16 15Z" fill="none" stroke="#de9123" stroke-width="2.2"/><path d="M10 21L19 19L24 10" stroke="#ffed99" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="glint" viewBox="0 0 32 32"><path d="M14 3Q16-3 18 3Q19 13 29 14Q35 16 29 18Q19 19 18 29Q16 35 14 29Q13 19 3 18Q-3 16 3 14Q13 13 14 3" fill="currentColor"/></symbol>
+<symbol id="question" viewBox="0 0 40 40"><path d="M11 11Q13 5 20 5C30 5 32 14 25 19Q20 22 20 25" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="20" cy="34" r="3.6" fill="currentColor"/></symbol>
+<symbol id="wheel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#53617a" stroke="#42475d" stroke-width="3"/><circle cx="20" cy="20" r="11" fill="#ffcf71" stroke="#ffefb0" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="#c9814b"/></symbol>
+<symbol id="engine" viewBox="0 0 164 127">
+<g stroke-linejoin="round" stroke-width="3.3">
+<path d="M48 58L43 15H68L63 58" fill="#5298bc" stroke="#46768e"/>
+<rect x="38" y="8" width="35" height="14" rx="5" fill="#f7836d" stroke="#c66251"/>
+<rect x="72" y="38" width="22" height="25" rx="11" fill="#ffda78" stroke="#d69840"/>
+<path d="M99 25H149V95H99Z" fill="#ffd372" stroke="#cb8641"/>
+<rect x="109" y="38" width="29" height="31" rx="6" fill="#a3dcdf" stroke="#966b50"/>
+<path d="M114 54L124 43M121 61L133 49" stroke="#eaffff" stroke-linecap="round"/>
+<path d="M91 27L94 15Q95 11 100 11H148Q153 11 154 15L158 27Z" fill="#f5796e" stroke="#ca5a4e"/>
+<rect x="30" y="51" width="70" height="42" rx="6" fill="#6cc9bc" stroke="#449489"/>
+<path d="M44 59H91" stroke="#b5ead9" stroke-linecap="round"/>
+<rect x="24" y="48" width="17" height="47" rx="7" fill="#f27762" stroke="#bd5a4b"/>
+<ellipse cx="23" cy="70" rx="8" ry="13" fill="#ffe38c" stroke="#ce893b"/>
+<path d="M23 88L3 114H40V88Z" fill="#fa9075" stroke="#c46549"/>
+<rect x="27" y="85" width="129" height="13" rx="5" fill="#e86758" stroke="#bb564c"/>
+</g>
+<use href="#wheel" x="35" y="92" width="33" height="33"/>
+<use href="#wheel" x="69" y="92" width="33" height="33"/>
+<use href="#wheel" x="103" y="80" width="46" height="46"/>
+<path d="M86 108L126 103" fill="none" stroke="#8b5c44" stroke-width="10" stroke-linecap="round"/><path d="M86 108L126 103" fill="none" stroke="#fff0b4" stroke-width="6" stroke-linecap="round"/>
+</symbol>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffdaa1"/><stop offset="1" stop-color="#e3a05a"/></linearGradient>
+<linearGradient id="fur" x2=".1" y2="1"><stop stop-color="#dfe8ef"/><stop offset="1" stop-color="#acbccb"/></linearGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#637fa1"/><stop offset="1" stop-color="#364a6b"/></linearGradient>
+<linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#ff9b78"/><stop offset="1" stop-color="#ef7058"/></linearGradient>
+<symbol id="flower" viewBox="0 0 30 30"><path d="M15 7C12-5 1 4 7 11C-5 10 0 24 9 20C4 31 19 31 18 22C26 31 35 17 24 15C34 7 21 0 15 7" fill="#fffef7"/><circle cx="15" cy="15" r="5" fill="#ffbe44"/></symbol>
+</defs></svg>
+<div id="view"><main id="game">
+<header>
+<h1><svg viewBox="0 -26 164 155" aria-hidden="true"><circle cx="65" cy="-8" r="10" fill="#aecfd6"/><circle cx="91" cy="-18" r="6" fill="#cadfe0"/><use href="#engine" width="164" height="127"/></svg>數字小車站<b>100</b></h1>
+<nav class="modes" aria-label="遊戲模式">
+<button class="mode" aria-pressed="false">點點數<svg><use href="#star"/></svg></button>
+<button class="mode" aria-pressed="true">躲貓貓<svg><use href="#star"/></svg></button>
+<button class="mode" aria-pressed="false">找朋友<svg><use href="#star"/></svg></button>
+</nav>
+<div class="utilities">
+<button class="round" id="sound" aria-label="音效與語音" aria-pressed="true" title="音效與語音"><svg viewBox="0 0 40 40"><path d="M4 14H10L19 6Q22 4 22 8V32Q22 36 19 34L10 26H4Q2 26 2 24V16Q2 14 4 14" fill="currentColor"/><g stroke="currentColor" stroke-width="3.6" fill="none" stroke-linecap="round"><path class="waves" d="M27 13Q33 20 27 27M32 7Q43 20 32 33"/><path class="mute" d="M27 15L37 25M37 15L27 25"/></g></svg></button>
+<button class="round" id="hint" aria-label="提示" title="提示"><svg><use href="#question"/></svg></button>
+<button class="round" id="reset" aria-label="按住 0.8 秒重置">重置<small>按住 0.8s</small><svg viewBox="0 0 100 100"><circle id="arc" cx="50" cy="50" r="47" stroke="#e89b4c" stroke-width="7" fill="none" pathLength="100"/></svg></button>
+</div>
+</header>
+<section id="board" aria-label="彩虹百數板"></section>
+<section id="scene" aria-label="無尾熊站長">
+<div id="message" aria-live="polite"></div>
+<svg id="garden" viewBox="0 0 670 543" aria-hidden="true">
+<g fill="#f4f9f8" stroke="#dfefee" stroke-width="3">
+<path d="M25 192C-5 190 2 156 23 157C27 123 72 124 76 152C103 146 112 192 82 192Z"/>
+<path d="M570 201C544 200 547 172 568 170C575 144 607 148 611 169C633 163 654 201 622 201Z"/>
+</g>
+<g color="#ffce52"><use href="#glint" width="27" height="27" x="5" y="57"/><use href="#glint" width="18" height="18" x="29" y="32"/><use href="#glint" width="29" height="29" x="638" y="105"/><use href="#glint" width="16" height="16" x="628" y="135"/><use href="#glint" width="28" height="28" x="377" y="159"/></g>
+<path d="M20 469C-7 437 2 405 29 412C12 357 85 363 86 414L372 431C381 398 412 384 436 408C427 374 475 361 493 400L571 415C566 366 611 353 623 395C652 380 677 414 653 441Q677 465 640 488L55 491Z" fill="#d5ecba"/>
+<path d="M332 476Q344 432 384 451C379 414 425 419 426 440Q447 402 470 446H566C550 394 611 389 607 432Q651 417 650 468L629 493H363Z" fill="#afd9a3"/>
+<ellipse cx="337" cy="492" rx="329" ry="38" fill="#e7edc6"/>
+<ellipse cx="215" cy="496" rx="204" ry="19" fill="#d5d6a0"/>
+<use href="#flower" x="625" y="406" width="26" height="26"/>
+<use href="#flower" x="8" y="427" width="21" height="21"/>
+<use href="#flower" x="645" y="450" width="18" height="18"/>
+<g transform="translate(349 513)" stroke-linecap="round">
+<path d="M0 11H309" stroke="#ac825d" stroke-dasharray="13 13" stroke-width="19"/>
+<path d="M-5 5H309M-3 16H315" stroke="#807878" stroke-width="6"/>
+<path d="M-5 3H309M-3 14H315" stroke="#bcb3a1" stroke-width="3"/>
+</g>
+</svg>
+<div id="booth">
+<svg viewBox="0 0 414 334" aria-hidden="true">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 78H382V279H32Z" fill="#fff9eb"/>
+<path d="M36 93L95 93L35 150M378 93H319L378 150" fill="none" stroke="#b97f48" stroke-width="16"/>
+<path d="M36 93L95 93L35 150M378 93H319L378 150" fill="none" stroke="#ecbb7b" stroke-width="10"/>
+<g fill="url(#wood)" stroke="#b5814c" stroke-width="3.5">
+<path d="M25 66H45V287H25ZM369 66H389V287H369Z"/>
+<path d="M21 272H393V320Q393 326 387 326H27Q21 326 21 320Z" fill="#d9a773"/>
+<path d="M16 264L30 249H383L398 264Z" fill="#ffdfac"/>
+<rect x="9" y="264" width="396" height="19" rx="5"/>
+</g>
+<path d="M23 288H391M27 322H387" stroke="#be8554" stroke-width="6"/>
+<path d="M37 291V319M82 291V319M132 291V319M182 291V319M232 291V319M282 291V319M332 291V319M377 291V319" stroke="#bc8553" stroke-width="2.5"/>
+<path d="M41 293V317M86 293V317M136 293V317M186 293V317M236 293V317M286 293V317M336 293V317" stroke="#efbd86" stroke-width="3"/>
+<path d="M19 269H391M30 124V242M374 123V241" stroke="#ffe2a9" stroke-width="4"/>
+<path d="M38 111H376" stroke="#92643d" opacity=".16" stroke-width="16"/>
+<path d="M7 87L31 40Q34 34 40 34H374Q380 34 383 40L407 87V100Q407 115 385 115H28Q7 115 7 97Z" fill="#b5814c"/>
+<path d="M7 84L31 38Q34 32 40 32H374Q380 32 383 38L407 84Z" fill="#ffefc6" stroke="#bd7946" stroke-width="3"/>
+<path d="M8 84L32 38Q34 34 40 34H75L57 84ZM107 84L120 34H164L157 84ZM207 84V34H251L257 84ZM307 84L295 34H339L357 84Z" fill="url(#cloth)"/>
+<path d="M7 84H57V93C57 123 7 123 7 93ZM107 84H157V93C157 123 107 123 107 93ZM207 84H257V93C257 123 207 123 207 93ZM307 84H357V93C357 123 307 123 307 93Z" fill="#f48267" stroke="#cc6347" stroke-width="2.6"/>
+<path d="M57 84H107V93C107 123 57 123 57 93ZM157 84H207V93C207 123 157 123 157 93ZM257 84H307V93C307 123 257 123 257 93ZM357 84H407V93C407 123 357 123 357 93Z" fill="#fff1ce" stroke="#d99e60" stroke-width="2.6"/>
+<path d="M15 87H399" stroke="#fff" opacity=".4" stroke-width="3"/>
+<rect x="99" y="5" width="216" height="65" rx="14" fill="#aa683a"/>
+<rect x="99" y="1" width="216" height="63" rx="13" fill="url(#wood)" stroke="#ac6f40" stroke-width="3.5"/>
+<rect x="106" y="8" width="202" height="49" rx="8" fill="#fff2cf" stroke="#da9a58" stroke-width="2"/>
+<circle cx="123" cy="32" r="4" fill="#d19655"/><circle cx="291" cy="32" r="4" fill="#d19655"/>
+</g></svg>
+<div id="sign"></div>
+<div id="choices"></div>
+<div id="badge" hidden><svg><use href="#star"/></svg><button id="bigNumber" aria-label="再聽一次"></button><svg><use href="#star"/></svg></div>
+</div>
+<svg id="bear" viewBox="0 0 254 299" role="img" aria-label="戴著站長帽的無尾熊向你揮手">
+<ellipse cx="130" cy="283" rx="87" ry="12" fill="#859c76" opacity=".23"/>
+<g stroke="#637080" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M71 219Q63 226 73 252C50 285 85 294 105 281L115 251H149L153 276Q163 291 191 281Q206 275 188 252Q197 225 182 213" fill="url(#fur)"/>
+<path d="M61 236Q53 197 88 170H171Q195 180 204 222Q209 256 182 246L173 230Q151 259 78 241Z" fill="#89b8cc"/>
+<path d="M181 217Q186 249 204 243Q219 236 207 204" fill="#bfced8"/>
+<g id="paw">
+<path d="M82 179Q61 189 40 164C36 154 27 146 23 160Q12 154 11 166C0 170 8 184 15 191Q32 219 67 221L84 204" fill="url(#fur)"/>
+<path d="M48 174L34 201Q50 222 73 219L96 181Z" fill="#8ebed4"/>
+<path d="M41 201L52 180" stroke="#def2f4" stroke-width="5"/>
+<path d="M12 166L18 173M23 160L27 167" stroke-width="3"/>
+</g>
+<path d="M97 184L129 246L164 184" fill="#fffaf2" stroke="#60758b" stroke-width="3"/>
+<path d="M73 236Q126 247 184 236L185 248Q128 259 72 248Z" fill="#485673"/>
+<rect x="116" y="239" width="25" height="17" rx="4" fill="#ffcf62" stroke="#ae8041" stroke-width="2.5"/>
+<path d="M84 176Q122 196 168 174L139 207L148 228L128 220L117 208Z" fill="#f97a60" stroke="#bd5d4e" stroke-width="3"/>
+<path d="M166 178Q193 160 210 178L190 187L206 199Q176 202 155 184Z" fill="#f68a67" stroke="#bd5d4e" stroke-width="3"/>
+<use href="#star" width="22" height="22" x="152" y="204" stroke="none"/>
+<g id="ear">
+<path d="M79 78Q65 38 32 55Q8 62 12 79Q-2 92 7 106Q4 124 20 130Q35 153 66 135Z" fill="url(#fur)"/>
+<path d="M64 80C31 49 2 98 32 121Q47 132 61 116" stroke="#a3adba" stroke-width="3" fill="#f9eee9"/>
+<path d="M54 83Q36 71 29 92" fill="none" stroke="#e7c9c4" stroke-width="5"/>
+</g>
+<use href="#ear" transform="translate(254) scale(-1 1)"/>
+<path d="M48 106C51 64 82 42 127 42C177 42 202 66 207 109C225 165 181 191 127 191C69 191 27 164 48 106Z" fill="url(#fur)"/>
+<path d="M58 108Q60 89 72 80" fill="none" stroke="white" opacity=".5" stroke-width="6"/>
+<path d="M87 153C87 136 104 123 127 123C152 123 168 136 168 153C168 172 150 184 127 184C103 184 87 171 87 153" fill="#fff8ef" stroke="none"/>
+<g fill="#f69c99" stroke="none"><ellipse cx="73" cy="145" rx="13" ry="7"/><ellipse cx="182" cy="145" rx="13" ry="7"/></g>
+<g class="eyes" fill="#403b40" stroke="none">
+<ellipse cx="87" cy="122" rx="10" ry="13"/><ellipse cx="168" cy="122" rx="10" ry="13"/>
+<g fill="#fff"><circle cx="84" cy="118" r="4"/><circle cx="165" cy="118" r="4"/><circle cx="90" cy="126" r="1.8"/><circle cx="171" cy="126" r="1.8"/></g></g>
+<path d="M79 101Q85 96 91 98M164 98Q171 96 176 101" stroke="#756a66" stroke-width="4" fill="none"/>
+<path d="M112 154Q127 159 142 154Q139 174 127 174Q115 173 112 154" fill="#603839" stroke="#533b35" stroke-width="3.3"/>
+<path d="M118 166Q127 159 136 166Q127 177 118 166" stroke="none" fill="#ff9787"/>
+<path d="M108 137C109 108 122 107 128 107C141 107 146 122 146 136C146 153 109 155 108 137" fill="#433e43" stroke="#34323a" stroke-width="3"/>
+<ellipse cx="120" cy="120" rx="4.6" ry="7" transform="rotate(25 120 120)" fill="#8a8386" stroke="none"/>
+<g transform="rotate(-7 126 56)" stroke="#364862">
+<path d="M74 64L58 35Q54 22 79 15Q123-5 169 14Q203 24 193 38L178 65Z" fill="url(#cap)"/>
+<path d="M75 28Q112 10 139 14" fill="none" stroke="#8ba1be" stroke-width="5"/>
+<path d="M70 47Q126 33 184 47L179 66Q125 55 75 66Z" fill="#ffce64" stroke-width="3"/>
+<path d="M75 65Q123 50 179 65Q172 85 127 83Q88 84 75 65" fill="#344762"/>
+<path d="M94 69Q115 64 150 66" stroke="#637894" stroke-width="4" fill="none"/>
+<circle cx="127" cy="41" r="19" fill="#ffe7a0" stroke="#956438" stroke-width="3"/>
+<use href="#star" x="111" y="25" width="32" height="32" stroke="none"/>
+</g></g>
+</svg>
+<svg id="train" viewBox="0 0 264 129" aria-hidden="true">
+<g id="steam" fill="#fff" stroke="#d8e0e3" stroke-width="1.6"><circle cx="39" cy="36" r="6"/><path d="M46 20C31 22 34 3 46 7C50-4 68 2 63 12Q69 26 46 20"/></g>
+<path d="M100 105H233" stroke="#786151" stroke-width="8"/>
+<use href="#engine" y="39" width="111" height="86"/>
+<g stroke-linejoin="round" stroke-width="2.8">
+<path d="M126 85L129 60L155 64L150 89" fill="#e59bb4" stroke="#bc6b90"/>
+<circle cx="177" cy="70" r="18" fill="#ffe286" stroke="#de9d40"/>
+<path d="M195 82L219 48L250 81Z" fill="#7bc4bd" stroke="#4b9c96"/>
+<path d="M120 78H249L245 107H126Z" fill="#76bce2" stroke="#457f9e"/>
+<rect x="115" y="72" width="138" height="10" rx="4" fill="#9cd8ee" stroke="#518eab"/>
+<path d="M145 88V99M161 88V99M207 88V99M223 88V99" stroke="#5696bb" stroke-linecap="round"/>
+</g>
+<use href="#star" x="172" y="82" width="23" height="23"/>
+<use href="#wheel" x="133" y="100" width="25" height="25"/><use href="#wheel" x="209" y="100" width="25" height="25"/>
+</svg>
+<div id="difficulty" role="group" aria-label="難度">
+<button class="level" title="簡單　1 到 20" aria-label="簡單，1 到 20" aria-pressed="false">簡單</button>
+<button class="level" title="普通　1 到 50" aria-label="普通，1 到 50" aria-pressed="true">普通</button>
+<button class="level" title="困難　1 到 100" aria-label="困難，1 到 100" aria-pressed="false">困難</button>
+</div>
+</section>
+</main></div>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body>
+</html>

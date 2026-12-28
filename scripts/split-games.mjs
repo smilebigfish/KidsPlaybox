@@ -58,7 +58,7 @@ function splitGame(srcHtmlPath, slug) {
 
   // 4. Extract inline <script> block(s), rewriting raw localStorage to KPBStorage(slug)
   let scriptIdx = 0;
-  let usesStorage = false;
+  let storageTagged = false;
   html = html.replace(/<script([^>]*)>([\s\S]*?)<\/script>/gi, (full, attrs, content) => {
     if (/\bsrc\s*=/i.test(attrs)) return full;
     if (/type\s*=\s*["']importmap["']/i.test(attrs)) return full;
@@ -71,7 +71,6 @@ function splitGame(srcHtmlPath, slug) {
     }
 
     if (trimmed.includes('localStorage')) {
-      usesStorage = true;
       trimmed = trimmed
         .replace(/(?:window\.)?localStorage\.getItem\(/g, `KPBStorage('${slug}').get(`)
         .replace(/(?:window\.)?localStorage\.setItem\(/g, `KPBStorage('${slug}').set(`)
@@ -84,7 +83,9 @@ function splitGame(srcHtmlPath, slug) {
     fs.writeFileSync(path.join(dir, filename), trimmed + '\n', 'utf-8');
     created.push(filename);
 
-    const storageTag = usesStorage && scriptIdx === 1 ? '<script src="../../shared/utils/storage.js"></script>\n' : '';
+    const needsTag = !storageTagged && trimmed.includes('KPBStorage(');
+    const storageTag = needsTag ? '<script src="../../shared/utils/storage.js"></script>\n' : '';
+    if (needsTag) storageTagged = true;
     return isModule
       ? `${storageTag}<script type="module" src="${filename}"></script>`
       : `${storageTag}<script src="${filename}"></script>`;

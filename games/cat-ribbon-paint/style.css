@@ -1,0 +1,33 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+body{margin:0;background:#fae4c3;overflow:hidden;position:fixed;inset:0;display:grid;place-items:center}
+svg{width:100%;height:100%;display:block;position:absolute;inset:0;font:700 30px "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;stroke-linejoin:round;stroke-linecap:round;color:#694127}
+text{fill:#633b24;stroke:currentColor;stroke-width:.7px;paint-order:stroke fill;pointer-events:none;text-anchor:middle}
+.art{pointer-events:none}
+[role=button],[role=radio],.cell{cursor:pointer;outline:none}
+[role=button]:focus-visible,[role=radio]:focus-visible,.cell:focus-visible{filter:drop-shadow(0 0 6px #187990)}
+.press,.blob,.mode{transform-origin:center;transform-box:fill-box;transition:transform .16s ease}
+[role=button]:active .press,.mode:active{transform:translateY(3px) scale(.96)}
+@media(hover:hover){.mode:hover,.tool:hover .press,.paint:hover .blob{transform:translateY(-3px)}.cell:not(.done):hover .hover{fill-opacity:.18}}
+.mode .base{fill:url(#milk);stroke:#ac7851;stroke-width:3}
+.mode[aria-checked=true] .base{fill:url(#mint);stroke:#38796e}
+.mode[aria-checked=true] text{fill:white;stroke:#326658;stroke-width:2}
+.mode:not([aria-checked=true]) .paw{display:none}
+.mode:not([aria-checked=true]) text{transform:translateX(-18px)}
+.paint[aria-checked=true] .blob{transform:scale(1.1) translateY(-6px)}
+.paint:not([aria-checked=true]) .selected,.paint:not(.hint) .target,.cell:not(.hint) .target{display:none}
+.hint .target{animation:pulse .72s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.47}to{opacity:1}}
+.pop{transform-origin:center;transform-box:fill-box;animation:pop .48s cubic-bezier(.19,1.64,.38,1) both}
+@keyframes pop{from{transform:scale(.05) rotate(-14deg)}to{transform:scale(1)}}
+.shake{animation:shake .26s ease both}
+@keyframes shake{0%{opacity:.72}25%{transform:translateX(5px)}55%{transform:translateX(-5px)}80%{transform:translateX(3px)}100%{transform:none;opacity:0}}
+.dance{animation:dance .4s infinite alternate ease-in-out;transform-origin:1420px 789px}
+@keyframes dance{0%{transform:rotate(-6deg)}50%{transform:translateY(-30px)}100%{transform:rotate(7deg)}}
+#eyes{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,65%,69%,100%{transform:none}67%{transform:scaleY(.08)}}
+#roller{animation:wave 4.3s ease-in-out infinite;transform-origin:1320px 652px}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+#nudge{animation:nudge 1.7s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(-8px);opacity:.4}50%{transform:translateX(7px);opacity:1}}
+#err{position:fixed;top:0;font:18px sans-serif;padding:20px;background:#ffe6df;color:#9a3018}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}

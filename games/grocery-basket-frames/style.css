@@ -1,0 +1,32 @@
+*{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;overflow:hidden;width:100%;height:100%;overscroll-behavior:none;background:#deb17e}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:linear-gradient(#ddb281,#efcea0 50%,#d9a36f);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+#game{display:block;width:100%;height:100%;overflow:visible}
+text{fill:#61391e;text-anchor:middle;font-weight:900;stroke:currentColor;stroke-width:.75;stroke-linejoin:round;color:#61391e;pointer-events:none}
+.cream{fill:#fff9df;color:#fff9df}
+[role=button],#pad{cursor:pointer;outline:0}
+[role=button]:focus-visible .focus,#pad:focus-visible{stroke:#33835f;stroke-width:5;stroke-dasharray:8 5}
+[role=button]>.key{transition:transform .12s;transform-box:fill-box;transform-origin:center}
+@media(hover:hover){[role=button]:hover>.key{transform:translateY(-2px) scale(1.025)}}
+[role=button]:active>.key{transform:translateY(3px) scale(.97)}
+#texture{position:fixed;inset:0;pointer-events:none;opacity:.13;mix-blend-mode:multiply}
+#wave,#blink,#dog,#goGlow,.jump,.bounce,.enter{transform-origin:center;transform-box:fill-box}
+#wave{transform-origin:14% 86%;animation:wave 5.5s ease-in-out infinite}
+#blink{animation:blink 5s infinite}
+#dog.happy{animation:bop .52s ease 2}
+#goGlow{animation:glint 2s infinite}
+.bounce{animation:bop .55s ease both}
+.jump{animation:jump .6s ease both}
+.enter{animation:appear .33s ease both}
+.wrong{animation:wrong .53s ease both}
+.peek{animation:peek .9s ease 2}
+#pad.drag{cursor:grabbing}
+@keyframes wave{0%,63%,86%,100%{transform:rotate(0)}68%,78%{transform:rotate(-12deg)}73%,83%{transform:rotate(5deg)}}
+@keyframes blink{0%,46%,50%,95%,99%,100%{transform:scaleY(1)}48%,97%{transform:scaleY(.09)}}
+@keyframes glint{0%,100%{opacity:.36;transform:scale(.88)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes bop{35%{transform:translateY(-7px) rotate(-4deg) scale(1.09)}68%{transform:translateY(1px) rotate(3deg)}}
+@keyframes appear{0%{transform:scale(.68);opacity:0}72%{transform:scale(1.045)}100%{opacity:1}}
+@keyframes jump{35%{transform:translateY(-17px) rotate(-6deg)}62%{transform:translateY(2px) scale(1.06,.93)}82%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes peek{0%,100%{opacity:.25}45%,65%{opacity:1}}
+@keyframes wrong{15%,50%{transform:translateX(-6px)}32%,65%{transform:translateX(6px)}68%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

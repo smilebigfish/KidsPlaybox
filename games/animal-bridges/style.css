@@ -1,0 +1,25 @@
+*{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body,svg#pond{display:block;margin:0;width:100%;height:100%;overflow:hidden;background:#8ec5d6}
+svg{stroke-linecap:round;stroke-linejoin:round;font-family:"Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+text{fill:#4a2b1c;font-weight:900;text-anchor:middle;paint-order:stroke;stroke:currentColor;stroke-width:0}
+[data-act]{cursor:pointer;outline:none}
+[data-act]:focus-visible{filter:drop-shadow(0 0 5px white) drop-shadow(0 0 4px #ed9825)}
+.button,.pop,.pad,.reed,.eye{transform-box:fill-box;transform-origin:center}
+.button{transition:transform .14s}
+@media(hover:hover){[data-act]:hover>.button{transform:translateY(-3px) scale(1.04)}.lane:hover .guide{opacity:1;stroke:#fffce7}.isle:hover .halo{opacity:.6}}
+[data-act]:active>.button{transform:translateY(3px) scale(.96)}
+.eye{animation:blink 5.8s infinite;animation-delay:var(--blink,0s)}
+@keyframes blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.06)}}
+@keyframes shimmer{to{transform:translate(11px,3px);opacity:.48}}
+.shine{animation:shimmer 3.6s ease-in-out infinite alternate}
+@keyframes breeze{to{transform:rotate(5deg)}}
+.reed{animation:breeze 3s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes glow{50%{opacity:.45}}
+.glow{animation:glow 1.35s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.float{animation:bob 2.6s ease-in-out infinite}
+@keyframes appear{from{opacity:0;transform:scale(.84)}}
+.pop{animation:appear .2s ease-out}
+@keyframes march{0%,100%{opacity:0}20%,70%{opacity:1}}
+.foot{animation:march 1.8s ease-in-out infinite both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

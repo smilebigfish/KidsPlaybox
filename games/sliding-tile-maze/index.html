@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#dff1dc">
+<title>移磚開路迷宮</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-label="移磚開路迷宮">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dff1dc"/><stop offset="1" stop-color="#b8dfbd"/></linearGradient>
+<linearGradient id="teal" x2=".18" y2="1"><stop stop-color="#254952"/><stop offset="1" stop-color="#19353d"/></linearGradient>
+<linearGradient id="leaf" x2=".45" y2="1"><stop stop-color="#8bc094"/><stop offset="1" stop-color="#4f9282"/></linearGradient>
+<linearGradient id="lime" x2=".35" y2="1"><stop stop-color="#d2db89"/><stop offset="1" stop-color="#91c38c"/></linearGradient>
+<linearGradient id="gold" x2=".18" y2="1"><stop stop-color="#ffdb6e"/><stop offset="1" stop-color="#f2a329"/></linearGradient>
+<linearGradient id="fur" x2=".24" y2="1"><stop stop-color="#ff9c50"/><stop offset="1" stop-color="#df582e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffdd59" stop-opacity=".72"/><stop offset="1" stop-color="#ffd15a" stop-opacity="0"/></radialGradient>
+<filter id="shade" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#254736" flood-opacity=".21"/></filter>
+<filter id="low" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#294b37" flood-opacity=".23"/></filter>
+<clipPath id="bounds"><rect x="506" y="158" width="588" height="588" rx="19"/></clipPath>
+<path id="star" d="M-3-21Q0-27 3-21L9-10 21-8Q27-7 22-2L14 6 16 18Q17 24 11 21L0 15-11 21Q-17 24-16 18L-14 6-22-2Q-27-7-21-8L-9-10Z" fill="url(#gold)"/>
+<path id="spark" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z" fill="#fff8bb"/>
+<path id="petal" d="M0 0Q-22-5-19-23Q0-20 0 0"/>
+<path id="grass" d="M-12 0l-5-10M0-2l-2-16M12 0l5-11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<g id="tall">
+<path fill="url(#leaf)" d="M0-246c-26 0-39 20-39 44v20c0 31-27 47-27 84a66 66 0 0 0 132 0c0-37-27-53-27-84v-20c0-24-13-44-39-44Z"/>
+<path d="M-2.5 0v-99l-33-33q-2-6 4-4l29 29v-60a2.5 2.5 0 0 1 5 0v32l21-21q6-2 4 4l-25 25v48l33-33q6-2 4 4l-37 37V0Z" fill="#2a5757"/>
+<g fill="#b6d893" opacity=".73"><use href="#petal" transform="translate(-13 -152) scale(.78)"/><use href="#petal" transform="translate(13 -169) scale(-.71 .71)"/></g>
+</g>
+<g id="roundtree">
+<path fill="url(#lime)" d="M0-181q-34 0-41 37a32 32 0 0 0-22 40q-19 33 9 49q14 10 29 5q20 19 47 2q37 5 43-26q12-16-2-34q8-30-23-37q-4-36-40-36"/>
+<path d="M-2 0v-65l-30-30q-2-6 4-4l26 27v-56q2-5 5 0v32l24-24q5-1 4 4L3-88V0Z" fill="#568f76"/>
+</g>
+<g id="bush">
+<path fill="url(#leaf)" d="M-74 0Q-74-35-44-32Q-36-61-8-54Q6-74 28-60Q42-53 42-36Q76-40 76 0Z"/>
+<g fill="#aad28d"><use href="#petal" transform="translate(-41 -13) scale(.75)"/><use href="#petal" transform="translate(-21 -28) scale(-.7 .7)"/><use href="#petal" transform="translate(34 -12) scale(-1 .8)"/></g>
+</g>
+<g id="sprig" fill="#699f76"><path d="M0 0Q-8-50 17-103" fill="none" stroke="#699f76" stroke-width="4"/>
+<use href="#petal" transform="translate(-2 -13) scale(1.25 .85)"/><use href="#petal" transform="translate(-1 -31) scale(-1.4 1)"/>
+<use href="#petal" transform="translate(2 -46) scale(1.15 1.2)"/><use href="#petal" transform="translate(5 -63) scale(-1.1 .8)"/><use href="#petal" transform="translate(10 -79) scale(.92 1.15)"/></g>
+<g id="flower"><use href="#sprig"/><g transform="translate(17 -104)" fill="currentColor"><circle cy="-10" r="9"/><circle cx="-10" cy="-3" r="9"/><circle cx="10" cy="-3" r="9"/><circle cx="-6" cy="8" r="9"/><circle cx="6" cy="8" r="9"/><circle r="6" fill="#ffe8a1"/></g></g>
+<g id="bird">
+<path d="M-7 5Q-21-9-11-35L10-5" fill="currentColor"/>
+<path d="M-16 4l-25 7 9 9 21-10Q15 28 29-2Q35-13 23-15Q15-17 9-8Z" fill="currentColor"/>
+<path d="M-2 15Q7-2 27 2Q16 19-2 15" fill="#ffe5b1"/>
+<path fill="#80533a" d="M30-9l8 4-9 2Z"/><circle cx="23" cy="-9" r="2.2" fill="#403932"/>
+</g>
+<g id="fox">
+<ellipse cy="43" rx="46" ry="7" fill="#102f31" opacity=".26"/>
+<g class="tail"><path fill="url(#fur)" d="M-7 27Q-41 49-39 16Q-33-19-65-23Q-56-14-61 5Q-71 52-9 39Z"/>
+<path fill="#fff2d8" d="M-65-23Q-42-22-39 3l-8-5-2 9-6-6-6 5Q-56-15-65-23"/></g>
+<path fill="#b94d27" d="M1 10h23l-1 27q7 2 5 6H17l-6-17-8 7Z"/>
+<path fill="url(#fur)" d="M-35 35Q-32 7-7-10L24-7Q25 14 10 31L3 40h-28Z"/>
+<path fill="#fff0d6" d="M-5-5Q15-14 23-7Q27 13 9 28Q10 12-5-5"/>
+<path fill="#a74625" d="M1 15l8 22q7 1 5 6H3l-7-18M-18 36h13q6 0 5 7h-23Z"/>
+<path fill="#f17c3e" d="M-18 43q-23 0-17-20q6-15 21-7q9 5 5 16Z"/>
+<g class="ears">
+<path fill="#ac4827" d="M-17-27Q-25-41-21-59Q-5-55 3-41M21-41Q32-57 44-59Q48-43 40-26Z"/>
+<path fill="#ffd7ad" d="M-16-31l-2-21 16 14M26-39l14-13-2 21Z"/>
+</g>
+<path fill="url(#fur)" d="M-28-16Q-20-24-18-33Q-10-48 11-48Q32-48 40-33Q43-21 50-16Q35 1 11 1Q-12 1-28-16"/>
+<path fill="#fff3dc" d="M-28-16Q-8-21 11-10Q32-21 50-16Q32 2 11 2Q-10 2-28-16"/>
+<g fill="#493729"><ellipse cx="-2" cy="-22" rx="3.4" ry="4"/><ellipse cx="25" cy="-22" rx="3.4" ry="4"/>
+<path d="M6-14Q11-17 16-14Q16-11 12-10Q15-5 20-10Q17-3 11-8Q5-3 3-10Q7-5 10-10Q6-11 6-14"/></g>
+<g fill="#f69e77"><ellipse cx="-10" cy="-13" rx="5" ry="2.4"/><ellipse cx="32" cy="-13" rx="5" ry="2.4"/></g>
+</g>
+<g id="chest">
+<circle r="84" fill="url(#glow)"/><ellipse cy="43" rx="57" ry="7" fill="#102f31" opacity=".27"/>
+<g class="lid">
+<path d="M-41-3L-46-26Q-46-42-33-42H33Q46-42 46-26L41-3Z" fill="url(#gold)"/>
+<path d="M-38-25Q-38-36-30-36H30Q38-36 38-25Z" fill="#b56a2b"/>
+<path d="M-39-20H39L35-4H-35Z" fill="#854425"/><rect x="-9" y="-31" width="18" height="13" rx="4" fill="#ffda63"/><path d="M-2-21v-3a3 3 0 1 1 4 0v3Z" fill="#845023"/>
+</g>
+<g fill="#ffde59"><circle cx="-25" cy="0" r="10"/><circle cx="-10" cy="-5" r="12"/><circle cx="5" cy="-2" r="11"/><circle cx="22" cy="-4" r="10"/><circle cx="32" cy="0" r="7"/></g>
+<path fill="#fff6ab" d="M-32 0l6-8 8 8M-17-1l7-13 6 13M10 1l12-13 6 13"/>
+<path fill="#ffbd33" d="M-46 0H46L41 42H-41Z"/><path fill="#b9672a" d="M-38 6H38L35 36H-35Z"/>
+<path fill="#d88435" d="M-38 7H38L37 18H-37ZM-36 21H36L35 32H-35Z"/>
+<path fill="#ffdf72" d="M-46 0H46V5H-46ZM-41 42V29Q-29 29-29 42M41 42V29Q29 29 29 42"/>
+<rect x="-11" y="4" width="22" height="17" rx="4" fill="url(#gold)"/>
+<path d="M-2 17v-4a3.5 3.5 0 1 1 4 0v4Z" fill="#935327"/>
+<use href="#spark" x="-52" y="-9" class="sparkle"/><use href="#spark" x="50" y="-24" class="sparkle" style="animation-delay:-1s"/><use href="#spark" x="13" y="-13" class="sparkle" style="animation-delay:-1.6s"/>
+</g>
+</defs>
+<g id="land"></g>
+<g id="maze">
+<rect x="482" y="134" width="636" height="636" rx="36" fill="#e6d6b6" filter="url(#low)"/>
+<rect x="482" y="130" width="636" height="636" rx="36" fill="#f8f0e1"/>
+<g id="rails"></g>
+<g clip-path="url(#bounds)"><g id="cells"></g><g id="strip"></g></g>
+<g id="route" pointer-events="none"></g><g id="tokens"></g><g id="pushes"></g>
+<g id="reward"></g></g>
+<g id="dock"></g><g id="left"></g><g id="right"></g>
+<g id="fx" pointer-events="none"></g>
+<g id="popup"></g>
+</svg>
+<script src="main.js"></script><script src="../../shared/shell/back-pill.js" defer data-pos="bottom-right"></script>
+</body></html>

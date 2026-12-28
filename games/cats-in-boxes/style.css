@@ -1,0 +1,37 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body,svg{margin:0;width:100%;height:100%;overflow:hidden;display:block}
+body{background:#faf5ea;overscroll-behavior:none}
+svg{font-family:"Arial Rounded MT Bold","Trebuchet MS","PingFang TC","Microsoft JhengHei",sans-serif;stroke-linecap:round;stroke-linejoin:round;fill:#5a402d}
+text{pointer-events:none}
+.btn,.cat{cursor:pointer;outline:none}
+.btn>.face{transition:transform .13s;transform-box:fill-box;transform-origin:center}
+.btn.pressed>.face{transform:translateY(3px) scale(.96)}
+.btn:focus-visible>.face,.btn:hover>.face{filter:brightness(1.045)}
+.btn:focus-visible>.face{outline:3px dashed #ad633e;outline-offset:3px}
+.piece{cursor:grab}.piece:active{cursor:grabbing}
+.ink{stroke:#5a402d;stroke-width:2.3}
+.fly,.blink,.ears,.peek,.wiggle,.pulse,.float,.stamp,.breathe,.gleam,.wig,.scurry,.roll,.tuck{transform-box:fill-box;transform-origin:center}
+.blink{animation:blink 5.5s infinite}
+@keyframes blink{0%,73%,77%,100%{transform:scaleY(1)}75%{transform:scaleY(.08)}}
+.peek{animation:peek .56s cubic-bezier(.24,.7,.29,1.33);transform-origin:center bottom}
+@keyframes peek{0%{transform:translateY(13px) scale(.75,.55)}55%{transform:translateY(-5px) scale(1.05,1.08) rotate(-4deg)}80%{transform:rotate(3deg)}}
+.tuck{animation:tuck .15s ease-in forwards}
+@keyframes tuck{to{opacity:0;transform:scale(.48) translateY(15px)}}
+.wiggle{animation:wiggle .53s ease-in-out}
+@keyframes wiggle{25%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}85%{transform:rotate(-2deg)}}
+.wiggle .blink{animation:blink .42s both}.wiggle .ears{animation:wiggle .28s 2}
+.pulse{animation:pulse 1.12s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+.float{animation:float 2.8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-3px)}}
+.stamp{animation:stamp .36s cubic-bezier(.23,.8,.3,1.5)}
+@keyframes stamp{from{opacity:.3;transform:scale(.28) rotate(-15deg)}}
+.gleam{animation:gleam 1.15s infinite}
+@keyframes gleam{0%,100%{opacity:.4}50%{opacity:1}}
+.fly{animation:fly 1.6s both ease-out}
+@keyframes fly{0%{transform:translateY(0) scale(.1);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translateY(-85px) scale(1.14) rotate(16deg);opacity:0}}
+.scurry{animation:scurry .95s ease-in-out}
+@keyframes scurry{30%{transform:translate(30px,-9px) rotate(-9deg)}45%{transform:translate(35px,-2px)}68%{transform:translate(20px,0)}}
+.roll{animation:roll 1s ease-in-out}
+@keyframes roll{30%{transform:translate(-42px,-12px) rotate(-70deg)}50%{transform:translate(-53px,3px) rotate(-95deg)}75%{transform:translate(-25px,-7px) rotate(-40deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}}
