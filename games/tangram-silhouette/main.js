@@ -308,12 +308,10 @@ const RENDERER=(()=>{
     return g(67,66,'<g filter="url(#soft)">'+logo+title+'</g>',layout.portrait?.94:1.08)
   }
   function difficulty(mode){
+    let label=CONFIG.modes[mode].label,c='white';
     return g(layout.portrait?466:875,layout.portrait?157:66,
       rect(-209,-33,418,68,34,'#eed6ad')+rect(-209,-35,418,66,33,'#f7e9ce',stroke('#e5c99b',2))+
-      CONFIG.modes.map(({label},j)=>{
-        let on=j===mode,c=on?'white':'#876445';
-        return g((j-1)*136,-2,action('mode'+j,label,hit(-57,-20,114,40)+(on?'<g filter="url(#soft)">'+rect(-67,-29,134,58,30,['#27b596','#418bda','#a56cda'][j])+line('M-46 -23H46','#ffffff55',3)+'</g>':'')+[0,1,2].map(i=>rect(-48+10*i,12-(10+i*8),7,10+i*8,3,i<=j?c:on?'#ffffff66':'#d2b994')).join('')+text(19,0,label,26,c),`aria-pressed="${on}"`))
-      }).join(''),layout.portrait?1.17:.97)
+      action('diff','目前難度'+label+'，點一下選擇難度',hit(-160,-24,320,48)+'<g filter="url(#soft)">'+rect(-150,-29,300,58,30,['#27b596','#418bda','#a56cda'][mode])+line('M-120 -23H120','#ffffff55',3)+'</g>'+[0,1,2].map(i=>rect(-108+10*i,12-(10+i*8),7,10+i*8,3,i<=mode?c:'#ffffff66')).join('')+text(28,0,label,28,c)),layout.portrait?1.17:.97)
   }
   function waves(width,y,h,period){
     let d=`M0 ${y}`;for(let j=0;j<width/period;j++)d+=`q${period/4} -20 ${period/2} 0t${period/2} 0`;
@@ -443,7 +441,7 @@ const RENDERER=(()=>{
       });
       list.slice(S.page*12,S.page*12+12).forEach((l,j)=>{
         let x=-343+j%4*229,y=-111+Math.floor(j/4)*148,on=l===S.level;
-        s+=g(x,y,action('choose'+l.id,l.name||'拼圖 '+l.id,hit(-100,-59,200,118)+rect(-102,-61,204,122,20,on?'#dff7e9':'#fff4dc',stroke(on?'#25ad90':'#edce9e',3))+mini(l,0,l.name?-12:0,120,l.name?69:92)+text(0,37,l.name,21)+(S.done.has(l.id)?line('M62 -36L69 -29L83 -45','#25a887',6):'')))
+        s+=g(x,y,action('choose'+l.id,l.name||'剪影',hit(-100,-59,200,118)+rect(-102,-61,204,122,20,on?'#dff7e9':'#fff4dc',stroke(on?'#25ad90':'#edce9e',3))+mini(l,0,l.name?-12:0,120,l.name?69:92)+text(0,37,l.name||'',21)))
       });
       s+=btn('prev',-156,299,'上一頁',30)+text(0,298,(S.page+1)+' / '+pages,27)+btn('more',156,299,'下一頁',30)
     }
@@ -567,7 +565,10 @@ const EASTER_EGGS=(()=>{
 const GAME=(()=>{
   const R=RENDERER,E=ENGINE;
   let pack,keys,idleTimer,speechTimer;
-  const S={level:null,mode:0,rot:[],placed:[],guides:[],hint:null,modal:null,filter:0,page:0,selected:null,won:false,done:new Set(),history:[]};
+  const KEYS=['easy','normal','hard'],store=window.KPBStorage?.('tangram-silhouette');
+  const saved=store?.get('diff');
+  const S={level:null,mode:Math.max(0,KEYS.indexOf(saved)),rot:[],placed:[],guides:[],hint:null,modal:null,filter:0,page:0,selected:null,won:false,done:new Set(),history:[]};
+  if(S.mode<0)S.mode=0;
   function idle(){
     clearTimeout(idleTimer);
     idleTimer=setTimeout(()=>{if(!S.won&&!S.modal&&!INPUT.busy&&S.selected===null&&S.mode===0&&!S.hint)hint();else idle()},22000)
@@ -683,14 +684,8 @@ const GAME=(()=>{
     if(['fox','bird','spark'].includes(act)){EASTER_EGGS.tap(act,el);return}
     if(['rotate','flip'].includes(act)){adjust(act);return}
     if(act!=='clear'&&act!=='sound')AUDIO.play('tap');
-    if(act.startsWith('mode')){
-      let m=Number(act.slice(4));if(m===S.mode)return;
-      if(S.mode===0&&m!==0)for(let i of S.level.ids){if(!S.placed.some(o=>o.i===i))S.rot[i]=(S.rot[i]+1)%(i===4&&!S.level.allowFlip?2:E.tables[i].length)}
-      S.mode=m;S.selected=null;S.hint=null;
-      
-      if(m===0)for(let o of S.level.solution)if(!S.placed.some(p=>p.i===o.i))S.rot[o.i]=o.r;
-      R.draw(S);say([['我會幫你','轉好方向！'],['點選拼片，','自己轉方向！'],['藏起分隔線，','挑戰自己吧！']][m]);return
-    }
+    if(act==='diff'){if(window.KPBDiffPicker)KPBDiffPicker.open();return}
+    if(act.startsWith('mode'))return;
     if(act.startsWith('filter')){S.filter=+act.slice(6);S.page=0;R.dialog(S);return}
     if(act.startsWith('choose')){ready(pack[+act.slice(6)]);return}
     switch(act){
@@ -699,14 +694,26 @@ const GAME=(()=>{
       case 'close':S.modal=null;R.dialog(S);break;
       case 'sound':AUDIO.toggle();R.draw(S);break;
       case 'shuffle':random();break;
-      case 'next':if(S.level.name&&S.level.id<5)ready(pack[S.level.id+1]);else random(true);break;
+      case 'next':random();break;
       case 'hint':hint();break;
       case 'undo':undo();break;
       case 'clear':S.selected=null;S.hint=null;R.draw(S,false);break
     }
   }
-  function start(levels){pack=levels;keys=new Set(pack.map(l=>l.key));pack.forEach((l,j)=>l.id=j);R.init();ready(pack[0],true);INPUT.bind()}
-  return {start,S,filtered,press,drop,nearest,select,reset,say,idle}
+  function setDiff(key){
+    let m=KEYS.indexOf(key);if(m<0||m===S.mode)return;
+    if(S.mode===0&&m!==0)for(let i of S.level.ids){if(!S.placed.some(o=>o.i===i))S.rot[i]=(S.rot[i]+1)%(i===4&&!S.level.allowFlip?2:E.tables[i].length)}
+    S.mode=m;S.selected=null;S.hint=null;store?.set('diff',key);
+    if(m===0)for(let o of S.level.solution)if(!S.placed.some(p=>p.i===o.i))S.rot[o.i]=o.r;
+    R.draw(S);say([['我會幫你','轉好方向！'],['點選拼片，','自己轉方向！'],['藏起分隔線，','挑戰自己吧！']][m]);
+    if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+  }
+  function start(levels){
+    pack=levels;keys=new Set(pack.map(l=>l.key));pack.forEach((l,j)=>l.id=j);R.init();
+    if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[S.mode],setDiff});
+    random();INPUT.bind()
+  }
+  return {start,S,filtered,press,drop,nearest,select,reset,say,idle,setDiff}
 })();
 const SELF_CHECK=(()=>{
   const begin=performance.now(),LEVEL_PACK=ENGINE.generateVerifiedPack(106);
