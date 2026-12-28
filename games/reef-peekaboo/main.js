@@ -146,7 +146,11 @@ const icons={
  next:'<path d="M-16 0H14M1 -14L16 0 1 14" '+iconStroke+' style="stroke-width:7"/>',
  lock:rect(-10,-1,20,15,4,'currentColor')+'<path d="M-6 -1V-6A6 6 0 0 1 6 -6V0" '+iconStroke+' style="stroke-width:4"/>'
 };
-let state={mode:0,stars:0,level:null,pieces:[],won:false,seen:new Set(),serial:0},drag=null,holding=null;
+const DIFFS=['easy','normal','hard'];
+const store=KPBStorage('reef-peekaboo');
+function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 0}
+function persistMode(){try{store.set('diff',DIFFS[state.mode])}catch{}}
+let state={mode:readMode(),stars:0,level:null,pieces:[],won:false,seen:new Set(),serial:0},drag=null,holding=null;
 let layout={};
 function kelp(x,y,s,col,flip=1){
  let a='';
@@ -224,12 +228,8 @@ function button(x,y,id,name,icon,r=34){
 function renderHUD(){
  let {cx,u,hudY:y,portrait}=layout,l=cx-u/2+40,r=cx+u/2-40;
  let left=group(0,0,rect(-12,-46,168,92,44,'transparent')+'<g class="press">'+rect(0,-34,144,68,34,'url(#cream)','class="shadow"')+use('gold',37,-1,.88)+label(96,14,String(state.stars).padStart(2,'0'),40,'textLength="'+(state.stars>99?66:54)+'" lengthAdjust="spacingAndGlyphs"')+'</g>',action('pick','已完成 '+state.stars+' 題，換一題'));
- let toggle=rect(0,-34,261,68,34,'url(#cream)','class="shadow"');
- [0,1,2].forEach(i=>{
-  const mid=[37,116,210][i],width=[62,82,93][i];
-  toggle+=group(mid,0,rect(-width/2-12,-40,width+24,80,28,'transparent')+'<g class="press">'+rect(-width/2,-28,width,56,28,i===state.mode?'#237c80':'transparent')+Array.from({length:i+1},(_,n)=>use('gold',(n-i/2)*25,-1,i===0?.7:.49)).join('')+'</g>',action('mode'+i,MODES[i].name)+' aria-pressed="'+(i===state.mode)+'"');
- });
- left+=group(166,0,toggle)+button(483,0,'new','隨機換題','roll');
+ let toggle=rect(0,-34,168,68,34,'url(#cream)','class="shadow"')+label(84,10,MODES[state.mode].name,28);
+ left+=group(166,0,rect(-12,-46,192,92,44,'transparent')+'<g class="press">'+toggle+'</g>',action('diff','目前難度'+MODES[state.mode].name+'，點一下選擇難度'))+button(430,0,'new','隨機換題','roll');
  let right=button(-306,0,'sound',sound.on?'關閉音效':'開啟音效',sound.on?'sound':'mute')+button(-216,0,'hint','提示，放好一片','hint')+button(-126,0,'reset','按住 0.8 秒重新開始','reset')+button(-36,0,'help','玩法說明','help')+
  group(-126,0,'<circle id="progress" r="30" transform="rotate(-90)" fill="none" stroke="#ffad33" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="no"/>');
  let z=Math.min(1,(u-79)/900);
@@ -512,7 +512,7 @@ function act(id,target){
   const fresh=BANK[state.mode].find(q=>!state.seen.has(keyFor(q)));
   if(fresh)loadLevel(fresh);else newPuzzle(state.mode);
  }
- if(id.startsWith('mode')&&+id.slice(-1)!==state.mode)newPuzzle(+id.slice(-1));
+ if(id==='diff'){window.KPBDiffPicker?.open();return}
  if(id==='help')showHelp();
 }
 sea.addEventListener('pointerdown',e=>{
@@ -577,6 +577,10 @@ function loadLevel(level,retry=false){
   return {id,at,fixed:!!at,k:at?at.k:level.mode===0?level.solution.pieces[id].k:0};
  });
  renderDock();drawCard();drawAnimals();createPieces();renderHUD();
+}
+function setDiff(key){
+ const i=DIFFS.indexOf(key);
+ if(i>=0&&i!==state.mode){newPuzzle(i);persistMode()}
 }
 function newPuzzle(mode){
  const seed=Math.floor(Math.random()*4294967296);
@@ -651,5 +655,7 @@ function SELF_CHECK(){
  altered.board[12]='C';verify(solvePuzzle(altered).solutionCount===0,'reject extra');
  console.info('SELF_CHECK PASS | '+checks+' checks | '+tilings.length+' tilings in '+cacheTime.toFixed(2)+' ms | '+BANK.flat().length+' unique presets');
 }
-SELF_CHECK();readStars();buildArt();resize();loadLevel(starter);
+SELF_CHECK();readStars();buildArt();resize();
+window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[state.mode],setDiff});
+if(state.mode===0)loadLevel(starter);else newPuzzle(state.mode);
 window.addEventListener('resize',resize);
