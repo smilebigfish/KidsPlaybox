@@ -558,10 +558,6 @@ function stock(i){
   if(s.t==='L'&&mode!==2&&s.color!=='violet')return 0;
   return count(s.t);
 }
-function levelMedal(i,done){
-  return use('roundButton')+text(0,8,String(i+1).padStart(2,'0'),26,'text-anchor="middle" fill="'+brown+'" font-weight="700"')+
-    (done?at(0,34,use('star','fill="url(#brass)" stroke="#88542c" stroke-width="2.6" transform="scale(.78)"')):'');
-}
 function drawToolbar(){
   let pill=shadow(0,-44,288,88,44,6)+rr(0,-39,288,88,44,url('edge'),edge,3.2)+
     rr(0,-44,288,88,44,url('kraft'),'#845a38',2.95)+rr(3,-41,282,82,41,'none','#fff2cc',2.7)+
@@ -580,11 +576,9 @@ function drawToolbar(){
   for(const x of [98,190])pill+=line('M'+x+'-35v70','#97704c',3.1,'class="art"')+
     line('M'+(x+2.4)+'-34v68','#fff4d2',1.8,'class="art" opacity=".67"');
   let bar=at(43,80,pill);
-  if(mode!==2){
-    bar+=at(380,80,'<g class="press">'+use('chevron')+'</g>'+hit(42),action('prev','上一關'))+
-      at(460,80,'<g class="press">'+levelMedal(num,completed.has(address()))+'</g>'+hit(51),action('levels','選擇關卡，目前第 '+(num+1)+' 關'))+
-      at(540,80,'<g class="press"><g class="'+(won?'next':'')+'">'+(won?dot(0,0,54,url('glow')):'')+
-        use('chevron','transform="scale(-1 1)"')+'</g></g>'+hit(42),action('next','下一關'));
+  if(mode!==2&&won){
+    bar+=at(460,80,'<g class="press"><g class="next">'+dot(0,0,54,url('glow'))+
+      use('chevron','transform="scale(-1 1)"')+'</g></g>'+hit(42),action('next','下一題'));
   }
   const labels=[mode===2?'示範拼法':'提示',muted?'開啟聲音':'關閉聲音','長按零點八秒重置','玩法說明'];
   ['hint','sound','reset','help'].forEach((name,i)=>{
@@ -698,7 +692,7 @@ function drawGuide(){
     if(i==='key'){
       out=at(kx,keyY,dot(0,0,83,'none','#fff3a2',5,'stroke-dasharray="12 9" class="hint"'));
     }else if(i==='next'){
-      out=at(540,80,dot(0,0,44,'none','#f2b144',4,'stroke-dasharray="8 10" class="hint"'));
+      out=at(460,80,dot(0,0,44,'none','#f2b144',4,'stroke-dasharray="8 10" class="hint"'));
     }else{
       const p=pegs[i],z=types[t],color=take===false?'#ff8359':'#fff0a0';
       const alpha=hint.first ? .87 : 1;
@@ -995,23 +989,6 @@ function helpCard(){
   return out+at(248,767,use('bell'))+text(278,775,'有金鈴就要帶動金鈴，有箭頭就要配合轉向。',22)+
     at(793,767,use('i-music','transform="scale(.68)"'))+text(822,775,'自由模式可點一下試音，連點兩下收回齒輪。',22);
 }
-function levelCard(){
-  let out=cards(340,198,920,504)+closeButton(1199,258)+
-    at(656,278,use(diff==='hard'?'i-hex':'i-grid'))+text(826,292,DIFFS[diff].label,41,'text-anchor="middle" letter-spacing="5"');
-  const from=Math.max(0,Math.max(num,banks[diff].length-1)-5);
-  for(let k=0;k<6;k++){
-    const j=from+k, done=completed.has(mode+'-'+j);
-    out+=at(561+239*(k%3),401+171*(k>=3?1:0),
-      (j===num?dot(0,0,98,url('glow'))+dot(0,0,77,'none','#d79435',4,'stroke-dasharray="6 9"'):'')+
-      '<g class="press"><g transform="scale(1.42)">'+levelMedal(j,done)+'</g></g>'+hit(79),
-      action('level-'+j,'第 '+(j+1)+' 關'+(done?'，已完成':'')));
-  }
-  if(banks[diff].every(l=>certificates.get(l)?.certified)){
-    out+=at(800,660,dot(-142,0,12,'#74934d')+line('M-148 0l4 4 8-9','#fff1c5',3.7)+
-      text(17,8,'已產生的關卡解法唯一',22,'text-anchor="middle"'));
-  }
-  return out;
-}
 function openModal(type){
   modal=type;
   helpFocus=document.activeElement;
@@ -1019,9 +996,9 @@ function openModal(type){
   $('play').querySelectorAll('[tabindex]').forEach(el=>el.setAttribute('tabindex','-1'));
   $('overlay').setAttribute('role','dialog');
   $('overlay').setAttribute('aria-modal','true');
-  $('overlay').setAttribute('aria-label',type==='help'?'齒輪轉轉音樂盒玩法':'選擇關卡');
+  $('overlay').setAttribute('aria-label','齒輪轉轉音樂盒玩法');
   node('overlay',rr(-2000,-3200,5600,7300,0,'#472d1f','none',0,'opacity=".39" data-action="close"')+
-    '<g class="slide">'+(type==='help'?helpCard():levelCard())+'</g>');
+    '<g class="slide">'+helpCard()+'</g>');
   $('overlay').querySelector('[role="button"]').focus({preventScroll:true});
 }
 function closeModal(){
@@ -1062,7 +1039,7 @@ function flashRing(p,good,r){
 }
 function tap(name){
   const [key,val]=name.split('-'),i=Number(val);
-  if(modal&&key!=='close'&&key!=='level')return;
+  if(modal&&key!=='close')return;
   switch(key){
     case 'mode':
       wood(490,.14);
@@ -1070,13 +1047,11 @@ function tap(name){
       else if(i===1){diff='hard';loadLevel(1,remember[1]||0);syncDiffs()}
       else {if(diff==='hard')diff='easy';loadLevel(0,remember[0]||0);syncDiffs()}
       break;
-    case 'prev':case 'next':
-      wood(key==='next'?618:441,.12);
-      loadLevel(mode,key==='next'?num+1:Math.max(0,num-1));break;
-    case 'help':case 'levels':
+    case 'next':
+      wood(618,.12);
+      loadLevel(mode,num+1);break;
+    case 'help':
       wood(604,.1);openModal(key);break;
-    case 'level':
-      wood(615,.12);closeModal();loadLevel(mode,i);break;
     case 'close':wood(412,.1);closeModal();break;
     case 'hint':
       selected=-1;hint=nextHint();
