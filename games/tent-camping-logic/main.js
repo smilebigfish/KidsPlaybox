@@ -4,6 +4,7 @@ const CONFIG = {
  width:1600,height:900,grid:680,hold:800,pop:350,ink:'#56361f',paper:'#faf5ea',grass:['#88b064','#759d54','#a3c67c'],
  modes:[{name:'簡單',n:4,trees:[3,4],logs:[1],start:1},{name:'普通',n:5,trees:[4,5,6],logs:[1,2],start:0},{name:'困難',n:6,trees:[7,8],logs:[2],start:0}]
 };
+const DIFFS=['easy','normal','hard'];
 // 2. PRESETS. Coordinates are zero-based row-major indices.
 const PRESETS = [
  {rows:4,cols:4,trees:[3,13,14],logs:[10],solution:[7,12,15],rowClues:[0,1,0,2],colClues:[1,0,0,2]},
@@ -252,12 +253,10 @@ function mountains(level){
  return many(level+1,i=>g(path('M-21 14L-3 -13Q0 -18 3 -13L21 14Z',['#93b958','#60a481','#6b9480'][i],ink,2.7)+path('M-8 -5L-2 -15Q0 -18 3 -14L9 -4L3 -6L-2 -2Z','#fff4cd',ink,1.8),16*(i-level/2),2-i*3,1.09))
 }
 function modes(s,horizontal){
- return CONFIG.modes.map((m,i)=>{
-   const selected=i===s.mode,w=horizontal?190:222;
-   const content=wood(w,67,selected,25)+g(mountains(i),horizontal?-49:-59,1,.96)+label(m.name,horizontal?29:23,11,30,selected?'#fffce5':ink,1.1)+
-   (selected&&!horizontal?circle(83,0,13,'#fff6cc','#547231',2)+line('M76 0l5 6l10 -12','#577d37',4):'');
-   return g(hit('mode'+i,m.name,group(content,shadow),w,67),horizontal?(i-1)*216:0,horizontal?0:94*i,1,0,`aria-pressed="${selected}"`)
- }).join('')
+ const m=CONFIG.modes[s.mode],w=horizontal?190:222;
+ const content=wood(w,67,true,25)+g(mountains(s.mode),horizontal?-49:-59,1,.96)+label(m.name,horizontal?29:23,11,30,'#fffce5',1.1)+
+ (horizontal?'':circle(83,0,13,'#fff6cc','#547231',2)+line('M76 0l5 6l10 -12','#577d37',4));
+ return g(hit('diff','目前難度'+m.name+'，點一下選擇難度',group(content,shadow),w,67),0,0,1,0,'aria-haspopup="dialog"')
 }
 function changeButton(win){
  const dice=g(rect(-21,-21,42,42,8,'#fff6d8',ink,3)+[[0,0],[-11,-11],[11,11],[11,-11],[-11,11]].map(([x,y])=>circle(x,y,3.6,'#b9512d')).join(''),-53,0,.94,-13);
@@ -524,7 +523,10 @@ const EASTER_EGGS=(()=>{
 })();
 // 8. GAME
 const GAME=(()=>{
- const s={p:null,mode:1,cells:[],hint:-1,win:false,help:false,eval:null},seen=new Set();
+ const store=window.KPBStorage('tent-camping-logic');
+ function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 1}
+ function persistMode(){try{store.set('diff',DIFFS[s.mode])}catch{}}
+ const s={p:null,mode:readMode(),cells:[],hint:-1,win:false,help:false,eval:null},seen=new Set();
  const tents=()=>s.cells.flatMap((v,i)=>v===1?[i]:[]);
  function start(mode,first=false){
    s.mode=mode;s.p=first?PRESETS[3]:ENGINE.generate(mode,seen);
@@ -533,6 +535,7 @@ const GAME=(()=>{
    const demos=first?[0,9]:ENGINE.shuffle(s.p.solution).slice(0,CONFIG.modes[mode].start);
    demos.forEach(t=>s.cells[t]=1);
    s.win=false;s.hint=-1;s.eval=ENGINE.evaluateBoard(s.p,tents());
+   persistMode();
    RENDERER.draw(s);RENDERER.report(CONFIG.modes[mode].name+'，共需搭好 '+s.p.trees.length+' 頂帳篷')
  }
  function reset(){
@@ -574,7 +577,7 @@ const GAME=(()=>{
      s.help=a==='help';RENDERER.modal(s);
      if(document.activeElement?.matches(':focus-visible'))RENDERER.svg.querySelector(s.help?'[role="dialog"] [data-act="close"]':'[data-act="help"]')?.focus({preventScroll:true})
    }else if(a==='new')start(s.mode);
-   else if(a.startsWith('mode')&&Number(a.slice(4))!==s.mode)start(Number(a.slice(4)))
+   else if(a==='diff')window.KPBDiffPicker?.open()
  }
  return {state:s,start,act,reset}
 })();
@@ -595,4 +598,8 @@ const SELF_CHECK=(()=>{
  if(ok)console.info('SELF_CHECK PASS · 6 unique boards, exact clue counts and one-to-one pairings.');
  return ok
 })();
-GAME.start(1,true);
+window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[GAME.state.mode],setDiff:key=>{
+ const i=DIFFS.indexOf(key);
+ if(i>=0&&i!==GAME.state.mode)GAME.start(i);
+}});
+GAME.start(GAME.state.mode,GAME.state.mode===1);
