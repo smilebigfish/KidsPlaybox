@@ -12,7 +12,21 @@ try{
  if(Array.isArray(saved))saved.forEach(a=>{if(letters.includes(a))unlocked.add(a)});
 }catch{storageError()}
 function save(){try{KPBStorage('abc-sound-treasure').set(key,JSON.stringify([...unlocked]))}catch{storageError()}}
+const KEYS=['easy','normal','hard'],LABELS=['簡單','普通','困難'],CHOICES=[2,3,4],diffStore=window.KPBStorage?.('abc-sound-treasure');
+let diff=Math.max(0,KEYS.indexOf(diffStore?.get('diff')||'easy'));
+if(diff<0)diff=0;
 let mode=0,caseIndex=0,round=null,previous=null,isAnimating=false,portrait=false,bag=[];
+function choiceCount(){return CHOICES[diff]}
+function paintDiff(){
+ const label=LABELS[diff],btn=$('#diff');
+ btn.textContent=label;btn.setAttribute('aria-label','目前難度'+label+'，點一下選擇難度');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
+function setDiff(key){
+ const i=KEYS.indexOf(key);if(i<0||i===diff)return;
+ diff=i;diffStore?.set('diff',key);paintDiff();sounds.sfx('tap');
+ if(mode!==2)next();
+}
 let epoch=0,firstListen=true,viewed=null;
 const timers=new Map();
 function removeTimer(name){clearTimeout(timers.get(name));timers.delete(name)}
@@ -39,8 +53,8 @@ function makeTrial(m,prev,pool,preferred=null){
   index=pool.length-2;
  }
  const target=pool.splice(index,1)[0];
- const others=shuffled(items.filter(i=>i.letter!==target.letter)).slice(0,m===0?2:3);
- const choices=preferred&&target.letter===preferred?items.slice(0,m===0?3:4):shuffled([target,...others]);
+ const n=choiceCount(),others=shuffled(items.filter(i=>i.letter!==target.letter)).slice(0,n-1);
+ const choices=preferred&&target.letter===preferred?items.slice(0,n):shuffled([target,...others]);
  return {target,choices};
 }
 function fit(){
@@ -190,6 +204,9 @@ function select(m){
 }
 modes.forEach((b,m)=>b.onclick=()=>{sounds.sfx('tap');select(m)});
 $('#hint').onclick=help;
+$('#diff').onclick=()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()};
+paintDiff();
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[diff],setDiff});
 $('#bubble').onclick=()=>{
  if(mode!==2)replay();
  else if(viewed!==null)visit(viewed);
@@ -267,7 +284,7 @@ window.SELF_CHECK=function(){
   const pool=[];let prev=null,valid=true,noRepeat=true;
   for(let j=0;j<100;j++){
    const {target,choices}=makeTrial(m,prev,pool);
-   if(choices.length!==m+3||new Set(choices.map(a=>a.letter)).size!==m+3||!choices.includes(target))valid=false;
+   if(choices.length!==choiceCount()||new Set(choices.map(a=>a.letter)).size!==choiceCount()||!choices.includes(target))valid=false;
    if(target.letter===prev)noRepeat=false;
    prev=target.letter;
   }

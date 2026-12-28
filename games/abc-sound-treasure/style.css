@@ -22,7 +22,10 @@ nav button[aria-pressed=true]{color:#794619;--fill:#f5d376;--line:#dfa03e;backgr
 nav svg{width:30px;height:30px}
 .shine{display:none;position:absolute;width:57px;height:57px;right:-27px;top:-41px;filter:drop-shadow(0 2px 4px #ffd36667)}
 nav button[aria-pressed=true] .shine{display:block;animation:glint 2.8s ease-in-out infinite}
-#hint,#reset{position:absolute;border-radius:100%}
+#hint,#reset,#diff{position:absolute}
+#hint,#reset{border-radius:100%}
+#diff{left:50%;top:122px;transform:translateX(-50%);min-width:132px;height:48px;padding:0 22px;border-radius:28px;color:#af8050;font-size:28px}
+#diff:active{transform:translateX(-50%) scale(.954)}
 #hint{right:174px;top:50px;width:73px;height:73px;color:#af8050;font-size:46px}
 #reset{right:44px;top:32px;width:109px;height:109px;flex-direction:column;gap:3px;font-size:24px;border:4px solid white;background:linear-gradient(#fffdf7,#fff3d9);box-shadow:inset 0 0 0 9px #f2e0c6,0 4px 9px #915c2e38;touch-action:none}
 #reset small{font-size:14.5px;font-weight:700;color:#936941;-webkit-text-stroke:0}
@@ -107,6 +110,7 @@ main.portrait{width:840px;height:1260px}
 .portrait h1{top:25px}
 .portrait #hint{top:27px}.portrait #reset{top:10px}
 .portrait nav{top:139px}
+.portrait #diff{top:222px}
 .portrait #prompt{top:274px;transform:translateX(-50%) scale(.96)}
 main.portrait[data-mode] #stage{bottom:auto;top:544px;width:828px;left:6px}
 main.portrait #cards{gap:29px}
