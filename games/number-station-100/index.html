@@ -170,13 +170,11 @@
 <use href="#star" x="172" y="82" width="23" height="23"/>
 <use href="#wheel" x="133" y="100" width="25" height="25"/><use href="#wheel" x="209" y="100" width="25" height="25"/>
 </svg>
-<div id="difficulty" role="group" aria-label="難度">
-<button class="level" title="簡單　1 到 20" aria-label="簡單，1 到 20" aria-pressed="false">簡單</button>
-<button class="level" title="普通　1 到 50" aria-label="普通，1 到 50" aria-pressed="true">普通</button>
-<button class="level" title="困難　1 到 100" aria-label="困難，1 到 100" aria-pressed="false">困難</button>
-</div>
+<button type="button" id="difficulty" class="level" aria-label="目前難度普通，點一下選擇難度">普通</button>
 </section>
 </main></div>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
 </body>

@@ -1,11 +1,13 @@
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const game=$('#game'),board=$('#board'),choices=$('#choices'),message=$('#message'),badge=$('#badge'),big=$('#bigNumber'),reset=$('#reset'),sound=$('#sound');
-const modes=all('.mode'),levels=all('.level'),rows=[],tiles=[null];
+const modes=all('.mode'),rows=[],tiles=[null];
+const KEYS=['easy','normal','hard'],LABELS=['簡單','普通','困難'],store=window.KPBStorage?.('number-station-100');
 const rowColors=['#F8BBD0','#FFCCBC','#FFF0A5','#C8E6C9','#B2DFDB','#B3E5FC','#C5CAE9','#D1C4E9','#E1BEE7','#F0C6DC'];
 const config=[{max:20,guide:true,decades:.35},{max:50,guide:false,decades:.35},{max:100,guide:false,decades:.35}];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let mode=1,level=1,target=24,enabled=true,scale=1,seen=new Set(),lastCount=0,drag=null,isAnimating=false;
+let mode=1,level=Math.max(0,KEYS.indexOf(store?.get('diff')||'normal')),target=24,enabled=true,scale=1,seen=new Set(),lastCount=0,drag=null,isAnimating=false;
+if(level<0)level=1;
 let audio=null,hold=null,hintTimer,reminder;
 const pending=new Set();
 function later(fn,ms){const id=setTimeout(()=>{pending.delete(id);fn()},ms);pending.add(id);return id}
@@ -18,7 +20,18 @@ function fit(){
  game.style.cssText='left:'+((w-width*scale)/2)+'px;top:'+((h-height*scale)/2)+'px;transform:scale('+scale+')';
 }
 fit();window.addEventListener('resize',()=>{cancelDrag();fit()});
-levels.forEach((b,i)=>b.insertAdjacentHTML('afterbegin','<span class="stars">'+symbol('star').repeat(i+1)+'</span>'));
+function paintDiff(){
+ const b=$('#difficulty'),label=LABELS[level];
+ b.innerHTML='<span class="stars">'+symbol('star').repeat(level+1)+'</span>'+label;
+ b.setAttribute('aria-label','目前難度'+label+'，點一下選擇難度');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
+function setDiff(key){
+ const i=KEYS.indexOf(key);if(i<0||i===level)return;
+ store?.set('diff',key);tone([523,659,784][i],.16);start(mode,i,false);
+ message.textContent=LABELS[i]+'　1 到 '+config[i].max;
+ reminder=setTimeout(promptText,1350);paintDiff()
+}
 rowColors.forEach((color,i)=>{
  const row=document.createElement('div');row.className='row';row.style.setProperty('--bg',color);
  rows.push(row);board.append(row);
@@ -142,7 +155,7 @@ function round(first=false){
  }
  const q=first?{goal:24,answers:[14,24,34]}:generate(mode,level,target);
  target=q.goal;
- setButtons(modes,mode);setButtons(levels,level);
+ setButtons(modes,mode);paintDiff();
  choices.replaceChildren();choices.hidden=mode!==1;badge.hidden=mode===1;
  $('#sign').textContent=['點點數','數字卡片','找朋友'][mode];
  if(mode===1){
@@ -167,12 +180,8 @@ function start(m=mode,d=level,clear=true){
  round();
 }
 modes.forEach((b,i)=>b.onclick=()=>{if(mode!==i){tone(660,.13);start(i,level,false)}});
-levels.forEach((b,i)=>b.onclick=()=>{
- if(level===i)return;
- tone([523,659,784][i],.16);start(mode,i,false);
- message.textContent=b.innerText.trim()+'　1 到 '+config[i].max;
- reminder=setTimeout(promptText,1350);
-});
+$('#difficulty').onclick=()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()};
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[level],setDiff});
 big.onclick=()=>{if(isAnimating)return;tone(880,.16);bounce(big);if(mode===2)speakHunt();else say(big.textContent)};
 $('#hint').onclick=()=>{
  if(isAnimating)return;
