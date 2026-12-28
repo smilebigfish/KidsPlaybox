@@ -16,11 +16,12 @@
 
   <!-- 頂部狀態列 -->
   <div id="top-bar">
-    <div id="score-pill" class="score-pill" aria-label="已救火次數">
+    <button id="score-pill" class="score-pill" type="button" aria-label="目前難度簡單，點一下選擇難度">
       <span>🚒</span>
+      <span id="diff-label">簡單</span>
       <span>⭐</span>
       <span id="score-count">0</span>
-    </div>
+    </button>
     <div class="top-actions">
       <button id="btn-siren" class="top-btn" type="button" aria-label="鳴笛警鈴">🚨 警鈴</button>
       <button id="btn-mute" class="top-btn" type="button" aria-label="開關聲音">🔊</button>
@@ -81,6 +82,8 @@
     </div>
   </div>
 
+  <script src="../../shared/utils/storage.js"></script>
+  <script src="../../shared/shell/diff-picker.js"></script>
   <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>

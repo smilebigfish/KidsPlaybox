@@ -272,6 +272,13 @@
     // 2. 全域遊戲狀態與常數設定
     // ============================================================================
     const sound = new SoundEngine();
+    const store = window.KPBStorage('fire-truck');
+    const DIFFS = {
+      easy: { label: '簡單', drain: 0.0115, zone: 5.2 },
+      normal: { label: '普通', drain: 0.008, zone: 4.6 },
+      hard: { label: '困難', drain: 0.006, zone: 4.0 }
+    };
+    let diff = DIFFS[store.get('diff')] ? store.get('diff') : 'easy';
 
     let scene, camera, renderer, clock;
     let gameStarted = false;
@@ -354,6 +361,7 @@
       startOverlay: document.getElementById('start-overlay'),
       btnStart: document.getElementById('btn-start'),
       scorePill: document.getElementById('score-pill'),
+      diffLabel: document.getElementById('diff-label'),
       scoreCount: document.getElementById('score-count'),
       btnSiren: document.getElementById('btn-siren'),
       btnMute: document.getElementById('btn-mute'),
@@ -1428,7 +1436,7 @@
         const house = houses[fireState.activeHouseIndex];
         const distToZone = Math.hypot(truck.x - house.parkX, truck.z - house.parkZ);
         const wasInZone = fireState.inZone;
-        fireState.inZone = distToZone <= 5.2; // 寬鬆半徑，三歲寶貝輕鬆停好
+        fireState.inZone = distToZone <= DIFFS[diff].zone;
 
         if (fireState.inZone && !wasInZone) {
           // 剛進入光圈！讓瞄準按鈕發光跳動邀請點擊
@@ -1576,7 +1584,7 @@
             spawnSplash(p.mesh.position.x, p.mesh.position.y, p.mesh.position.z, Math.random() > 0.45);
 
             // 約噴水 2.5 秒即可開心撲滅火焰！
-            fireState.health = Math.max(0, fireState.health - 0.0115);
+            fireState.health = Math.max(0, fireState.health - DIFFS[diff].drain);
             const pct = Math.round((1 - fireState.health) * 100);
             ui.progressFill.style.width = pct + '%';
 
@@ -1712,6 +1720,27 @@
       });
 
       // 頂部靜音開關
+      function refreshDiffBar() {
+        ui.diffLabel.textContent = DIFFS[diff].label;
+        ui.scorePill.setAttribute('aria-label', '目前難度' + DIFFS[diff].label + '，點一下選擇難度');
+        if (window.KPBDiffPicker) KPBDiffPicker.refresh();
+      }
+      function setDiff(key) {
+        if (!DIFFS[key] || key === diff) return;
+        diff = key;
+        store.set('diff', key);
+        refreshDiffBar();
+        if (gameStarted) startNewFireMission();
+      }
+      ui.scorePill.addEventListener('click', () => {
+        sound.init();
+        if (window.KPBDiffPicker) KPBDiffPicker.open();
+      });
+      if (window.KPBDiffPicker) {
+        KPBDiffPicker.mount({ getDiff: function () { return diff; }, setDiff: setDiff });
+      }
+      refreshDiffBar();
+
       ui.btnMute.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         sound.init();
