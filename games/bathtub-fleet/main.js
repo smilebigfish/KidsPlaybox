@@ -134,12 +134,9 @@ const RENDERER=(()=>{
    ${txt(0,75,28,p.size+' × '+p.size+' 澡盆')}`));
  }
  function modes(s){
-   let out='';
-   PRESETS.forEach((p,i)=>{
-     const active=i===s.mode,w=portrait?183:262,h=portrait?73:80;
-     let stars=Array.from({length:i+1},(_,j)=>use('star',(portrait?-39:-54)+(j-i/2)*(portrait?27:35),-1,portrait?.60:.79)).join('');
-     out+=button('mode'+i,portrait?118+i*210:222,portrait?240:342+i*111,w,h,p.name,plank(w,h,32,active?'url(#teal)':'url(#tan)',!active)+stars+txt(portrait?40:55,11,portrait?29:32,p.name,active?'fill="#fffdf0" style="filter:drop-shadow(0 2px 0 #337669)"':''),`aria-pressed="${active}"`);
-   });
+   const p=PRESETS[s.mode],w=portrait?280:262,h=portrait?73:80;
+   let stars=Array.from({length:s.mode+1},(_,j)=>use('star',(portrait?-70:-54)+(j-s.mode/2)*(portrait?27:35),-1,portrait?.60:.79)).join('');
+   let out=button('diff',portrait?118:222,portrait?240:342,w,h,'目前難度'+p.name+'，點一下選擇難度',plank(w,h,32,'url(#teal)',false)+stars+txt(portrait?70:55,11,portrait?29:32,p.name,'fill="#fffdf0" style="filter:drop-shadow(0 2px 0 #337669)"'));
    const shuffle=`<g transform="translate(-65 0)" fill="none" stroke-width="5" stroke="currentColor"><path d="M-21 -12Q-10 -12 0 0T21 12M-21 12Q-13 12 -8 7M8 -7Q14 -13 21 -12M13 -20L22 -12L13 -4M13 4L22 12L13 20"/></g>`;
    out+=button('new',portrait?763:222,portrait?240:713,portrait?193:233,74,'換一題',plank(portrait?193:233,74,30,s.won?'url(#teal)':'url(#wood)')+`<g color="${s.won?'#fff':'#59361f'}">${shuffle}${txt(24,10,29,'換一題','fill="currentColor"')}</g>`);
    put('modes',out);
@@ -369,11 +366,8 @@ const INPUT=(()=>{
    if(key==='help'){state().help=true;R.help();return}
    if(key==='otter')return EASTER_EGGS.otter();
    if(key==='sound'){AUDIO.toggle();R.tools();return}
-   if(key==='new'||key.startsWith('mode')){
-     let m=key==='new'?state().mode:+key.slice(4);
-     if(key==='new'||m!==state().mode)GAME.newPuzzle(m);
-     return;
-   }
+   if(key==='diff'){if(window.KPBDiffPicker)KPBDiffPicker.open();return}
+   if(key==='new'){GAME.newPuzzle(state().mode);return}
    if(key==='hint')return GAME.hint();
    if(state().won)return;
    if(key.startsWith('turn'))return GAME.rotate(+key.slice(4));
@@ -530,8 +524,17 @@ const GAME=(()=>{
    }
    AUDIO.play('otter');hintTimer=setTimeout(forgetHint,5500);
  }
- function boot(){newPuzzle(1,true);R.layout(s);INPUT.bind()}
- return {state:s,boot,newPuzzle,reset,place,legal,select,rotate,hint,forgetHint,say,remove};
+ const KEYS=['easy','normal','hard'],store=window.KPBStorage?.('bathtub-fleet');
+ function setDiff(key){
+   const i=KEYS.indexOf(key);if(i<0||i===s.mode)return;
+   store?.set('diff',key);newPuzzle(i);if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+ }
+ function boot(){
+   const saved=KEYS.indexOf(store?.get('diff'));
+   newPuzzle(saved>=0?saved:1,saved<0||saved===1);R.layout(s);INPUT.bind();
+   if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[s.mode],setDiff})
+ }
+ return {state:s,boot,newPuzzle,reset,place,legal,select,rotate,hint,forgetHint,say,remove,setDiff};
 })();
 // 9. SELF_CHECK — independent sample boards, never used as a level list
 const SELF_CHECK=(()=>{
