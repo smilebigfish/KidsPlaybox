@@ -82,10 +82,9 @@ function disc(content){
  <circle r="50" fill="url(#dust)" stroke="#dfba8a" stroke-width="5"/></g>${content}<circle r="67" fill="transparent" class="focus"/>`
 }
 const profiles=[{name:'簡單',n:3,types:3},{name:'普通',n:4,types:3},{name:'困難',n:5,types:4}];
+const KEYS=['easy','normal','hard'],store=window.KPBStorage?.('cookie-stamp-match');
 $('difficulty').innerHTML=`<g filter="url(#small)"><rect x="-231" y="-36" width="462" height="75" rx="37" fill="#c99b6a" stroke="#aa7645" stroke-width="3"/><rect x="-231" y="-40" width="462" height="75" rx="37" fill="url(#paper)" stroke="#ba8654" stroke-width="3"/></g>`;
-profiles.forEach(({name},i)=>{
- button('difficulty','mode'+i,name,`<g class="activeBg" filter="url(#small)"><rect y="-34" x="-74" width="148" height="63" rx="31" fill="url(#gold)" stroke="#b06c2f" stroke-width="3"/><path d="M-57 -19Q-52 -27 -36 -27H37" stroke="#fff2ab" stroke-width="4" fill="none"/></g><text font-size="31" y="9" letter-spacing="2">${name}</text><rect x="-74" y="-35" rx="32" width="148" height="66" fill="transparent" class="focus"/>`,()=>{if(i!==mode){mode=i;play('tap');newRound()}});place('mode'+i,(i-1)*150,0)
-});
+button('difficulty','diff','目前難度，點一下選擇難度',`<g class="activeBg" filter="url(#small)"><rect y="-34" x="-150" width="300" height="63" rx="31" fill="url(#gold)" stroke="#b06c2f" stroke-width="3"/><path d="M-120 -19Q-110 -27 -80 -27H80" stroke="#fff2ab" stroke-width="4" fill="none"/></g><text id="diffLabel" font-size="31" y="9" letter-spacing="2">普通</text><rect x="-160" y="-35" rx="32" width="320" height="66" fill="transparent" class="focus"/>`,()=>{play('tap');if(window.KPBDiffPicker)KPBDiffPicker.open()});
 button('controls','sound','關閉音效',disc(`<path d="M-32 -12H-20L-3 -26Q2 -29 2 -23V23Q2 29 -3 26L-20 12H-32Z" fill="#cc894c" stroke="#764426" stroke-width="5"/><path id="volume" d="M13 -13Q27 0 13 13M23 -25Q49 0 23 25" stroke="#764426" stroke-width="6.5" fill="none"/>`),()=>{
  muted=!muted;set($('sound'),{'aria-label':muted?'開啟音效':'關閉音效','aria-pressed':!muted});$('volume').setAttribute('d',muted?'M13 -10L33 10M33 -10L13 10':'M13 -13Q27 0 13 13M23 -25Q49 0 23 25');play('tap')
 });
@@ -139,7 +138,17 @@ function runSelfCheck({L,R,target}){
  solve(0,0);
  return count===1
 }
-let mode=1,round,layout=[],parts=[],solved=new Map(),selected=null,pointer=null,portrait=false,lockedInput=false,epoch=0,hold=null,hintTimer,feedback;
+let mode=Math.max(0,KEYS.indexOf(store?.get('diff')||'normal')),round,layout=[],parts=[],solved=new Map(),selected=null,pointer=null,portrait=false,lockedInput=false,epoch=0,hold=null,hintTimer,feedback;
+if(mode<0)mode=1;
+function paintDiff(){
+ const name=profiles[mode].name;
+ $('diffLabel').textContent=name;$('diff').setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
+function setDiff(key){
+ const i=KEYS.indexOf(key);if(i<0||i===mode)return;
+ mode=i;store?.set('diff',key);paintDiff();play('tap');newRound()
+}
 const later=(fn,ms)=>{const token=epoch;return setTimeout(()=>{if(token===epoch)fn()},ms)};
 const available=()=>parts.filter(p=>!solved.has(p.i));
 const at=(side,i)=>parts.find(p=>p.i===i&&p.side===side);
@@ -224,7 +233,7 @@ function newRound(replay=false){
  solved.clear();parts=['L','R'].flatMap(side=>round[side].map((p,i)=>({...p,i,side})));
  $('effects').replaceChildren();$('target').innerHTML=cookie({s:round.target});
  $('recipe').setAttribute('aria-label','尋找目標，'+words[round.target]);
- profiles.forEach((_,i)=>{const b=$('mode'+i);b.setAttribute('aria-pressed',mode===i);b.querySelector('.activeBg').setAttribute('visibility',mode===i?'visible':'hidden')});
+ paintDiff();
  for(const id of ['arm','bear','foundMark'])$(id).removeAttribute('class');
  draw();say()
 }
@@ -370,4 +379,5 @@ window.addEventListener('resize',()=>{
  geometry();
  if(lockedInput){const done=()=>lockedInput?later(done,70):draw();done()}else{select(null);unhint();draw();resting()}
 });
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[mode],setDiff});
 newRound();
