@@ -10,7 +10,6 @@ purple:['#c4c0ff','#9e93e0','#7b6cbf'],orange:['#ffcd70','#ff943a','#ed6729'],gr
 $('#defs').insertAdjacentHTML('beforeend',Object.entries(palette).map(([id,[a,b,c]])=>
 '<linearGradient id="'+id+'" x1=".3" y1="0" x2=".63" y2="1"><stop stop-color="'+a+'"/><stop offset=".6" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join(''));
 const starIcon=(on,solid=false)=>'<svg class="'+(on?'filled':'')+'" viewBox="0 0 24 24"><use href="#star" fill="'+(solid?'currentColor':on?'url(#sun)':'#d9c3a3')+'" stroke="'+(solid?'currentColor':on?'#b27932':'#b59876')+'" stroke-width="1.5"/></svg>';
-$$('.mode').forEach(b=>b.insertAdjacentHTML('afterbegin',starIcon(true,true)));
 $$('.wood').forEach(el=>{
  el.insertAdjacentHTML('afterbegin','<svg class="grain full"><rect width="100%" height="100%" fill="url(#timber)"/><path fill="#ecc18a" d="M0 0L27 27V1500H0Z"/><path fill="url(#sidewood)" d="M0 0L30 30V1500H0Z"/><svg x="100%" width="40" height="100%" style="overflow:visible"><rect x="-26" width="26" height="100%" fill="#e8b674"/><rect x="-26" width="26" height="100%" fill="url(#sidewood)"/></svg></svg>');
 });
@@ -161,7 +160,17 @@ $('#sound').onclick=()=>{
 const canvas=$('#puzzle'),say=$('#say'),next=$('.next'),ring=$('#ring'),reset=$('#reset');
 const circumference=2*Math.PI*45;
 ring.setAttribute('stroke-dasharray',circumference);
-let n=3,targets=[],options=[],found=new Set(),mistakes=0,helpId,helpTimer,hold,active=null;
+const DIFFS=['easy','normal','hard'], SIZE={easy:2,normal:3,hard:4}, DIFF_NAMES={easy:'簡單',normal:'普通',hard:'困難'};
+const store=window.KPBStorage('overlap-line-finder');
+function readDiff(){try{const v=store.get('diff');if(DIFFS.includes(v))return v}catch{}return 'normal'}
+function persistDiff(){try{store.set('diff',diffKey)}catch{}}
+function paintDiff(){
+ const name=DIFF_NAMES[diffKey];
+ $('#diffLabel').textContent=name;
+ $('#diffPlaque').setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');
+ window.KPBDiffPicker?.refresh();
+}
+let diffKey=readDiff(),n=SIZE[diffKey],targets=[],options=[],found=new Set(),mistakes=0,helpId,helpTimer,hold,active=null;
 let pending=[],roundNo=0,completed=false;
 const recent=new Map([[2,[]],[3,[]],[4,[]]]);
 const after=(ms,fn)=>pending.push(setTimeout(fn,ms));
@@ -185,7 +194,7 @@ function newPuzzle(size=n){
  }while(recent.get(n).includes(stamp));
  recent.get(n).push(stamp);if(recent.get(n).length>96)recent.get(n).shift();
  options=shuffle(pool.slice(0,rules.cards));roundNo++;
- $$('.mode').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n));
+ paintDiff();
  msg();update();
  const phase=rand(-.28,.28);
  const poses=targets.map((id,i)=>{
@@ -267,7 +276,11 @@ function celebrate(){
 $('.cubby').onclick=e=>{const btn=e.target.closest('.card');if(btn)pick(btn)};
 next.onclick=()=>newPuzzle();
 $('#hint').onclick=()=>hint();
-$$('.mode').forEach(b=>b.onclick=()=>{if(n!==+b.dataset.n){tone(540,0,.29,.14,3);newPuzzle(+b.dataset.n)}});
+$('#diffPlaque').onclick=()=>{window.KPBDiffPicker?.open()};
+function setDiff(key){
+ if(!DIFFS.includes(key)||SIZE[key]===n)return;
+ diffKey=key;persistDiff();tone(540,0,.29,.14,3);newPuzzle(SIZE[key]);
+}
 function stopHold(){
  if(hold){cancelAnimationFrame(hold.frame);clearTimeout(hold.timer)}
  hold=null;active=null;ring.setAttribute('stroke-dashoffset',circumference);
@@ -306,6 +319,7 @@ window.SELF_CHECK=()=>{
    return pt.x>vb.x&&pt.x<vb.x+vb.width&&pt.y>vb.y&&pt.y<vb.y+vb.height;
   }))
  });
- return {librarySize:lib.size,uniqueTargets:new Set(ids).size===ids.length,allTargetsPresentInOptions:ids.every(x=>cards.includes(x))&&new Set(cards).size===cards.length,boundsValid,difficultyValid:ids.length===n&&cards.length===modes[n].cards&&Number($('.mode[aria-pressed=true]').dataset.n)===n,resetRingIdle:!hold&&Number(ring.getAttribute('stroke-dashoffset'))===circumference,starSync:$$('#stars .filled').length===found.size&&$$('.locked').length===found.size};
+ return {librarySize:lib.size,uniqueTargets:new Set(ids).size===ids.length,allTargetsPresentInOptions:ids.every(x=>cards.includes(x))&&new Set(cards).size===cards.length,boundsValid,difficultyValid:ids.length===n&&cards.length===modes[n].cards&&$('#diffLabel').textContent===DIFF_NAMES[diffKey],resetRingIdle:!hold&&Number(ring.getAttribute('stroke-dashoffset'))===circumference,starSync:$$('#stars .filled').length===found.size&&$$('.locked').length===found.size};
 };
+window.KPBDiffPicker?.mount({getDiff:()=>diffKey,setDiff});
 newPuzzle();

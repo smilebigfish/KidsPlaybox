@@ -18,11 +18,8 @@ h1{font-size:1.75em;letter-spacing:.02em;color:#613818;position:absolute;top:.29
 .score{height:2.26em;display:flex;align-items:flex-end;gap:.4em;font-size:.8em;padding:.13em .69em .21em;border-radius:.76em}
 #stars{display:flex;gap:.06em;margin-bottom:.02em}#stars svg{width:1.19em;height:1.25em}
 .filled{animation:pop .38s ease-out}
-.difficulty{display:flex;align-items:center;gap:.45em;padding:.55em .75em .62em 1em;border-radius:5em;border:.11em solid #dac09b;background:linear-gradient(140deg,#f5e4bf,#fff1d3);box-shadow:inset 0 .14em .26em #9c643628;white-space:nowrap}
-.mode,.next{display:flex;justify-content:center;gap:.3em;background:linear-gradient(#fffef9,#fff1d8);border:.12em solid #cda87c;border-radius:3em;box-shadow:inset 0 -.15em .08em #d1a97c42,inset 0 0 0 .09em #fff9ed,0 .14em .15em #69371438;height:2.15em;padding:0 .72em}
-.mode svg{display:none;width:1em;height:1em}
-.mode[aria-pressed=true],.next{background:linear-gradient(#ffeb9f,#fcd77f 58%,#ffc65a);border-color:#d59b3f;box-shadow:inset 0 0 0 .105em #fff0ae,inset 0 -.23em .2em #e39a47a6,0 .06em .12em #bf6e2a55,0 0 .5em #fff}
-.mode[aria-pressed=true] svg{display:block}
+.difficulty{display:flex;align-items:center;gap:.45em;padding:.55em .75em .62em 1em;border-radius:5em;border:.11em solid #dac09b;background:linear-gradient(140deg,#f5e4bf,#fff1d3);box-shadow:inset 0 .14em .26em #9c643628;white-space:nowrap;cursor:pointer;font:inherit;color:inherit}
+.mode,.next{display:flex;justify-content:center;align-items:center;gap:.3em;background:linear-gradient(#ffeb9f,#fcd77f 58%,#ffc65a);border:.12em solid #d59b3f;border-radius:3em;box-shadow:inset 0 0 0 .105em #fff0ae,inset 0 -.23em .2em #e39a47a6,0 .06em .12em #bf6e2a55,0 0 .5em #fff;height:2.15em;padding:0 .72em}
 .tools{display:flex;gap:.85em;align-items:start}
 .tool{font-size:.78em;gap:.28em;min-width:3.85em}
 .disk{position:relative;display:grid;place-items:center;border-radius:100%;width:4.1em;height:4.1em;background:linear-gradient(165deg,#fffef3,#ffedc3);border:.16em solid #bb9061;box-shadow:inset 0 .2em .08em #fff8e5aa,inset 0 -.24em .08em #ab68352b,0 .18em .22em #915d3c35}

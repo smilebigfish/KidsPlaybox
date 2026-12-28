@@ -37,7 +37,7 @@
 </g></svg>
 <h1>重疊線條找一找</h1>
 </div>
-<nav class="difficulty" aria-label="難度"><span>難度</span><button class="mode" data-n="2">簡單 2個</button><button class="mode" data-n="3">普通 3個</button><button class="mode" data-n="4">挑戰 4個</button></nav>
+<button class="difficulty" id="diffPlaque" type="button" aria-haspopup="dialog" aria-label="目前難度普通，點一下選擇難度"><span>難度</span><span class="mode" id="diffLabel">普通</span></button>
 <div class="tools">
 <button class="tool" id="sound" aria-pressed="true" aria-label="音效"><span class="disk"><svg viewBox="0 0 40 40" fill="none" stroke="#91633f" stroke-width="3.5" stroke-linecap="round"><path d="M5 14H11L20 6Q22 4 22 8V32Q22 36 20 34L11 26H5Q3 26 3 24V16Q3 14 5 14" stroke-width="2" fill="#bb8958"/><path class="wave" d="M28 14Q33 20 28 26M33 8Q43 20 33 32"/><path class="silent" d="M28 15L37 25M37 15L28 25"/></svg></span>音效</button>
 <button class="tool" id="hint"><span class="disk"><svg viewBox="0 0 40 40"><path d="M10 12C11 0 32 1 30 13C29 19 20 18 20 25" stroke="#a57144" stroke-width="6.4" stroke-linecap="round" fill="none"/><circle cx="20" cy="34.5" r="3.7" fill="#a57144"/></svg></span>提示</button>
@@ -101,5 +101,7 @@
 <svg class="full dust" aria-hidden="true"><rect width="100%" height="100%" fill="url(#paper)"/></svg>
 <svg id="party" class="full" aria-hidden="true"></svg>
 </div>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
 <script src="main.js"></script><script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
 </body></html>
