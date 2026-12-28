@@ -59,6 +59,20 @@ const PRESETS = [
   {"id": 49, "size": 5, "name": "小禮物", "color": "#E86A58", "mask": 33422794},
   {"id": 50, "size": 5, "name": "小狐狸", "color": "#E86A58", "mask": 4685681}
 ];
+// 2b. GENERATOR — after the 50 drawn pictures, endless random pictures with exactly one solution.
+const DIFFS={easy:{label:'簡單',size:3},normal:{label:'普通',size:4},hard:{label:'困難',size:5}};
+function makePicture(diff){
+ const size=DIFFS[diff].size,cells=size*size;
+ for(let t=0;t<3000;t++){
+  let mask=0;
+  for(let i=0;i<cells;i++)if(Math.random()<.55)mask|=1<<i;
+  const filled=ENGINE.popcount(mask);
+  if(filled<cells*.3||filled>cells*.75)continue;
+  if(ENGINE.solveCount(ENGINE.getAllClues(mask,size),size,2)===1)
+   return {id:0,size,name:'神祕圖案',color:CONFIG.colors[Math.floor(Math.random()*CONFIG.colors.length)],mask};
+ }
+ return PRESETS[size===3?0:size===4?10:26]; // ponytail: fallback only if 3000 tries all fail
+}
 // 3. ENGINE
 const ENGINE=(()=>{
   function getLineClues(bits,len){
@@ -195,7 +209,7 @@ const RENDERER=(()=>{
  }
  function badge(g){
    const p=g.p,stars=seq(3).map(i=>star((i-1)*61,0,i<g.stars,1.02)).join('');
-   const label=`第 ${p.id} 關 / 50`,size=p.size+'×'+p.size+' 圖案';
+   const label=g.levelIndex<50?`第 ${p.id} 關 / 50`:`第 ${g.levelIndex+1} 關`,size=p.size+'×'+p.size+' 圖案';
    const select=btn('album','選關',portrait?265:0,portrait?0:137,165,66,soft(box(0,0,165,66,33,milk,rim,3))+gridIcon(-42,0,'#dc6952')+txt(22,11,'選關',29,brown),9);
    put('badge',portrait?
      soft(box(-90,0,495,79,36,milk,rim,3))+txt(-248,10,label,24)+txt(-106,10,size,23,brown)+group(58,0,stars,.84)+select:
@@ -218,7 +232,7 @@ const RENDERER=(()=>{
    put('progress',soft(box(0,0,220,66,34,milk,rim,3.5))+txt(0,11,msg,32,ink));
  }
  function speech(g){
-   const lines=g.revealed?['完成啦！','是「'+g.p.name+'」喔！']:g.message||CONFIG.tips[g.tip];
+   const lines=g.revealed?['完成啦！',g.levelIndex<50?'是「'+g.p.name+'」喔！':'新圖案完成！']:g.message||CONFIG.tips[g.tip];
    
    const b=portrait?'M-139 -63H140Q174 -63 174 -29V-10L210 9L174 17V29Q174 63 140 63H-140Q-174 63-174 29V-29Q-174-63-139-63':'M-143-67H143Q178-67 178-32V30Q178 64 143 64H-53V102L-95 64H-143Q-178 64-178 30V-32Q-178-67-143-67Z';
    put('speech',soft(path(b,'#fffefa','stroke="#dcc9b7" stroke-width="3.5" stroke-linejoin="round"'))+
@@ -228,7 +242,7 @@ const RENDERER=(()=>{
  function modes(g){
    if(g.revealed){
     put('modes',btn('replay','再畫一次',-145,0,210,76,soft(box(0,0,210,76,38,milk,rim,3))+use('again',-66,0,.73,brown)+txt(24,10,'再畫一次',28,brown),9)+
-     btn('next',g.levelIndex===49?'看畫冊':'下一關',106,0,246,78,soft(box(0,0,246,78,39,'url(#red)'))+use(g.levelIndex===49?'book':'brush',-68,0,1,'white')+txt(26,12,g.levelIndex===49?'看畫冊':'下一關',34,'white'),10));
+     btn('next','下一關',106,0,246,78,soft(box(0,0,246,78,39,'url(#red)'))+use('brush',-68,0,1,'white')+txt(26,12,'下一關',34,'white'),10));
     return;
    }
    let html=soft(box(0,0,436,86,45,milk,rim,3.3));
@@ -378,6 +392,11 @@ const RENDERER=(()=>{
    const cap=a('M-42 0C-39-49 39-49 42 0Q32-7 21 2Q10-7 0 2Q-10-7-21 2Q-32-7-42 0Z');
    const crown=a('M-32 27L-40-20L-18-4L0-32L18-4L40-20L32 27Z')+b(0,26,67,8,4,'#ee9a37')+pair(39,-21,5)+o(0,-32,5)+smile(0,8);
    const eye=(x,y)=>o(x,y,13,W)+o(x,y,6,D)+o(x+2,y-2,2,'white');
+   if(!p.id){ // generated picture: show its squares with a smile
+    const n=p.size,u=84/n;let html='';
+    for(let i=0;i<n*n;i++)if(p.mask>>i&1)html+=b((i%n-(n-1)/2)*u,(Math.floor(i/n)-(n-1)/2)*u,u-2,u-2,3);
+    return html+smile(0,0,.9);
+   }
    switch(p.id){
     case 1:return line('M0 0V39',G,6)+a('M0 35Q-24 39-27 19Q-4 18 0 35Q5 17 26 19Q21 39 0 35',G)+group(0,-10,pair(18,0,15)+o(0,-18,15)+o(0,18,15)+o(0,0,16,Y)+smile(0,0,.8));
     case 2:return a('M-46 31L-7-31Q0-42 7-31L46 31Z')+a('M-18-13L-7-31Q0-42 7-31L18-13L6-16L0-10L-6-16Z',W)+smile(0,10)+grass;
@@ -611,11 +630,12 @@ const EASTER_EGGS=(()=>{
 const GAME=(()=>{
  const R=RENDERER,E=ENGINE,key='littleFox.blockPainter.v1';
  let cache={},timer;
- const g={levelIndex:0,playerMask:0,markMask:0,mode:'paint',isWon:false,revealed:false,cleared:new Set(),modal:'',page:0,tip:0,hint:-1};
+ const g={levelIndex:0,diff:'normal',playerMask:0,markMask:0,mode:'paint',isWon:false,revealed:false,cleared:new Set(),modal:'',page:0,tip:0,hint:-1};
  const busy=()=>g.isWon&&!g.revealed;
  function save(){
-   cache.index=g.levelIndex;cache.muted=AUDIO.muted;cache.wins=Array.from(g.cleared);
-   cache.boards[g.levelIndex]=[g.playerMask,g.markMask];
+   cache.index=g.levelIndex;cache.muted=AUDIO.muted;cache.wins=Array.from(g.cleared);cache.diff=g.diff;
+   if(g.levelIndex<50)cache.boards[g.levelIndex]=[g.playerMask,g.markMask];
+   else cache.gen={index:g.levelIndex,p:g.p,board:[g.playerMask,g.markMask]};
    try{KPBStorage('block-painter').set(key,JSON.stringify(cache))}catch{}
  }
  function stats(){
@@ -624,8 +644,12 @@ const GAME=(()=>{
  }
  function load(i,fresh=false){
    clearTimeout(timer);R.clearPrize();
-   g.levelIndex=i;g.p=PRESETS[i];g.clues=E.getAllClues(g.p.mask,g.p.size);
-   const [on,marks]=!fresh&&Array.isArray(cache.boards[i])?cache.boards[i]:[0,0],max=(1<<g.p.size**2)-1;
+   g.levelIndex=i;
+   if(i>=50&&!(cache.gen&&cache.gen.index===i))cache.gen={index:i,p:makePicture(g.diff),board:[0,0]};
+   g.p=i<50?PRESETS[i]:cache.gen.p;g.clues=E.getAllClues(g.p.mask,g.p.size);
+   const saved=i<50?cache.boards[i]:cache.gen.board;
+   const [on,marks]=!fresh&&Array.isArray(saved)?saved:[0,0],max=(1<<g.p.size**2)-1;
+   if(i>=50)cache.gen.board=[on&max,marks&max&~on];
    g.playerMask=on&max;g.markMask=marks&max&~g.playerMask;
    g.isWon=g.revealed=E.isBoardWon(g.playerMask,g.p);g.mode='paint';g.tip=0;g.message=null;g.modal='';
    g.hint=i===0&&!g.playerMask&&!g.markMask?4:-1;
@@ -670,7 +694,18 @@ const GAME=(()=>{
    g.message=wrong?['點一下亮亮的格子，','擦掉這一格吧！']:['點一下亮亮的格子，','把它塗上顏色吧！'];
    R.prompt(g);R.speech(g);R.modes(g);R.hintBook(g);AUDIO.play('hint');
  }
- function album(){g.modal='album';g.page=Math.floor(g.levelIndex/10);R.modal(g)}
+ function album(){g.modal='album';g.page=Math.min(4,Math.floor(g.levelIndex/10));R.modal(g)}
+ function paintDiffs(){document.querySelectorAll('#diffs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===g.diff)))}
+ function mountDiffs(){
+   const bar=document.createElement('div');
+   bar.id='diffs';bar.setAttribute('role','group');bar.setAttribute('aria-label','隨機出題難度');
+   bar.innerHTML=Object.keys(DIFFS).map(k=>`<button type="button" data-diff="${k}">${DIFFS[k].label}</button>`).join('');
+   bar.addEventListener('click',e=>{
+     const d=e.target.dataset?.diff;if(!d||busy())return;
+     g.diff=d;cache.gen=null;AUDIO.play('mode');load(Math.max(g.levelIndex+1,50),true);paintDiffs();
+   });
+   document.body.appendChild(bar);paintDiffs();
+ }
  function command(cmd){
    if(busy())return;
    if(cmd==='sound'){AUDIO.mute(!AUDIO.muted);R.utility(g);save();AUDIO.play('mode');return}
@@ -690,7 +725,7 @@ const GAME=(()=>{
      R.prompt(g);R.hintBook(g);R.speech(g);R.modes(g);
    }else if(cmd==='album')album();
    else if(cmd==='next'){
-     if(g.levelIndex===49)album();else {const next=g.levelIndex+1;load(next,cache.boards[next]?.[0]===PRESETS[next].mask)}
+     const next=g.levelIndex+1;load(next,next<50&&cache.boards[next]?.[0]===PRESETS[next].mask);
    }else if(cmd==='close'){g.modal='';R.modal(g)}
    else if(cmd==='help'){g.modal='help';R.modal(g)}
    else if(cmd.startsWith('page')){g.page=Number(cmd.slice(4));R.modal(g)}
@@ -703,8 +738,9 @@ const GAME=(()=>{
    if(typeof cache!=='object'||Array.isArray(cache))cache={};
    if(!Array.isArray(cache.boards))cache.boards=[];
    if(Array.isArray(cache.wins))g.cleared=new Set(cache.wins.filter(v=>Number.isInteger(v)&&v>=0&&v<50));
-   AUDIO.mute(!!cache.muted);R.fox();load(Number.isInteger(cache.index)&&PRESETS[cache.index]?cache.index:0);
-   INPUT.init();EASTER_EGGS.init();
+   if(DIFFS[cache.diff])g.diff=cache.diff;
+   AUDIO.mute(!!cache.muted);R.fox();load(Number.isInteger(cache.index)&&cache.index>=0&&(PRESETS[cache.index]||cache.gen?.index===cache.index)?cache.index:0);
+   INPUT.init();EASTER_EGGS.init();mountDiffs();
  }
  return {state:g,init,apply,command,action,reset,busy};
 })();
@@ -721,6 +757,10 @@ const SELF_CHECK=(()=>{
    console.assert(single,'Expected unique solution',p.id);
    if(valid&&unique&&single)ok++;
    seen.add(k);
+ }
+ for(const d of Object.keys(DIFFS))for(let k=0;k<10;k++){
+   const p=makePicture(d);
+   console.assert(p.size===DIFFS[d].size&&ENGINE.solveCount(ENGINE.getAllClues(p.mask,p.size),p.size,2)===1,'Generated picture not unique',d);
  }
  return ok===50;
 })();
