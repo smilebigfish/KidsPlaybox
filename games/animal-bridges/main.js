@@ -332,20 +332,16 @@ const RENDERER=(()=>{
    turn(7,rect(-64,-134,12,198,2,fill('earth'),ink,2.8)+ell(-49,26,10,9,fill('bear'),ink,2.3)+g(-58,-111,1,rect(-68,-58,136,116,10,'transparent')+`<g class="button" filter="url(#shadow)"><g class="${win?'float':''}">${sign(111,84)+g(0,3,1,icon(win?'next':'hint'))}</g></g>`,hot(win?'next':'hint',0,win?'再玩一題':'提示')+' id="tip"'),-58,35));
  }
  function modal(type,mode){
-   const help=type==='help',h=help?720:540,w=help?990:900;
-   let content=rect(-w/2,-h/2+12,w,h,49,'#ae652f',ink,5)+rect(-w/2,-h/2,w,h,49,fill('wood'),ink,5)+rect(-w/2+15,-h/2+15,w-30,h-30,36,'#fff6d9','#bc7835',3)+label(0,-h/2+84,help?'一起幫動物架橋':'選擇難度',49,ink,1.6)+button(w/2-29,-h/2+29,'close','關閉',.9);
-   if(help){
-     const mini=(n)=>both(g(-71,0,.31,terrain()+g(0,-31,1,animal('bear'))))+rep(n,i=>g(0,i*23-(n-1)*11.5,.53,plank(164,33)));
-     const rows=[
-       [mini(1),'點虛線架橋，或把動物拖到另一座島。','也可以依序點兩隻動物，只能直走或橫走。'],
-       [mini(mode?2:1),'腳印旁的數字就是這座島需要的橋數。',mode?'點木橋變雙橋，再點一次就能拆掉。':'簡單模式只有單橋，再點一下就能拆掉。'],
-       [g(0,-2,.83,boulder(0,0,1)+both(line('M-112 0H-82','#52a6a5',7,'stroke-dasharray="4 10"'))),'木橋不能交叉，也不能穿過石頭或小島。','讓每座島都打勾，還要能走到所有動物身邊。'],
-       [g(-63,0,.8,icon('hint'))+g(0,0,.8,icon('undo'))+g(65,0,.8,icon('new')),'點燈泡看提示，彎箭頭可退回上一步。','點交叉箭頭換一題，按住重置鈕 0.8 秒重來。']
-     ];
-     content+=rows.map(([diagram,t,b],i)=>g(0,-177+i*136,1,rect(-451,-56,230,112,30,i<3?'#a5dce0':'#fae1a3')+g(-336,0,1,diagram)+`<g style="text-anchor:start">${(label(-195,-6,t,28,ink,.55)+label(-195,36,b,25,'#785033',.25)).replaceAll('style="fill','style="text-anchor:start;fill')}</g>`)).join('');
-   }else{
-     content+=CONFIG.modes.map((m,i)=>g((i-1)*268,24,1,rect(-131,-143,262,310,30,'transparent')+`<g class="button">${rect(-118,-130,236,286,27,i===mode?'#e9f8b4':'#ffebbc',i===mode?'#749539':'#cf924b',5)+g(0,-90,1,difficulty(i))+g(0,-13,.71,animal(['duck','fox','bear'][i]))+label(0,83,m.name,36)+label(0,125,['3–5 座島・單橋','6–8 座島・雙橋','9–11 座島・岩石'][i],22,'#745232',.45)+(i===mode?g(95,-113,.73,dot(0,0,31,'#7db039',ink,3)+check):'')}</g>`,hot('mode',i,m.name))).join('')+label(0,226,'切換難度會換一題，隨時都可以再選。',24,'#7f552c',.4);
-   }
+   const h=720,w=990;
+   let content=rect(-w/2,-h/2+12,w,h,49,'#ae652f',ink,5)+rect(-w/2,-h/2,w,h,49,fill('wood'),ink,5)+rect(-w/2+15,-h/2+15,w-30,h-30,36,'#fff6d9','#bc7835',3)+label(0,-h/2+84,'一起幫動物架橋',49,ink,1.6)+button(w/2-29,-h/2+29,'close','關閉',.9);
+   const mini=(n)=>both(g(-71,0,.31,terrain()+g(0,-31,1,animal('bear'))))+rep(n,i=>g(0,i*23-(n-1)*11.5,.53,plank(164,33)));
+   const rows=[
+     [mini(1),'點虛線架橋，或把動物拖到另一座島。','也可以依序點兩隻動物，只能直走或橫走。'],
+     [mini(mode?2:1),'腳印旁的數字就是這座島需要的橋數。',mode?'點木橋變雙橋，再點一次就能拆掉。':'簡單模式只有單橋，再點一下就能拆掉。'],
+     [g(0,-2,.83,boulder(0,0,1)+both(line('M-112 0H-82','#52a6a5',7,'stroke-dasharray="4 10"'))),'木橋不能交叉，也不能穿過石頭或小島。','讓每座島都打勾，還要能走到所有動物身邊。'],
+     [g(-63,0,.8,icon('hint'))+g(0,0,.8,icon('undo'))+g(65,0,.8,icon('new')),'點燈泡看提示，彎箭頭可退回上一步。','點交叉箭頭換一題，按住重置鈕 0.8 秒重來。']
+   ];
+   content+=rows.map(([diagram,t,b],i)=>g(0,-177+i*136,1,rect(-451,-56,230,112,30,i<3?'#a5dce0':'#fae1a3')+g(-336,0,1,diagram)+`<g style="text-anchor:start">${(label(-195,-6,t,28,ink,.55)+label(-195,36,b,25,'#785033',.25)).replaceAll('style="fill','style="text-anchor:start;fill')}</g>`)).join('');
    $('dialog').innerHTML=rect(-1500,-1500,4600,3900,0,'#213130a3','none',0,'data-act="close"')+g(800,450,1,`<g class="pop">${content}</g>`,'data-act="panel" role="dialog" aria-modal="true"');
  }
 
@@ -516,7 +512,11 @@ const EASTER_EGGS=(()=>{
 })();
 // 8. GAME
 const GAME=(()=>{
- const state={mode:1,history:[],past:[],selected:-1,hint:-1,modal:null},s=state,R=RENDERER,F=EASTER_EGGS;
+ const DIFFS=['easy','normal','hard'];
+ const store=window.KPBStorage('animal-bridges');
+ function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 1}
+ function persistMode(){try{store.set('diff',DIFFS[s.mode])}catch{}}
+ const state={mode:readMode(),history:[],past:[],selected:-1,hint:-1,modal:null},s=state,R=RENDERER,F=EASTER_EGGS;
  function load(p){
    s.p=p;s.past.push(ENGINE.key(p));if(s.past.length>18)s.past.shift();
    s.edges=ENGINE.buildCandidateEdges(p);s.answer=ENGINE.answer(p);
@@ -565,7 +565,7 @@ const GAME=(()=>{
    if(type)R.modal(type,s.mode);else R.$('dialog').innerHTML='';
  }
  function action(type,i,el,p){
-   if(s.modal&&!['close','mode'].includes(type))return;
+   if(s.modal&&type!=='close')return;
    switch(type){
     case 'island':
       if(s.result.isWin)return;
@@ -576,8 +576,8 @@ const GAME=(()=>{
       if(s.history.length){let [j,n]=s.history.pop();s.counts[j]=n;update(j)}
       else F.shake(el.querySelector('.button'));return;
     case 'new':case 'next':AUDIO.play('tap');load(ENGINE.generate(s.mode,s.past));return;
-    case 'mode':panel(null);if(i!==s.mode){s.mode=i;load(ENGINE.generate(i,s.past))}AUDIO.play('tap');return;
-    case 'help':case 'difficulty':panel(type);AUDIO.play('tap');return;
+    case 'help':panel(type);AUDIO.play('tap');return;
+    case 'difficulty':AUDIO.play('tap');window.KPBDiffPicker?.open();return;
     case 'close':panel(null);s.selected=s.hint=-1;R.refresh(s);return;
     case 'sound':AUDIO.toggle();R.hud(s);return;
     case 'reset':F.resetTip();return;
@@ -593,7 +593,18 @@ const GAME=(()=>{
    if(s.selected>=0||s.hint>=0){s.hint=s.selected=-1;R.refresh(s)}
    F.water(p);
  }
- function start(){R.init();load(PRESETS[4]);INPUT.bind()}
+ function start(){
+   R.init();
+   load(s.mode===1?PRESETS[4]:ENGINE.generate(s.mode,s.past));
+   INPUT.bind();
+   window.KPBDiffPicker?.mount({
+     getDiff:()=>DIFFS[s.mode],
+     setDiff:key=>{
+       const i=DIFFS.indexOf(key);
+       if(i>=0&&i!==s.mode){s.mode=i;persistMode();load(ENGINE.generate(i,s.past));AUDIO.play('tap')}
+     }
+   });
+ }
  return {state,reset,action,pair,start};
 })();
 // 9. SELF_CHECK
