@@ -87,6 +87,12 @@
       </div>
     </div>
 
+    <!-- 記憶時間選擇（開場預覽秒數） -->
+    <div class="flex items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-sm border-[3px] border-amber-400 rounded-full px-2 py-1 shadow-md overflow-x-auto max-w-full">
+      <span class="text-sm sm:text-base font-extrabold text-amber-800 shrink-0" aria-hidden="true">記憶</span>
+      <div id="timeSelector" class="flex items-center gap-1" role="group" aria-label="記憶時間"></div>
+    </div>
+
     <!-- 右側：星星進度條 + 預覽/音效/重玩 圖示按鈕 -->
     <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
       <!-- 視覺進度槽（星星 + 數字 + 填色條） -->
@@ -134,7 +140,7 @@
     </div>
   </header>
 
-  <!-- 開場預覽進度條（僅在開局記憶預覽 2.5 秒時顯示） -->
+  <!-- 開場預覽進度條（僅在記憶預覽時顯示） -->
   <div id="previewStrip" class="relative z-20 w-48 sm:w-64 h-2.5 mx-auto mt-1 rounded-full bg-white/80 border-2 border-amber-400 overflow-hidden shadow-sm opacity-0 transition-opacity duration-200 pointer-events-none shrink-0">
     <div id="previewBarFill" class="preview-bar-fill h-full bg-gradient-to-r from-amber-400 to-orange-500 w-full"></div>
   </div>
@@ -192,6 +198,7 @@
   <!-- =========================================================================
        遊戲主程式邏輯 (Game Logic, 20 Inline SVGs, Web Audio & Self-Test)
        ========================================================================= -->
+  <script src="../../shared/utils/storage.js"></script>
   <script src="main.js"></script>
 <script src="../../shared/shell/back-pill.js" defer></script>
 </body>

@@ -581,13 +581,20 @@
          3. 遊戲狀態管理 (State Machine & Configuration)
          ----------------------------------------------------------------------- */
       const CARD_COUNTS = [12, 16, 20, 24, 32, 40];
-      const MISMATCH_DELAY_MS = 1200;  // 3 歲適齡：停留 1.2 秒讓小孩記位置
-      const PREVIEW_DURATION_MS = 2600; // 開場預覽時間
+      // 記憶時間：preview = 開場／偷看秒數，mismatchMs = 翻錯後停留時間
+      const MEMORY_TIMES = [
+        { preview: 3, mismatchMs: 1200 },
+        { preview: 8, mismatchMs: 2000 },
+        { preview: 15, mismatchMs: 3000 },
+        { preview: 30, mismatchMs: 4000 }
+      ];
+      const store = window.KPBStorage('car-memory');
       const IDLE_HINT_MS = 8000;        // 發呆 8 秒給予溫柔晃動提示
 
       const gameState = {
         phase: 'IDLE', // 'PREVIEW' | 'IDLE' | 'ONE_FLIPPED' | 'CHECKING' | 'WIN'
         cardCount: 12,
+        memory: MEMORY_TIMES.find((t) => String(t.preview) === store.get('preview', null)) || MEMORY_TIMES[1],
         deck: [],
         flippedIndices: [],
         matchedPairs: 0,
@@ -603,6 +610,7 @@
       /* DOM 參照 */
       const els = {
         countSelector: document.getElementById('countSelector'),
+        timeSelector: document.getElementById('timeSelector'),
         progressText: document.getElementById('progressText'),
         progressBar: document.getElementById('progressBar'),
         peekBtn: document.getElementById('peekBtn'),
@@ -720,6 +728,30 @@
         });
       }
 
+      function renderTimeSelector() {
+        els.timeSelector.innerHTML = '';
+        MEMORY_TIMES.forEach((time) => {
+          const active = time === gameState.memory;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = `${time.preview}秒`;
+          btn.setAttribute('aria-label', `記憶時間 ${time.preview} 秒`);
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = `toy-btn h-9 sm:h-10 min-w-[38px] sm:min-w-[44px] px-2 text-sm sm:text-base font-extrabold ${
+            active ? 'active-gold' : 'text-sky-800'
+          }`;
+          btn.addEventListener('click', () => {
+            SoundFX.unlock();
+            if (active) return;
+            gameState.memory = time;
+            store.set('preview', time.preview);
+            renderTimeSelector();
+            startNewGame();
+          });
+          els.timeSelector.appendChild(btn);
+        });
+      }
+
       function updateProgressUI() {
         els.progressText.textContent = `${gameState.matchedPairs} / ${gameState.totalPairs}`;
         const pct = gameState.totalPairs > 0
@@ -831,17 +863,21 @@
         els.previewBarFill.style.transitionDuration = `${durationMs}ms`;
         els.previewBarFill.style.width = '0%';
 
-        gameState.timers.preview = setTimeout(() => {
-          for (let i = 0; i < gameState.deck.length; i++) {
-            if (!gameState.deck[i].matched) {
-              gameState.deck[i].flipped = false;
-              if (slots[i]) slots[i].classList.remove('is-flipped');
-            }
+        gameState.timers.preview = setTimeout(endPreview, durationMs);
+      }
+
+      function endPreview() {
+        clearAllTimers();
+        const slots = els.cardGrid.children;
+        for (let i = 0; i < gameState.deck.length; i++) {
+          if (!gameState.deck[i].matched) {
+            gameState.deck[i].flipped = false;
+            if (slots[i]) slots[i].classList.remove('is-flipped');
           }
-          els.previewStrip.style.opacity = '0';
-          gameState.phase = 'IDLE';
-          scheduleIdleHint();
-        }, durationMs);
+        }
+        els.previewStrip.style.opacity = '0';
+        gameState.phase = 'IDLE';
+        scheduleIdleHint();
       }
 
       /* -----------------------------------------------------------------------
@@ -932,7 +968,7 @@
             }
           }, 200);
         } else {
-          // ===== 配對失敗：停留 1.2 秒再蓋回，幫助記位置 =====
+          // ===== 配對失敗：停留一下再蓋回，幫助記位置 =====
           gameState.mismatchStreak += 1;
           setTimeout(() => SoundFX.mismatch(), 260);
 
@@ -947,7 +983,7 @@
             gameState.flippedIndices = [];
             gameState.phase = 'IDLE';
             scheduleIdleHint();
-          }, MISMATCH_DELAY_MS);
+          }, gameState.memory.mismatchMs);
         }
       }
 
@@ -1092,9 +1128,7 @@
         updateProgressUI();
         renderDeck();
 
-        // 依牌數給予友善的開場記憶預覽時間（12張 2.4秒 ~ 40張 3.6秒）
-        const previewMs = gameState.cardCount <= 16 ? PREVIEW_DURATION_MS : 3400;
-        runPreviewReveal(previewMs);
+        runPreviewReveal(gameState.memory.preview * 1000);
       }
 
       /* -----------------------------------------------------------------------
@@ -1108,10 +1142,13 @@
 
       els.peekBtn.addEventListener('click', () => {
         SoundFX.unlock();
-        // 僅在待命狀態可再次偷看，避免干擾比對中狀態
-        if (gameState.phase === 'IDLE') {
+        // 預覽中再按一次＝記好了，提早蓋牌；僅在待命狀態可再次偷看
+        if (gameState.phase === 'PREVIEW') {
           SoundFX.flip();
-          runPreviewReveal(2000);
+          endPreview();
+        } else if (gameState.phase === 'IDLE') {
+          SoundFX.flip();
+          runPreviewReveal(gameState.memory.preview * 1000);
         }
       });
 
@@ -1176,6 +1213,7 @@
       window.addEventListener('load', () => {
         runSelfTests();
         renderCountSelector();
+        renderTimeSelector();
         startNewGame();
       });
     })();
