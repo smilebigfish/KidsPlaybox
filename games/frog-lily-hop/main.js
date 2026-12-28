@@ -82,7 +82,9 @@ $('sound').onclick=()=>{
  if(sound){unlock();plop()}else if(ctx){ctx.close().catch(()=>{});ctx=null}
 };
 const home={x:191,y:581,size:1},dock={x:1384,y:556,size:.84};
-let round,mode='easy',state='NEXT_ROUND',currentStep=0,wrongAttemptsInStep=0,position=home;
+const store=window.KPBStorage('frog-lily-hop');
+const savedDiff=store.get('diff',null);
+let round,mode=MODES[savedDiff]?savedDiff:'easy',state='NEXT_ROUND',currentStep=0,wrongAttemptsInStep=0,position=home;
 let columns=[],cues=[],serial=0,transitionsOK=true,hold=null,holdRAF=0;
 function transition(to){
  if(!STATES[state].includes(to)){transitionsOK=false;throw Error('狀態錯誤 '+state+' / '+to)}
@@ -173,7 +175,11 @@ function newRound(nextMode=mode,repeat=false){
   round=next;
  }
  mode=nextMode;currentStep=0;wrongAttemptsInStep=0;position=home;
- all('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.mode===mode));
+ store.set('diff',mode);
+ const plaque=$('diffPlaque');
+ plaque.textContent=mode==='easy'?'簡單':mode==='normal'?'普通':'困難';
+ plaque.setAttribute('aria-label','目前難度'+plaque.textContent+'，點一下選擇難度');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh();
  move(frog,home.x,home.y);move($('frogScale'),0,0);move($('frogPose'),0,0);$('shadow').style.opacity=1;
  $('hindLeg').removeAttribute('transform');$('frontLeg').removeAttribute('transform');
  move(guide,mode==='easy'?337:269,mode==='easy'?313:302);drawSequence();drawPond();highlight();
@@ -272,9 +278,10 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();if(!e.repeat)e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
  }
 });
-all('[data-mode]').forEach(btn=>btn.onclick=()=>{
- const next=btn.dataset.mode;
- if(next!==mode){plop();newRound(next)}
+$('diffPlaque').onclick=()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()};
+if(window.KPBDiffPicker)KPBDiffPicker.mount({
+ getDiff:()=>mode,
+ setDiff:next=>{if(!MODES[next]||next===mode)return;plop();newRound(next)}
 });
 // 重置只重玩眼前這一輪，鬆手、切換分頁、失去觸控都會取消。
 const circumference=2*Math.PI*ring.r.baseVal.value;

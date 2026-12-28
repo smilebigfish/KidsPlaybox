@@ -11,15 +11,13 @@ button{font:inherit;border:0;color:inherit;background:none;display:flex;align-it
 [role=button]:focus{outline:none}
 button:focus-visible,[role=button]:focus-visible{outline:5px solid #307c87;outline-offset:5px}
 .card,.round,.switch{box-shadow:0 6px 0 #cfb799,0 10px 12px #79502c32,0 0 6px #96744229;background:linear-gradient(167deg,#fffdf7,#fff6e5);border:3px solid #fffaf1;display:flex;align-items:center;justify-content:center}
-.card,.switch button[aria-pressed=true]{border-radius:25px}
-.card:before,.switch button[aria-pressed=true]:before,.round:before{content:"";position:absolute;inset:7px;border:3px dashed #d9c4a6;pointer-events:none;border-radius:18px}
+.card{border-radius:25px}
+.card:before,.round:before{content:"";position:absolute;inset:7px;border:3px dashed #d9c4a6;pointer-events:none;border-radius:18px}
 h1{font-size:59px;line-height:1;letter-spacing:3px;margin:0;top:53px;left:57px;height:119px;padding:0 31px 6px 33px;-webkit-text-stroke:1.4px}
-.switch{right:320px;top:59px;height:103px;border:6px solid #fff9ed;border-radius:60px;background:#ebd9bf;box-shadow:0 5px 0 #ccb296,0 9px 12px #79502c2b,inset 0 5px 8px #87655029;padding:5px}
-.switch button{width:145px;height:82px;border-radius:50px;font-size:38px;letter-spacing:2px;color:#805b42;padding-bottom:4px}
-.switch button[aria-pressed=true]{border-radius:50px;background:linear-gradient(#fffef8,#fff6e6);box-shadow:0 3px 8px #80573150;color:#583a28}
-.switch button[aria-pressed=true]:before,.round:before{inset:6px;border-radius:inherit}
+.switch{right:320px;top:59px;height:103px;min-width:168px;border:6px solid #fff9ed;border-radius:60px;background:linear-gradient(#fffef8,#fff6e6);box-shadow:0 5px 0 #ccb296,0 9px 12px #79502c2b;padding:5px 28px;font-size:38px;letter-spacing:2px;color:#583a28}
+.switch:before,.round:before{content:"";position:absolute;inset:6px;border:3px dashed #d9c4a6;pointer-events:none;border-radius:inherit}
 .round{border-radius:50%;width:96px;height:96px;top:62px;right:190px;color:#80583c}
-.round:active,.switch button:active{transform:translateY(3px)}
+.round:active,.switch:active{transform:translateY(3px)}
 #reset{width:116px;height:116px;top:52px;right:47px;}
 #reset .labels{position:absolute;top:125px;font-size:32px;line-height:1.2;white-space:nowrap;color:#68472e;letter-spacing:2px}
 #reset small{display:block;letter-spacing:0;font-size:22px;margin-top:6px;font-weight:600}
