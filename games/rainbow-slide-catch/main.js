@@ -1,5 +1,42 @@
 "use strict";
-const levels=[[3,[0,8],[6,2],[0,9]],[3,[3,2],[5,0],[]],[3,[8,2],[6,0],[1]],[3,[0,7],[8,1],[]],[3,[4,0],[8,2],[12]],[3,[8,0],[6,5],[0,5]],[3,[8,3],[0,2],[14]],[3,[4,6],[8,2],[2,9]],[4,[5,0],[12,15],[7,18]],[4,[7,13],[12,0],[0,15]],[4,[9,3],[1,12],[8,23,0]],[4,[4,10,3],[11,12,15],[3,12]],[4,[8,7,2],[15,0,10],[19,21,4]],[4,[1,8,10],[13,3,0],[16,7]],[4,[8,7,15],[3,4,5],[9,2,28]],[4,[7,2,5],[4,13,15],[0,15,13]],[4,[5,11,2],[13,0,8],[12,26,21,2]],[4,[10,13,1],[0,3,8],[23,8,26]],[4,[6,8,15],[14,3,0],[20,1,26,16]],[4,[4,15,13],[3,6,1],[1,20,12,26]],[4,[13,5,10],[2,15,8],[21,12,8]],[4,[10,3,1],[0,8,12],[10,19,8,28]],[4,[6,3,1],[4,10,15],[0,26,11]],[5,[17,15,7],[0,9,24],[44,37,10,15]],[5,[22,24,5],[4,1,16],[9,40,24,30]],[5,[8,0,24],[20,23,6],[44,20,6,39,36]],[5,[14,2,16],[0,20,4],[46,42,36,31]],[5,[2,23,6],[21,0,24],[5,35,1,7,32]],[5,[18,21,4],[5,2,15],[1,36,15,4,26,12]],[5,[10,20,7],[19,4,23],[13,11,15,36,46,25]]];
+const DIFFS={
+ easy:{n:3,count:2,steps:[2,4],walls:[0,2],label:'簡單'},
+ normal:{n:4,count:3,steps:[4,6],walls:[2,4],label:'普通'},
+ hard:{n:5,count:3,steps:[6,9],walls:[3,6],label:'困難'}
+};
+const FALLBACK={
+ easy:[3,[0,8],[6,2],[0,9]],
+ normal:[4,[4,10,3],[11,12,15],[3,12]],
+ hard:[5,[17,15,7],[0,9,24],[44,37,10,15]]
+};
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function take(n,count){return shuffle([...Array(n*n).keys()]).slice(0,count)}
+function randomWalls(n,count){
+ let opts=[];
+ for(let p=0;p<n*n;p++){if(p%n<n-1)opts.push(p<<1);if(p<n*(n-1))opts.push(p<<1|1)}
+ return shuffle(opts).slice(0,count)
+}
+function makeLevel(diff){
+ let spec=DIFFS[diff]||DIFFS.easy;
+ for(let t=0;t<700;t++){
+  let goals=take(spec.n,spec.count),start=take(spec.n,spec.count);
+  if(start.filter((p,i)=>p!=goals[i]).length<2)continue;
+  let walls=randomWalls(spec.n,spec.walls[0]+Math.random()*(spec.walls[1]-spec.walls[0]+1)|0);
+  let raw=[spec.n,start,goals,walls],board=setup(raw),s=search(board,encode(start))[0];
+  if(s>=spec.steps[0]&&s<=spec.steps[1])return raw
+ }
+ return FALLBACK[diff]||FALLBACK.easy
+}
+function validLevel(raw,diff){
+ let spec=DIFFS[diff];
+ if(!spec||!Array.isArray(raw)||raw[0]!=spec.n||!Array.isArray(raw[1])||!Array.isArray(raw[2])||!Array.isArray(raw[3]))return false;
+ if(raw[1].length!=spec.count||raw[2].length!=spec.count)return false;
+ if(raw[3].length<spec.walls[0]||raw[3].length>spec.walls[1])return false;
+ try{
+  let b=setup(raw),s=search(b,encode(raw[1]))[0];
+  return s>=spec.steps[0]&&s<=spec.steps[1]
+ }catch{return false}
+}
 function encode(a){return a[0]|a[1]<<5|a[2]<<10}
 function setup([n,start,goals,walls]){
  let edges=Array.from({length:n*n},(_,p)=>[p%n<n-1?p+1:-1,p<n*(n-1)?p+n:-1,p%n?p-1:-1,p>=n?p-n:-1]);
@@ -29,24 +66,25 @@ function search(b,k){
  return [-1,-1]
 }
 function runSelfCheck(){
- let errors=[],solvable=0,steps=[],unique=new Set;
- levels.forEach((l,id)=>{
-  try{
-   let b=setup(l),{n,start,goals,walls,edges,count}=b,k=encode(start),t=id<8?0:id<20?1:2,s=search(b,k)[0],key=JSON.stringify(l);
-   steps.push(s);
-   if(s>=2)solvable++;
-   if(unique.has(key)||n<(t?4:3)||n>3+t||count<(t==2?3:2)||count>(t?3:2)||s<[2,4,6][t]||s>[4,6,9][t]||walls.length<[0,2,3][t]||walls.length>[2,4,6][t])throw 'level';
-   unique.add(key);
-   if(goals.length!=count||[...start,...goals].some(p=>!edges[p])||[start,goals,walls].some(a=>a.length!=new Set(a).size)||start.filter((p,i)=>p!=goals[i]).length<2)throw 'position';
-   for(let w of walls){
-    let p=w>>1,d=w&1,y=p+(d?n:1);
-    if((!d&&y%n==0)||edges[p][d]!=-1||edges[y][d+2]!=-1)throw 'wall'
-   }
-   edges.forEach((a,p)=>a.forEach((y,d)=>{if(y>=0&&edges[y][d^2]!=p)throw 'edge'}))
-  }catch(e){errors.push([id+1,String(e)])}
- });
- let totalLevels=levels.length;
- if(totalLevels!=30)errors.push('count');
+ let errors=[],solvable=0,steps=[],totalLevels=0;
+ for(let diff of Object.keys(DIFFS)){
+  let spec=DIFFS[diff];
+  for(let id=0;id<8;id++){
+   totalLevels++;
+   try{
+    let l=makeLevel(diff),b=setup(l),{n,start,goals,walls,edges,count}=b,k=encode(start),s=search(b,k)[0];
+    steps.push(s);
+    if(s>=2)solvable++;
+    if(n!=spec.n||count!=spec.count||s<spec.steps[0]||s>spec.steps[1]||walls.length<spec.walls[0]||walls.length>spec.walls[1])throw 'level';
+    if(goals.length!=count||[...start,...goals].some(p=>!edges[p])||[start,goals,walls].some(a=>a.length!=new Set(a).size)||start.filter((p,i)=>p!=goals[i]).length<2)throw 'position';
+    for(let w of walls){
+     let p=w>>1,d=w&1,y=p+(d?n:1);
+     if((!d&&y%n==0)||edges[p][d]!=-1||edges[y][d+2]!=-1)throw 'wall'
+    }
+    edges.forEach((a,p)=>a.forEach((y,d)=>{if(y>=0&&edges[y][d^2]!=p)throw 'edge'}))
+   }catch(e){errors.push([diff,id+1,String(e)])}
+  }
+ }
  console.info('[SELF_CHECK]',{totalLevels,solvable,errors});
  return {totalLevels,solvable,errors,steps}
 }
@@ -166,7 +204,7 @@ function lowerUI(){
  let size=mobile?Math.min(1.15,(W-48)/548,((H-B)/2-15)/293):side,
  x=mobile?W/2-274*size:(W-B)*.041,y=H-293*size;
  let bubble=P('M21 0H148Q170 0 170 22V62Q170 84 148 84H49Q43 98 19 102Q26 94 24 84Q0 84 0 62V22Q0 0 21 0Z','fffefa',cream,2.6)+T(85,35,'撥動動物滑到',21)+T(85,64,'同色軟墊！',21);
- let track=btn('levels',C('press',pill(249,37)+loop(10,i=>E(17+16*i,18.5,5,i*3<level?'68bfc3':'d9e3e6'))+T(202,26,level+' / 30',19)),level+' / 30');
+ let track=btn('levels',C('press',pill(249,37)+loop(10,i=>E(17+16*i,18.5,5,i<Math.min(10,level)?'68bfc3':'d9e3e6'))+T(202,26,stage(level),16)),stage(level));
  put('friend',F(x,y,size,C('shadow',F(135,0,1,G('aria-label="撥動動物滑到同色軟墊！"',bubble))+F(5,65,1,C('buoy',U('otter')))+F(0,227,1,track))+F(205,130,1,P('M0 0Q14-38 26-26Q35-16 0 0','9bdfe7')+P('M7 11Q23 1 28 10Q32 19 7 11','c3bbef'))));
  let undo=btn('undo',C('press',pill(148,53)+P('M27 22Q52 15 47 38M35 12L23 23L36 30','','59b3b4',5)+T(96,34,'退一步',21)), '退一步','id="undo"');
  let sound=btn('sound',C('press',E(0,0,26,white,26,cream,2.3)+P('M-15-6H-9L0-14V14L-9 6H-15Z','5bb4b6')+P(muted?'M6 8L15-8':'M6-6Q12 0 6 6M11-11Q21 0 11 11','','5bb4b6',3)),'音效','aria-pressed="'+!muted+'"');
@@ -192,8 +230,27 @@ let b,state,level,finished=false,moves=[],selected=-1,hint=-1,timeout,hold=0,poi
 try{save=JSON.parse(KPBStorage('rainbow-slide-catch').get(key))||{}}catch{}
 if(typeof save!='object'||Array.isArray(save))save={};
 let muted=!!save.muted,record=()=>{try{KPBStorage('rainbow-slide-catch').set(key,JSON.stringify(save))}catch{}},
- done=i=>save.badges&1<<i-1,pos=(i,k=state)=>k>>i*5&31,dx=[1,0,-1,0],dy=[0,1,0,-1],
- X=p=>pad+(p%b.n+.5)*unit,Y=p=>pad+((p/b.n|0)+.5)*unit,
+ done=i=>!!(save.cleared&&save.cleared[i]),pos=(i,k=state)=>k>>i*5&31,dx=[1,0,-1,0],dy=[0,1,0,-1],
+ diff=['easy','normal','hard'].includes(save.diff)?save.diff:'easy';
+if(!save.cleared||typeof save.cleared!='object')save.cleared={};
+if(save.badges){for(let i=1;i<=30;i++)if(save.badges&1<<i-1)save.cleared[i]=1}
+if(!save.boards||typeof save.boards!='object')save.boards={};
+function boardOf(num){
+ let slot=save.boards[num];
+ if(!slot||!validLevel(slot.raw,slot.diff||diff))save.boards[num]={diff,raw:makeLevel(diff)};
+ return save.boards[num].raw
+}
+function syncDiffs(){
+ let bar=document.getElementById('diffs');
+ if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===diff)))
+}
+function chooseDiff(next){
+ if(!DIFFS[next]||next===diff)return;
+ diff=save.diff=next;
+ delete save.boards[level+1];
+ record();syncDiffs();start(level+1)
+}
+let X=p=>pad+(p%b.n+.5)*unit,Y=p=>pad+((p/b.n|0)+.5)*unit,
  at=(p,s,body)=>F(X(p),Y(p),unit/100*s,body);
 function unlock(){
  if(muted)return;
@@ -264,7 +321,7 @@ function select(i=-1,d=-1){
 }
 function start(num,resume=false){
  level=num;save.level=level;finished=false;
- b=setup(levels[level-1]);state=encode(b.start);moves=[];locked=false;panel='';select();put('dialog','');
+ b=setup(boardOf(level));state=encode(b.start);moves=[];locked=false;panel='';select();put('dialog','');syncDiffs();
  if(resume&&Array.isArray(save.turns)){for(let m of save.turns){if(!Number.isInteger(m)||m<0||m>=b.count*4)break;let k=slide(b,state,m>>2,m&3);if(k==state||k==b.win)break;moves.push(state);state=k}}
  save.turns=resume&&Array.isArray(save.turns)?save.turns.slice(0,moves.length):[];record();
  layout();
@@ -293,29 +350,29 @@ function travel(i,k){
   if(ok)tune(523.25,784);else ping(300,0,.054,.13,160);
   render(ok?i:-1);
   if(state===b.win){
-   locked=true;let fresh=!done(level);save.badges=(save.badges||0)|1<<level-1;
-   finished=save.badges==1073741823&&(fresh||level==30);
+   locked=true;save.cleared[level]=1;finished=false;
    save.turns=[];save.level=nextLevel();record();
    setTimeout(()=>{locked=false;panel='clear';tune(523,659,784,1047);overlay()},440)
   }else record()
  }
 }
-function nextLevel(){return finished?1:level<30?level+1:levels.findIndex((_,i)=>!done(i+1))+1||1}
+function nextLevel(){return level+1}
 function overlay(){
  let menu=panel=='levels',content;
  if(!panel)return put('dialog','');
  if(menu){
-  let cols=mobile?5:6,rows=30/cols,w=cols*106,h=rows*74;
-  let buttons=loop(30,i=>{
-   let l=i+1,x=(i%cols)*106-w/2,y=(i/cols|0)*74-h/2;
-   return F(x,y,1,btn('l'+l,C('press',R(4,6,98,62,19,l==level?'@aqua':done(l)?'fff1c6':'e3f3fc',l==level?'55acb3':done(l)?'ffd477':'c2dfed',2)+T(53,44,stage(l),19)+(done(l)?U('sb',90,12,.44):'')),stage(l)))
+  let last=Math.max(level,...Object.keys(save.cleared).map(Number),1),from=Math.max(1,last-11),count=last-from+1;
+  let cols=mobile?4:6,rows=Math.ceil(count/cols),w=cols*106,h=rows*74;
+  let buttons=loop(count,i=>{
+   let l=from+i,x=(i%cols)*106-w/2,y=(i/cols|0)*74-h/2;
+   return F(x,y,1,btn('l'+l,C('press',R(4,6,98,62,19,l==level?'@aqua':done(l)?'fff1c6':'e3f3fc',l==level?'55acb3':done(l)?'ffd477':'c2dfed',2)+T(53,44,stage(l),16)+(done(l)?U('sb',90,12,.44):'')),stage(l)))
   });
   content=F(0,0,Math.min(1.2,(W-32)/(w+40),(H-52)/(h+40)),C('shadow',R(-w/2-16,-h/2-16,w+32,h+32,32,'fffefa',cream,3)+buttons))
  }else{
-  let next=finished?'再玩一次':'下一關';
+  let next='下一關';
   content=G('style="animation:rise .35s"',C('shadow',R(-176,-118,352,232,36,'fffdf7',cream,3)+
   loop(3,i=>U('sb',(i-1)*79,i==1?-105:-84,i==1?2.14:1.62,(i-1)*14))+
-  T(0,-4,finished?'全部完成！':stage(level),35)+
+  T(0,-4,stage(level),35)+
   btn('next',C('press',R(-106,26,212,67,34,'50a1ab')+R(-106,21,212,65,34,'@aqua','55a6ab',2)+T(0,64,next,30,white)),next)))
  }
  let bits=menu?'':loop(70,i=>{
@@ -400,4 +457,6 @@ window.onkeydown=e=>{
 };
 window.onkeyup=e=>{if(!pointer&&hold&&(e.key=='Enter'||e.key==' '))performance.now()-holdTime>=800?resetDone():cancel()};
 window.onresize=()=>{cancel();layout()};
-start(Number.isInteger(save.level)&&levels[save.level-1]?save.level:1,true);
+syncDiffs();
+document.getElementById('diffs')?.addEventListener('click',e=>{let b=e.target.closest('[data-diff]');if(b)chooseDiff(b.dataset.diff)});
+start(Number.isInteger(save.level)&&save.level>=1?save.level:1,true);
