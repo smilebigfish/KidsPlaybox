@@ -1,32 +1,103 @@
 ---
 name: kpb-ingest
 description: >-
-  KidsPlaybox 新內容自動收錄流程。當使用者要求處理 _inbox/ 或丟入新的遊戲、故事、貼紙書 HTML/資料夾時觸發，自動判斷分類、重構拆檔或接入共用引擎、只壓縮未壓過圖片、自動截圖補縮圖、寫入 src/data/*.js 並完成 validate 與 smoke test。若遇到未知新類型則暫停並提案討論。
+  KidsPlaybox 內容收錄、分類、規劃與重構總流程。當使用者處理 _inbox/、丟入 HTML、要求分類上架、全站或單款遊戲重構、無限遊玩、三檔難度、難度彈窗，或要求把修改需求整理成可重複流程時觸發。已知類型自動做完；新類型或會改掉核心玩法的遊戲先暫停確認。使用者更正判斷後，就地更新本技能。
 ---
 
-# kpb-ingest：新內容自動收錄與上架
+# kpb-ingest：分類、規劃、重構與產品規則
 
-## 流程
+先讀 [judgment.md](judgment.md) 做分類與閘門，遊戲再讀 [product-rules.md](product-rules.md)。拆檔細節交給 `kpb-game-refactor`。遵守根目錄 `AGENTS.md`。
 
-1. **掃描來源**：檢查 `_inbox/`（或使用者指定路徑）內的檔案與目錄。
-2. **類型與分類判別**：
-   - 遊戲（`game`）：確認可對應 `src/data/taxonomy.js` 的 6 大 `theme` × 4 大 `quadrant`；若含 `@media print` 標記 `printable: true`。
-   - 故事貼紙書（`story` / `sticker`）：特徵為含 `const SPR=`、`STORY`、`BOOK`、`START()`。確認 `kind`（`world`/`fable`/`folk`/`bible`）與 `storyId`。
-   - 故事立體長卷（`story` / `scroll`）：特徵為內嵌 Three.js 與 `window.__IMG`。確認 `kind` 與 `storyId`。
-   - 主題貼紙書（`sticker-book`）：特徵為含 `allStickers`、`SYMBOLS` 與 `assets/backgrounds/`、`assets/stickers/`。
-3. **New-Type Gate（強制閘門）**：
-   - 若無法歸入上述既有類型、或需新增篩選分類、或屬未來會量產的全新引擎：
-     **立即暫停自動寫入**，向使用者說明結構特徵與建議新增的分類／資料夾設計，確認後再繼續。
-4. **標準化重構與接線**：
-   - `game`：依 `kpb-game-refactor` 技能拆為 `games/<slug>/{index.html,style.css,main.js[,data.js]}`，接上 `shared/shell/back-pill.js`（外部 Three.js 改指 `shared/vendor/`）。
-   - `story/sticker`：執行 `node scripts/split-story-sticker.mjs <來源檔> <slug>` 拆為殼層 + `sprites.js` + `story.js`。
-   - `story/scroll`：複製至 `stories/<slug>/scroll/index.html` 並確保 `</body>` 前載入 `../../../shared/shell/back-pill.js`。
-   - `sticker-book`：移至 `sticker-books/<slug>/`、扁平化檔名並接入 `shared/engines/sticker-book/`。
-5. **智慧壓圖**：
-   - 對新目錄執行 `npm run media:optimize -- --apply <目標目錄>`（自動跳過已壓縮 JPG/WebP 與 indexed PNG）。
-6. **縮圖與註冊**：
-   - 若 `assets/thumbs/<id>.jpg` 不存在，使用 `node scripts/smoke-test.mjs --filter=<href> --screenshot=assets/thumbs/<id>.jpg` 自動截取 `960×600` 封面縮圖。
-   - 在對應 `src/data/{games,stories,sticker-books}.js` 新增一筆資料（`id` 小寫英文加連字號、全站唯一）。
-7. **驗收與清理**：
-   - 執行 `npm run validate` 與 `npm run test:smoke -- --filter=<slug>`。
-   - 全數通過後清空 `_inbox/` 中已處理的暫存檔，並回報精簡上架摘要。
+## 何時啟動
+
+- 處理 `_inbox/`，或使用者丟入遊戲、故事、貼紙書 HTML／資料夾
+- 要求分類、重新規劃、重構、上架
+- 要求無限遊玩、三檔難度、拿掉關卡上限、統一難度彈窗
+- 要求把這次修改需求整理進流程，讓下次自動跑
+
+## 總流程
+
+複製並追蹤：
+
+```
+- [ ] 1. 收斂需求
+- [ ] 2. 掃描來源
+- [ ] 3. 分類與閘門
+- [ ] 4. 規劃
+- [ ] 5. 實作
+- [ ] 6. 驗證
+- [ ] 7. 回報
+- [ ] 8. 有更正就更新本技能
+```
+
+### 1. 收斂需求
+
+把這次要求收成一張清單，只留會改結果的項目：
+
+- 範圍：新檔、單款、目錄一批、全站
+- 目標體驗：例如無限玩、簡單／普通／困難、點提示彈窗
+- 明確不處理、已完成、要保留的控制
+- 要不要 commit、要不要 push（沒說就不要 commit、不要 push）
+
+需求互相衝突、或會改掉核心玩法時，先問再改。
+
+### 2. 掃描來源
+
+檢查 `_inbox/`、使用者指定路徑，或 `src/data/games.js` 目錄。一次處理使用者指定的範圍。全站產品規則依目錄順序，一款做完再做下一款；使用者明確要求整批時才平行。
+
+### 3. 分類與閘門
+
+依 [judgment.md](judgment.md) 判定類型與處理桶。
+
+已知類型直接做，不重複詢問。碰到 New-Type Gate 或產品閘門，立刻停，說明現況與建議，等使用者決定。
+
+### 4. 規劃
+
+每款先讀現況，再寫最小改法：
+
+- 目標目錄與要拆的檔
+- 要拿掉的上限、關卡字樣、獨立難度列
+- 三檔怎麼拉開：物件數量、盤面大小、干擾
+- 要保留的玩法分頁、角色、記憶秒數、自訂題目、列印
+- 目錄說明若寫著固定上限，一併改 `src/data/games.js`
+
+能沿用 `shared/shell/diff-picker.js`、`shared/utils/storage.js`、`shared/shell/back-pill.js` 就沿用。保留原畫風與操作。
+
+### 5. 實作
+
+- 新遊戲：依 `kpb-game-refactor` 拆成 `games/<slug>/{index.html,style.css,main.js[,data.js]}`，再套 [product-rules.md](product-rules.md)
+- 既有遊戲：只改缺口，不重拆已標準化的檔
+- 故事／貼紙書：維持既有拆檔與引擎接線
+- 只壓未壓過的圖：`npm run media:optimize -- --apply <目標路徑>`
+- 缺縮圖才截 `assets/thumbs/<id>.jpg`
+
+### 6. 驗證
+
+每款改完：
+
+1. 用瀏覽器走一輪：簡單／普通／困難、彈窗切換、桌面 1280×800、手機 390×844，確認不擋返回膠囊
+2. `npm run validate` 必須 0 errors
+
+整批結束再跑 `npm run test:smoke`，必須 0 page errors、0 console errors、0 local 404s。
+
+使用者有要求才 commit；一款一筆，不 push。
+
+### 7. 回報
+
+用短清單回報：已改、已跳過、暫停待確認、驗證結果。不要重貼技能全文。
+
+### 8. 自我更新
+
+使用者更正分類、跳過名單、預設難度、閘門條件、驗證步驟或回報格式時：
+
+1. 改**這一份**技能與其 reference，不要另開新技能
+2. 把更正寫成下次可直接執行的規則
+3. 若更正會改到 `AGENTS.md` 的收錄閘門，一併改那一段
+4. 若更正會取代 `kpb-game-refactor` 或違反 always-on hook，先停下來問
+
+## 既有拆檔與驗收
+
+- 遊戲拆檔：`kpb-game-refactor`
+- 批次拆檔可派 `kpb-porter`，每批 4～6 款
+- 校驗與縮圖可派 `kpb-qa`
+- 主代理負責閘門、產品規則、共用引擎、超過 2,500 行的複雜檔

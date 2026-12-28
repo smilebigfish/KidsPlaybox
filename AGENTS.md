@@ -28,16 +28,17 @@
 
 ## 3. 新內容收錄與「新類型閘門」（New-Type Gate）
 
-當使用者說「處理 `_inbox`」或丟入新檔案時，啟動 `kpb-ingest` 技能：
+當使用者說「處理 `_inbox`」、丟入新檔案、要求分類／重構，或要求全站遊戲產品規則時，啟動 `kpb-ingest` 技能。判斷細節以該技能的 `judgment.md` 與 `product-rules.md` 為準；使用者更正後就地更新該技能。
 
 - **已知類型（自動完成、不重複詢問）**：
-  - `game`：可歸入既有 6 大 `theme` × 4 大 `quadrant`（偵測 `@media print` 自動標記 `printable: true`）。
+  - `game`：可歸入既有 6 大 `theme` × 4 大 `quadrant`（偵測 `@media print` 自動標記 `printable: true`）。遊戲預設可無限玩，並提供簡單／普通／困難；點原本難度提示區塊，用 `shared/shell/diff-picker.js` 切換。
   - `story`：`sticker`（含 `SPR` + `STORY` + `BOOK`）或 `scroll`（3D 立體長卷），可歸入既有 4 大 `kind`，並串接同名 `storyId`。
   - `sticker-book`：符合主題貼紙書結構。
 - **強制暫停討論條件**：
   - 屬於 `tools/`、`lessons/` 或未定義的新 `category`。
   - 既有 `theme` / `quadrant` / `format` / `kind` 無法準確分類，需擴充篩選列。
   - 全新互動引擎且預期未來會量產多篇，需評估是否抽取新 `shared/engines/`。
+  - 遊戲屬於沙盒、觀察、手作、固定課綱或彈珠台，硬加三檔會改掉核心玩法。
 
 ## 4. 模型分級與自動排程規範
 
