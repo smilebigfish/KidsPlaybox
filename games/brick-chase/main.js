@@ -1057,7 +1057,7 @@ function arrestStep(dt){
     pieces.length=0;flag.visible=false;thief.root.visible=true;thief.root.scale.setScalar(1);
     state.win=false;state.hits=0;state.level++;state.energy=1;state.recover=1.43;state.locked=false;state.banana=3.2;
     player.speed=9.15;robber.speed=17.2;
-    $('level').textContent=state.level;$('message').classList.remove('show');pulse('wanted','bump');updateLights();
+    $('message').classList.remove('show');pulse('wanted','bump');updateLights();
     note(660,987,.223,.18,'triangle')
   }
 }
@@ -1067,7 +1067,22 @@ const keys=new Set(),held=()=>turboPointer!==null||keys.has('Space');
 const start=55.72;
 const player={s:start,x:-.61,target:-.61,speed:9.7,vx:0,vy:0,y:0,air:false,squash:0,tilt:0};
 const robber={s:start+11.3,x:.85,target:.85,speed:10.6,vx:0,vy:0,y:0,air:false,squash:0,tilt:0};
+const store=window.KPBStorage('brick-chase');
+const DIFFS={easy:{label:'簡單',curve:2},normal:{label:'普通',curve:6},hard:{label:'困難',curve:11}};
+let tier=DIFFS[store.get('diff')]?store.get('diff'):'easy';
 const state={hits:0,gems:0,level:1,energy:1,locked:false,tap:0,bonus:0,pad:0,slime:0,stagger:0,boost:false,win:false,recover:0,hornCooldown:0,hornTime:0,wobble:0,banana:2.96,turn:1.23,evade:0,hint:true};
+function refreshDiffBar(){
+  $('diffLabel').textContent=DIFFS[tier].label;
+  $('wanted').setAttribute('aria-label','目前難度'+DIFFS[tier].label+'，點一下選擇難度');
+  if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
+function setDiff(key){
+  if(!DIFFS[key]||key===tier)return;
+  tier=key;store.set('diff',key);refreshDiffBar()
+}
+$('wanted').onclick=()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()};
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>tier,setDiff});
+refreshDiffBar();
 const lamps=Array.from($('lamps').children);
 function updateLights(){
   lamps.forEach((el,i)=>el.classList.toggle('on',i<state.hits));
@@ -1193,7 +1208,7 @@ function drive(dt){
   else state.energy=Math.min(1,state.energy+dt*.204);
   if(state.energy<=0)state.locked=true;
   state.boost=turbo||state.bonus>0||state.pad>0;
-  const difficulty=Math.min(12,state.level-1),cruise=12.53+difficulty*.212;
+  const difficulty=DIFFS[tier].curve,cruise=12.53+difficulty*.212;
   let target=cruise+(turbo?7.84:0)+(state.bonus?4.05:0)+(state.pad?7.19:0);
   target=Math.min(target,25.8)*(state.slime?.53:1)*(state.stagger?.64:1);
   p.speed=mix(p.speed,target,diff(state.boost?5:3.83,dt));
