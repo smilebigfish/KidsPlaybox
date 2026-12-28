@@ -27,7 +27,19 @@ function makeRound(setting,prev){
  if(solved(order))[order[0],order[1]]=[order[1],order[0]];
  return {hue,order,light:setting.light.slice()};
 }
-let mode='sort',difficulty=1,lastHue=-1,lastTarget='',lastShape=-1,order=[],selected=null,target,first='',isAnimating=false;
+const KEYS=['easy','normal','hard'],store=window.KPBStorage?.('color-palette-painter');
+let mode='sort',difficulty=Math.max(0,KEYS.indexOf(store?.get('diff')||'normal')),lastHue=-1,lastTarget='',lastShape=-1,order=[],selected=null,target,first='',isAnimating=false;
+if(difficulty<0)difficulty=1;
+function paintDiff(){
+ const cfg=config[difficulty],btn=$('#diff');
+ btn.innerHTML='<svg viewBox="0 0 '+(24*(difficulty+1))+' 24" fill="currentColor" aria-hidden="true">'+Array.from({length:difficulty+1},(_,j)=>'<use href="#star" x="'+(12+j*24)+'" y="12"/>').join('')+'</svg><span>'+cfg.name+'</span>';
+ btn.setAttribute('aria-label','目前難度'+cfg.name+'，點一下選擇難度');
+ if(window.KPBDiffPicker)KPBDiffPicker.refresh()
+}
+function setDiff(key){
+ const i=KEYS.indexOf(key);if(i<0||i===difficulty)return;
+ difficulty=i;store?.set('diff',key);tap();newRound()
+}
 let jobs=new Set(),hintJob;
 function later(fn,ms){const id=setTimeout(()=>{jobs.delete(id);fn()},ms);jobs.add(id);return id}
 function ready(){return !isAnimating}
@@ -228,16 +240,12 @@ function newRound(){
  $('#task').textContent=sort?'從最淺排到最深吧！':'選兩罐顏料，調出這個顏色吧！';
  say(mode);
  $$('.mode').forEach((el,i)=>el.setAttribute('aria-pressed',i===Number(!sort)));
- $$('.level').forEach((el,i)=>el.setAttribute('aria-pressed',i===difficulty));
+ paintDiff();
  if(sort)drawSort(config[difficulty]);else drawMix(config[difficulty]);
 }
 $$('.mode').forEach((el,i)=>el.onclick=()=>{tap();mode=i?'mix':'sort';newRound()});
-config.forEach((cfg,i)=>{
- let btn=document.createElement('button');btn.className='level center';
- btn.innerHTML='<svg viewBox="0 0 '+(24*(i+1))+' 24" fill="currentColor" aria-hidden="true">'+Array.from({length:i+1},(_,j)=>'<use href="#star" x="'+(12+j*24)+'" y="12"/>').join('')+'</svg><span>'+cfg.name+'</span>';
- btn.onclick=()=>{if(difficulty!==i){tap();difficulty=i;newRound()}};
- $('.difficulty').append(btn);
-});
+$('#diff').onclick=()=>{if(window.KPBDiffPicker)KPBDiffPicker.open()};
+if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[difficulty],setDiff});
 const reset=$('#reset'),arc=$('#arc');
 let holding=null,frame=0,progress=0;
 function ring(v){progress=v;arc.setAttribute('stroke-dasharray',v+' 100')}
