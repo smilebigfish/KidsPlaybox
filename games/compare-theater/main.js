@@ -1,6 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id), rnd=a=>a[Math.floor(Math.random()*a.length)], sides=['left','right'];
 const modes=['size','length','weight','quantity','mixed'], labels=['大小','長短','輕重','多寡','混合'], levels=['簡單','普通','困難'];
+const DIFFS=['easy','normal','hard'];
+const store=window.KPBStorage('compare-theater');
+function readLevel(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 0}
+function persistLevel(){try{store.set('diff',DIFFS[level])}catch{}}
 const ink='#795035', edge='#ad805a', hi='#fffdf2';
 const g=(transform,body,attr='')=>'<g '+(transform?'transform="'+transform+'" ':'')+attr+'>'+body+'</g>';
 const at=(x,y,s=1,r=0)=>'translate('+x+' '+y+') rotate('+r+') scale('+s+')';
@@ -71,17 +75,16 @@ $('promptBar').innerHTML=g(at(800,246),
 path('M-295-31Q-295-44-280-44Q0-49 280-44Q295-44 295-31V31Q295 44 280 44Q0 39-280 44Q-295 44-295 31Z','$plate','#b58c64',3.2)+txt(0,16,45,'', '#583820','id="question"')+ref('spark',-362,-28,.78)+ref('spark',-385,-3,.42)+ref('spark',366,-27,.8)+ref('spark',388,-4,.42),sh);
 }
 function difficulty(){
-let out=g('',rect(-104,-175,208,350,35,'$plate','#c59868',3)+rect(-94,-165,188,330,27,'none','#e2c297',2.6,dash),sh)+
-txt(0,-119,29,'難度',ink)+line('M-65-130h18M47-130h18','#dab483',3);
-levels.forEach((v,i)=>{
-out+=g(at(0,-62+i*84),btn('level'+i,v,
-'<g class="press">'+rect(-78,-34,156,68,22,'#faecd3','#dec39e',2.4,focus)+
-rect(-78,-34,156,68,22,'$m0','#84a15b',3,'class="selected"')+
-count(3,j=>rect(-57+j*12,14-(j+1)*10,8,(j+1)*10,4,j<=i?'#76904c':'#fffaf0',j<=i?'#5e7636':'#c6b494',1.6))+
-txt(21,10,28,v)+
-'<g class="selected">'+dot(66,-26,14,'#729d51',hi,3)+line('M60-26l4 4 8-9',hi,3.8)+'</g></g>','level'));
-});
+const name=levels[level];
+let out=g('',rect(-104,-78,208,156,35,'$plate','#c59868',3)+rect(-94,-68,188,136,27,'none','#e2c297',2.6,dash),sh)+
+txt(0,-28,29,'難度',ink)+line('M-65-39h18M47-39h18','#dab483',3)+
+g(at(0,28),btn('diffPlaque','目前難度'+name+'，點一下選擇難度',
+'<g class="press">'+rect(-78,-34,156,68,22,'$m0','#84a15b',3,focus)+
+count(3,j=>rect(-57+j*12,14-(j+1)*10,8,(j+1)*10,4,j<=level?'#76904c':'#fffaf0',j<=level?'#5e7636':'#c6b494',1.6))+
+txt(21,10,28,name)+
+'<g>'+dot(66,-26,14,'#729d51',hi,3)+line('M60-26l4 4 8-9',hi,3.8)+'</g></g>'));
 $('difficulty').innerHTML=g(at(164,525),out);
+$('diffPlaque').onclick=()=>window.KPBDiffPicker?.open();
 }
 function decorate(){
 $('scenery').innerHTML=g('',g(at(55,942,1.87,-17),ref('sprig')+ref('sprig',18,-4,.86,30)+ref('daisy',39,-75,.83)+ref('daisy',83,-39,.52))+g('translate(1550 950) scale(-1.7 1.7)',ref('sprig',0,0,1,-6)+ref('daisy',11,-75,.6))+
@@ -119,6 +122,7 @@ oval(-28,-32,12,8.5,'#603923','#482c1e',2.5)+oval(-31,-35,5,2.3,'#c28866');
 $('guide').innerHTML=g(at(1418,692,1.11),'<g class="hedge">'+body+'<g class="face">'+head+'</g></g>')+
 g(at(1418,423),path('M-124-23Q-124-79-79-79H75Q124-79 124-31V26Q124 69 78 69H-33Q-45 80-32 101Q-61 94-70 69H-83Q-124 69-124 25Z','$plate','#ba9268',3.2,'class="bubble"')+'<g id="talk"></g>',sh);
 }
+let level=readLevel();
 header();difficulty();decorate();hedgehog();
 const woodInk='#895332';
 function board(x,y,w,h,option){
@@ -232,7 +236,7 @@ const config=[
 ];
 function fresh(){return {last:-1,run:0,current:null,isAnimating:false}}
 const state=fresh();
-let active='weight',level=0,muted=false,ctx,delay,hintTime,tall=false,spoken=[];
+let active='weight',muted=false,ctx,delay,hintTime,tall=false,spoken=[];
 function nextTrial(mode,lv,s,opening=false){
 const spec=config[lv];
 if(mode==='mixed')mode=rnd(modes.slice(0,4).filter(x=>x!==s.current?.mode));
@@ -269,7 +273,7 @@ quantity:['一個一個','數數看喔！'],
 weight:t.more?['看一看天平，','重重的那邊會','沉下去喔！']:['看一看天平，','輕輕的會','浮起來喔！']};
 talk(tips[t.mode]);
 modes.forEach(x=>$(x).setAttribute('aria-pressed',x===active));
-levels.forEach((v,i)=>$('level'+i).setAttribute('aria-pressed',i===level));
+difficulty();layout();window.KPBDiffPicker?.refresh();
 render(t);
 }
 function enable(){
@@ -326,7 +330,7 @@ tone('hint');hintTime=setTimeout(()=>el.classList.remove('glow'),1200);
 }
 function select(mode,lv){if(hold)cancelHold(hold.key,true);active=mode;level=lv;tone('click');show()}
 modes.forEach(key=>$(key).addEventListener('click',()=>select(key,level)));
-levels.forEach((v,i)=>$('level'+i).addEventListener('click',()=>select(active,i)));
+function setDiff(key){const i=DIFFS.indexOf(key);if(i>=0&&i!==level){level=i;persistLevel();select(active,i)}}
 $('hint').addEventListener('click',hint);
 $('sound').setAttribute('aria-pressed','true');
 $('sound').addEventListener('click',()=>{
@@ -407,17 +411,8 @@ const paper=bubble.firstElementChild;
 if(!paper.normalShape)paper.normalShape=paper.getAttribute('d');
 paper.setAttribute('d',tall?'M-322-25Q-322-75-272-75H275Q319-75 319-25V-10Q327 8 360 17Q343 33 317 34Q314 74 270 74H-272Q-322 74-322 25Z':paper.normalShape);
 if(spoken.length)talk(spoken);
-move($('difficulty'),tall?'translate(0 1327) scale(1.44)':'');
-if(tall){
-const d=$('difficulty').firstElementChild;
-move(d,'');d.firstElementChild.style.display='none';
-[...d.children].slice(1,3).forEach(n=>n.style.display='none');
-for(let i=0;i<3;i++)move($('level'+i).parentNode,at(92+i*170,0));
-}else{
-const d=$('difficulty').firstElementChild;move(d,at(164,525));
-[...d.children].slice(0,3).forEach(n=>n.style.display='');
-for(let i=0;i<3;i++)move($('level'+i).parentNode,at(0,-62+i*84));
-}
+move($('difficulty'),tall?'translate(376 1327) scale(1.44)':'');
+const d=$('difficulty').firstElementChild;if(d)move(d,tall?'':at(164,525));
 }
 addEventListener('resize',layout);
 window.SELF_CHECK=function(){
@@ -439,4 +434,5 @@ guards&&=lock(s)&&!lock(s);
 check('混合涵蓋四類',seen.size===4);check('答案連續至多兩次',streak);check('相鄰題材不同',repeats);check('大小、長短與多寡差距',ratios);check('天平角度',tilts);check('連點保護',guards);check('重置環待機空白',hold!==null||(+arc.style.strokeDashoffset===100&&+arc.style.opacity===0));
 const passed=checks.every(c=>c.passed);console.info('比一比小劇場',passed?'PASS':'FAIL',checks.length);return {passed,checks};
 };
+window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[level],setDiff});
 layout();show(true);window.SELF_CHECK();
