@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>動物排隊量身高</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="動物排隊量身高">
+<defs>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#FAF5EA"/><stop offset=".65" stop-color="#fff8e5"/><stop offset="1" stop-color="#ffe9ba"/></linearGradient>
+<linearGradient id="wood" x2=".1" y2="1"><stop stop-color="#ffe9b5"/><stop offset=".5" stop-color="#f5d199"/><stop offset="1" stop-color="#e5b277"/></linearGradient>
+<linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#ffefc9"/></linearGradient>
+<linearGradient id="green" x2="0" y2="1"><stop stop-color="#acd98c"/><stop offset="1" stop-color="#79b282"/></linearGradient>
+<linearGradient id="gold" x2=".25" y2="1"><stop stop-color="#fff078"/><stop offset="1" stop-color="#ffad32"/></linearGradient>
+<linearGradient id="tan" x2="0" y2="1"><stop stop-color="#edc88e"/><stop offset="1" stop-color="#d99f65"/></linearGradient>
+<pattern id="grain" width="260" height="71" patternUnits="userSpaceOnUse">
+<g stroke="#975827" stroke-width="1.65" fill="none" opacity=".16">
+<path d="M0 10 Q42 18 100 10T210 11L260 10 M0 56Q43 49 95 56T180 59T260 56 M15 30Q41 36 85 31T164 29 M89 43Q131 34 157 42T233 43 M181 22Q198 18 225 24T257 23 M34 65L73 64 M123 4L165 4"/>
+<ellipse cx="58" cy="44" rx="14" ry="3"/><ellipse cx="58" cy="44" rx="5" ry="1.1"/></g>
+<path d="M0 14Q42 22 100 14T210 15L260 14M103 47Q139 40 165 48T230 47" stroke="#fff7d9" opacity=".26" fill="none" stroke-width="2"/>
+</pattern>
+<pattern id="vert" width="260" height="71" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><rect width="260" height="71" fill="url(#grain)"/></pattern>
+</defs>
+<g id="scene"><g id="world"></g><g id="panel"></g><g id="board"></g><g id="tray"></g><g id="friend"></g>
+<rect id="texture" x="-400" y="-400" width="2400" height="1700" filter="url(#paper)" opacity=".14" style="mix-blend-mode:multiply;pointer-events:none"/>
+<g id="modal"></g></g>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>
