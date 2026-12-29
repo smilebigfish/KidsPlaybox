@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a6d3d8">
+<title>小海龜排貝殼</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="game" aria-label="小海龜排貝殼">
+<svg width="0" height="0" aria-hidden="true"><defs id="defs">
+<filter id="noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<pattern id="papergrain" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" filter="url(#noise)"/></pattern>
+<linearGradient id="water" x2=".45" y2="1"><stop stop-color="#68b9c7"/><stop offset=".6" stop-color="#91d4d3"/><stop offset="1" stop-color="#d0ead8"/></linearGradient>
+<linearGradient id="sand" x2=".18" y2="1"><stop stop-color="#f3d59f"/><stop offset=".53" stop-color="#ffefcf"/><stop offset=".87" stop-color="#fff3db"/><stop offset="1" stop-color="#f9e3ba"/></linearGradient>
+<radialGradient id="shade"><stop stop-color="#a46331" stop-opacity=".37"/><stop offset=".8" stop-color="#b2743c" stop-opacity=".15"/><stop offset="1" stop-color="#c6884d" stop-opacity="0"/></radialGradient>
+<g id="cord" stroke="#aa7a4e" stroke-width="3">
+<circle cx="26" cy="417" r="16" fill="#bc8b5c"/><circle cx="26" cy="418" r="11" stroke="none" fill="#7bbbbb"/>
+<path d="M26 -400V410" stroke-width="19"/><path d="M26 -400V410" stroke="#e3c496" stroke-width="13"/>
+<path d="M20 -400V408" stroke="#ffebbb" stroke-width="3"/>
+<path id="twine" stroke="#b68953" stroke-width="2.5" opacity=".86"/>
+<rect x="8" y="367" width="36" height="15" rx="7" fill="#d9b384"/><path d="M31 370Q16 380 23 410Q30 418 32 407Q26 388 39 375Q39 369 31 370Z" fill="#edc99c"/>
+<path d="M25 389l5 -3M25 400l4 -4" stroke-width="2"/>
+</g>
+<path id="shore" d="M-910 650Q-500 486 -220 549C-128 567 -40 577 58 564C173 549 164 480 303 471S439 492 532 460C636 422 681 479 771 411S913 404 1008 354S1143 257 1249 258C1352 255 1331 177 1443 177S1582 98 1663 102Q1890 128 1933 66T2500 85"/>
+<path id="glint" d="M0 -11Q1 -1 9 0Q1 1 0 11Q-1 1 -9 0Q-1 -1 0 -11Z" fill="#ffffed" stroke="#fffbe0" stroke-width="2"/>
+</defs></svg>
+<svg id="sky" aria-hidden="true">
+<rect id="base" fill="url(#sand)"/>
+<g id="scene">
+<use href="#shore" transform="translate(0 21)" stroke="#e6bd7f" stroke-width="34" fill="none" opacity=".19"/>
+<g id="waves">
+<use href="#shore" transform="translate(0 15)" stroke="#ad7748" stroke-width="8" fill="none" opacity=".17"/>
+<path id="seaBody" fill="url(#water)"/>
+<use href="#shore" stroke="#e8fcf6" stroke-width="29" fill="none" opacity=".55"/>
+<use href="#shore" stroke="#f7fffa" stroke-width="14" transform="translate(0 7)" fill="none" opacity=".85"/>
+<use href="#shore" transform="translate(-42 -67)" stroke="#edfffa" stroke-width="20" fill="none" opacity=".25"/>
+<use href="#shore" transform="translate(38 -128)" stroke="#4dabb9" stroke-width="37" fill="none" opacity=".15"/>
+<g stroke="#f6fffa" fill="none">
+<path d="M-260 466Q-160 430 -52 486T102 498Q147 465 209 458T321 425M-80 385Q10 429 115 382T276 373T371 337M1211 182Q1273 195 1327 141T1442 104T1630 5M1172 45Q1231 75 1284 44T1393 37M-46 69Q-5 74 32 47T99 29" opacity=".42" stroke-width="6"/>
+<path d="M-58 519C9 459 11 563 49 512S123 528 153 500S167 466 229 460M1220 223Q1264 252 1301 198T1388 179M1443 136Q1500 86 1541 112T1667 52" stroke-width="4" opacity=".51"/>
+</g><g id="foam"></g>
+<path id="sea"/>
+</g></g>
+<g id="specks"></g>
+</svg>
+<h1 id="title" class="paper"><span>小海龜</span><span>排貝殼</span></h1>
+<section id="board" aria-label="貝殼沙坑">
+<svg viewBox="0 0 52 440" class="rope"><use href="#cord"/></svg><svg viewBox="0 0 52 440" class="rope right"><use href="#cord"/></svg>
+<div id="tray"></div>
+</section>
+<button id="diffPlaque" type="button" aria-label="目前難度簡單，點一下選擇難度">簡單</button>
+<button id="reset" aria-label="按住 0.8 秒重置本輪">
+<span class="disc"><span class="face paper">
+<svg width="87" height="87" viewBox="0 0 100 100" fill="#60402a">
+<path d="M82 32A36 36 0 1 0 85 62" stroke="#60402a" stroke-width="11" fill="none"/>
+<path d="M85 10Q90 6 91 14L91 39Q91 43 86 42L60 38Q54 36 60 31Z"/></svg></span>
+<svg id="ringBox" viewBox="0 0 162 162"><circle id="ring" cx="81" cy="81" r="75" transform="rotate(-90 81 81)" fill="none" stroke="#639849" stroke-width="10" style="stroke-linecap:butt"/></svg>
+</span>重置<small>按住 0.8s</small>
+</button>
+<button id="sound" class="paper" aria-pressed="true" aria-label="音效">
+<svg width="54" height="54" viewBox="0 0 60 60" fill="#66462f" stroke="#66462f" stroke-width="5">
+<path d="M6 23H15L27 12V48L15 37H6Z"/><path class="audible" fill="none" d="M37 21Q46 30 37 39M45 13Q61 30 45 47"/><path class="mute" d="M38 22L54 38M54 22L38 38"/></svg>
+</button>
+<button id="turtle" aria-label="摸摸小海龜">
+<svg viewBox="0 0 440 386" fill="url(#skin)" stroke="#516031" stroke-width="4.6">
+<defs>
+<radialGradient id="skin" cx=".56" cy=".29" r=".8"><stop stop-color="#e3ec90"/><stop offset=".58" stop-color="#c2db76"/><stop offset=".89" stop-color="#92b85b"/><stop offset="1" stop-color="#759a4d"/></radialGradient>
+<linearGradient id="flipper" x1=".8" x2=".1" y2="1"><stop stop-color="#d3e784"/><stop offset=".57" stop-color="#acca65"/><stop offset="1" stop-color="#729644"/></linearGradient>
+<linearGradient id="armor" x1=".22" y1=".1" x2=".72" y2=".8"><stop stop-color="#c9dc78"/><stop offset=".35" stop-color="#9ac260"/><stop offset=".73" stop-color="#78a253"/><stop offset="1" stop-color="#518044"/></linearGradient>
+<radialGradient id="chest" cx=".75" cy=".26" r=".8"><stop stop-color="#fff7c3"/><stop offset=".6" stop-color="#f5da94"/><stop offset="1" stop-color="#d8aa62"/></radialGradient>
+<radialGradient id="rouge"><stop stop-color="#ff9c76"/><stop offset="1" stop-color="#ffa582" stop-opacity="0"/></radialGradient>
+<linearGradient id="iris" x2="0" y2="1"><stop stop-color="#342819"/><stop offset=".6" stop-color="#49321d"/><stop offset="1" stop-color="#976037"/></linearGradient>
+<g id="eye">
+<ellipse rx="22" ry="27" fill="#fffdeb" stroke="#4a3b22" stroke-width="3.8"/>
+<ellipse cx="3" cy="2" rx="18" ry="23.5" stroke="none" fill="url(#iris)"/>
+<ellipse cx="7" cy="-9" rx="5.8" ry="6.3" stroke="none" fill="#fffef3"/>
+<circle cx="-5" cy="10" r="3.2" stroke="none" fill="#ffedc2"/>
+</g>
+</defs>
+<ellipse cx="199" cy="344" rx="192" ry="34" fill="url(#shade)" stroke="none"/>
+<path d="M62 281Q3 284 24 297Q42 310 85 303Z"/>
+<path d="M147 309Q95 361 142 351Q170 349 193 314Z" fill="#85a34e"/>
+<path d="M63 282Q18 310 11 338Q5 357 40 353Q104 347 121 297Z" fill="url(#flipper)"/>
+<path d="M28 324q12 -19 21 -9t-18 18M53 339q-2 -10 14 -17t9 7t-23 10M18 342q10 -10 14 -3t-11 7" fill="#739c46" stroke="none"/>
+<g id="rightFin">
+<path d="M253 183Q324 201 396 145C422 124 435 138 420 177Q387 256 282 226Z" fill="url(#flipper)"/>
+<g fill="#85aa4d" stroke="none" transform="rotate(-30 375 182)"><ellipse cx="367" cy="170" rx="12" ry="7"/><ellipse cx="389" cy="169" rx="8" ry="5"/><ellipse cx="408" cy="165" rx="6" ry="4"/></g>
+<path d="M391 220Q420 211 426 185M415 221L430 205" fill="none" stroke="#c3985f" stroke-width="3"/>
+</g>
+<path d="M55 278Q84 344 177 329C255 316 333 240 302 183L269 147Q186 172 55 278Z" fill="url(#chest)" stroke="#856336"/>
+<path d="M130 266Q164 305 195 320M172 230Q226 277 265 267M235 217Q274 234 305 219M275 193C290 239 258 310 139 319" stroke="#cba468" fill="none" stroke-width="3.5"/>
+<path d="M172 221Q217 254 245 209Q263 188 308 200L318 157L220 132Z"/>
+<path d="M38 273C48 158 147 117 218 150Q246 173 224 200C193 232 189 324 71 313Q25 308 38 273Z" fill="url(#armor)"/>
+<path d="M35 274Q117 318 178 226Q200 180 219 168L232 186C189 246 187 308 97 314Q10 314 35 274Z" fill="#a0ba60"/>
+<g fill="none" stroke="#4e7036" stroke-width="3.7">
+<path d="M46 237L82 222L126 234L145 273M82 222L86 190M126 234L151 182L188 182L204 201M151 182L144 149M65 286L58 307M108 283L114 311M153 263L163 285M183 219L203 234"/>
+<path d="M53 242L82 229L121 240M134 230L155 188L181 188M40 278Q109 310 161 252" stroke="#e1ec8d" opacity=".52"/>
+<path d="M66 214Q104 156 165 153" stroke="#eaf298" stroke-width="8" opacity=".5"/>
+</g>
+<g id="leftFin"><path d="M218 201C182 216 197 253 175 287Q143 337 151 368C156 386 209 361 229 335Q273 275 231 225" fill="url(#flipper)"/>
+<g stroke="none" fill="#799e44" opacity=".85" transform="rotate(26 200 309)">
+<ellipse cx="218" cy="246" rx="6" ry="8"/><ellipse cx="220" cy="272" rx="9" ry="13"/><ellipse cx="198" cy="285" rx="7" ry="10"/><ellipse cx="220" cy="300" rx="8" ry="12"/><ellipse cx="210" cy="326" rx="10" ry="12"/><ellipse cx="189" cy="340" rx="7" ry="10"/><ellipse cx="190" cy="309" rx="5" ry="7"/><ellipse cx="203" cy="356" rx="6" ry="9"/><circle cx="221" cy="341" r="4.8"/><circle cx="199" cy="261" r="4.2"/>
+</g></g>
+<g id="head">
+<path d="M167 143C137 88 170 15 247 9C313 2 351 30 363 76C366 92 383 100 375 131C369 163 331 189 286 195C235 203 185 184 167 143Z"/>
+<path d="M175 68Q189 22 255 17" fill="none" stroke="#fbf5ae" stroke-width="6" opacity=".6"/>
+<g fill="#95b24e" stroke="none" opacity=".64" transform="rotate(-14 250 30)">
+<ellipse cx="203" cy="39" rx="10" ry="7"/><ellipse cx="229" cy="29" rx="13" ry="8"/><ellipse cx="258" cy="22" rx="12" ry="7"/><ellipse cx="249" cy="40" rx="8" ry="6"/><ellipse cx="280" cy="37" rx="6" ry="5"/><ellipse cx="225" cy="48" rx="5" ry="4"/>
+</g>
+<g stroke="none" fill="url(#rouge)"><ellipse cx="216" cy="143" rx="29" ry="21"/><ellipse cx="358" cy="112" rx="20" ry="18"/></g>
+<g id="eyes"><use href="#eye" transform="translate(229 107) rotate(-9)"/><use href="#eye" transform="translate(334 81) rotate(-15) scale(.8 .88)"/></g>
+<path d="M207 69Q210 60 220 60M318 45Q326 40 332 47M283 113l3 2M306 109l-2 3" fill="none" stroke-width="3"/>
+<g id="smile"><path d="M263 135Q299 144 328 124C323 166 289 184 263 135Z" fill="#83402e" stroke="#57391e" stroke-width="3.6"/>
+<path d="M277 152Q294 141 313 153Q294 172 277 152Z" fill="#ff9980" stroke="none"/></g>
+<g fill="#fff7c1" stroke="none"><circle cx="206" cy="140" r="2.6"/><circle cx="215" cy="136" r="2"/><circle cx="354" cy="111" r="2"/></g>
+</g></svg></button>
+<button id="crab" aria-label="跟小螃蟹打招呼">
+<svg viewBox="0 0 256 183" stroke="#98582f" stroke-width="3.6" fill="url(#crabShell)">
+<defs>
+<linearGradient id="crabShell" x2=".23" y2="1"><stop stop-color="#ffda90"/><stop offset=".55" stop-color="#ff9b60"/><stop offset="1" stop-color="#eb7546"/></linearGradient>
+<linearGradient id="grass" x2="1" y2="0"><stop stop-color="#7fa35c"/><stop offset="1" stop-color="#d6d473"/></linearGradient>
+<g id="pincer"><path d="M84 104Q42 102 41 74L51 65Q52 91 84 90Z"/>
+<path d="M43 77C8 66 20 30 45 23Q51 22 47 30L41 49L56 35Q62 29 63 37C72 54 60 78 43 77Z"/>
+<path d="M31 56Q26 50 36 37" fill="none" stroke="#ffe6a9" stroke-width="5"/></g>
+</defs>
+<ellipse cx="128" cy="147" rx="127" ry="27" stroke="none" fill="url(#shade)"/>
+<path d="M174 139Q163 87 135 56Q159 60 182 98Q198 41 169 8Q204 31 200 97Q212 65 244 57Q213 85 205 143Z" fill="url(#grass)" stroke="#81904d"/>
+<g id="clawA"><use href="#pincer"/></g>
+<g id="clawB"><use href="#pincer" transform="translate(224 0) scale(-1 1)"/></g>
+<path d="M76 97Q42 92 41 123Q58 105 76 110Q36 113 55 142Q53 126 80 121L68 144L101 126M147 97Q181 92 182 123Q165 105 147 110Q187 113 168 142Q170 126 143 121L155 144L122 126"/>
+<path d="M92 83L92 63M132 83L132 63" stroke-width="7"/>
+<g fill="#593820" stroke="none"><ellipse cx="92" cy="63" rx="7" ry="9"/><ellipse cx="132" cy="63" rx="7" ry="9"/></g>
+<ellipse cx="112" cy="106" rx="48" ry="31"/>
+<path d="M103 99Q111 112 121 99" fill="none" stroke="#704022"/>
+<g fill="#e56442" stroke="none"><ellipse cx="87" cy="104" rx="7" ry="4"/><ellipse cx="137" cy="104" rx="7" ry="4"/></g>
+<path d="M5 150Q55 112 117 141Q156 109 246 147" fill="#ffebbd" stroke="#d7ae71"/><path d="M93 152L119 140" stroke="#d7ae71"/>
+<path d="M43 144h4M64 151h1M164 135h5M190 146h1M200 142h3" stroke="#d6ae76" stroke-width="5"/>
+</svg></button>
+<div id="beach"></div>
+<div id="prompt" role="status" class="paper"><span></span></div>
+<svg id="grain" aria-hidden="true"><rect width="100%" height="100%" fill="url(#papergrain)"/></svg>
+</main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body></html>

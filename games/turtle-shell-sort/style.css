@@ -1,0 +1,89 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#faedce;color:#5b3e2b;font:700 32px/1.25 "PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;padding:0;touch-action:manipulation;outline:none}
+button:focus-visible{outline:6px solid #3b8f85;outline-offset:5px;border-radius:28px}
+svg{display:block;overflow:visible;pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
+#game{position:absolute;transform-origin:0 0;isolation:isolate;touch-action:none}
+#game>*,:is(.piece,.slot,.mark,.fx){position:absolute}
+#sky{inset:0;width:100%;height:100%}
+#grain{pointer-events:none;z-index:60;mix-blend-mode:multiply;opacity:.13}
+#sea{position:absolute;fill:transparent;pointer-events:fill;cursor:pointer;touch-action:manipulation}
+#waves{animation:tide 8s ease-in-out infinite}
+@keyframes tide{50%{transform:translate(-12px,12px)}}
+.paper{background:linear-gradient(145deg,#fffdf3,#fff5e2);border:3px solid #fffaf0;box-shadow:0 4px 0 #cbab85,0 10px 13px #7c492646,inset 0 0 13px #bc82512b;border-radius:28px}
+.stitch{position:absolute;inset:0;width:100%;height:100%}
+.stitch rect{fill:none;stroke:#c7ae8e;stroke-width:3;stroke-dasharray:9 8}
+#title{left:50px;top:52px;margin:0;text-align:center;width:322px;height:243px;display:grid;place-content:center;font-size:78px;letter-spacing:4px;line-height:1.18;text-shadow:0 3px #e3c79c73;-webkit-text-stroke:2px currentColor}
+#board{left:406px;top:82px;width:790px;height:272px;border:3px solid #b88f67;border-radius:31px;box-shadow:0 5px 0 #b58c63,0 12px 14px #80502b50,inset 0 4px 6px #fff3dc,inset 0 -3px 8px #bd864636;background:linear-gradient(160deg,#f4dfbb,#faebcc 60%,#eed0a7)}
+#board>.stitch rect{stroke:#bc956c}
+#board.wide{left:384px;width:834px}
+.rope{position:absolute;width:52px;bottom:calc(100% - 60px);left:46px}
+.rope.right{left:auto;right:46px}
+#diffPlaque{top:30px;left:568px;min-width:220px;height:91px;padding:0 36px;border-radius:56px;background:linear-gradient(#fff8e8,#f0d9b2);border:6px solid #fff1d4;box-shadow:inset 0 4px 7px #8b572f57,0 3px 0 #be9369,0 7px 11px #78502d40;z-index:4;letter-spacing:2px;font-size:41px;color:#583a25}
+#diffPlaque:active{transform:scale(.97)}
+#reset{right:68px;top:40px;width:177px;border-radius:100px;font-size:45px;line-height:1.28;letter-spacing:2px}
+#reset .disc{position:relative;display:grid;place-items:center;box-shadow:inset 0 4px 8px #9c603a6b,0 6px 0 #b88a5d80,0 11px 15px #6d432c40;background:linear-gradient(145deg,#eacda1,#f3dbb9);width:177px;height:177px;border:8px solid #fff6dc;border-radius:50%;margin:0 auto 13px}
+#reset small{font-weight:600;display:block;font-size:27px;letter-spacing:0}
+.face{position:relative;display:grid;place-items:center;border-radius:50%;height:131px;width:131px}
+#reset:active .face,#sound:active{transform:translateY(3px)}
+#ringBox{position:absolute;inset:0}
+#sound{left:45px;bottom:36px;border-radius:50%;width:92px;height:92px;display:grid;place-items:center}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .audible{display:none}
+#beach{inset:0;pointer-events:none} .piece{pointer-events:auto}
+#tray{position:absolute;inset:67px 27px 26px;display:flex;align-items:center;justify-content:space-evenly;gap:16px}
+.wide #tray{gap:10px;inset-inline:21px}
+.slot{position:relative;flex:1;aspect-ratio:1;background:linear-gradient(148deg,#fff8ec,#fffaf0);border-radius:21px;box-shadow:inset 0 3px 6px #a1683d24,0 2px #fff3dc}
+.slot>.stitch{inset:-1px; width:calc(100% + 2px);height:calc(100% + 2px)}
+.slot>.stitch rect{stroke:#bc9870;stroke-width:3.3}
+.icon{position:absolute;inset:6%;transform:rotate(var(--angle,0deg));display:block;pointer-events:none}
+.icon svg{width:100%;height:100%}
+.piece{border-radius:42%;z-index:5;transform-origin:center;will-change:transform}
+.piece .icon{inset:0;filter:drop-shadow(1px 7px 4px #7444284f)}
+.piece .art{transition:transform .2s}
+@media(hover:hover){.piece:hover .art{transform:translateY(-5px) scale(1.03)}}
+.piece.flying,.piece.drag{z-index:20;pointer-events:none}
+.piece.drag .icon{filter:drop-shadow(2px 17px 8px #7047284d)}
+.slot.filled .icon{filter:drop-shadow(0 4px 3px #7750354a)}
+.slot.hovering{box-shadow:0 0 0 6px #f1be58,inset 0 0 25px #ffdd82}
+.mark{width:27%;right:-4%;bottom:-4%;filter:drop-shadow(0 3px 2px #533e274d);animation:pop .42s both}
+.hint:after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:5px dashed #e99d22;box-shadow:0 0 16px #ffc341,inset 0 0 18px #ffce53;pointer-events:none;animation:honey 1.3s ease-in-out infinite}
+@keyframes honey{50%{opacity:.5;transform:scale(1.045)}}
+#prompt{left:50%;transform:translateX(-50%);bottom:32px;height:86px;border-radius:52px;min-width:590px;display:grid;place-items:center;text-align:center;white-space:nowrap;font-size:36px;letter-spacing:1px;padding:0 40px}
+#prompt span{display:block}
+#turtle{bottom:121px;left:96px;width:435px;border-radius:45%;transform-origin:50% 90%}
+#crab{width:229px;right:26px;bottom:125px;border-radius:50%}
+#turtle>svg,#crab>svg{width:100%}
+#head{transform-origin:206px 199px;animation:breathe 4.8s ease-in-out infinite}
+#smile{transform-origin:295px 137px;transition:transform .2s}.cheer #smile{transform:scale(1.14,1.21)}
+#eyes{transform-origin:0 104px;animation:blink 5.7s infinite}
+#leftFin{transform-origin:226px 217px}
+#rightFin{transform-origin:269px 187px}
+.cheer #leftFin{animation:flap .48s ease-in-out 2}
+.cheer #rightFin{animation:flap .48s ease-in-out 2 reverse}
+.tuck #head{animation:tuck .88s ease-in-out}
+#turtle.win{animation:jig .6s ease-in-out 4}
+#turtle.win :is(#leftFin,#rightFin){animation-iteration-count:5}
+#clawA{transform-origin:80px 104px}
+#clawB{transform-origin:144px 104px}
+.wave #clawA{animation:flap .4s 4}
+.wave #clawB{animation:flap .4s 4 reverse}
+@keyframes breathe{50%{transform:rotate(-2deg) translateY(-4px)}}
+@keyframes blink{0%,44%,47%,100%{transform:scaleY(1)}45.5%{transform:scaleY(.065)}}
+@keyframes tuck{38%,55%{transform:translate(-22px,23px) scale(.48)}78%{transform:scale(1.055)}}
+@keyframes flap{50%{transform:rotate(-24deg)}}
+@keyframes jig{25%{transform:rotate(-4deg) translateY(-14px)}75%{transform:rotate(4deg) translateY(-8px)}}
+@keyframes pop{0%{transform:scale(.25)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.fx{pointer-events:none;z-index:40}
+.fx svg{width:100%;height:100%}
+.tall #title,.tall #reset{z-index:2}
+.tall .rope{left:94px}.tall .rope.right{left:auto;right:138px}
+.tall #title{width:530px;left:36px;top:37px;height:134px;font-size:72px;display:flex;align-items:center}
+.tall #reset{right:31px;top:20px;font-size:35px;width:159px}
+.tall #reset .disc{transform:scale(.82);margin:-10px -9px -5px}
+.tall #sound{left:663px;top:56px;bottom:auto;width:105px;height:105px}
+.tall #board{left:31px;top:291px;width:938px;height:298px}
+.tall #diffPlaque{left:236px;top:219px;height:109px}
+.tall #crab{right:70px;width:278px;bottom:145px}
+.tall #turtle{width:363px;bottom:133px;left:79px}
+.tall #prompt{height:94px;font-size:40px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
