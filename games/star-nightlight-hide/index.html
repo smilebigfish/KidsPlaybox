@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#344671">
+<title>星星夜燈捉迷藏</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main id="world" aria-label="星星夜燈捉迷藏">
+<svg id="sky" aria-hidden="true"></svg>
+<header id="header">
+<svg id="banner" viewBox="0 0 460 159" aria-label="星星夜燈捉迷藏">
+<g stroke="#ac805a" stroke-width="3.5" stroke-linejoin="round">
+<path fill="url(#silk)" d="M75 64L12 87Q6 89 13 96L38 119L25 151Q24 157 30 155L91 140Q102 137 96 111ZM385 64L448 87Q454 89 447 96L422 119L435 151Q436 157 430 155L369 140Q358 137 364 111Z"/>
+<path fill="#c59362" d="M59 114L95 135L98 97M401 114L365 135L362 97"/>
+<rect x="91" y="72" width="276" height="81" rx="19" fill="url(#cream)"/>
+<path fill="url(#silk)" d="M43 48Q40 34 61 28C150 0 310 0 399 28Q420 34 417 48L403 115Q401 123 391 119C309 91 151 91 69 119Q59 123 57 115Z"/>
+<path fill="none" stroke="#fffdf0" stroke-width="4" d="M51 48Q49 39 66 34C162 8 304 8 394 34Q410 39 409 46"/>
+</g>
+<path id="curve" fill="none" d="M42 98 Q230 49 418 98"/>
+<text fill="#70462f" font-size="44" letter-spacing="2" text-anchor="middle" stroke="#70462f" stroke-width="1.2" stroke-linejoin="round"><textPath href="#curve" startOffset="50%">星星夜燈捉迷藏</textPath></text>
+</svg>
+<div id="count"><span id="topText"></span><div id="stars" aria-hidden="true"></div></div>
+<button id="diffPlaque" class="pill" type="button" aria-label="目前難度普通，點一下選擇難度">普通</button>
+<div id="shelf">
+<svg id="wood" viewBox="0 0 336 83" aria-hidden="true"><g stroke="#805842" stroke-width="3" stroke-linejoin="round">
+<path fill="#ba815a" d="M28 40L42 80H57L69 40H269L280 80H295L309 40Z"/>
+<path fill="url(#oak)" d="M3 28L29 5H307L333 28V45Q333 51 326 51H10Q3 51 3 45Z"/>
+<path fill="#edbf82" d="M3 28L29 5H307L333 28Z"/>
+<path fill="none" stroke="#ffdea0" d="M10 31H326"/>
+</g></svg>
+<div id="lamps"></div><div id="label" class="pill">目標夜燈</div>
+</div>
+<div id="times" class="panel"><div id="timeTitle">記住時間：</div><div id="timeOptions" role="group" aria-label="記住時間">
+<button class="choice" data-time="5s">慢 5秒</button><button class="choice" data-time="3s">正常 3秒</button><button class="choice" data-time="free">自由看</button>
+</div></div>
+<button id="hint" class="press" aria-label="提示，再看一次" title="再看一次"><svg viewBox="0 0 100 100"><use href="#round"/><path d="M36 36C37 17 68 19 65 37C64 47 50 46 50 58" stroke="#a7734b" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="50" cy="73" r="5.5" fill="#a7734b"/></svg></button>
+<button id="reset" aria-label="按住 0.8 秒重置"><svg viewBox="0 0 120 120">
+<circle cx="60" cy="61" r="57" fill="#c87355" stroke="#a75c4d" stroke-width="3"/>
+<circle cx="60" cy="58" r="54" fill="url(#coral)" stroke="#ffc6a1" stroke-width="4"/>
+<circle cx="60" cy="58" r="46" fill="none" stroke="#df8466" stroke-width="2"/>
+<g fill="#fff9ed" text-anchor="middle" style="text-shadow:0 2px 2px #b05b47"><text x="60" y="57" font-size="29">重置</text><text x="60" y="82" font-size="16">按住 0.8秒</text></g>
+<circle id="ring" cx="60" cy="60" r="55" stroke="#fff8bf" stroke-width="7" fill="none" transform="rotate(-90 60 60)"/>
+</svg></button>
+</header>
+<div id="grid" role="group" aria-label="動物小屋"></div>
+<div id="owl"><svg id="owlpic" viewBox="0 0 304 400"></svg><div id="bubble" class="panel" aria-live="polite"></div></div>
+<div id="bottom"><div class="pill" id="progress"><span></span></div><button id="action" class="pill press" hidden>蓋起來</button></div>
+<button id="sound" aria-label="靜音" aria-pressed="false" class="press"><svg viewBox="0 0 100 100"><use href="#round"/><g fill="#93623e" stroke="#93623e" stroke-linejoin="round" stroke-width="6" stroke-linecap="round"><path d="M26 43H35L49 31V67L35 56H26Z"/><path class="waves" fill="none" d="M60 40Q69 49 60 58M69 33Q84 49 69 65"/><path class="muted" d="M61 42L76 57M76 42L61 57"/></g></svg></button>
+<svg id="rain" aria-hidden="true"></svg>
+</main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body></html>
