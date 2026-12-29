@@ -73,6 +73,7 @@ export const GAME_ITEMS = [
   { id: 'capybara-stamp', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '小水豚蓋印章', description: '記住順序，把印章一枚枚蓋上去', ageRange: '4 歲以上', href: 'games/capybara-stamp/index.html' },
   { id: 'bunny-fishing-lines', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '小兔釣魚線牽牽樂', description: '沿著釣魚線，找出線的另一頭是什麼', ageRange: '3 歲以上', href: 'games/bunny-fishing-lines/index.html' },
   { id: 'hippo-pull-strips', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '小河馬抽紙條', description: '記住順序，抽出沒被壓住的紙條', ageRange: '4 歲以上', href: 'games/hippo-pull-strips/index.html' },
+  { id: 'seal-bay-rafts', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '小海豹海灣找木筏', description: '依提示在海灣格子裡找出木筏', ageRange: '4 歲以上', href: 'games/seal-bay-rafts/index.html' },
   /* 創作與探索 */
   { id: 'prism-tiles', category: 'game', theme: 'create', quadrant: 'play', title: '磁力片積木', description: '用彩色磁力片拼出立體造型', ageRange: '3 歲以上', href: 'games/prism-tiles/index.html' },
   { id: 'chase-monsters-away', category: 'game', theme: 'create', quadrant: 'play', title: '趕走小怪獸', description: '移動家具、切換燈光，把小怪獸送到窗邊', ageRange: '3 歲以上', href: 'games/chase-monsters-away/index.html' },
