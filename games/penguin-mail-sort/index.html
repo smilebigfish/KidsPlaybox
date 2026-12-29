@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf7">
+<title>郵差小企鵝分信件</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" aria-label="郵差小企鵝分信件">
+<defs id="defs">
+ <pattern id="dots" width="102" height="96" patternUnits="userSpaceOnUse"><circle cx="88" cy="20" r="7.3" fill="#efe8dc"/><circle cx="37" cy="68" r="7.3" fill="#efe8dc"/></pattern>
+ <filter id="paperShadow" x="-35%" y="-45%" width="175%" height="205%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="7" stdDeviation="6.2" flood-color="#82502c" flood-opacity=".19"/></filter>
+ <filter id="lift" x="-38%" y="-50%" width="185%" height="220%" color-interpolation-filters="sRGB"><feDropShadow dx="2" dy="14" stdDeviation="9" flood-color="#80552e" flood-opacity=".23"/></filter>
+ <radialGradient id="aura"><stop stop-color="#fff3a1"/><stop offset=".62" stop-color="#ffe379" stop-opacity=".9"/><stop offset="1" stop-color="#ffd35d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="paper" x1="0" y1=".15" x2=".2" y2="1"><stop stop-color="#fffef7"/><stop offset="1" stop-color="#fff2d7"/></linearGradient>
+ <linearGradient id="wood" x2=".1" y2="1"><stop stop-color="#f6deb7"/><stop offset="1" stop-color="#f4d4a8"/></linearGradient>
+ <linearGradient id="rubber" x1="0" y1=".2" x2="1" y2="0"><stop stop-color="#bd8054"/><stop offset=".48" stop-color="#efc38c"/><stop offset="1" stop-color="#c88b58"/></linearGradient>
+ <linearGradient id="capBlue" x2=".2" y2="1"><stop stop-color="#a5d3e6"/><stop offset="1" stop-color="#6088ab"/></linearGradient>
+ <path id="blinkStar" d="M0-17Q2-3 14 0Q2 3 0 17Q-2 3-14 0Q-2-3 0-17Z"/>
+ <path id="star" d="M0-18L5-6L18-5L8 4L11 17L0 10L-11 17L-8 4L-18-5L-5-6Z"/>
+ <path id="heart" d="M0 16C-36-7-13-23 0-10C13-23 36-7 0 16Z"/>
+ <path id="diamond" d="M0-18L16 0L0 18L-16 0Z"/>
+ <circle id="circle" r="15.5"/>
+ <g id="flower">
+  <circle cx="-13" cy="-4" r="9"/><circle cx="-1" cy="-13" r="9"/><circle cx="12" cy="-5" r="9"/><circle cx="9" cy="11" r="9"/><circle cx="-7" cy="11" r="9"/><circle r="6.7" fill="#ffe5a7"/>
+ </g>
+ <g id="muzzle" stroke="#87543a" stroke-width="3" fill="none">
+  <path d="M-10 7Q-5 15 0 6Q5 15 10 7M0 6V1"/>
+  <path d="M-5-2Q-5-6 0-5Q6-6 5-2L0 2Z" fill="#87543a" stroke-width="2"/>
+ </g>
+ <g id="cheeks" fill="#f6a696"><ellipse cx="-31" cy="7" rx="7.5" ry="4.5"/><ellipse cx="31" cy="7" rx="7.5" ry="4.5"/></g>
+ <g id="bear">
+  <g stroke="#ae6344" stroke-width="3.8" fill="#eaa780">
+   <path d="M-37-20C-64-47-33-65-20-45Q0-53 20-45C39-65 62-39 39-20C61 26 26 36 0 36C-28 36-61 24-37-20Z"/>
+  </g>
+  <path d="M-37-33Q-44-42-35-45Q-30-46-27-40ZM36-33Q45-42 35-45Q29-46 27-40Z" fill="#bd7655"/>
+  <ellipse cy="8" rx="20" ry="15" fill="#ffdbb4"/>
+  <g fill="#78432f"><ellipse cx="-21" cy="-9" rx="4.4" ry="5.6"/><ellipse cx="21" cy="-9" rx="4.4" ry="5.6"/></g>
+  <use href="#muzzle"/><use href="#cheeks" opacity=".77"/>
+ </g>
+ <g id="bunny">
+  <path d="M-27-32C-53-87-13-98-8-40Q0-42 8-40C13-98 53-87 27-32C55-3 39 29 0 27C-39 29-55-3-27-32Z" fill="#e1f3fa" stroke="#658da1" stroke-width="3.8"/>
+  <path d="M-24-38C-37-71-23-78-17-45Q-16-37-24-38M24-38C37-71 23-78 17-45Q16-37 24-38" fill="#f7baac"/>
+  <g fill="#4b6d83"><ellipse cx="-18" cy="-6" rx="4.2" ry="5.2"/><ellipse cx="18" cy="-6" rx="4.2" ry="5.2"/></g>
+  <path d="M-8 6Q-4 13 0 5Q4 13 8 6M0 5V1M-3-1H3L0 2Z" stroke="#526f83" stroke-width="3.1" fill="none"/>
+  <g fill="#f6b6aa"><ellipse cx="-27" cy="5" rx="6.2" ry="4.4"/><ellipse cx="27" cy="5" rx="6.2" ry="4.4"/></g>
+ </g>
+ <g id="cat">
+  <path d="M-41-18Q-47-58-37-55Q-26-54-16-43Q0-47 16-43Q26-54 37-55Q47-58 41-18C58 17 32 34 0 34C-32 34-58 17-41-18Z" fill="#ffdc86" stroke="#bd873c" stroke-width="3.8"/>
+  <path d="M-36-28L-36-46L-23-39ZM36-28L36-46L23-39Z" fill="#ee9b71"/>
+  <path d="M-12-42l3 11M0-43v13M12-42l-3 11" stroke="#e6a64d" stroke-width="5.3"/>
+  <g fill="#87522c"><ellipse cx="-20" cy="-6" rx="4.2" ry="5.2"/><ellipse cx="20" cy="-6" rx="4.2" ry="5.2"/></g>
+  <use href="#muzzle" transform="scale(.88)"/><use href="#cheeks"/>
+  <path d="M-37 2l-14-2M-37 9l-14 4M37 2l14-2M37 9l14 4" stroke="#ac7836" fill="none" stroke-width="3.3"/>
+ </g>
+ <g id="fox">
+  <path d="M-40-16Q-51-65-42-61L-16-43Q0-47 16-43L42-61Q51-65 40-16L49 1Q42 21 0 35Q-42 21-49 1Z" fill="#ee9f64" stroke="#ae643a" stroke-width="3.8"/>
+  <path d="M-39-49L-35-30L-25-39M39-49L35-30L25-39" fill="#ffdfc0"/>
+  <path d="M-43 1Q-18-5 0 9Q20-5 43 1Q33 19 0 31Q-33 19-43 1Z" fill="#fff5d8"/>
+  <path d="M-28-7q7-11 14 0M14-7q7-11 14 0" fill="none" stroke="#77462c" stroke-width="4"/>
+  <use href="#muzzle" y="6"/><use href="#cheeks"/>
+ </g>
+ <pattern id="stripes" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="7" height="24" fill="#edbc80"/></pattern>
+ <pattern id="spots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3.6" fill="#c9996c"/><circle cx="25" cy="25" r="3.6" fill="#c9996c"/></pattern>
+ <pattern id="waves" width="42" height="20" patternUnits="userSpaceOnUse"><path d="M-1 10q11-9 22 0t22 0" fill="none" stroke="#c19765" stroke-width="3.2"/></pattern>
+ <pattern id="plaid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 8h28M7 0v28" stroke="#d7a265" stroke-width="6"/></pattern>
+ <g id="stampArt" stroke="#96603c" stroke-width="4.4">
+  <path d="M-51-15V2Q0 30 51 2V-15Z" fill="#635563" stroke="#65505a"/>
+  <ellipse cy="-11" rx="53" ry="21" fill="#e5c9a2"/>
+  <path d="M-58-40V-17C-58 13 58 13 58-17V-40Z" fill="url(#rubber)"/>
+  <ellipse cy="-40" rx="58" ry="24" fill="#edbd85"/>
+  <ellipse cy="-42" rx="30" ry="13" fill="#bd8050" opacity=".54" stroke="none"/>
+  <path d="M-25-46C-8-77-32-97-32-124C-32-173 32-173 32-124C32-97 8-77 25-46Q24-31 0-32Q-24-31-25-46Z" fill="url(#rubber)"/>
+  <path d="M-23-54Q0-43 23-54" stroke="#bc8151" stroke-width="3" fill="none"/>
+  <ellipse transform="translate(-12 -137) rotate(34)" rx="7" ry="13" fill="#ffe5b1" stroke="none" opacity=".8"/>
+  <path d="M-45-23q6 6 15 7" stroke="#ffe2ac" stroke-width="5"/>
+ </g>
+</defs>
+<g id="wall">
+ <rect x="-1500" y="-1500" width="5000" height="4800" fill="#fffdf7"/>
+ <rect x="-1500" y="-1500" width="5000" height="4800" fill="url(#dots)" opacity=".8"/>
+</g>
+<g id="decor"></g>
+<g id="boxes"></g>
+<g id="tray">
+ <path d="M-468 209H468V900H-468Z" fill="#e5bc91" stroke="#bd8d66" stroke-width="4"/>
+ <path d="M-468 210V251H468V210M-426 223V900M426 223V900" stroke="#be916a" stroke-width="4" fill="#d6a779"/>
+ <path d="M-496 177H496V212Q496 229 475 229H-475Q-496 229-496 212Z" fill="#e7c295" stroke="#bf9169" stroke-width="4"/>
+ <path d="M-492 168L-410 19Q-401 1-379 1H379Q401 1 410 19L492 168Q505 199 470 199H-470Q-505 199-492 168Z" fill="#fceaca" stroke="#c0956e" stroke-width="4"/>
+ <path d="M-467 168L-385 25Q-377 14-366 14H366Q377 14 385 25L467 168Q473 181 456 181H-456Q-473 181-467 168Z" stroke="#c09369" stroke-width="3.5" fill="#dfb688"/>
+ <path d="M-455 180L-376 47Q-371 38-356 38H356Q371 38 376 47L455 180Z" fill="url(#wood)" stroke="#c39671" stroke-width="3.5"/>
+ <path d="M-377 17l4 20M377 17l-4 20M-271 112h49m17 0h4M-376 146l88-1M92 83l29-1m15 1h10m6-22h34M362 164l28-1" fill="none" stroke="#be9163" stroke-width="3.7" opacity=".46"/>
+ <use href="#flower" transform="translate(-332 78) scale(.81)" fill="#fff7de"/>
+ <circle cx="-367" cy="131" r="6" fill="#efab87"/><circle cx="-341" cy="146" r="5.6" fill="#9ab8c3"/>
+ <circle cx="397" cy="146" r="5.7" fill="#93b9ae"/>
+ <path d="M-475 188H-181M244 188H460" stroke="#fff8dc" stroke-width="5"/>
+</g>
+<g id="guide"><path d="M-86-1Q-3-58 82 10" fill="none" stroke="#c69d79" stroke-width="4.5" stroke-dasharray="9 18" opacity=".7"/></g>
+<g id="pad" stroke-width="4">
+ <rect x="-101" y="7" width="202" height="54" rx="16" fill="#906544" opacity=".14"/>
+ <path d="M-98 19Q-98 5-80-12H80Q98 5 98 19V39Q98 52 84 52H-84Q-98 52-98 39Z" stroke="#a08b75" fill="#dccdb6"/>
+ <path d="M-98 18L-81-23Q-78-32-65-32H65Q78-32 81-23L98 18Q102 35 84 35H-84Q-102 35-98 18Z" stroke="#ab9581" fill="#fff0d7"/>
+ <path d="M-83 17L-69-17Q-66-23-59-23H59Q66-23 69-17L83 17Q85 24 75 24H-75Q-85 24-83 17Z" stroke="#74695f" fill="#897d75"/>
+ <ellipse cy="5" rx="61" ry="18" fill="#574b43" opacity=".37"/>
+</g>
+<g id="penguin" role="button" aria-label="跟郵差小企鵝打招呼" tabindex="0">
+ <ellipse cy="152" rx="108" ry="21" fill="#a5754c" opacity=".18"/>
+ <g id="bird">
+  <g stroke="#ad6742" stroke-width="3.6" fill="#ffbb61">
+   <path d="M-42 133Q-71 167-43 159Q-30 174-25 160Q-1 169-18 141Z"/>
+   <path d="M23 137Q39 163 56 151Q77 159 75 148Q92 141 69 136L51 129Z"/>
+  </g>
+  <g id="rightWing">
+   <path d="M42 3Q76-2 112-20Q148-30 132 1Q98 48 41 34Z" fill="#435568" stroke="#2e3b50" stroke-width="5"/>
+   <g transform="translate(131 -46) rotate(30)" stroke="#865437" stroke-width="3.8">
+    <path d="M-14 9Q-5 27-13 51C-21 81 23 80 13 51Q5 26 15 10Z" fill="#e2ac71"/>
+    <path d="M-36 0V13C-36 40 36 40 36 13V0Z" fill="#d89963"/>
+    <ellipse rx="36" ry="22" fill="#ffe3b8"/><ellipse rx="28" ry="16" fill="#ddd7c8" stroke="#ab9680" stroke-width="3"/>
+   </g>
+   <ellipse transform="translate(118 17) rotate(18)" rx="10" ry="18" fill="#4e6378" stroke="#324152" stroke-width="3.8"/>
+  </g>
+  <path d="M-69-9C-139 87-78 148 2 146C91 145 114 64 64-16Z" fill="#435365" stroke="#2c394c" stroke-width="5"/>
+  <path d="M-38-22C-75 42-70 139 12 141Q116 133 65-1Z" fill="#fffdf2"/>
+  <path d="M-58 107Q2 147 75 105Q38 167-36 131Z" fill="#e9e2d4" opacity=".75"/>
+  <g id="head">
+   <path d="M-78 6C-116-78-52-127 12-120C71-116 104-59 66-1Q6 37-78 6Z" fill="#435365" stroke="#2c394c" stroke-width="5"/>
+   <path d="M-70-26C-77-87-19-104 5-53C24-116 86-82 74-31Q67 5 34 14L-10 20Q-57 16-70-26" fill="#fffdf2"/>
+   <g id="eyes" fill="#2b364b">
+    <ellipse cx="-27" cy="-43" rx="8.6" ry="10.5"/><ellipse cx="47" cy="-46" rx="8.3" ry="10.4"/>
+    <g fill="#fff"><circle cx="-24.5" cy="-47" r="2.7"/><circle cx="49" cy="-50" r="2.7"/></g>
+   </g>
+   <g fill="#f8bcab"><ellipse cx="-38" cy="-23" rx="12" ry="7"/><ellipse cx="59" cy="-29" rx="10" ry="7"/></g>
+   <path d="M-4-32Q15 4 35-34Z" fill="#be634e" stroke="#9e592f" stroke-width="3.8"/>
+   <path d="M7-26Q15-22 25-27Q18-14 7-26Z" fill="#ffa28a"/>
+   <path d="M-5-34Q14-60 35-35Q38-27 15-28Q-8-26-5-34Z" fill="#ffbd54" stroke="#995b32" stroke-width="3.7"/>
+   <g id="hat" stroke="#30445b" stroke-width="4.5">
+    <g transform="rotate(-12 -16 -112)">
+     <path d="M-78-116C-111-139 10-196 43-148Q53-130 32-118Z" fill="url(#capBlue)"/>
+     <path d="M-66-135Q-17-166 19-151" stroke="#d8ecf4" opacity=".56" fill="none" stroke-width="6"/>
+     <path d="M-78-117Q-27-136 33-120V-105Q-22-114-76-102Z" fill="#7399b7"/>
+     <path d="M-58-108Q12-123 48-102C55-89-7-87-58-108Z" fill="#53657c"/>
+     <circle cx="8" cy="-126" r="11.5" fill="#ffdb89" stroke="#976f42" stroke-width="3.5"/>
+    </g>
+   </g>
+  </g>
+  <path d="M70-5Q36 43-47 89" fill="none" stroke="#895634" stroke-width="15"/>
+  <path d="M70-5Q36 43-47 89" fill="none" stroke="#f0c892" stroke-width="8"/>
+  <g transform="translate(-80 90) rotate(14)" stroke="#99653f" stroke-width="3.6">
+   <rect x="-39" y="-26" width="82" height="64" rx="14" fill="#d6a06a"/><rect x="-46" y="-26" width="77" height="64" rx="14" fill="#ebc08a"/>
+   <path d="M-46-25L36-25Q27 14-8 11Q-42 9-46-25Z" fill="#f2d19d"/>
+   <circle cy="-2" r="5" fill="#c78a53"/>
+  </g>
+  <path id="leftWing" d="M-75 2C-106 21-145 81-111 73Q-73 69-53 33" fill="#435365" stroke="#2c394c" stroke-width="5"/>
+ </g>
+ <rect class="hit" x="-135" y="-171" width="300" height="337" rx="84"/>
+</g>
+<g id="title" class="shadow">
+ <rect width="493" height="106" rx="23" fill="#fff6e4" stroke="#f6e9d4" stroke-width="2"/>
+ <text x="246.5" y="72" font-size="52" style="stroke-width:1.45">郵差小企鵝分信件</text>
+</g>
+<g id="modes" role="group" aria-label="難度"><rect x="140" width="140" height="82" rx="41" fill="#f4ddc6" stroke="#e2c3a6" stroke-width="3"/></g>
+<g id="reset" role="button" aria-label="長按零點八秒重置" tabindex="0">
+ <circle r="65" fill="#fffaf0" stroke="#e2c2a6" stroke-width="3.5"/>
+ <g class="shadow"><circle r="48" fill="#f3d9b6" stroke="#d6ae89" stroke-width="3.6"/><circle cy="-3" r="44" fill="#fff4d7"/></g>
+ <circle id="ring" r="56" stroke="#e6a042" stroke-width="8" stroke-linecap="butt" transform="rotate(-90)" fill="none"/>
+ <path d="M20-9A22 22 0 1 0 21 4M20-9V-22M20-9H7" stroke="#9c6b46" fill="none" stroke-width="5.8"/>
+ <text y="105" font-size="34">重置</text><text y="137" font-size="23" style="font-weight:500;stroke:none;fill:#956f51">按住 0.8s</text>
+ <rect class="hit" x="-72" y="-72" width="144" height="218" rx="55"/>
+</g>
+<g id="prompt" role="status" aria-live="polite" class="shadow">
+ <rect id="bubble" height="78" rx="30" y="-39" fill="#fff9e9" stroke="#f7e8ce" stroke-width="2"/>
+ <text id="message" y="12" font-size="34"></text>
+</g>
+<g id="sound" role="button" tabindex="0" aria-label="音效" aria-pressed="true">
+ <circle r="35" fill="#fff7e4" class="shadow"/>
+ <path d="M-19-7H-12L-2-16V16L-12 7H-19Z" fill="#996544" stroke="#996544" stroke-width="3"/>
+ <path id="speaker" d="M6-8q7 8 0 16M12-14q14 14 0 28" fill="none" stroke="#996544" stroke-width="4"/>
+ <circle class="hit" r="45"/>
+</g>
+<g id="letter" role="button" aria-label="信封，點一下蓋郵戳" tabindex="0">
+ <g id="paperArt" class="shadow">
+  <rect x="-155" y="-98" width="310" height="196" rx="9" fill="url(#paper)" stroke="#be9977" stroke-width="4"/>
+  <rect id="pattern" x="-150" y="-94" width="300" height="187" rx="7" opacity=".22"/>
+  <path d="M-152 87L-23-15Q0-34 23-15L152 87V91Q151 96 144 96H-144Q-153 96-152 87Z" fill="url(#paper)" stroke="#d4b896" stroke-width="3.2"/>
+  <path d="M-152-70L-14 37Q0 47 14 37L152-68V-83H-152Z" fill="#a87652" opacity=".12"/>
+  <path d="M-154-89Q-154-96-145-96H145Q154-96 154-89Q154-82 143-73L17 22Q0 34-17 22L-143-73Q-154-82-154-89Z" fill="url(#paper)" stroke="#caa482" stroke-width="3.3"/>
+  <path id="tinyWaves" d="M11-60q10-6 21 0t21 0t21 0t21 0M11-51q10-6 21 0t21 0t21 0t21 0M11-42q10-6 21 0t21 0t21 0t21 0M11-33q10-6 21 0t21 0t21 0t21 0" fill="none" stroke="#cba98a" stroke-width="2.6"/>
+  <g transform="translate(111 -48)">
+   <g id="corner">
+    <rect x="-33" y="-35" width="66" height="70" rx="6" stroke="#d29b53" stroke-width="3.6" stroke-dasharray="6 7" fill="#fff4d9"/>
+    <rect x="-25" y="-27" width="50" height="54" rx="4" fill="#f4d8aa" opacity=".68"/>
+    <use href="#star" transform="scale(.85)" fill="#fff7db"/>
+   </g>
+  </g>
+  <g id="faint" transform="translate(101 49) rotate(17)" fill="none" stroke="#d8c4a5" stroke-width="2.5">
+   <circle r="27" stroke-dasharray="5 4" stroke-width="4"/><circle r="20"/>
+   <path d="M-13-6H13M-13 0H13M-13 6H13"/>
+  </g>
+  <g id="seal"></g>
+ </g>
+ <rect class="hit" x="-164" y="-107" width="328" height="214" rx="18"/>
+</g>
+<g id="stamp" role="button" aria-label="木頭印章" tabindex="0">
+ <g id="handle"><use href="#stampArt"/></g>
+ <rect class="hit" x="-78" y="-173" width="156" height="206" rx="49"/>
+</g>
+<g id="fx"></g>
+<g id="plane" visibility="hidden">
+ <path d="M-63-39L63-10L-35 36L-26 3Z" fill="#fffef8" stroke="#af9274" stroke-width="3.5"/>
+ <path d="M-27 3L63-10L-11 13L-35 36Z" fill="#9bc6e6" stroke="#6486a0" stroke-width="3.1"/>
+ <path d="M-11 13L63-10L-1 36Z" fill="#e3f3fb" stroke="#6486a0" stroke-width="3"/>
+ <path d="M-94-14h-47M-75 1h-38M-82 15h-27" stroke="#c7a882" stroke-width="4.4" stroke-dasharray="7 11"/>
+</g>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>

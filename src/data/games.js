@@ -32,6 +32,7 @@ export const GAME_ITEMS = [
   { id: 'dolphin-dock', category: 'game', theme: 'animal', quadrant: 'puzzle', title: '小海豚停泊站', description: '記住發光的島，按住前進、放開停靠', ageRange: '4 歲以上', href: 'games/dolphin-dock/index.html' },
   { id: 'turtle-shell-sort', category: 'game', theme: 'animal', quadrant: 'knowledge', title: '小海龜排貝殼', description: '點貝殼，放進一樣形狀的沙坑', ageRange: '3 歲以上', href: 'games/turtle-shell-sort/index.html' },
   { id: 'duck-crosswalk', category: 'game', theme: 'animal', quadrant: 'knowledge', title: '小鴨排隊過馬路', description: '幫小鴨依大小、顏色或數字排隊，綠燈再過馬路', ageRange: '3 歲以上', href: 'games/duck-crosswalk/index.html' },
+  { id: 'penguin-mail-sort', category: 'game', theme: 'animal', quadrant: 'knowledge', title: '郵差小企鵝分信件', description: '蓋郵戳，把信送進顏色和圖形都一樣的信箱', ageRange: '3 歲以上', href: 'games/penguin-mail-sort/index.html' },
   /* 益智解謎 */
   { id: 'balance-hamster-cheese', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '天平小倉鼠吃起司', description: '用食物把天平放平，餵飽小倉鼠', ageRange: '4 歲以上', href: 'games/balance-hamster-cheese/index.html' },
   { id: 'bird-untangle-string', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '小鳥解紅線', description: '交換小鳥位置，把紅線解成金線', ageRange: '4 歲以上', href: 'games/bird-untangle-string/index.html' },
