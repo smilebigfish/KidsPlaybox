@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>小鴨排隊過馬路</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="play" aria-label="小鴨排隊過馬路遊戲">
+<svg id="scene" viewBox="0 0 1600 900" aria-hidden="true">
+<defs>
+ <pattern id="dots" width="104" height="102" patternUnits="userSpaceOnUse"><g fill="#efe8dc" opacity=".7"><circle cx="78" cy="21" r="8"/><circle cx="26" cy="72" r="8"/></g></pattern>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#d0cfca"/><stop offset="1" stop-color="#dcd8d0"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#cde3aa"/><stop offset="1" stop-color="#d6e9b1"/></linearGradient>
+ <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#f4e8d9"/><stop offset="1" stop-color="#f8ebdc"/></linearGradient>
+ <linearGradient id="feather" x2=".22" y2="1"><stop stop-color="#fff1a1"/><stop offset=".6" stop-color="#ffe17d"/><stop offset="1" stop-color="#f6c762"/></linearGradient>
+ <linearGradient id="fur" x2=".15" y2="1"><stop stop-color="#f5d0aa"/><stop offset="1" stop-color="#e8b387"/></linearGradient>
+ <radialGradient id="red"><stop stop-color="#ff9288"/><stop offset="1" stop-color="#ff9980" stop-opacity="0"/></radialGradient>
+ <radialGradient id="green"><stop stop-color="#83efaa"/><stop offset="1" stop-color="#6df8a3" stop-opacity="0"/></radialGradient>
+ <g id="pavement" stroke="#cdbba9" stroke-linejoin="round" stroke-width="3">
+ <path fill="#dfccba" d="M-5 357H480Q512 357 506 386L405 508Q391 524 359 524H-5"/>
+ <path fill="url(#sand)" d="M-5 350H478Q520 350 499 376L402 493Q390 508 355 508H-5"/>
+ <path fill="none" opacity=".64" d="M-5 363H467Q487 363 476 376L390 480Q379 494 357 494H-5M161 363L-8 494M330 363L186 494"/>
+ <path d="M0 504H356Q389 504 401 488L496 373" stroke="#fff6eb" fill="none"/>
+ </g>
+ <g id="sprig" fill="none" stroke="#acc889" stroke-width="5" stroke-linecap="round">
+ <path d="M-12 0l-5 -8M0 -3Q0 -12 4 -16M11 0l6 -8"/>
+ </g>
+ <g id="tuft" stroke="#a8c483" stroke-width="3" fill="#d0e5a9" stroke-linecap="round">
+ <path d="M-21 0Q-40 -29 -10 -8Q-17 -44 2 -25L9 -8Q28 -35 19 0"/>
+ </g>
+ <g id="daisy" stroke-linejoin="round">
+ <path d="M0 3Q-10 31 -6 49" fill="none" stroke="#99b77a" stroke-width="4"/>
+ <path d="M-6 37Q-32 35 -29 21Q-14 17 -6 37M-6 42Q5 21 18 25Q18 42 -6 42" fill="#a2c67d"/>
+ <path d="M-7 -13C-5 -26 10 -23 11 -11C26 -14 26 4 13 5C20 19 4 24 0 13C-12 27 -24 12 -14 3C-29 -3 -19 -20 -7 -13Z" stroke="#d6bc91" stroke-width="2.2" fill="#fff9e4"/>
+ <circle r="7" fill="#f6c374"/>
+ </g>
+ <g id="clover">
+ <path d="M0 0Q-10 34 -2 51" stroke="#91b571" stroke-width="4" fill="none"/>
+ <path d="M0 -5C-21 -39 -42 -8 -11 0C-43 9 -17 39 0 11C11 44 43 16 13 1C47 -11 16 -37 0 -5Z" fill="#b2d48e" stroke="#94b872" stroke-width="3"/>
+ <path d="M-9 -6L7 9M-8 9L9 -6" stroke="#a2c581" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g id="bouquet">
+ <ellipse cx="78" cy="107" rx="24" ry="9" fill="#bcd693"/>
+ <use href="#daisy" transform="translate(38 41) scale(.89) rotate(-23)"/>
+ <use href="#clover" transform="translate(95 62) rotate(12)"/>
+ <use href="#clover" transform="translate(133 91) scale(.61)"/>
+ <use href="#daisy" transform="translate(165 42) scale(.98) rotate(15)"/>
+ </g>
+ <g id="duckfeet" fill="#f69a4c" stroke="#a76836" stroke-width="3.1" stroke-linejoin="round">
+ <path class="footA" d="M59 166L68 168L67 184Q68 195 61 195L39 193Q33 191 39 187Q36 181 57 182Z"/>
+ <path class="footB" d="M99 168L109 164L111 185Q113 195 105 196L83 195Q75 192 81 188Q79 183 100 183Z"/>
+ </g>
+ <g id="bill" stroke="#9f6036" stroke-width="3.1" fill="#f59a50" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M37 85Q27 108 4 96L-2 89Z"/>
+ <path d="M37 85C28 84 24 70 16 74C9 78 8 83 -3 82C-19 82 2 100 26 93Q42 90 37 85Z"/>
+ <path d="M14 80l1 -1" fill="none" stroke-width="2.4"/>
+ </g>
+ <g id="spark" fill="#fff9ce"><path d="M0 -15Q2 -2 12 0Q2 3 0 15Q-2 3 -12 0Q-2 -2 0 -15"/></g>
+</defs>
+<rect width="1600" height="900" fill="#fffdf7"/><rect width="1600" height="300" fill="url(#dots)"/>
+<path fill="#e5e1db" d="M0 282H1600V313H0Z"/>
+<path fill="url(#road)" d="M0 296H1600V530H0Z"/>
+<g fill="#fffdf7">
+<path d="M535 380H579L514 481H458ZM616 380H660L618 481H561ZM697 380H741L721 481H664ZM778 380H822L828 481H772ZM859 380H903L936 481H879ZM940 380H984L1039 481H982ZM1021 380H1065L1142 481H1086Z"/>
+</g>
+<path fill="url(#grass)" d="M0 520H1600V900H0Z"/>
+<use href="#pavement"/><use href="#pavement" transform="translate(1600) scale(-1 1)"/>
+<use href="#tuft" transform="translate(248 531)"/><use href="#tuft" transform="translate(1327 531) scale(-1 1)"/>
+<use href="#tuft" transform="translate(72 647) scale(.8)"/><use href="#tuft" transform="translate(1500 680) scale(.85)"/>
+<g opacity=".85">
+<use href="#sprig" transform="translate(139 570) scale(.8)"/><use href="#sprig" transform="translate(378 744) scale(.72)"/>
+<use href="#sprig" transform="translate(657 558) scale(.75)"/><use href="#sprig" transform="translate(1206 752)"/>
+<use href="#sprig" transform="translate(1543 575)"/><use href="#sprig" transform="translate(308 839) scale(.72)"/>
+<use href="#sprig" transform="translate(1272 848) scale(.7)"/><use href="#sprig" transform="translate(946 555) scale(.6)"/>
+<ellipse cx="112" cy="666" rx="14" ry="6" fill="#b7d395"/><ellipse cx="1430" cy="599" rx="16" ry="7" fill="#b7d395"/>
+<use href="#clover" transform="translate(1468 575) scale(.67)"/><use href="#daisy" transform="translate(1422 571) scale(.54) rotate(-29)"/>
+</g>
+</svg>
+<h1>小鴨排隊過馬路</h1>
+<button id="sound" class="control" aria-pressed="true" aria-label="音效"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" fill="#fff7e2" stroke="#f5d3b9" stroke-width="7"/>
+<path fill="currentColor" d="M17 34Q17 31 21 31H27L38 22Q43 19 43 25V55Q43 61 38 58L27 49H21Q17 49 17 46Z"/>
+<g stroke="currentColor" fill="none" stroke-width="4.6" stroke-linecap="round"><path class="loud" d="M50 33Q56 40 50 47M56 26Q69 40 56 54"/><path class="mute" d="M50 34L62 46M62 34L50 46"/></g></svg></button>
+<button id="diffPlaque" type="button" aria-label="目前難度簡單，點一下選擇難度">簡單</button>
+<button id="reset" class="control" aria-label="按住 0.8 秒重置">
+<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff7e0" stroke="#f4d3b8" stroke-width="10"/>
+<circle id="ring" cx="50" cy="50" r="40" fill="none" stroke="#e58e5b" stroke-width="10" stroke-dasharray="251.32741228718345" stroke-dashoffset="251.32741228718345"/>
+<path d="M66 41A18 18 0 1 0 68 55M66 31V42H55" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="5.4"/></svg>
+<span>重置<small>按住 0.8s</small></span></button>
+<button id="light" aria-label="紅綠燈">
+<svg viewBox="0 0 106 204"><ellipse cx="53" cy="195" rx="24" ry="6" fill="#87674d22"/>
+<g stroke="#838d8c" stroke-width="3.5"><rect x="47" y="84" width="12" height="101" fill="#b5bebd"/><rect x="40" y="159" width="26" height="37" rx="6" fill="#c4cdcc"/><rect x="26" y="5" width="54" height="98" rx="13" fill="#abb7b8"/>
+<rect x="30" y="9" width="46" height="90" rx="11" fill="#c8d0ce" stroke="none"/>
+<circle cx="53" cy="32" r="17.5" fill="#cfa49a"/><circle cx="53" cy="75" r="17.5" fill="#9abbac"/></g>
+<g class="bulb"><g class="onRed"><circle cx="53" cy="32" r="45" fill="url(#red)"/><circle cx="53" cy="32" r="15.8" fill="#ff8573"/><path d="M44 28Q47 22 53 22" stroke="#ffcabe" fill="none" stroke-width="4" stroke-linecap="round"/></g>
+<g class="onGreen"><circle cx="53" cy="75" r="49" fill="url(#green)"/><circle cx="53" cy="75" r="16" fill="#53e68f"/><path d="M44 71Q47 65 53 65" stroke="#d3ffe2" fill="none" stroke-width="4" stroke-linecap="round"/></g></g></svg></button>
+<div id="mother" aria-label="鴨媽媽" role="img">
+<div class="shadow"></div><div class="motion"><div class="float">
+<svg viewBox="0 0 184 224">
+<g stroke-linejoin="round" stroke-linecap="round" stroke="#94603b" stroke-width="3.5">
+<use href="#duckfeet" transform="translate(178 3) scale(-1.1 1.11)"/>
+<path fill="url(#feather)" d="M72 91Q44 123 19 108Q7 99 10 122Q-4 114 10 153C24 187 67 196 108 185C148 175 162 149 143 118L132 94Z"/>
+<path d="M15 131Q34 191 120 173Q98 188 59 184Q19 177 15 131" fill="#efb857" stroke="none" opacity=".75"/>
+<path fill="#ffe58a" d="M61 120Q43 133 30 133Q19 135 31 144Q21 150 38 156Q33 162 52 165Q85 169 92 135"/>
+<path fill="none" stroke="#fff0a5" stroke-width="4" d="M36 137L57 127"/>
+<path fill="#ffd8b1" d="M76 93Q50 67 39 77Q42 87 55 92Q33 95 38 103Q54 109 76 93Z"/>
+<path fill="#f9a88a" d="M112 103Q119 117 116 139L132 139Q134 123 126 104Z"/>
+<path d="M125 106Q135 119 136 143L151 140Q150 115 136 99Z" fill="#ffcca5"/>
+<path d="M138 130L148 128M120 128L129 128" stroke="#fff0d2" stroke-width="5"/>
+<path d="M138 144L139 149M144 143L145 148M149 142L150 147M120 140V145M126 140V145" stroke-width="2.4"/>
+<path fill="#ffccaa" d="M62 86Q61 109 109 116Q148 119 142 94L130 83Z"/>
+<path d="M71 100Q100 118 135 105" fill="none" stroke="#ffeed3" stroke-width="5"/>
+<path fill="url(#feather)" d="M98 14Q109 -4 115 9L115 12Q134 2 124 15C152 19 168 45 158 75Q151 102 114 102C71 103 53 83 60 52Q66 22 98 14Z"/>
+<path d="M69 50Q75 27 97 22" fill="none" stroke="#fff4b1" stroke-width="5"/>
+<g fill="#67432e" stroke="none"><ellipse class="eye" cx="103" cy="63" rx="5.1" ry="7.4"/><ellipse class="eye" cx="145" cy="57" rx="4" ry="6"/><ellipse cx="90" cy="77" rx="10" ry="7" fill="#ffab86"/><circle cx="104" cy="60" r="1.65" fill="#ffefd5"/></g>
+<use href="#bill" transform="translate(174 -9) scale(-1.38 1)"/>
+</g></svg></div></div></div>
+<div id="bear" role="img" aria-label="小熊交通指揮員"><svg viewBox="0 0 340 270">
+<ellipse cx="193" cy="258" rx="69" ry="12" fill="#89674832"/>
+<g stroke="#916044" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g id="arm">
+<path fill="url(#fur)" d="M154 147Q128 147 120 137L99 151Q112 174 150 175Z"/>
+<path fill="#fffdf5" d="M116 131Q114 121 100 123Q76 122 87 145Q94 156 108 150Q117 161 124 152L129 136Q128 126 116 131Z"/>
+<g transform="rotate(-12 99 143)">
+<rect x="93" y="75" width="12" height="92" rx="6" fill="#efc59d"/>
+<circle cx="99" cy="68" r="31" fill="#fff8ed"/>
+<circle id="paddle" cx="99" cy="68" r="24" stroke="none"/>
+<path d="M82 61Q86 53 94 52" fill="none" stroke="#fff7e8" opacity=".7"/>
+</g>
+<path fill="#fffdf5" d="M98 122Q85 118 84 134Q84 152 98 148Q108 142 98 122ZM104 129Q108 113 116 125L119 134" stroke-width="3"/>
+</g>
+<path fill="url(#fur)" d="M159 130Q133 164 144 209L146 234Q133 258 166 258Q185 258 184 229L202 230Q198 259 216 259Q241 261 240 240L242 209L248 187L264 176Q255 144 225 130Z"/>
+<path fill="#ffe6be" stroke="none" d="M161 188C159 137 217 137 220 188C224 231 160 234 161 188Z"/>
+<path d="M169 224Q183 231 202 230M227 163Q238 174 242 189" fill="none"/>
+<path fill="#fffcf2" d="M239 189Q233 179 256 171Q271 167 270 179Q287 197 270 205Q262 208 254 201Q240 211 239 189Z"/>
+<path d="M241 186Q252 178 265 177" stroke="#e4d5c5"/>
+<g id="head">
+<path fill="url(#fur)" d="M134 65C107 49 133 6 161 34Q195 24 230 38C258 8 287 54 257 73C273 125 230 146 190 144C140 144 107 116 134 65Z"/>
+<path fill="#ffe3bd" stroke="none" d="M139 57C122 46 141 30 153 43ZM239 46C257 33 265 53 251 63Z"/>
+<ellipse fill="#ffe5c3" stroke="none" cx="184" cy="108" rx="26" ry="21"/>
+<g stroke="none" fill="#67422e"><ellipse class="eye" cx="157" cy="90" rx="5.4" ry="7"/><ellipse class="eye" cx="216" cy="92" rx="5.4" ry="7"/>
+<ellipse cx="184" cy="101" rx="8.5" ry="5.6"/><g fill="#ff9c81" opacity=".76"><ellipse cx="143" cy="105" rx="10" ry="7"/><ellipse cx="230" cy="108" rx="10" ry="7"/></g></g>
+<path d="M184 104V111Q177 119 171 111M184 111Q191 120 197 111" fill="none" stroke="#6f4531" stroke-width="3"/>
+<g transform="rotate(5 194 39)" stroke="#575467">
+<path d="M151 37Q134 21 155 14L181 3Q191 0 202 5L228 15Q248 22 230 40Z" fill="#637b9c"/>
+<path d="M152 34Q188 25 231 34L227 45L155 44Z" fill="#a4bece"/>
+<path d="M154 41Q192 35 229 42Q221 57 164 56Q141 54 154 41Z" fill="#47556e"/>
+<path d="M172 44L163 52M180 44L171 52" stroke="#8597ad" stroke-width="3"/>
+<path fill="#ffe395" stroke-width="2.4" d="M177 15Q185 16 187 11Q192 15 197 15Q196 27 187 29Q178 26 177 15Z"/>
+</g></g></g></svg></div>
+<button class="flower" id="flowersLeft" aria-label="花叢"><svg viewBox="0 0 192 135"><use href="#bouquet"/></svg></button>
+<button class="flower" id="flowersRight" aria-label="花叢"><svg viewBox="0 0 192 135"><use href="#bouquet"/></svg></button>
+<div id="flock"></div>
+<svg id="fx" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+<div id="prompt" role="status" aria-live="polite"><span id="message"></span><span id="swatches"></span></div>
+</main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>
