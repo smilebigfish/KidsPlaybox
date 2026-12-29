@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec">
+<title>望遠鏡猜猜看</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main aria-label="望遠鏡猜猜看">
+<svg id="bird" viewBox="0 0 110 72"><g stroke="#997555" stroke-width="2.6" stroke-linejoin="round"><path fill="#efbf73" d="M18 32 2 39 20 43"/><path fill="#99c3cd" d="M15 39C15 15 41 12 53 30L102 18 81 48Q44 82 15 39Z"/><path fill="#c9e0df" d="M37 38Q48 10 91 4Q69 47 37 38Z"/><circle fill="#64472d" cx="28" cy="31" r="2"/></g></svg>
+<h1 class="paper">望遠鏡猜猜看</h1>
+<button id="diffPlaque" type="button" aria-label="目前難度簡單，點一下選擇難度">簡單</button>
+<button id="reset" aria-label="按住零點八秒重置本題">
+<svg viewBox="0 0 100 100"><circle id="ring" fill="none" stroke="#d88a48" stroke-width="6" cx="50" cy="50" r="44" stroke-dasharray="276.460154" stroke-dashoffset="276.460154"/></svg>
+<span class="face"><svg viewBox="0 0 48 48"><path d="M41 25A17 17 0 1 1 36 12L40 16M40 6V16H30" fill="none" stroke="currentColor" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/></svg>重置</span><small>按住 0.8s</small></button>
+<div id="scope">
+<button id="fox" aria-label="和小狐狸打招呼">
+<svg viewBox="0 0 190 222" stroke="#79482e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="fur" x2=".38" y2="1"><stop stop-color="#ffbb6f"/><stop offset="1" stop-color="#e88445"/></linearGradient>
+<linearGradient id="tan" x2=".32" y2="1"><stop stop-color="#fff0c8"/><stop offset="1" stop-color="#d7aa6b"/></linearGradient>
+<linearGradient id="cream" x2=".22" y2="1"><stop stop-color="#fff7e7"/><stop offset="1" stop-color="#ffe5c0"/></linearGradient>
+</defs>
+<path fill="url(#fur)" d="M115 192C54 199 65 147 12 174Q28 179 34 201Q54 236 118 213Z"/>
+<path fill="url(#cream)" stroke="none" d="M17 174Q31 180 36 201L45 190 52 196 51 181 59 181Q44 162 17 174"/>
+<path d="M80 146Q62 152 64 198L86 206 105 150Z" fill="#ac7242"/>
+<g id="paw">
+<path d="M94 148Q67 151 47 129C48 115 40 112 37 120L33 127Q16 117 16 128L20 132Q9 133 18 143Q12 151 35 152Q59 176 91 173Z" fill="url(#fur)"/>
+<path d="M44 128Q29 121 27 128Q20 121 16 128L20 132Q9 133 18 143Q12 151 35 152Q47 144 44 128Z" fill="#965434" stroke-width="2"/>
+<ellipse cx="31" cy="140" rx="5" ry="5.5" fill="#f2a977" stroke="none"/>
+<path d="M50 164Q63 153 62 137L90 146 89 177Q66 175 50 164Z" fill="url(#tan)"/>
+<path d="M58 167Q70 155 69 140" fill="none" stroke-width="2"/>
+</g>
+<path fill="url(#tan)" d="M80 138Q116 129 145 133L174 218 74 217Q69 181 80 138Z"/>
+<path d="M80 143Q88 164 81 203L89 204Q99 151 91 145Z" fill="#96663e" stroke-width="2"/>
+<path fill="#f5deab" stroke-width="2" d="M91 141 105 164 116 154 130 162 135 140M116 154 121 218M94 175 112 173 113 191Q109 197 95 193ZM94 175 104 181 112 173"/>
+<circle cx="122" cy="169" r="1.2"/><circle cx="124" cy="188" r="1.2"/>
+<g transform="rotate(-12 98 93)">
+<path fill="url(#fur)" d="M45 83Q23 68 26 26Q51 26 78 54L122 55Q146 24 169 24Q171 62 152 86L158 105 169 103 160 116 167 117Q139 146 101 146Q64 150 30 118L37 116 28 104 39 105Z"/>
+<path fill="#ffdfbb" stroke="none" d="M48 74Q35 63 34 36Q53 40 63 56ZM137 55Q151 38 161 35Q162 59 148 73Z"/>
+<path d="M38 109Q59 100 81 113Q99 98 115 113Q138 99 159 109L154 115 162 118Q134 144 101 144Q65 147 35 119L42 116Z" fill="url(#cream)" stroke="none"/>
+<g fill="#654029" stroke="none">
+<ellipse cx="71" cy="98" rx="5.2" ry="7.2"/><ellipse cx="126" cy="98" rx="5.2" ry="7.2"/>
+<path d="M91 110C89 104 109 104 106 110Q99 122 91 110"/>
+<g fill="#fff9df"><circle cx="70" cy="95" r="1.7"/><circle cx="125" cy="95" r="1.7"/></g>
+<g fill="#f6a584" opacity=".72"><ellipse cx="58" cy="115" rx="9" ry="5.6"/><ellipse cx="138" cy="115" rx="9" ry="5.6"/></g></g>
+<path fill="#934732" d="M87 118Q96 124 109 117Q107 140 93 130Z" stroke-width="2.4"/>
+<path fill="#ffab98" stroke="none" d="M92 126Q100 122 105 126Q100 135 92 126"/>
+<path d="M84 115Q90 124 99 115Q106 123 113 115" fill="none" stroke-width="2.3"/>
+<path stroke="#ffe2ac" stroke-width="4" d="M65 86 71 84M124 84 130 86"/>
+<path d="M93 18Q93 9 100 10Q108 11 105 20" fill="#c39662"/>
+<path d="M43 68Q51 20 98 17Q144 19 154 65Z" fill="url(#tan)"/>
+<path fill="none" d="M98 18Q71 24 74 58M99 18Q128 28 123 55" stroke="#b98c55" stroke-width="2"/>
+<path d="M47 55Q91 34 150 52L153 65 43 70Z" fill="#b47846" stroke-width="2.4"/>
+<path d="M26 82C18 61 171 36 171 78L157 76C129 61 69 66 39 81Q28 86 26 82Z" fill="url(#tan)"/>
+<path d="M38 74Q80 51 144 62" fill="none" stroke="#fff1c1" stroke-width="2.1"/>
+</g></svg></button>
+<button class="paper" id="zoom"><svg viewBox="0 0 48 48" stroke="#805538" stroke-linecap="round"><path d="M30 30 43 43" stroke-width="8"/><circle cx="19.5" cy="19.5" r="15.8" fill="#b4d9e2" stroke-width="4"/><path d="M10 18Q11 12 18 10" fill="none" stroke="white" stroke-width="3.4"/></svg><span>看大一點</span></button>
+<button id="lens" aria-label="點望遠鏡看大一點"><canvas></canvas></button>
+</div>
+<svg id="shelf" viewBox="0 0 1400 160" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oak" x2="0" y2="1"><stop stop-color="#d9b48b"/><stop offset="1" stop-color="#fbe1b7"/></linearGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#f2cc9b"/><stop offset="1" stop-color="#c9966b"/></linearGradient>
+<g id="sprig" stroke="#8f8450" stroke-linejoin="round" stroke-width="2.8">
+<path fill="#adbf7e" d="M95 29Q9 -7 17 -53Q66 -51 95 29Z"/><path d="M89 21 34 -32" fill="none"/>
+<path fill="#c1cb89" d="M92 22Q42 -42 72 -95Q113 -60 92 22Z"/><path d="M91 14 76 -70" fill="none"/>
+<path fill="#d3cf88" d="M100 33Q45 -12 3 0Q27 42 100 33Z"/><path d="M95 31 24 9" fill="none"/>
+</g></defs>
+<g stroke="#95643f" stroke-linejoin="round" stroke-width="3.2">
+<use href="#sprig" x="15" y="6"/><use href="#sprig" transform="translate(1385 6) scale(-1 1)"/>
+<path d="M58 79V175H130V79M1270 79V175H1342V79" fill="#c49368"/>
+<path d="M71 90V161M80 110V169M1313 90V161M1325 110V169" opacity=".4" stroke-width="2"/>
+<path d="M7 73V104Q7 116 20 116H1380Q1393 116 1393 104V73Z" fill="url(#edge)"/>
+<path d="M10 69 65 14Q70 8 82 8H1318Q1330 8 1335 14L1390 69Q1399 81 1384 81H16Q1 81 10 69Z" fill="url(#oak)"/>
+<g fill="none" stroke-width="1.9" opacity=".36"><path d="M57 28Q188 34 290 25T568 26M39 44Q296 46 338 52T744 47M30 63Q217 53 380 65T906 62M1342 28Q1270 26 1190 30T838 27M1360 44Q1282 38 1172 47T820 45M1371 64Q1250 59 1180 64T837 62M19 94Q163 91 247 97T582 96M193 105Q332 101 407 107M1380 99Q1278 92 1040 102T794 103"/></g>
+<path d="M18 76H1381" stroke="#fff6db" opacity=".83"/></g></svg>
+<div id="choices"><button class="paper choice"><canvas></canvas><span></span></button><button class="paper choice"><canvas></canvas><span></span></button><button class="paper choice"><canvas></canvas><span></span></button></div>
+<button class="paper" id="prompt" aria-live="polite"><span>看一看，這是什麼東西呢？</span><svg viewBox="0 0 32 32" stroke="#698d50" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M5 16H26M16 6 26 16 16 26"/></svg></button>
+<button class="paper" id="sound" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 48 48" stroke="#805538" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 17H13L24 8V40L13 31H5Z" fill="#edbc76"/><path class="on" d="M31 16Q39 24 31 32M37 10Q51 24 37 38"/><path class="off" d="M31 18 43 30M43 18 31 30"/></svg></button>
+<canvas id="effects"></canvas>
+</main><canvas id="grain"></canvas>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>
