@@ -1,0 +1,58 @@
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+body,html{margin:0;overflow:hidden;height:100%;background:#faf7f0}
+body{height:100dvh;display:flex;align-items:center;justify-content:center}
+#game{display:block;flex:none;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);height:auto;touch-action:none;user-select:none;-webkit-user-select:none;font:800 32px "PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+@media(orientation:portrait){#game{width:min(100vh,177.77778vw);width:min(100dvh,177.77778vw);transform:rotate(90deg)}}
+text{fill:#593a28;text-anchor:middle;pointer-events:none}
+.hide{display:none}
+.card{fill:#fffaf0;stroke:#d7cbb9;stroke-width:3}
+.shadow{filter:url(#shadow)}
+.lift{filter:url(#lift)}
+.btn,.stamp{outline:none;cursor:pointer}
+.btn:focus-visible,.stamp:focus-visible{filter:drop-shadow(0 0 6px #f1a33c)}
+.btn:active:not(#reset),.stamp:active{opacity:.8}
+.mode rect{fill:#f6efdf;stroke:#d3c6b4;stroke-width:2.5}
+.mode text{fill:#6c5845;font-size:24px}
+.mode.active rect{fill:#3b76b8;stroke:#3b76b8}
+.mode.active text{fill:#fffaf1}
+#goalInk{opacity:1;transition:opacity .32s ease}
+#goalInk.veil{opacity:0}
+#undo.dim{opacity:.45;cursor:default}
+#cue{font-size:30px}
+#count{font-size:29px}
+#eyes{transform-origin:1350px 533px;animation:blink 5.1s infinite}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.09)}}
+#fruit{transform-origin:1340px 505px;animation:rock 3.4s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+#pal{transform-origin:1390px 716px;animation:breathe 2.7s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.002,1.016)}}
+.won #pal{animation:dance .76s ease-in-out infinite}
+.won #fruit{animation:toss .76s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:scale(1.018,.976)}45%{transform:translateY(-16px) rotate(-2deg)}68%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes toss{46%{transform:translateY(-13px) rotate(8deg)}}
+#stars .star use{fill:#e9dfcb;stroke:#9f8b75;stroke-width:2.5;stroke-linejoin:round}
+.won #stars .star use{fill:#ffcb52;stroke:#cc8a37}
+.won #stars .star{animation:shine .5s backwards ease;transform-origin:center;transform-box:fill-box}
+@keyframes shine{45%{transform:scale(1.5) rotate(14deg)}}
+#next{transform-origin:1391px 263px;animation:pop .38s ease}
+@keyframes pop{0%{transform:scale(.62);opacity:0}70%{transform:scale(1.07)}}
+.stamp .tile{fill:#fff9ed;stroke:#d3c5b2;stroke-width:3}
+.stamp .art{pointer-events:none}
+.stamp.used .tile{fill:#f5eedf;stroke:#dcd0be}
+.stamp.used .art{opacity:.58}
+.stamp .badge,.stamp .mark{display:none}
+.stamp.used .badge{display:block}
+.stamp.fix .mark{display:block;animation:signal 1.18s infinite alternate ease-in-out}
+.stamp.fix .art{opacity:1}
+.stamp.fix .tile{stroke:#e9a046;fill:#fff2ce}
+.stamp.fix .badge circle{fill:#ffda87;stroke:#d99841}
+@keyframes signal{from{opacity:.14}to{opacity:1}}
+.inkPop{transform-box:fill-box;transform-origin:center;animation:press .35s ease-out}
+@keyframes press{0%{transform:translateY(-9px) scale(1.19);opacity:0}40%{transform:scale(.94);opacity:1}68%{transform:scale(1.024)}100%{transform:scale(1)}}
+.mismatch{animation:compare 1.18s ease-in-out infinite alternate}
+@keyframes compare{0%,22%{opacity:1}96%,100%{opacity:.55}}
+#paper,#party,#ripple{pointer-events:none}
+#ripple{opacity:0}
+#ripple.touch{animation:ripple .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes ripple{from{opacity:.95;transform:scale(.44)}to{opacity:0;transform:scale(1.28)}}
+@media(prefers-reduced-motion:reduce){#pal,#fruit,#eyes,.inkPop,#next,.won #stars .star{animation:none}}

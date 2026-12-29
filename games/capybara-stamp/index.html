@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>小水豚蓋印章</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="game" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="application" aria-label="小水豚蓋印章">
+<defs>
+ <pattern id="grid" patternUnits="userSpaceOnUse" width="50" height="50">
+  <path d="M.6 50V.6H50" fill="none" stroke="#e5ddce" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="1.6 3.5"/>
+ </pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#815d38" flood-opacity=".16"/></filter>
+ <filter id="lift" x="-35%" y="-35%" width="170%" height="185%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#8c6843" flood-opacity=".19"/></filter>
+ <filter id="glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+ <path id="star" d="M-2 -14Q0 -18 2 -14L5.7 -6.3L14.4 -5Q18 -4.6 15 -1.7L8.5 4.3L10.3 13Q11 17 7 15L0 11.2L-7 15Q-11 17 -10.3 13L-8.5 4.3L-15 -1.7Q-18 -4.6 -14.4 -5L-5.7 -6.3Z"/>
+ <clipPath id="boardClip"><rect x="635" y="145" width="560" height="704" rx="27"/></clipPath>
+</defs>
+<rect width="1600" height="900" fill="#fcf9f0"/>
+<rect width="1600" height="900" fill="url(#grid)"/>
+<g id="paper">
+ <path d="M0 49H397A55 55 0 0 1 397 159H0Z" fill="#fac768"/>
+ <text x="241" y="125" font-size="54" letter-spacing="1.5">小水豚蓋印章</text>
+ <g class="shadow">
+  <rect class="card" x="81" y="341" width="487" height="476" rx="27"/>
+  <rect class="card" x="635" y="145" width="560" height="704" rx="27"/>
+ </g>
+ <g clip-path="url(#boardClip)"><rect x="635" y="697" width="560" height="155" fill="#f5eddf"/><path d="M635 697H1195" stroke="#dacdb9" stroke-width="3"/></g>
+ <text x="325" y="317" font-size="35">目標圖案</text>
+ <text x="915" y="121" font-size="35">蓋印區</text>
+</g>
+<g id="modes">
+ <g id="diffPlaque" class="mode btn active" transform="translate(177 181)" role="button" tabindex="0" aria-label="目前難度普通，點一下選擇難度"><rect width="84" height="46" rx="23"/><text id="diffLabel" x="42" y="32">普通</text></g>
+</g>
+<g id="stars">
+ <g transform="translate(394 203)"><g class="star"><use href="#star"/></g></g>
+ <g transform="translate(434 203)"><g class="star" style="animation-delay:.09s"><use href="#star"/></g></g>
+ <g transform="translate(474 203)"><g class="star" style="animation-delay:.18s"><use href="#star"/></g></g>
+</g>
+<g class="lift">
+ <g id="sound" class="btn" transform="translate(1248 109)" role="button" tabindex="0" aria-label="音效" aria-pressed="true">
+  <circle r="38" class="card"/>
+  <path d="M-21 -8H-13L-3 -17Q1 -21 1 -15V15Q1 21 -3 17L-13 9H-21Q-23 9 -23 6V-5Q-23 -8 -21 -8" fill="#a18a74"/>
+  <g stroke="#a18a74" stroke-width="4.5" stroke-linecap="round" fill="none"><path id="loud" d="M9 -8Q16 0 9 8M16 -15Q30 0 16 15"/><path id="mute" class="hide" d="M9 -7L23 7M9 7L23 -7"/></g>
+ </g>
+ <g id="hint" class="btn" transform="translate(1356 109)" role="button" tabindex="0" aria-label="再看一次目標圖案">
+  <circle r="41" class="card"/>
+  <path d="M-11 -10C-10 -27 15 -22 11 -8C9 -2 0 -2 0 6" stroke="#aa9580" stroke-linecap="round" stroke-width="7.7" fill="none"/><circle cy="19" r="5" fill="#aa9580"/>
+ </g>
+ <g id="reset" transform="translate(1489 109)" class="btn" role="button" tabindex="0" aria-label="按住 0.8 秒重置">
+  <circle r="61" fill="#eae0d1"/>
+  <circle id="resetRing" r="55" fill="none" stroke="#efa63e" stroke-width="10" stroke-dasharray="345.57519189487726" stroke-dashoffset="345.57519189487726" transform="rotate(-90)"/>
+  <circle r="49" class="card"/><text y="12" font-size="31">重置</text>
+  <text y="91" font-size="20" font-weight="500">按住 0.8 秒</text>
+ </g>
+</g>
+<g id="goal"><g id="goalGuide"></g><g id="goalInk"></g></g>
+<g id="field"><g id="outline"></g><g id="ink"></g></g>
+<g id="tray"></g>
+<g id="undo" class="btn dim" tabindex="0" role="button" aria-label="退一步">
+ <rect x="1304" y="232" width="174" height="58" rx="29" class="card"/>
+ <path d="M1335 256H1349Q1360 256 1360 265Q1360 274 1349 274H1344M1341 247L1331 256L1341 265" stroke="#8d7157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <text x="1414" y="270" font-size="24">退一步</text>
+</g>
+<g id="next" class="btn lift hide" tabindex="0" role="button" aria-label="下一題">
+ <rect x="1289" y="225" width="204" height="72" rx="36" fill="#fac768"/>
+ <text x="1372" y="273" font-size="31">下一題</text><path d="M1433 261H1461M1450 250L1461 261L1450 272" fill="none" stroke="#754725" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="bubble" class="shadow">
+ <path d="M1288 341H1488Q1519 341 1519 372V388Q1519 418 1488 418H1320L1320 443L1294 418H1288Q1260 418 1260 388V372Q1260 341 1288 341Z" fill="#fffefa" stroke="#d8cbb9" stroke-width="3" stroke-linejoin="round"/>
+ <text id="cue" aria-live="polite" role="status" x="1390" y="390">記住順序喔！</text>
+</g>
+<g id="capy" class="btn" tabindex="0" role="button" aria-label="點水豚看提示">
+<ellipse cx="1401" cy="718" rx="119" ry="16" fill="#c9e2d1"/>
+<g id="pal" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M1324 636Q1320 673 1329 703Q1306 722 1338 718Q1349 718 1350 707L1360 666Z" fill="#a47657" stroke="#865d41" stroke-width="2.4"/>
+ <path d="M1328 693Q1333 685 1349 691L1346 710Q1344 719 1320 717L1329 704Z" fill="#916449"/>
+ <path d="M1363 508Q1380 490 1395 522L1411 549Q1418 560 1454 569C1517 585 1538 661 1492 712Q1482 724 1441 722Q1419 723 1427 713Q1377 712 1349 690Q1312 662 1310 603Q1276 604 1265 582C1244 532 1303 491 1363 508Z" fill="#ca9d72" stroke="#85583b" stroke-width="3"/>
+ <path d="M1311 604Q1334 606 1347 599Q1341 617 1315 621Z" fill="#ae7d59"/>
+ <path d="M1321 645Q1358 700 1441 694L1454 708Q1414 715 1371 696Q1335 681 1321 645Z" fill="#b5855e"/>
+ <path d="M1358 667Q1365 693 1362 708Q1341 723 1363 722Q1368 731 1380 720Q1391 699 1396 671" fill="#c79a70" stroke="#885c40" stroke-width="3.1"/>
+ <path d="M1364 690Q1374 686 1388 696L1380 719Q1370 729 1364 722L1353 720L1364 708Z" fill="#94684c"/>
+ <path d="M1459 632C1425 640 1419 690 1443 707Q1419 715 1426 722Q1450 726 1487 717" fill="#c99b70" stroke="#85583b" stroke-width="3"/>
+ <path d="M1427 719Q1449 699 1472 717Q1460 722 1427 719" fill="#966b4c"/>
+ <path d="M1274 529Q1308 493 1362 511" stroke="#e5ba8d" stroke-width="4" fill="none" opacity=".7"/>
+ <path d="M1368 510C1384 476 1416 510 1384 524" fill="#ba8c64" stroke="#865739" stroke-width="3"/>
+ <path d="M1376 514C1384 490 1404 513 1383 518Z" fill="#83563f"/>
+ <path d="M1262 553Q1255 601 1308 601L1329 599Q1293 588 1299 555Z" fill="#d7ac80"/>
+ <path d="M1269 555Q1277 563 1276 580Q1284 596 1299 583M1276 580Q1272 589 1266 586" stroke="#69452e" fill="none" stroke-width="3"/>
+ <path d="M1260 549Q1265 527 1285 531Q1302 536 1293 553Q1282 567 1260 556Z" fill="#a27351"/>
+ <path d="M1263 545Q1264 540 1269 545Q1274 556 1265 552ZM1282 547Q1291 539 1289 549Q1285 555 1280 552Z" fill="#65412c"/>
+ <g id="eyes"><ellipse cx="1348" cy="533" rx="10" ry="8.3" fill="#543522"/><circle cx="1351" cy="530.3" r="2.5" fill="#fff7e7"/></g>
+ <ellipse cx="1354" cy="554" rx="13" ry="6" fill="#ed9d7e" opacity=".68"/>
+ <g id="fruit">
+  <path d="M1317 490Q1315 472 1338 468Q1360 463 1366 484Q1370 504 1348 510Q1321 511 1317 490" fill="#f69a37" stroke="#995629" stroke-width="2.7"/>
+  <path d="M1321 496Q1353 512 1364 481Q1369 505 1346 508Q1328 508 1321 496" fill="#e77a28"/>
+  <circle cx="1327" cy="482" r="4.4" fill="#ffca63"/><circle cx="1335" cy="477" r="1.8" fill="#ffda80"/>
+  <path d="M1340 471Q1342 465 1337 459" stroke="#794825" fill="none" stroke-width="3"/>
+  <path d="M1341 468Q1346 454 1365 454Q1359 471 1341 468Z" fill="#75a656" stroke="#765431" stroke-width="2.6"/>
+ </g>
+</g></g>
+<g><rect x="1301" y="765" width="208" height="59" rx="29.5" class="card"/><text id="count" x="1405" y="806" aria-live="polite">已蓋 0 / 4</text></g>
+<g id="party"></g>
+<circle id="ripple" r="31" stroke="#f2aa3a" stroke-width="6" fill="#ffe4a0" fill-opacity=".28"/>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>
