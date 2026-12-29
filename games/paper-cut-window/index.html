@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>窗花對摺剪剪樂</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="窗花對摺剪剪樂">
+<defs>
+ <filter id="grainF" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch" seed="16"/>
+  <feColorMatrix values="0 0 0 0 .47 0 0 0 0 .29 0 0 0 0 .12 .46 .46 .46 0 -.49"/>
+ </filter>
+ <filter id="shade" x="-32%" y="-36%" width="164%" height="184%"><feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#6c3818" flood-opacity=".29"/></filter>
+ <filter id="small" x="-46%" y="-46%" width="192%" height="210%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#5d3217" flood-opacity=".32"/></filter>
+ <filter id="halo" x="-65%" y="-65%" width="230%" height="230%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="kraft" x2="0" y2="1"><stop stop-color="#efd7ae"/><stop offset=".52" stop-color="#e3c299"/><stop offset="1" stop-color="#d7b389"/></linearGradient>
+ <linearGradient id="bevel" x2="0" y2="1"><stop stop-color="#e7d5b6"/><stop offset="1" stop-color="#cbb28e"/></linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#be8d5e"/><stop offset="1" stop-color="#9d6b43"/></linearGradient>
+ <linearGradient id="ivory" x2=".22" y2="1"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#f6dfb9"/></linearGradient>
+ <linearGradient id="slot" x2=".1" y2="1"><stop stop-color="#b98858"/><stop offset="1" stop-color="#d3a878"/></linearGradient>
+ <linearGradient id="gold" x2=".32" y2="1"><stop stop-color="#fff197"/><stop offset=".55" stop-color="#ffd459"/><stop offset="1" stop-color="#efa42b"/></linearGradient>
+ <linearGradient id="maple" x2=".22" y2="1"><stop stop-color="#ebcfaa"/><stop offset=".53" stop-color="#f3ddba"/><stop offset="1" stop-color="#e6c79e"/></linearGradient>
+ <linearGradient id="red" x1=".15" y1="0" x2=".88" y2="1"><stop stop-color="#f05948"/><stop offset=".4" stop-color="#df4238"/><stop offset="1" stop-color="#bb2927"/></linearGradient>
+ <linearGradient id="steel" x2=".15" y2="1"><stop stop-color="#fff9ed"/><stop offset=".62" stop-color="#d7cbb9"/><stop offset="1" stop-color="#a89681"/></linearGradient>
+ <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffb953"/><stop offset="1" stop-color="#ed7728"/></linearGradient>
+ <radialGradient id="linen"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#fcf4e4"/></radialGradient>
+ <pattern id="birch" width="520" height="176" patternUnits="userSpaceOnUse">
+  <g stroke="#ad713b" opacity=".108" fill="none">
+   <path stroke-width="2" d="M0 13Q80 23 174 10T380 9T520 13M0 88C155 113 218 57 355 77S465 79 520 88M0 158Q99 170 198 142T414 142L520 158"/>
+   <path stroke-width="1.4" d="M0 18Q80 28 174 15T380 14T520 18M0 97C155 126 218 67 355 87S465 88 520 97M0 62C80 61 213 16 320 36S453 66 520 62M30 116Q110 140 279 97M324 110Q404 104 482 134"/>
+   <path d="M129 65C206 29 317 46 325 57Q232 49 129 65M0 151C101 154 164 147 230 127S430 125 520 151" stroke-width="3"/>
+  </g>
+ </pattern>
+ <path id="star" d="M0 -29 Q2 -29 4 -25 L11 -11 27 -8 Q31 -7 28 -3 L16 9 18 25 Q18 30 13 27 L0 20 -14 27 Q-19 29 -18 24 L-16 9 -28 -3 Q-31 -7 -27 -8 L-11 -11 -4 -25 Q-2 -29 0 -29Z"/>
+ <g id="goldStar"><use href="#star" stroke="#835123" stroke-width="4" fill="url(#gold)"/><path d="M-21 -4L-8 -7L0 -22L2 -16L-4 -3Z" fill="#fff6bb"/><path d="M-13 22L-10 7L21 -4L12 7L14 22L0 15Z" fill="#e99725" opacity=".29"/></g>
+ <path id="spark" d="M0 -22 Q3 -3 16 0 Q3 3 0 22 Q-3 3 -16 0 Q-3 -3 0 -22" fill="#ffd148" stroke="#fff6c6" stroke-width="2"/>
+ <g id="foldIcon" class="ink"><path d="M-24 -22L0 -16L24 -22V17L0 24L-24 17Z" fill="#fff4d4"/><path d="M0 -15V22" stroke-dasharray="4 6" stroke-width="2.8"/></g>
+ <g id="arrows" class="ink"><use href="#foldIcon"/><path d="M-34 1H-58L-50 -7M-58 1L-50 9M34 1H58L50 -7M58 1L50 9"/></g>
+ <g id="resetIcon" class="ink" stroke-width="6"><path d="M-19 -6A20 20 0 0 1 15 -14L19 -10M19 -21V-10H8M19 6A20 20 0 0 1 -15 14L-19 10M-19 21V10H-8" style="stroke-width:6.4"/></g>
+ <g id="bulb" stroke="#724621" stroke-width="3.5"><path fill="url(#gold)" d="M-8 10C-8 3 -17 2 -17 -9A17 17 0 0 1 17 -9C17 2 8 3 8 10Z"/><path d="M-11 -10Q-9 -19 -2 -19" stroke="#fff7bb" fill="none"/><path d="M-7 16H7M-4 22H4M0 26h.1"/></g>
+ <g id="die" transform="rotate(12)" stroke="#704526" stroke-width="3.6"><rect x="-21" y="-21" width="42" height="42" rx="9" fill="#fff6dd"/><g fill="#754929" stroke="none"><circle r="3.7"/><circle cx="-11" cy="-11" r="3.7"/><circle cx="11" cy="11" r="3.7"/><circle cx="11" cy="-11" r="3.7"/><circle cx="-11" cy="11" r="3.7"/></g></g>
+ <g id="volume" fill="#694127" stroke="#694127" stroke-width="4.2"><path d="M-22 -7H-13L-3 -16V16L-13 7H-22Z"/><path d="M6 -10Q15 0 6 10M14 -17Q29 0 14 17" fill="none"/></g>
+ <g id="quiet" fill="#694127" stroke="#694127" stroke-width="4.2"><path d="M-22 -7H-13L-3 -16V16L-13 7H-22Z"/><path d="M7 -7L21 7M7 7L21 -7"/></g>
+ <g id="question" fill="none" stroke="#694127" stroke-width="7"><path d="M-12 -11C-11 -25 13 -25 13 -12C13 -2 0 -4 0 7M0 19V20"/></g>
+ <g id="scissorHalf" stroke="#76462e" stroke-width="3.4">
+  <path d="M31 -8L-128 -10Q-147 -9 -155 3Q-157 7 -150 8L-6 12Q7 13 18 9L38 8Z" fill="url(#steel)" stroke="#624b3d"/>
+  <path d="M-145 5L-124 1L-13 3L-5 9Z" fill="#95887a"/>
+  <path d="M-136 -5L-13 -4" stroke="#fff7ea" stroke-width="2.6"/>
+ </g>
+ <path id="handle" fill-rule="evenodd" d="M37 -16L64 -18C84 -43 139 -38 141 -3C143 34 90 44 66 23Q58 15 37 15Z M80 -3C78 21 124 25 125 0C126 -22 85 -24 80 -3Z"/>
+ <g id="blades">
+  <g id="bladeB"><use href="#scissorHalf"/><use href="#handle" fill="url(#red)" stroke="#8c3824" stroke-width="4"/><path d="M42 -10L67 -12Q99 -43 129 -15" fill="none" stroke="#ff9670" stroke-width="3.5"/></g>
+  <g id="bladeA"><use href="#scissorHalf"/><use href="#handle" fill="url(#orange)" stroke="#964e23" stroke-width="4"/><path d="M42 -10L67 -12Q99 -43 129 -15" fill="none" stroke="#ffdb87" stroke-width="3.5"/></g>
+  <circle r="10" fill="url(#steel)" stroke="#6d5947" stroke-width="3"/><path d="M-4 -3L4 3" stroke="#8d7967" stroke-width="3"/>
+ </g>
+ <g id="dynamicDefs"></g>
+</defs>
+<rect width="1600" height="900" fill="#faf5ea"/>
+<rect id="grain" width="1600" height="900" filter="url(#grainF)" opacity=".11"/>
+<g id="fibers"></g>
+<g id="scraps"></g>
+<g id="board">
+ <g id="mat"></g>
+ <g id="paper"></g>
+ <g id="scissors"></g>
+ <g id="action"></g>
+ <g id="shine" opacity=".9"></g>
+</g>
+<g id="tools"></g>
+<g id="gallery"></g>
+<g id="hud"></g>
+<g id="fx"></g>
+<g id="modal" class="hidden"></g>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>

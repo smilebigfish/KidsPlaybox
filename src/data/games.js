@@ -101,6 +101,7 @@ export const GAME_ITEMS = [
   { id: 'shadow-lantern-show', category: 'game', theme: 'create', quadrant: 'play', title: '皮影戲台燈籠秀', description: '記住出場順序，按住燈籠把小動物送上台', ageRange: '4 歲以上', href: 'games/shadow-lantern-show/index.html' },
   { id: 'brush-bubble-battle', category: 'game', theme: 'create', quadrant: 'craft', title: '刷牙泡泡大作戰', description: '按住並來回刷，把牙齒刷乾淨', ageRange: '3 歲以上', href: 'games/brush-bubble-battle/index.html' },
   { id: 'forest-pitch-band', category: 'game', theme: 'create', quadrant: 'knowledge', title: '森林音感小樂團', description: '聽聲音找一樣的，或從低音排到高音', ageRange: '4 歲以上', href: 'games/forest-pitch-band/index.html' },
+  { id: 'paper-cut-window', category: 'game', theme: 'create', quadrant: 'craft', title: '窗花對摺剪剪樂', description: '對摺紅紙，剪出對稱的窗花', ageRange: '4 歲以上', href: 'games/paper-cut-window/index.html' },
   /* 識字與語文 */
   { id: 'abc-tracing-letter-house', category: 'game', theme: 'literacy', quadrant: 'craft', printable: true, title: 'ABC 運筆軌道與字母變身屋', description: '沿軌道運筆認字母，附 A4 學習卡', ageRange: '4 歲以上', href: 'games/abc-tracing-letter-house/index.html' },
   { id: 'zhuyin-tracing-house', category: 'game', theme: 'literacy', quadrant: 'craft', printable: true, title: 'ㄅㄆㄇ 運筆軌道與注音變身屋', description: '沿軌道運筆認注音，附 A4 學習卡', ageRange: '4 歲以上', href: 'games/zhuyin-tracing-house/index.html' },
