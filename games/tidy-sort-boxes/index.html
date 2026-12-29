@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>小小整理師分類盒</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+<main id="game" aria-label="小小整理師分類盒">
+<div id="title"><svg class="fit" viewBox="0 0 425 102"><path d="M0 5H409Q423 5 416 19L401 51 416 83Q423 97 409 97H0" fill="#f3dfbc" stroke="#bd966c" stroke-width="3"/><path d="M0 15H402L386 51 402 87H0" fill="#f6e5c7" stroke="#c8a374" stroke-width="2.5" stroke-dasharray="9 5"/></svg><span>小小整理師分類盒</span></div>
+<nav aria-label="玩法"></nav>
+<div id="tools"><button id="mute" class="circle" aria-label="關閉音效"></button><button id="help" class="circle" aria-label="提示">?</button><button id="reset" class="circle" aria-label="按住零點八秒重置"><svg class="fit" viewBox="0 0 120 120"><circle id="ring" cx="60" cy="60" r="54" transform="rotate(-90 60 60)" stroke="#e89b4c" stroke-width="8" fill="none" pathLength="100"/></svg>重置<small>按住 0.8s</small></button></div>
+<button id="diffPlaque" type="button" aria-label="目前難度普通，點一下選擇難度">普通</button>
+<div id="prompt"></div>
+<button id="shuffle" aria-label="換一組"><svg viewBox="0 0 40 40" fill="none" stroke="#976033" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17A15 15 0 0 1 32 11L34 14M34 5V14H25M35 23A15 15 0 0 1 8 29L6 26M6 35V26H15"/></svg>換一組</button>
+<div id="table"></div><div id="crates"></div><div id="tray"></div>
+<div id="helper"></div><div id="bubble"><span aria-live="polite"></span><svg viewBox="0 0 46 32"><path d="M4 0 Q7 14 0 29 Q25 23 35 1" fill="#fffdf5" stroke="#c09973" stroke-width="3"/></svg></div>
+</main></div>
+<script src="../../shared/utils/storage.js"></script><script src="../../shared/shell/diff-picker.js"></script><script src="main.js"></script><script src="../../shared/shell/back-pill.js" defer></script>
+</body></html>
