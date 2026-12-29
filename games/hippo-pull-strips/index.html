@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>小河馬抽紙條</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="game" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="application" aria-label="小河馬抽紙條">
+<defs>
+ <filter id="pop" x="-24%" y="-30%" width="148%" height="175%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#714121" flood-opacity=".32"/></filter>
+ <filter id="soft" x="-24%" y="-30%" width="148%" height="175%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="3.5" stdDeviation="2.5" flood-color="#61371d" flood-opacity=".3"/></filter>
+ <filter id="stripShadow" x="-30%" y="-90%" width="160%" height="280%" color-interpolation-filters="sRGB"><feDropShadow dx="1" dy="6" stdDeviation="4" flood-color="#59361d" flood-opacity=".5"/></filter>
+ <filter id="lit" x="-22%" y="-95%" width="144%" height="290%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter>
+ <pattern id="fibers" width="180" height="180" patternUnits="userSpaceOnUse"><rect width="180" height="180" filter="url(#paper)" opacity=".55"/></pattern>
+ <linearGradient id="rim" x2=".07" y2="1"><stop stop-color="#ffe2ae"/><stop offset=".1" stop-color="#eac08d"/><stop offset=".58" stop-color="#d8a779"/><stop offset=".97" stop-color="#eabd87"/><stop offset="1" stop-color="#c68f5e"/></linearGradient>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#895936"/><stop offset=".16" stop-color="#a4734a"/><stop offset=".8" stop-color="#b68357"/><stop offset="1" stop-color="#e1af7c"/></linearGradient>
+ <linearGradient id="wood" x2=".13" y2="1"><stop stop-color="#d6a16d"/><stop offset=".5" stop-color="#f2cb97"/><stop offset="1" stop-color="#ce985f"/></linearGradient>
+ <linearGradient id="lightWood" x2=".15" y2="1"><stop stop-color="#f8d9aa"/><stop offset=".65" stop-color="#ffe6bb"/><stop offset="1" stop-color="#f0cd9b"/></linearGradient>
+ <linearGradient id="honey" x2="0" y2="1"><stop stop-color="#ffdf87"/><stop offset="1" stop-color="#efac52"/></linearGradient>
+ <linearGradient id="inside" x2="0" y2="1"><stop stop-color="#b6875e"/><stop offset=".08" stop-color="#d6ac7f"/><stop offset=".42" stop-color="#efcc9c"/><stop offset=".97" stop-color="#e5bc8d"/><stop offset="1" stop-color="#d6a473"/></linearGradient>
+ <linearGradient id="groove" x2=".01" y2="1"><stop stop-color="#634129"/><stop offset=".17" stop-color="#845639"/><stop offset=".68" stop-color="#9e704a"/><stop offset="1" stop-color="#a77951"/></linearGradient>
+ <linearGradient id="card" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".14" stop-color="#fff" stop-opacity=".08"/><stop offset=".77" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#793f1e" stop-opacity=".17"/></linearGradient>
+ <linearGradient id="hip" x2=".25" y2="1"><stop stop-color="#daccca"/><stop offset=".62" stop-color="#c4b5b6"/><stop offset="1" stop-color="#ad999b"/></linearGradient>
+ <radialGradient id="sky"><stop stop-color="#fffcf1"/><stop offset="1" stop-color="#f8f0de"/></radialGradient>
+ <pattern id="grain" width="390" height="142" patternUnits="userSpaceOnUse">
+ <g fill="none" stroke="#874920" opacity=".14" stroke-width="2.3">
+ <path d="M0 8Q69 9 97 16C151 32 192 22 226 16Q295 6 390 8M0 19Q90 22 133 33T291 28Q314 19 390 19M0 47Q89 46 119 53C174 66 316 42 390 47M0 78C76 78 147 51 201 73S288 78 390 78M0 86Q76 86 110 79C185 64 184 108 310 93L390 86M0 99C170 96 191 113 292 105L390 99M0 125Q56 125 107 119Q194 107 248 119Q323 128 390 125M0 136Q132 135 182 131T390 136"/>
+ <path d="M51 59Q109 50 129 58Q154 68 94 66T51 59ZM62 61Q103 56 112 60Q121 63 62 61ZM230 58Q368 49 356 66Q332 75 272 67T230 58Z"/>
+ </g></pattern>
+ <pattern id="vertical" href="#grain" patternTransform="rotate(90) scale(1.24 .85)"/>
+ <pattern id="red" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(44)"><rect width="26" height="26" fill="#d96b5c"/><rect width="12" height="26" fill="#f29879" opacity=".63"/></pattern>
+ <pattern id="amber" width="320" height="128" patternUnits="userSpaceOnUse"><rect width="320" height="128" fill="#e2b474"/><rect width="320" height="128" fill="url(#grain)"/><g stroke="#ad6d38" stroke-width="2" opacity=".38" fill="none"><ellipse cx="83" cy="43" rx="46" ry="9"/><ellipse cx="83" cy="43" rx="26" ry="4.5"/><path d="M0 38Q1 13 78 21C162 23 141 55 254 42L320 38M0 47C103 80 192 44 320 47"/></g></pattern>
+ <pattern id="yellow" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#f2d06b"/><g fill="#fff2ba" opacity=".78"><circle cx="10" cy="10" r="6"/><circle cx="31" cy="31" r="6"/></g></pattern>
+ <pattern id="blue" width="64" height="21" patternUnits="userSpaceOnUse"><rect width="64" height="21" fill="#6da8c9"/><path d="M0 10Q16 -2 32 10T64 10" stroke="#add8e5" stroke-width="4" fill="none" opacity=".76"/></pattern>
+ <pattern id="green" width="82" height="46" patternUnits="userSpaceOnUse"><rect width="82" height="46" fill="#8bb174"/><path d="M23 20Q4 23 3 5Q20 5 23 20M24 20Q22 2 42 3Q40 19 24 20M68 33Q48 39 48 20Q64 18 68 33M68 33Q72 18 82 21Q81 31 68 33" fill="#61894f" opacity=".7"/></pattern>
+ <pattern id="lavender" width="29" height="29" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="29" height="29" fill="#a58ec2"/><path stroke="#e3d4ed" stroke-width="6" opacity=".56" d="M0 13H29M14 0V29"/></pattern>
+ <pattern id="coral" width="40" height="36" patternUnits="userSpaceOnUse"><rect width="40" height="36" fill="#e8927c"/><path d="M-20 -13a20 20 0 0 0 40 0a20 20 0 0 0 40 0M0 5a20 20 0 0 0 40 0M-20 23a20 20 0 0 0 40 0a20 20 0 0 0 40 0" stroke="#ffe1c8" stroke-width="4" fill="none"/></pattern>
+ <path id="star" d="M-4 -20Q0 -27 4 -20L10 -9L22 -7Q29 -6 23 0L15 9L17 21Q18 27 12 24L0 18L-12 24Q-18 27 -17 21L-15 9L-23 0Q-29 -6 -22 -7L-10 -9Z" stroke-linejoin="round"/>
+ <path id="ribbon" d="M105 80Q319 21 548 81Q560 86 556 104L542 166Q539 181 524 174Q316 127 125 177Q110 181 108 164L96 104Q92 85 105 80Z"/>
+ <path id="tails" d="M125 99L57 119Q45 123 56 132L87 159L72 200Q69 211 81 206L146 189Q155 188 149 166ZM528 99L592 119Q604 123 593 132L562 159L578 200Q581 211 569 206L502 189Q493 188 500 166Z"/>
+ <path id="curve" d="M125 136 Q321 89 530 137"/>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g id="title" class="pop edge">
+ <use href="#tails" fill="none" stroke="#f5e2be" stroke-width="20"/>
+ <use href="#tails" fill="url(#wood)" stroke-width="4"/><use href="#tails" fill="url(#grain)" stroke="none"/>
+ <path d="M110 165L149 186L153 151M540 165L498 186L494 151" fill="#956036"/>
+ <rect x="159" y="123" width="157" height="104" rx="21" fill="#b07b4e"/>
+ <rect x="159" y="117" width="157" height="104" rx="21" fill="url(#rim)"/>
+ <rect x="169" y="139" width="137" height="73" rx="13" fill="url(#lightWood)" stroke-width="2"/>
+ <text x="238" y="202" font-size="28" stroke="none">無限模式</text>
+ <use href="#ribbon" stroke-width="18" stroke="#f6e3bf"/>
+ <use href="#ribbon" fill="url(#wood)" stroke="#83512f" stroke-width="4"/>
+ <use href="#ribbon" fill="url(#grain)" stroke="none"/>
+ <path d="M102 93Q318 32 548 94" fill="none" stroke="#ffe6b9" stroke-width="6" opacity=".62"/>
+ <path d="M112 170Q316 116 538 168" fill="none" stroke="#995f37" stroke-width="6" opacity=".34"/>
+ <text font-size="61" letter-spacing="3" style="fill:#fff2d5;paint-order:stroke;stroke:#7b4828;stroke-width:8"><textPath href="#curve" startOffset="50%">小河馬抽紙條</textPath></text>
+</g>
+<g id="stars" class="soft"></g>
+<g id="stage" class="pop edge" transform="translate(682 73)">
+ <rect x="150" width="165" height="83" rx="41" fill="url(#rim)"/>
+ <rect x="158" y="8" width="149" height="67" rx="34" fill="#ac7c54" stroke="#b78152"/>
+ <g id="diffPlaque" role="button" tabindex="0" class="btn chip selected" transform="translate(160 10)" aria-label="目前難度簡單，點一下選擇難度"><rect width="145" height="62" rx="31" stroke-width="2"/><text id="diffLabel" x="72" y="43" font-size="32" stroke="none">簡單</text></g>
+</g>
+<g class="pop edge" stroke-width="3">
+ <g id="sound" class="btn" tabindex="0" role="button" aria-label="音效" aria-pressed="true" transform="translate(1227 114)">
+ <circle r="50" fill="url(#lightWood)" stroke="#c79e70"/><circle r="41" fill="url(#rim)"/>
+ <path d="M-26 -10H-15L-3 -21Q2 -24 2 -17V19Q2 25 -3 21L-15 11H-26Z" fill="#815537" stroke="none"/>
+ <path id="loud" d="M11 -10Q19 0 11 10M20 -18Q35 0 20 18" stroke="#815537" fill="none" stroke-width="6"/>
+ <path id="silent" d="M10 -9L27 9M10 9L27 -9" stroke="#815537" fill="none" stroke-width="6" class="hide"/>
+ </g>
+ <g id="hint" class="btn" tabindex="0" role="button" aria-label="重看提示" transform="translate(1348 114)">
+ <circle r="59" fill="url(#lightWood)" stroke="#c79e70"/><circle r="49" fill="url(#rim)"/><circle r="47" fill="url(#grain)" stroke="none"/>
+ <path d="M-15 -14C-13 -33 18 -31 15 -12C14 -2 -1 -3 0 9" fill="none" stroke="#855632" stroke-width="10"/><circle cy="26" r="6.7" fill="#855632" stroke="none"/>
+ </g>
+ <g id="reset" class="btn" tabindex="0" role="button" aria-label="按住 0.8 秒重置" transform="translate(1490 114)">
+ <circle r="70" fill="url(#lightWood)" stroke="#c79e70"/><circle r="60" fill="#cc9e72"/>
+ <circle id="resetRing" r="55" fill="none" stroke="#ffbc45" stroke-width="9" stroke-linecap="butt" transform="rotate(-90)" stroke-dasharray="345.57519189487726" stroke-dashoffset="345.57519189487726"/>
+ <circle r="49" fill="#fce9c8"/><text y="3" font-size="30" stroke="none">重置</text><text y="26" font-size="14.5" stroke="none">按住 0.8 秒</text>
+ </g>
+</g>
+<g id="frames"></g>
+<g id="picture" transform="translate(1010 551)"></g>
+<g id="grooves"></g><g id="peek"></g><g id="complete"></g>
+<g id="stack"></g>
+<g id="hand">
+ <circle r="36" fill="none" stroke="#fff4ce" stroke-width="16"/><circle r="36" fill="none" stroke="#c98536" stroke-width="9"/>
+ <path class="soft" d="M55 100Q28 90 7 80Q-11 70 -2 62Q5 54 31 67L-5 10C-13 -5 1 -12 11 0L43 32Q46 18 63 26Q70 12 84 22Q99 12 112 30Q129 48 129 75L140 92Q128 119 79 125Z" fill="#ffdab7" stroke="#945f40" stroke-linejoin="round" stroke-width="4"/>
+</g>
+<g id="flight"></g>
+<g id="mascot" class="btn" role="button" aria-label="小河馬提示" tabindex="0">
+<g class="pop edge" transform="translate(1426 727)">
+ <path d="M-95 -1Q-92 36 -117 64Q-126 76 -100 74L111 74Q137 77 118 60L106 42L115 22L99 29L94 -2Z" fill="url(#wood)" stroke-width="4"/>
+ <path d="M-93 1Q-87 49 -105 65H109L96 43L90 0" fill="url(#vertical)" stroke="none"/>
+ <ellipse rx="95" ry="24" fill="url(#lightWood)"/>
+ <g fill="none" stroke="#cf9f6d" stroke-width="2"><ellipse rx="78" ry="18"/><ellipse rx="64" ry="13"/><ellipse rx="44" ry="8"/></g>
+ <path d="M-54 21L-49 38L-41 21M50 21L58 36L64 19" fill="#94623e"/>
+</g>
+<g class="pop" id="friend" stroke-linejoin="round" stroke-linecap="round" stroke="#785344" stroke-width="3.6" fill="url(#hip)">
+ <g stroke="#fff0d4" stroke-width="19" fill="#fff0d4">
+ <path d="M1378 592L1335 572Q1300 598 1370 611L1373 661L1383 713L1412 716L1426 680L1458 686L1462 717L1484 718L1493 624L1520 633L1528 612L1490 581L1533 580L1524 548L1481 565L1484 487L1501 470Q1505 450 1487 466L1475 476L1402 467Q1392 428 1383 455L1388 472L1375 491L1350 515L1351 534L1381 551Z"/>
+ </g>
+ <path d="M1488 658Q1503 678 1518 668Q1511 686 1488 681" fill="#aa9196"/>
+ <g id="arm"><path d="M1394 582Q1361 585 1340 565C1324 550 1304 581 1330 598Q1354 615 1382 611"/>
+ <path d="M1320 578Q1333 580 1326 589M1327 563Q1337 573 1341 565" fill="#ecd6c5" stroke-width="2.5"/></g>
+ <path d="M1383 662L1379 707Q1378 728 1413 722Q1425 722 1422 695L1426 676M1442 676L1448 710Q1447 734 1483 724Q1493 720 1489 697L1492 656"/>
+ <path d="M1384 718Q1385 704 1394 718Q1399 704 1405 720Q1411 708 1416 721Q1402 725 1384 718M1453 722Q1455 706 1465 722Q1469 709 1477 722Q1482 711 1486 722Q1471 731 1453 722" fill="#f0dbca" stroke-width="2.1"/>
+ <path d="M1385 686C1347 655 1367 588 1396 563L1464 563C1499 569 1520 661 1480 690Q1448 708 1419 694"/>
+ <ellipse cx="1419" cy="643" rx="43" ry="43" stroke="none" fill="#ead6cc" opacity=".75"/>
+ <path d="M1478 604Q1517 656 1531 630C1545 614 1519 596 1482 573"/>
+ <path d="M1510 640Q1511 626 1520 636Q1518 622 1531 629Q1525 619 1536 619" stroke-width="2" fill="#fae6cf"/>
+ <g fill="#ffeac2">
+ <path d="M1476 565L1517 545L1528 564L1490 578L1531 573L1527 595Q1492 594 1476 578Z"/>
+ <path d="M1515 549L1523 545M1519 555L1528 551M1525 560L1533 556M1530 577L1538 576M1529 583L1537 583M1528 590L1536 590" stroke-width="2.4"/>
+ <path d="M1443 581Q1436 616 1447 645L1477 640Q1463 605 1475 566"/>
+ <path d="M1449 646L1452 653M1456 645L1458 653M1463 644L1465 651M1470 641L1473 649M1476 640L1480 647" fill="none" stroke-width="2.6"/>
+ <path d="M1371 569Q1391 548 1477 555Q1497 558 1487 578Q1435 622 1383 597Q1361 588 1371 569"/>
+ <path d="M1378 580Q1413 611 1480 572" stroke="#ddbc94" stroke-width="5" fill="none"/>
+ </g>
+ <path d="M1390 468C1370 459 1382 423 1400 448L1406 459Q1440 443 1474 470C1495 433 1522 472 1486 484Q1507 559 1451 575C1418 589 1376 576 1367 551L1362 535L1374 491Z"/>
+ <path d="M1395 461Q1381 446 1391 444L1400 459M1480 476Q1495 453 1499 467Q1499 476 1480 476" stroke-width="2.6" fill="#db9690"/>
+ <path d="M1384 480Q1398 458 1429 460" fill="none" stroke="#efe3d9" stroke-width="4" opacity=".63"/>
+ <path d="M1365 531Q1378 601 1448 543L1433 518Z" fill="#8f4e43"/>
+ <path d="M1380 562Q1394 548 1423 560Q1400 578 1380 562Z" fill="#f6977a" stroke="none"/>
+ <path d="M1359 534L1362 552Q1374 558 1376 548L1376 536M1405 542L1406 563Q1421 567 1422 556L1423 544" fill="#fff8e7" stroke-width="2.8"/>
+ <path d="M1448 538Q1434 567 1387 547Q1377 542 1366 544Q1338 546 1347 512Q1358 480 1382 491Q1417 493 1431 512" stroke="none"/>
+ <path d="M1378 489Q1355 487 1347 510Q1335 553 1369 544Q1377 541 1390 548Q1437 568 1449 537M1445 534L1453 539" fill="none"/>
+ <path d="M1352 509Q1368 479 1419 510" fill="none" stroke="#e8dbd2" stroke-width="3.4"/>
+ <g id="eyes" stroke="#62473e" stroke-width="4.2" fill="none"><path d="M1389 490Q1395 479 1400 491M1437 501Q1444 488 1450 505"/></g>
+ <path d="M1452 480Q1455 479 1459 484" fill="none" stroke-width="2.2"/>
+ <ellipse cx="1461" cy="521" rx="12" ry="7" stroke="none" fill="#f1a998" opacity=".78"/>
+ <g fill="#73554d" stroke="none"><ellipse cx="1368" cy="509" rx="3.7" ry="5.3" transform="rotate(-33 1368 509)"/><ellipse cx="1413" cy="519" rx="4.4" ry="5.6" transform="rotate(42 1413 519)"/></g>
+ <path d="M1361 506Q1365 497 1375 504M1401 515Q1412 505 1421 515" fill="none" stroke-width="2.6"/>
+</g>
+<g class="edge pop">
+ <rect x="1324" y="779" width="206" height="78" rx="19" fill="#b0794e"/>
+ <rect x="1324" y="773" width="206" height="78" rx="19" fill="url(#rim)"/>
+ <rect x="1334" y="781" width="186" height="61" rx="12" fill="url(#lightWood)" stroke-width="2"/>
+ <text id="count" x="1427" y="822" stroke="none" font-size="31">已填 0 / 3</text>
+</g>
+<g class="soft">
+ <path d="M1362 407Q1301 403 1300 362Q1299 315 1362 314Q1431 309 1505 315Q1554 318 1554 362Q1554 408 1496 408L1378 408Q1375 423 1383 435Q1366 431 1362 407Z" fill="#fffae9" stroke="#bc936c" stroke-width="3.2" stroke-linejoin="round"/>
+ <text id="cue" x="1427" y="372" role="status" aria-live="polite" font-size="26">記住順序喔！</text>
+</g>
+</g>
+<g id="next" tabindex="0" role="button" aria-label="下一幅" class="btn hide pop">
+ <rect x="246" y="501" width="288" height="115" rx="38" fill="#985f37"/>
+ <rect x="246" y="491" width="288" height="115" rx="38" fill="url(#rim)" class="edge"/>
+ <rect x="257" y="502" width="266" height="93" rx="30" fill="url(#lightWood)" stroke="#ad7946" stroke-width="3"/>
+ <text x="370" y="564" font-size="43">下一幅</text><path d="M463 534L479 549L463 564" fill="none" stroke="#875431" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="confetti"></g>
+<g id="progress" opacity="0">
+ <circle r="39" fill="#fff1ce" stroke="#ffeec7" fill-opacity=".44" stroke-width="13"/>
+ <circle id="pullRing" r="39" transform="rotate(-90)" fill="none" stroke="#e08b26" stroke-width="10" stroke-linecap="round"/>
+</g>
+<rect id="dust" width="1600" height="900" fill="url(#fibers)" opacity=".14" style="mix-blend-mode:multiply"/>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>

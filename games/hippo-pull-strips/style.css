@@ -1,0 +1,41 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#faf4e6}
+body{display:flex;align-items:center;justify-content:center;height:100dvh}
+#game{flex:none;display:block;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);height:auto;max-height:100dvh;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-weight:800;color:#694326}
+@media(orientation:portrait){#game{width:min(100vh,177.77778vw);width:min(100dvh,177.77778vw);max-height:none;transform:rotate(90deg)}}
+text{fill:#684227;text-anchor:middle;pointer-events:none}
+.edge{stroke:#98653e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pop{filter:url(#pop)}
+.soft{filter:url(#soft)}
+.btn,.strip{cursor:pointer;outline:none}
+.btn:focus-visible,.strip:focus-visible{filter:drop-shadow(0 0 6px #f5a421)}
+.btn:not(#reset):active{opacity:.8}
+#stage .chip.selected>rect{fill:url(#honey);stroke:#a96a34}
+#stage .chip.selected text{fill:#653912}
+.chip:not(.selected) rect{fill:#f9e7c7;stroke:#d5a979}
+.chip:not(.selected) text{fill:#876142}
+#peek,#echo,#hand,#confetti,#progress,#flight,#dust{pointer-events:none}
+#peek{transition:opacity .35s}
+#hand{opacity:0;transition:opacity .25s}
+#hand.show{opacity:1}
+#hand path{animation:tap 1.55s ease-in-out infinite;transform-origin:0 0}
+@keyframes tap{0%,100%{transform:translate(9px,11px)}35%,65%{transform:translate(0,0)}}
+#hand circle{animation:ripple 1.55s infinite ease-out;transform-origin:0 0}
+@keyframes ripple{0%,20%{opacity:.2;transform:scale(.48)}42%{opacity:1}85%,100%{opacity:0;transform:scale(1.28)}}
+.halo{opacity:0}
+.guided .halo{animation:pulse 1.1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.48}to{opacity:1}}
+.shake{animation:wiggle .41s ease}
+@keyframes wiggle{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-7px)}}
+#eyes{transform-origin:1432px 495px;animation:blink 5.2s infinite}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+#arm{transform-origin:1386px 590px;animation:wave 4s infinite}
+@keyframes wave{0%,63%,83%,100%{transform:rotate(0)}69%,78%{transform:rotate(15deg)}73%{transform:rotate(-3deg)}}
+.yay #friend{transform-origin:1430px 730px;animation:bounce .74s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:scale(1.025,.98)}50%{transform:translateY(-25px) rotate(-3deg)}}
+.star{transform-origin:center;transform-box:fill-box}
+.star.on{animation:shine .46s ease}
+@keyframes shine{45%{transform:scale(1.26) rotate(10deg)}}
+#next{transform-origin:390px 551px;animation:appear .4s ease-out}
+@keyframes appear{from{opacity:0;transform:scale(.65)}75%{transform:scale(1.05)}to{transform:scale(1)}}
+.hide{display:none}
