@@ -13,6 +13,7 @@ export const GAME_ITEMS = [
   { id: 'vehicle-game', category: 'game', theme: 'vehicle', quadrant: 'puzzle', title: '車輛配對', description: '找出兩個托盤裡相同的車', ageRange: '4 歲以上', href: 'games/vehicle-game/index.html' },
   { id: 'ice-cream-truck-jam', category: 'game', theme: 'vehicle', quadrant: 'puzzle', title: '塞車救冰淇淋車', description: '滑開擋路的車，讓冰淇淋車開出去', ageRange: '4 歲以上', href: 'games/ice-cream-truck-jam/index.html' },
   { id: 'glow-night-train', category: 'game', theme: 'vehicle', quadrant: 'play', title: '夜光小火車', description: '按住前進、放開停車，依序送到下一站', ageRange: '3 歲以上', href: 'games/glow-night-train/index.html' },
+  { id: 'egg-crack-fleet', category: 'game', theme: 'vehicle', quadrant: 'play', title: '敲敲彩蛋派車隊', description: '敲開指定顏色的彩蛋，派出對應的車子', ageRange: '3 歲以上', href: 'games/egg-crack-fleet/index.html' },
   /* 動物與自然 */
   { id: 'starlight-zoo', category: 'game', theme: 'animal', quadrant: 'play', title: '星光歡樂動物園', description: '觀察動物園從早到晚的生活', ageRange: '3 歲以上', href: 'games/starlight-zoo/index.html' },
   { id: 'animal-elevator', category: 'game', theme: 'animal', quadrant: 'puzzle', title: '動物電梯找朋友', description: '按住讓電梯出發，放開停在樓層，找到動物朋友', ageRange: '4 歲以上', href: 'games/animal-elevator/index.html' },

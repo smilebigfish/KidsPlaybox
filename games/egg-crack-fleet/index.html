@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
+<meta name="theme-color" content="#fffdf7">
+<title>敲敲彩蛋派車隊</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0"><defs id="defs"></defs></svg>
+<main id="game">
+<div id="banner" role="img" aria-label="敲敲彩蛋派車隊">
+<svg viewBox="0 0 400 121">
+<defs><linearGradient id="silk" x2="0" y2="1"><stop stop-color="#fffef1"/><stop offset="1" stop-color="#ffebbf"/></linearGradient><path id="curve" d="M25 75 Q200 25 375 75"/></defs>
+<g stroke-linejoin="round" stroke="#c39867" stroke-width="3.4">
+<path d="M70 36 5 60 29 82 18 116 88 96 82 53M330 36 395 60 371 82 382 116 312 96 318 53" fill="#f4d6a3"/>
+<path d="M48 89 88 96 79 70M352 89 312 96 321 70" fill="#c69662"/>
+<path d="M39 29Q200 -20 361 29 Q369 31 366 40L353 86Q352 92 344 90Q200 49 56 90Q48 92 47 86L34 40Q31 31 39 29" fill="url(#silk)" style="filter:drop-shadow(0 5px 0 #98612729)"/>
+<path d="M42 37Q200 -10 358 37" stroke="#fff" fill="none" stroke-width="4" opacity=".85"/>
+</g><text font-size="38" letter-spacing="1" font-weight="900" fill="#68442c" stroke="#68442c" stroke-width=".85"><textPath href="#curve" startOffset="50%" text-anchor="middle">敲敲彩蛋派車隊</textPath></text>
+</svg></div>
+<div id="mission"><button id="target" aria-live="polite"></button><div id="stars" aria-hidden="true"></div></div>
+<button id="diffPlaque" type="button" aria-label="目前難度普通，點一下選擇難度">普通</button>
+<div id="tools">
+<button id="sound" aria-label="關閉音效"><span class="disc"></span><span>音效</span></button>
+<button id="hint"><span class="disc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="7"><path d="M11 14C12 0 40 1 36 17C34 25 24 22 24 31"/><circle cx="24" cy="42" r="4.1" fill="currentColor" stroke="none"/></svg></span>提示</button>
+<button id="reset" aria-label="按住 0.8 秒重置"><span class="disc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"><path d="M5 22A19 19 0 0 1 41 16M41 5V16H30M43 26A19 19 0 0 1 7 32M7 43V32H18"/></svg><svg viewBox="0 0 108 108" class="clock"><circle id="ring" cx="54" cy="54" r="49" stroke="#ea835b" fill="none" stroke-width="7"/></svg></span>重置<small>按住 0.8 秒</small></button>
+</div>
+<div id="lawn">
+<svg id="meadow" viewBox="0 0 920 555" preserveAspectRatio="none"></svg>
+<div id="grid"></div><div id="parade"></div>
+<div id="finish" hidden><section><div id="medal"></div><h1>車隊出發囉！</h1><button id="again">再玩一次</button></section></div>
+</div>
+<div id="bubble" aria-live="polite"></div>
+<div id="helper"></div>
+<div id="garage"></div>
+<div id="lane"><div id="count" aria-live="polite"></div><div id="fleet"></div></div>
+<div id="fx" aria-hidden="true"></div>
+</main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>
