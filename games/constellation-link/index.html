@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星星星座連連卡</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<svg aria-hidden="true" class="fill" viewBox="0 0 1800 1012" preserveAspectRatio="none">
+<defs>
+<path id="cloud" d="M19 98C-8 98-6 60 21 60Q26 25 59 33C78-19 148-6 149 39Q186 26 197 63C232 60 234 98 211 98Z"/>
+<path id="star" d="M0-23Q2-23 4-18L9-9 20-7Q26-6 22-1L14 7 16 19Q17 24 11 22L0 16-11 22Q-17 24-16 19L-14 7-22-1Q-26-6-20-7L-9-9-4-18Q-2-23 0-23Z"/>
+<path id="spark" d="M0-20Q4-5 6-5L19 0Q6 4 5 6L0 20Q-4 6-6 5L-19 0Q-6-4-5-6Z"/>
+<radialGradient id="sky" cx=".52" cy="1" r="1.12"><stop stop-color="#2b5574"/><stop offset=".6" stop-color="#213a5a"/><stop offset="1" stop-color="#192743"/></radialGradient>
+<radialGradient id="shine"><stop stop-color="#fff9ca" stop-opacity=".87"/><stop offset="1" stop-color="#ffdb79" stop-opacity="0"/></radialGradient>
+<linearGradient id="hat" x2=".4" y2="1"><stop stop-color="#d5c9f5"/><stop offset="1" stop-color="#9288c9"/></linearGradient>
+<linearGradient id="feather" x2="0" y2="1"><stop stop-color="#f2c994"/><stop offset="1" stop-color="#c88e64"/></linearGradient>
+</defs>
+<g fill="#fce8bf" opacity=".55">
+<use href="#cloud" transform="translate(-86 449) scale(1.1)"/><use href="#cloud" transform="translate(1570 305) scale(1.25)"/>
+<use href="#cloud" x="1650" y="635"/><use href="#cloud" transform="translate(1450 800) scale(1.27)"/>
+</g>
+<path d="M0 962Q150 915 340 974T820 1009H0M1280 1012Q1610 1016 1800 924V1012" fill="#fff1d6" opacity=".72"/>
+<g fill="#fad781"><use href="#star" transform="translate(258 490) scale(.84)"/><use href="#spark" transform="translate(1535 323)"/><use href="#spark" x="663" y="98"/><use href="#spark" x="1550" y="768"/><path d="M163 350l22 9-10 24-22-11zM1274 147l24-13 9 15-24 13zM233 576l8-13 19 12-9 12z"/><circle cx="1601" cy="848" r="7"/><circle cx="100" cy="272" r="6"/></g>
+<path fill="#f8c5bc" d="M271 296l10 11-10 10-10-10zM1190 78l23 13-11 16-20-15zM1550 699l17-21 10 10-16 19z"/>
+<g id="moon" transform="translate(1625 539) rotate(-16)"><path d="M13-63A65 65 0 1 0 56 38Q-28 54-1-46L12-58Q18-62 13-63" fill="#ffdc86"/><path d="M-41-28Q-54-1-38 24" fill="none" stroke="#fff1b5" stroke-width="8"/><use href="#star" transform="translate(39 -12) scale(.69)" fill="#f7bc60"/><use href="#spark" x="88" y="-30" fill="#fada90"/></g>
+</svg>
+<div id="badge">星星星座連連卡</div>
+<button id="diffPlaque" type="button" aria-label="目前難度普通，點一下選擇難度">普通</button>
+<div id="actions">
+<button id="sound" class="round" aria-pressed="true" aria-label="音效"><svg viewBox="0 0 44 44" fill="#64b6b2" stroke="#64b6b2" stroke-width="4"><path d="M4 16H11L21 7V37L11 28H4Z"/><g fill="none"><path class="on" d="M29 15Q35 22 29 29M35 9Q46 22 35 35"/><path class="off" d="M29 16L41 28M41 16L29 28"/></g></svg></button>
+<button id="hint" class="round" aria-label="提示">?</button>
+<button id="reset" class="round"><svg class="fill" viewBox="0 0 100 100" fill="none" stroke-width="7"><circle cx="50" cy="50" r="40" stroke="#cb713d" opacity=".42"/><circle id="ring" cx="50" cy="50" r="40" pathLength="100" stroke="#ffef96"/></svg>重置<small>按住 0.8 秒</small></button>
+</div>
+<section id="board" aria-label="星星配對">
+<svg aria-hidden="true" class="fill" viewBox="0 0 1160 720" preserveAspectRatio="none">
+<defs><clipPath id="edge"><path d="M8 262C-28 23 90-15 275 6Q587 42 883 7C1111-21 1189 51 1152 279Q1139 366 1154 465C1190 705 1063 737 878 714Q590 683 285 714C65 742-28 672 7 456Q23 361 8 262"/></clipPath></defs>
+<g clip-path="url(#edge)">
+<rect width="1160" height="720" fill="url(#sky)"/>
+<g fill="#bdd5e7" opacity=".21"><use href="#cloud" x="-96" y="94"/><use href="#cloud" x="1026" y="57"/><use href="#cloud" transform="translate(-158 568) scale(1.95)"/><use href="#cloud" transform="translate(881 577) scale(1.84)"/></g>
+<g id="dust"></g></g></svg>
+<svg id="play" class="fill" role="group" aria-label="點選兩顆一樣的星星連起來！">
+<defs>
+<g id="wheel"><circle r="27"/><circle r="13"/></g>
+<rect id="pane" width="32" height="37" rx="5"/>
+<g id="car">
+<path d="M16 119L21 91Q23 73 44 62C58 22 85 6 130 6Q187 5 207 61Q264 65 267 116H254M194 128H110M48 128H28M113 128V63M126 75H139M54 63Q63 26 110 21V63ZM123 21Q172 17 190 63H123ZM25 83Q50 93 23 104M254 83Q234 98 265 104"/>
+<rect x="8" y="114" width="27" height="15" rx="6"/><rect x="247" y="114" width="28" height="15" rx="5"/>
+<use href="#wheel" x="79" y="126"/><use href="#wheel" x="222" y="126"/>
+</g>
+<g id="truck">
+<path d="M11 123V93Q11 80 34 77L52 30Q55 21 66 21H114V144H94M34 144H12V125H37V144M45 76L61 36H101V76ZM86 91H100M11 97Q36 103 12 114M114 144H186M244 144H268V122H256V106M114 105H128"/>
+<rect x="128" y="4" width="133" height="101" rx="4"/>
+<use href="#wheel" x="65" y="144"/><use href="#wheel" x="216" y="144"/>
+</g>
+<g id="train">
+<path d="M19 31V143H40M89 143H99M147 143H180V31M179 116H199V44H269V72H291Q315 72 315 118L326 143H310M199 143V111M199 143H208M256 143H263M269 73V24H235V44M278 71V52H293V72M266 114H314M314 84Q288 97 314 107M4 112H19V132H4ZM62 143H125M230 143H287"/>
+<rect x="14" y="18" width="171" height="14" rx="7"/><rect x="224" y="5" width="54" height="18" rx="6"/>
+<use href="#pane" x="33" y="52"/><use href="#pane" x="83" y="52"/><use href="#pane" x="133" y="52"/><use href="#pane" x="216" y="56"/>
+<g transform="translate(0 143) scale(.8)"><use href="#wheel" x="78"/><use href="#wheel" x="153"/><use href="#wheel" x="289"/><use href="#wheel" x="358"/></g>
+</g>
+<g id="pickup">
+<path d="M5 56H122L145 11Q148 5 157 5H203V57L269 61Q281 63 281 81V118H258M200 118H83M24 118H5V56M139 55L156 20H187V55ZM167 72H180M279 78H263V94H279"/>
+<use href="#wheel" x="54" y="118"/><use href="#wheel" x="229" y="118"/>
+</g>
+<g id="bus">
+<rect x="8" y="5" width="260" height="119" rx="22"/>
+<path d="M10 78H267M10 95H112M210 79V27H183V79M245 79V27H211M8 94H29V109H8"/>
+<use href="#pane" x="28" y="26"/><use href="#pane" x="80" y="26"/><use href="#pane" x="132" y="26"/>
+<use href="#wheel" x="60" y="124"/><use href="#wheel" x="211" y="124"/>
+</g>
+<g id="race">
+<path d="M32 92L18 43L5 19H61V34H36L49 50Q75 28 111 25Q109 66 152 52L157 28L185 47Q252 39 302 76L289 82L317 90V102H273M211 102H101M39 102H27L23 86M131 78H187M177 47L156 51"/>
+<use href="#wheel" x="70" y="94"/><use href="#wheel" x="242" y="94"/>
+</g>
+</defs>
+<g id="cars" fill="none" stroke-dasharray="6 6" stroke-width="3.2"></g>
+<g id="links"></g><g id="preview" pointer-events="none"></g><g id="nodes"></g><g id="fx" pointer-events="none"></g>
+</svg>
+<div id="win" hidden>
+<button id="again"><svg viewBox="0 0 200 72" class="prize" fill="#ffdf77" stroke="#fff4bc" stroke-width="4"><use href="#star" transform="translate(32 44) rotate(-14)"/><use href="#star" transform="translate(100 35) scale(1.43)"/><use href="#star" transform="translate(168 44) rotate(14)"/></svg>再玩一次<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 5Q4 1 8 3L21 10Q24 12 21 14L8 21Q4 23 4 19Z"/></svg></button>
+</div>
+</section>
+<aside id="guide">
+<div class="bubble">點選兩顆一樣的<br>星星連起來！<svg viewBox="0 0 39 31"><path d="M3 0Q5 16 0 29Q21 21 28 0" fill="#fffcf4" stroke="#cdbed1" stroke-width="3.1"/></svg></div>
+<svg id="owl" viewBox="0 0 245 216" fill="#fff8e6" stroke="#9e6e4a" stroke-width="3.5">
+<path d="M135 143Q154 140 179 123Q184 120 183 129Q202 122 192 140Q196 163 148 176" fill="#ca9265"/>
+<path d="M171 160L207 72" stroke-width="11"/><path d="M171 160L207 72" stroke="#ffda91" stroke-width="5"/>
+<path d="M167 135Q159 120 172 121Q195 120 185 141Q180 149 175 144Q165 148 167 135" fill="#e4b17a"/>
+<g transform="translate(207 61)" stroke="#edb655">
+<circle r="43" fill="url(#shine)" stroke="none"/>
+<path d="M0-32V-39M24-21L29-26M30 0H36M25 19L30 25M-30-14L-35-17M-15-28L-18-34"/>
+<use href="#star" fill="#ffdd6b" transform="rotate(12) scale(.97)"/>
+<path d="M-9-5L-1-6 4-13" stroke="#fff9c0" fill="none"/></g>
+<path d="M69 194Q55 207 65 210Q69 220 76 210Q86 216 84 203L81 193M114 195Q110 211 118 209Q126 216 130 207Q145 207 129 193" fill="#ffcc66"/>
+<path d="M53 113C8 158 26 202 96 201Q169 201 156 134Z" fill="url(#feather)"/>
+<ellipse cx="105" cy="161" rx="43" ry="35" stroke="none"/>
+<path d="M82 151q4 10 10 1m8 1q4 11 10 1m9-1q4 10 10-1M93 168q4 10 10 1m8-1q4 10 10 0" stroke="#e8cb9d" fill="none"/>
+<path d="M56 127Q24 129 14 167Q14 175 22 171Q1 200 30 190Q35 195 53 181Q75 163 68 149" fill="url(#feather)"/>
+<path d="M26 173L34 165M39 178L45 171" stroke="#b78158"/>
+<path d="M39 70Q32 66 31 54L55 59Q103 28 147 52L162 38Q165 50 156 61Q178 88 162 117Q148 146 103 145C51 147 24 110 39 70Z" fill="url(#feather)"/>
+<path d="M104 85C71 46 32 91 57 121Q68 137 103 137Q145 136 154 112C166 76 127 59 104 85" stroke="none"/>
+<g class="eyes" fill="#714629" stroke="none" transform="rotate(-7 103 100)">
+<ellipse cx="80" cy="100" rx="11.7" ry="14"/><ellipse cx="130" cy="100" rx="11.7" ry="14"/>
+<g fill="white"><circle cx="84" cy="95" r="4"/><circle cx="134" cy="95" r="4"/><circle cx="76" cy="105" r="1.9"/><circle cx="126" cy="105" r="1.9"/></g></g>
+<g fill="#f6af99" stroke="none"><ellipse cx="72" cy="122" rx="10" ry="5"/><ellipse cx="143" cy="114" rx="10" ry="5"/></g>
+<path d="M98 113Q104 100 114 111Q110 132 98 113" fill="#ffbe55" stroke-width="2.6"/>
+<path d="M101 114L112 113" stroke-width="2"/>
+<g stroke="#8278a3"><path d="M45 59Q34 49 12 62Q45-33 127 34L114 55Z" fill="url(#hat)"/><path d="M28 39Q49 14 72 19" stroke="#e6defa" stroke-width="5" fill="none"/>
+<path d="M42 59Q72 24 129 32C146 34 142 52 132 51Q88 49 54 72Q38 74 42 59Z"/>
+<circle cx="14" cy="64" r="11"/></g>
+<use href="#star" transform="translate(72 28) scale(.35)" stroke="none" fill="#ffeb9c"/>
+</svg>
+<div id="score"><div id="bar"></div><span id="count" aria-live="polite"></span></div>
+</aside>
+</main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+</html>
+<script src="../../shared/shell/back-pill.js" defer></script>
