@@ -1,0 +1,15 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body,svg#farm{padding:0;margin:0;width:100%;height:100%;overflow:hidden;display:block;overscroll-behavior:none}
+body{background:#faf5ea;color:#57381f;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+svg{stroke-linecap:round;stroke-linejoin:round}
+text{pointer-events:none;fill:#583921;text-anchor:middle;font-weight:800}
+[data-action],[data-token],[data-fun]{cursor:pointer;outline:none}
+.movable{cursor:grab}
+.dragging,.dragging *{cursor:grabbing!important}
+.press{transform-box:fill-box;transform-origin:center;transition:transform .1s}
+[data-action]:active .press{transform:translateY(3px) scale(.96)}
+[data-action]:focus-visible .press,.movable:focus-visible{outline:4px dashed #c78b2a;outline-offset:1px}
+.pass{pointer-events:none}
+@keyframes glow{0%,100%{opacity:.48}50%{opacity:1}}
+.glow{animation:glow .85s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
