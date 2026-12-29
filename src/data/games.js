@@ -110,4 +110,5 @@ export const GAME_ITEMS = [
   { id: 'night-market-pinball-v1', category: 'game', theme: 'action', quadrant: 'play', title: '歡樂夜市彈珠台 v1', description: '夜市主題的彈珠台遊戲', ageRange: '3 歲以上', href: 'games/night-market-pinball-v1/index.html' },
   { id: 'night-market-pinball-v2', category: 'game', theme: 'action', quadrant: 'play', title: '歡樂夜市彈珠台 v2', description: '夜市主題的彈珠台遊戲，規則不同', ageRange: '3 歲以上', href: 'games/night-market-pinball-v2/index.html' },
   { id: 'balloon-puff', category: 'game', theme: 'action', quadrant: 'play', title: '氣球吹多大', description: '控制吹氣，把氣球吹到剛剛好', ageRange: '3 歲以上', href: 'games/balloon-puff/index.html' },
+  { id: 'red-light-green-light', category: 'game', theme: 'action', quadrant: 'play', title: '一二三木頭人', description: '按住前進，黃光亮起就放手', ageRange: '3 歲以上', href: 'games/red-light-green-light/index.html' },
 ];

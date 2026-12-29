@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf7">
+<title>一二三木頭人</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div id="status" role="status" aria-live="polite"></div>
+<svg id="game" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="group" aria-label="一二三木頭人">
+<defs>
+ <pattern id="dots" width="50" height="50" patternUnits="userSpaceOnUse">
+  <circle cx="23" cy="17" r="4.8" fill="#efe8dc"/><circle cx="48" cy="42" r="4.8" fill="#efe8dc" transform="translate(-3 0)"/>
+ </pattern>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#fffbef"/></linearGradient>
+ <linearGradient id="meadowGreen" x2=".06" y2="1"><stop stop-color="#cbe2a7"/><stop offset=".65" stop-color="#c4dfa4"/><stop offset="1" stop-color="#b2d79c"/></linearGradient>
+ <linearGradient id="sand" x2=".1" y2="1"><stop stop-color="#f6edcd"/><stop offset=".5" stop-color="#fff3d6"/><stop offset="1" stop-color="#f5ebd6"/></linearGradient>
+ <linearGradient id="card" x2=".08" y2="1"><stop stop-color="#fffef7"/><stop offset="1" stop-color="#fff5df"/></linearGradient>
+ <linearGradient id="peach" x2=".12" y2="1"><stop stop-color="#ffc5a5"/><stop offset=".65" stop-color="#ffab93"/><stop offset="1" stop-color="#f7a992"/></linearGradient>
+ <linearGradient id="wood" x2=".83" y2=".4"><stop stop-color="#d9a776"/><stop offset=".6" stop-color="#bb855f"/><stop offset="1" stop-color="#a87452"/></linearGradient>
+ <linearGradient id="leaf" x2=".35" y2="1"><stop stop-color="#c0dd92"/><stop offset=".56" stop-color="#a1cf8b"/><stop offset="1" stop-color="#83b881"/></linearGradient>
+ <linearGradient id="backLeaf" x2=".2" y2="1"><stop stop-color="#9bc988"/><stop offset="1" stop-color="#6aab80"/></linearGradient>
+ <linearGradient id="straw" x2="0" y2="1"><stop stop-color="#f7d392"/><stop offset="1" stop-color="#c38c58"/></linearGradient>
+ <linearGradient id="feathers" x2="0" y2="1"><stop stop-color="#b4e4fd"/><stop offset="1" stop-color="#79bce0"/></linearGradient>
+ <linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#fff1dc"/></linearGradient>
+ <linearGradient id="bunnyFur" x2=".17" y2="1"><stop stop-color="#fff3e6"/><stop offset="1" stop-color="#fad5c3"/></linearGradient>
+ <linearGradient id="bearFur" x2=".18" y2="1"><stop stop-color="#efba81"/><stop offset="1" stop-color="#cf8859"/></linearGradient>
+ <linearGradient id="foxFur" x2=".24" y2="1"><stop stop-color="#ffbf76"/><stop offset="1" stop-color="#f58a52"/></linearGradient>
+ <linearGradient id="penguinFur" x2=".16" y2="1"><stop stop-color="#94bbd8"/><stop offset="1" stop-color="#638eae"/></linearGradient>
+ <radialGradient id="gold"><stop stop-color="#fffbc0"/><stop offset=".76" stop-color="#ffe382"/><stop offset="1" stop-color="#ffcc60"/></radialGradient>
+ <radialGradient id="aura"><stop stop-color="#fff48c"/><stop offset=".48" stop-color="#ffe680" stop-opacity=".7"/><stop offset="1" stop-color="#ffdf66" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ray" x2="0" y2="1"><stop stop-color="#fff3a2" stop-opacity=".08"/><stop offset="1" stop-color="#ffe16e" stop-opacity=".92"/></linearGradient>
+ <filter id="shadow" x="-35%" y="-50%" width="175%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#94663f" flood-opacity=".19"/></filter>
+ <filter id="nearShadow" x="-45%" y="-50%" width="190%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="3" stdDeviation="2.8" flood-color="#956540" flood-opacity=".22"/></filter>
+ <path id="star" d="M0-1Q.1-.13 .84 0Q.09 .11 0 1Q-.12 .13-.84 0Q-.12-.1 0-1Z"/>
+ <path id="petal" d="M0 0C-24-19-4-36 2-27C16-35 21-9 0 0Z"/>
+ <g id="blossom">
+  <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+  <circle r="10" fill="#ffcd61"/><circle cx="-3" cy="-3" r="3" fill="#ffeb99"/>
+ </g>
+ <g id="daisy">
+  <path d="M-9 92Q-9 43 0 0" stroke="#76a876" stroke-width="6" fill="none"/>
+  <path d="M-7 73Q-41 69-41 36Q-11 38-7 73M-6 52Q-2 24 29 30Q24 52-6 52" fill="#83b581"/>
+  <use href="#blossom"/>
+ </g>
+ <g id="grass" fill="#94be82">
+  <path d="M-2 0Q-30-21-20-23Q-13-27-2 0M3 0Q-5-33 3-32Q12-33 3 0M9 0Q15-25 24-20Q32-15 9 0"/>
+ </g>
+ <g id="stone">
+  <ellipse cy="2" rx="24" ry="6" fill="#91ad73" opacity=".36"/>
+  <path d="M-22-2C-22-10-8-20 1-19Q18-17 22-4C23 4-23 6-22-2" stroke="#b4a391" stroke-width="2.2" fill="#cbbdac"/>
+  <path d="M-18-5Q-5-23 11-12Q21-3-18-5" fill="#e2d7c6"/>
+ </g>
+ <g id="cloud">
+  <path d="M-102 23C-108-7-80-20-60-16C-59-72 19-79 36-33Q75-47 82-12C124-12 132 33 92 37L-72 37Q-96 37-102 23Z" fill="#fffcf3" stroke="#f2e5cd" stroke-width="3.5"/>
+  <path d="M-95 20Q-56 34 3 22Q65 32 112 14Q116 32 90 33H-72Q-90 32-95 20" fill="#f9efda"/>
+  <path d="M-43-26Q-36-44-15-44" stroke="white" stroke-width="8" fill="none"/>
+  <path d="M-79 51H-13M2 51H18" stroke="#eddfc6" stroke-width="4.5"/>
+ </g>
+ <g id="smallTwig"><path d="M0 0Q-20-20-9-32Q10-27 0 0M6 4Q13-17 29-10Q22 7 6 4" fill="#679f6e"/></g>
+ <path id="beam" d="M-11-52L-25-161H25L11-52Z" fill="url(#ray)"/>
+ <g id="walkIcon" fill="none" stroke="#845035" stroke-width="9.5"><path d="M-18-15L-3 0L-18 15M3-15L18 0L3 15"/></g>
+ <g id="stopIcon"><rect x="-17" y="-20" rx="5" width="12" height="40" fill="#82553b"/><rect x="5" y="-20" rx="5" width="12" height="40" fill="#82553b"/></g>
+ <g id="warningIcon" stroke="#80512d" stroke-width="7.8"><path d="M0-19V4M0 18V19"/></g>
+</defs>
+<g id="meadow">
+ <rect id="skyBox" fill="url(#sky)" x="-1400" y="-2400" width="4400" height="3400"/>
+ <rect x="-1400" y="-2400" width="4400" height="3400" fill="url(#dots)" opacity=".72"/>
+ <g id="skyDecor" fill="#f6d080" opacity=".85">
+  <use href="#star" transform="translate(82 384) scale(11)"/><use href="#star" transform="translate(625 400) scale(15)"/>
+  <use href="#star" transform="translate(663 379) scale(7)"/><use href="#star" transform="translate(1020 341) scale(13)"/>
+ </g>
+ <g id="clouds"></g>
+ <g id="ground">
+  <path d="M-1400 639H-95Q45 566 172 599C369 675 468 516 637 571C803 629 861 594 982 551C1149 494 1266 650 1467 585Q1578 541 1740 592H3000V940H-1400Z" fill="#d9ebcf"/>
+  <path d="M-1400 614H-100Q-61 538-12 564C5 505 77 530 84 569Q106 542 136 575Q178 551 206 604L355 613Q370 568 397 582Q409 546 446 559C461 516 529 529 533 573Q565 546 592 588L903 606Q935 571 967 587Q986 550 1031 568Q1071 520 1103 578L1385 600Q1411 558 1458 574Q1487 531 1524 556Q1573 491 1632 566H3000V930H-1400Z" fill="#aed7bd"/>
+  <path d="M-1400 610L-100 643Q151 565 396 601C635 627 690 565 886 590C1157 628 1308 538 1676 644L3000 595V2060H-1400Z" fill="url(#meadowGreen)"/>
+  <path d="M-200 660Q202 541 508 614Q138 582-200 714M661 601Q811 564 1010 609Q860 585 661 601" fill="#d9e9ac" opacity=".83"/>
+  <g id="backPlants"></g>
+  <path id="pathShade" fill="none" stroke="#aac888" stroke-width="122" opacity=".46" transform="translate(0 7)"/>
+  <path id="path" fill="none" stroke="url(#sand)" stroke-width="124"/>
+  <path id="pathEdge" fill="none" stroke="#fffae4" stroke-width="6" opacity=".65" transform="translate(0 -57)"/>
+  <g id="pebbles"></g>
+  <path d="M-400 900Q-5 709 350 872Q524 906 672 872Q934 810 1105 886Q1380 807 1890 838V1700H-400Z" fill="#b5d898" opacity=".34"/>
+  <path id="shrubs" d="M-440 917Q-190 807-103 858Q-48 756 26 802Q83 788 101 862Q144 829 169 881Q223 844 268 922L-440 976ZM1333 925Q1363 845 1435 871Q1447 815 1513 841C1524 764 1606 757 1651 804Q1746 715 1847 826L2072 883V952Z" fill="#8fbe8b"/>
+  <g id="frontPlants"></g>
+  <g id="tallDecor">
+   <use href="#daisy" transform="translate(95 775) rotate(-6) scale(.93)" fill="#fff0bf"/>
+   <use href="#daisy" transform="translate(199 816) rotate(11) scale(1.18)" fill="#ffb4a0"/>
+   <use href="#daisy" transform="translate(1413 800) rotate(-14) scale(1.08)" fill="#fff3c6"/>
+   <use href="#grass" transform="translate(1285 860) scale(1.36)"/>
+   <use href="#grass" transform="translate(340 831) rotate(-6) scale(.86)"/>
+   <use href="#stone" transform="translate(1286 732) scale(.88)"/>
+  </g>
+  <g id="tip" fill="#fdf8e7" pointer-events="none">
+   <rect x="-380" y="-66" width="760" height="132" rx="64" fill="#fff9e7" stroke="#e9d6ab" stroke-width="4"/>
+   <circle cx="-298" r="38" fill="url(#gold)" stroke="#e6ac52" stroke-width="4"/>
+   <path d="M-318-7Q-316-20-304-21" fill="none" stroke="white" stroke-width="7"/>
+   <text x="49" y="18" font-size="49">黃光亮起，記得放手！</text>
+  </g>
+ </g>
+ <g id="tree">
+  <ellipse cx="1331" cy="713" rx="180" ry="31" fill="#7fa774" opacity=".33"/>
+  <g id="boughs">
+   <path d="M1223 548C1178 555 1140 517 1153 480C1091 457 1104 380 1155 361Q1143 275 1228 289Q1279 208 1353 262Q1420 221 1462 313C1526 303 1543 366 1524 401Q1589 470 1501 503Q1494 568 1419 542Q1368 587 1299 551Q1253 572 1223 548Z" fill="url(#backLeaf)" stroke="#689d72" stroke-width="4"/>
+   <path d="M1202 520Q1162 493 1182 456L1479 431Q1526 539 1419 508Q1348 562 1202 520" fill="#659c6b" opacity=".43"/>
+  </g>
+  <g id="trunk" stroke="#946342" stroke-width="4.2">
+   <path d="M1296 569Q1283 548 1256 531Q1216 525 1190 483L1205 478Q1220 505 1247 507L1223 459L1242 451Q1260 516 1296 525L1287 440H1377L1369 531Q1407 506 1412 451L1433 449L1422 501Q1450 487 1464 445L1477 454Q1464 508 1418 523Q1386 552 1376 580C1368 715 1428 679 1432 713Q1432 720 1381 714Q1410 754 1335 720C1322 720 1261 754 1281 715Q1211 729 1245 708Q1305 679 1296 569Z" fill="url(#wood)"/>
+   <path d="M1307 497Q1313 575 1307 626Q1302 691 1265 704Q1314 698 1325 636Q1326 592 1319 497" fill="#e4b784" opacity=".63" stroke="none"/>
+   <path d="M1359 558C1351 627 1369 696 1400 703L1371 700Q1364 710 1373 719L1342 704L1316 713Q1344 689 1340 633Z" fill="#865436" opacity=".22" stroke="none"/>
+   <path d="M1311 560Q1322 590 1314 607M1359 579Q1346 610 1358 635M1294 668Q1285 691 1271 694M1353 657L1361 683" stroke="#96623f" opacity=".62" stroke-width="3.4" fill="none"/>
+   <path d="M1302 634L1298 653M1327 612Q1334 636 1329 660M1313 685L1301 708M1403 521L1385 540" stroke="#edbe89" opacity=".72" stroke-width="4.6" fill="none"/>
+  </g>
+  <g id="crown">
+   <path d="M1177 364C1166 299 1223 266 1268 281C1300 223 1387 228 1416 288C1472 267 1514 318 1499 365Q1539 369 1525 407C1563 471 1505 518 1450 491Q1408 520 1385 483Q1329 534 1277 485Q1241 523 1196 491C1108 527 1080 399 1177 364Z" fill="url(#leaf)" stroke="#699f6b" stroke-width="4.6"/>
+   <path d="M1119 434Q1121 495 1175 477Q1148 459 1166 446C1172 477 1208 487 1231 466Q1267 481 1285 453Q1343 488 1373 450Q1423 464 1437 413Q1442 447 1485 435Q1506 431 1512 398C1561 454 1506 513 1448 481Q1415 512 1386 473Q1329 525 1276 474Q1237 516 1196 482Q1130 511 1119 434" fill="#669f6f" opacity=".48"/>
+   <path d="M1184 354C1183 307 1237 277 1271 296Q1311 226 1387 272Q1321 252 1292 315Q1265 298 1249 323Q1212 316 1184 354" fill="#d7e9a5" opacity=".75"/>
+   <path d="M1130 411Q1137 389 1165 382M1428 300Q1453 296 1466 312" fill="none" stroke="#d5eaac" stroke-width="10"/>
+   <use href="#smallTwig" transform="translate(1427 342) rotate(27)"/>
+   <use href="#smallTwig" transform="translate(1207 467) rotate(-104) scale(.87)"/>
+   <use href="#smallTwig" transform="translate(1474 444) rotate(54) scale(.8)"/>
+   <use href="#blossom" transform="translate(1403 354) scale(.59)" fill="#ffafa1"/>
+   <use href="#blossom" transform="translate(1467 460) rotate(22) scale(.55)" fill="#fff3c4"/>
+   <use href="#blossom" transform="translate(1319 476) scale(.38)" fill="#ffe6a4"/>
+   <path d="M1367 299l5-9M1397 424l9-7M1200 323l9-8" stroke="#d4e69e" stroke-width="8" opacity=".67"/>
+   <g id="sun" transform="translate(1228 391)">
+    <g id="rays"></g>
+    <circle r="95" fill="url(#aura)"/>
+    <circle r="40" fill="#fff8c7" stroke="#e9b956" stroke-width="3.5"/>
+    <circle r="30" fill="url(#gold)" stroke="#ebba55" stroke-width="3"/>
+    <path d="M-19-6Q-15-16-7-19" fill="none" stroke="#fffceb" stroke-width="7"/>
+   </g>
+   <g id="greenLight" transform="translate(1225 391)" display="none">
+    <circle r="32" fill="#e5f7c6" stroke="#72a960" stroke-width="3.5"/>
+    <circle r="26" fill="#92d777" stroke="#fff3b7" stroke-width="3"/>
+    <path d="M-8-12Q-8-15-4-13L13-2Q16 0 13 3L-4 14Q-8 16-8 12Z" fill="#fffef5"/>
+   </g>
+   <g id="treeFace" display="none">
+    <ellipse cx="-62" cy="18" rx="21" ry="11" fill="#f7ad8e"/><ellipse cx="62" cy="18" rx="21" ry="11" fill="#f7ad8e"/>
+    <g fill="#584432" id="treeEyes"><ellipse cx="-44" cy="-5" rx="10" ry="14"/><ellipse cx="44" cy="-5" rx="10" ry="14"/>
+    <g fill="white"><circle cx="-41" cy="-10" r="4"/><circle cx="47" cy="-10" r="4"/></g></g>
+    <path id="treeHappy" d="M-59 0Q-46-23-31 0M31 0Q46-23 59 0" fill="none" stroke="#604630" stroke-width="7" display="none"/>
+    <path d="M-17 14Q0 23 17 14C17 42-17 42-17 14Z" fill="#f29880" stroke="#734e39" stroke-width="4.7"/>
+    <path d="M-62-29Q-51-38-42-34M40-34Q54-38 62-27" stroke="#66915f" stroke-width="5" fill="none"/>
+   </g>
+   <g id="blooms"></g>
+  </g>
+  <g id="nest" transform="translate(1441 405)" role="button" tabindex="0" aria-label="看看鳥巢">
+   <circle r="48" fill="transparent"/>
+   <ellipse rx="34" ry="10" fill="#98663e"/>
+   <g id="chick" display="none">
+    <path d="M-22 7C-32-30-11-41-3-39L-6-46L3-40L10-45L8-38Q28-34 21 7Z" fill="#ffdf8a" stroke="#d49a51" stroke-width="3"/>
+    <path d="M-16-21Q-12-29-8-21M6-21Q10-29 14-21" fill="none" stroke="#845438" stroke-width="3.4"/>
+    <path d="M-9-15L0-19L9-15L0-7Z" fill="#ee9660"/>
+   </g>
+   <path d="M-37-3Q0 5 37-3Q32 25 0 25Q-32 26-37-3Z" fill="url(#straw)" stroke="#aa7346" stroke-width="3"/>
+   <path d="M-36 2L12 15M-21 20L31 3M-41-7L-21 5M36-7L18 5" stroke="#b3794a" stroke-width="3.2"/>
+  </g>
+ </g>
+ <g id="dust" pointer-events="none"></g>
+ <g id="animal" role="button" tabindex="0" aria-label="小兔子">
+  <ellipse id="floorShadow" rx="77" ry="14" fill="#aa8b62" opacity=".26"/>
+  <g id="actor"></g>
+ </g>
+</g>
+<g id="hud">
+ <g id="brand" filter="url(#shadow)">
+  <rect width="439" height="127" rx="29" fill="url(#card)" stroke="#ead3b8" stroke-width="3.5"/>
+  <path d="M21 18Q25 10 40 10H395" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/>
+  <text x="219" y="85" font-size="60" style="stroke-width:1.65" letter-spacing="1.8">一二三木頭人</text>
+ </g>
+ <g id="guide" pointer-events="none">
+  <ellipse cy="77" rx="40" ry="7" fill="#cddd9c"/>
+  <path d="M-7 73L-10 26L1 26L5 73" stroke="#ad7952" stroke-width="3" fill="#daac79"/>
+  <use href="#grass" transform="translate(-10 77) scale(.64)"/><use href="#grass" transform="translate(13 76) scale(.51)"/>
+  <path d="M-42 9L29 6L49 24L31 40L-40 44Z" fill="url(#straw)" stroke="#b58056" stroke-width="3.3"/>
+  <path d="M-40 20L-30 19M-40 33H-23M18 32L36 31" stroke="#c38f60" stroke-width="2.8"/>
+  <g id="bird">
+   <path d="M-8-9L-5 11M4-8L12 10M-11 11L-4 8M9 11L17 9" stroke="#ad764d" stroke-width="3.4" fill="none"/>
+   <path id="farWing" d="M8-28Q58-65 38-43Q52-47 35-33Q49-29 14-15" stroke="#5e89a4" stroke-width="3" fill="url(#feathers)"/>
+   <path d="M-26-17Q-53-22-40-12L-18-5C-4 6 24-7 24-29Q37-61 4-60Q-7-72-5-60Q-16-67-11-55Q-21-48-19-38L-37-43Z" fill="url(#feathers)" stroke="#5b85a2" stroke-width="3"/>
+   <path d="M-10-5Q-4-29 18-28Q18-7-10-5" fill="#d5f1f2"/>
+   <path id="birdEye" d="M4-43Q7-51 12-44" stroke="#565764" stroke-width="3.6" fill="none"/>
+   <ellipse cx="3" cy="-37" rx="5" ry="3" fill="#f9b09b"/>
+   <path d="M21-46L35-50L26-42L33-37L20-40Z" fill="#ffcb68" stroke="#c88845" stroke-width="2.2"/>
+   <path id="birdWing" d="M-10-31Q-52-72-41-45Q-55-51-41-35Q-50-34-34-26Q-25-18-14-23" stroke="#5785a3" stroke-width="3" fill="url(#feathers)"/>
+   <path id="birdNotes" d="M49-48L63-49M45-57L56-66M43-65L48-77" stroke="#f0b859" stroke-width="3.8" fill="none"/>
+  </g>
+ </g>
+ <g id="selector" role="group" aria-label="選擇角色"></g>
+ <g id="levels" role="group" aria-label="目前難度，點一下選擇難度">
+  <rect x="80" width="171" height="85" rx="42" fill="#f5e4cf" stroke="#ead3b9" stroke-width="3.5"/>
+  <g id="modes"></g>
+ </g>
+ <g id="reset" role="button" tabindex="0" aria-label="按住零點八秒重置">
+  <g filter="url(#shadow)">
+   <circle r="82" fill="#f6e7d5" stroke="#e8d1b9" stroke-width="3.4"/>
+   <circle r="68" fill="url(#card)" stroke="#ead3b9" stroke-width="3.5"/>
+  </g>
+  <path d="M16-33A17 17 0 1 0 16-22M16-43V-33H6" fill="none" stroke="#745139" stroke-width="4.7"/>
+  <text y="21" font-size="29">重置</text><text y="44" font-size="17" style="font-weight:500;stroke-width:.2">按住 0.8s</text>
+  <circle id="resetRing" r="81" stroke="#ef9969" fill="none" stroke-width="8" transform="rotate(-90)" stroke-linecap="butt" stroke-dasharray="508.93800988154646" stroke-dashoffset="508.93800988154646"/>
+ </g>
+ <g id="volume" role="button" aria-label="音效" tabindex="0" aria-pressed="true">
+  <circle r="39" fill="url(#card)" stroke="#d2bc94" stroke-width="3" filter="url(#nearShadow)"/>
+  <path d="M-22-8H-14L-3-16Q1-19 1-14V14Q1 19-3 16L-14 8H-22Z" fill="#926948"/>
+  <path id="soundWaves" d="M9-7Q16 0 9 7M16-14Q29 0 16 14" stroke="#926948" stroke-width="4.6" fill="none"/>
+  <path id="cross" d="M9-7L23 7M23-7L9 7" stroke="#c07755" stroke-width="4" display="none"/>
+ </g>
+ <g id="go" role="button" tabindex="0" aria-label="按住前進">
+  <g id="goMove">
+   <rect x="-184" y="-57" width="368" height="120" rx="60" fill="#fff9e8" filter="url(#shadow)"/>
+   <rect id="goLip" x="-176" y="-49" width="352" height="104" rx="52" fill="#e08971"/>
+   <rect id="goFace" x="-175" y="-50" width="350" height="96" rx="48" fill="url(#peach)" stroke="#df8f76" stroke-width="3"/>
+   <path d="M-152-25Q-145-38-125-39H120" fill="none" stroke="#ffefd7" stroke-width="5" opacity=".51"/>
+   <g transform="translate(-111 -2)">
+    <use id="goGlyph" href="#walkIcon"/>
+   </g>
+   <text id="goText" x="24" y="14" font-size="45" style="stroke-width:1.15">按住前進</text>
+  </g>
+ </g>
+ <g id="banner" role="button" tabindex="0" aria-label="再走一次" display="none">
+  <g filter="url(#shadow)">
+   <rect x="-225" y="-61" rx="61" width="450" height="122" fill="url(#card)" stroke="#efc87e" stroke-width="5"/>
+   <use href="#blossom" transform="translate(-167 0) rotate(-18) scale(.96)" fill="#ffb9a3"/>
+   <use href="#blossom" transform="translate(167 0) rotate(18) scale(.96)" fill="#ffb9a3"/>
+   <text y="17" font-size="49">大樹開花了！</text>
+  </g>
+ </g>
+</g>
+<g id="effects"></g>
+</svg>
+</main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>
