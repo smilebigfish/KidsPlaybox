@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#fbf6ec">
+<title>小蜜蜂採花蜜</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" aria-label="小蜜蜂採花蜜遊戲">
+<defs>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#fff4e0"/></linearGradient>
+  <radialGradient id="skyPaint" cx=".47" cy=".42" r=".74"><stop stop-color="#fffdf6"/><stop offset=".72" stop-color="#fcf6e9"/><stop offset="1" stop-color="#f9efd9"/></radialGradient>
+  <linearGradient id="grass" x2=".14" y2="1"><stop stop-color="#d6df97"/><stop offset=".48" stop-color="#bbd294"/><stop offset="1" stop-color="#a7c286"/></linearGradient>
+  <linearGradient id="leaf" x2=".9" y2=".27"><stop stop-color="#cbdc81"/><stop offset="1" stop-color="#7da56a"/></linearGradient>
+  <linearGradient id="wood" x2=".05" y2="1"><stop stop-color="#ffe2af"/><stop offset="1" stop-color="#e6b885"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#af7449"/><stop offset=".36" stop-color="#ddaa73"/><stop offset="1" stop-color="#a9663e"/></linearGradient>
+  <linearGradient id="glass"><stop stop-color="#b8d8cf" stop-opacity=".94"/><stop offset=".18" stop-color="#fffef3" stop-opacity=".49"/><stop offset=".35" stop-color="#fff" stop-opacity=".09"/><stop offset=".8" stop-color="#ffe9b3" stop-opacity=".32"/><stop offset="1" stop-color="#a0cbca" stop-opacity=".8"/></linearGradient>
+  <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#f5fff7"/><stop offset=".48" stop-color="#d8e7d9"/><stop offset="1" stop-color="#9bbebb"/></linearGradient>
+  <radialGradient id="amber" cx=".45" cy=".46" r=".61"><stop stop-color="#ffe86a"/><stop offset=".6" stop-color="#ffc232"/><stop offset="1" stop-color="#e98814"/></radialGradient>
+  <linearGradient id="gold" x2=".14" y2="1"><stop stop-color="#fff08b"/><stop offset="1" stop-color="#f5ab2d"/></linearGradient>
+  <linearGradient id="shine"><stop stop-color="white" stop-opacity="0"/><stop offset=".48" stop-color="#fffde0" stop-opacity=".85"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <radialGradient id="fur" cx=".43" cy=".34" r=".67"><stop stop-color="#fff08a"/><stop offset=".65" stop-color="#ffcf49"/><stop offset="1" stop-color="#ef9e32"/></radialGradient>
+  <radialGradient id="light"><stop stop-color="#fff7a4"/><stop offset=".65" stop-color="#ffdf70" stop-opacity=".53"/><stop offset="1" stop-color="#ffda5c" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-30%" y="-40%" width="170%" height="195%" color-interpolation-filters="sRGB"><feDropShadow dx="1" dy="6" stdDeviation="5" flood-color="#80522e" flood-opacity=".26"/></filter>
+  <path id="star" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15"/>
+  <path id="heart" d="M0 13C-4 10-19 2-16-8Q-12-19 0-9Q11-19 16-8C19 1 6 10 0 13Z"/>
+  <g id="tuft" stroke="#829e62" fill="none" stroke-width="4.8"><path d="M-17-4l-7-8M-6-6l-4-16M5-7l5-11M18-3l6-5"/></g>
+  <g id="grassEdge" stroke="#90a66a" stroke-width="3.5" fill="#d6df97"><path d="M-36 4Q-41-8-51-15Q-35-13-20-1Q-23-20-37-38Q-16-31-6-10Q-2-25 8-30L9-7Q21-22 31-21L25 4"/></g>
+  <g id="daisy"><path d="M0 0q-9-18 2-17q8 0 3 13q14-12 15-2q1 7-14 8q12 13 2 15q-6 2-9-10q-10 15-15 7q-4-6 9-12q-17-1-13-9q4-7 19 7" fill="#fffbe2"/><circle r="5.6" fill="#f8bf43"/></g>
+  <g id="cord">
+    <circle cy="26" r="10" stroke="#be9c70" stroke-width="3" fill="#8c6141"/>
+    <path d="M1-680V25" stroke="#93633d" stroke-width="13"/>
+    <path d="M1-680V25" stroke="#d2a168" stroke-width="9"/>
+    <path d="M1-680V25" stroke="#ffe4a2" stroke-width="5" stroke-dasharray="2 9"/>
+    <path d="M-6 4q3-11 18-22M-7-5l15 4M-7 2L7 6" class="ink" stroke="#976642" stroke-width="9"/>
+    <path d="M-6 3q3-11 18-22M-7-6l15 4M-7 1L7 5" class="ink" stroke="#e4b57e" stroke-width="4"/>
+  </g>
+  <g id="wing">
+    <path d="M-5-11C-42-5-79-42-60-62C-45-78-11-48-5-11Z" fill="#f3ffff" fill-opacity=".83" stroke="#9daca0" stroke-width="2.7"/>
+    <path d="M-8-13Q-31-41-52-51M-22-29L-41-33M-32-38L-38-49" stroke="#acc7bf" stroke-width="1.6" fill="none"/>
+    <path d="M-58-53q3-9 14-5" fill="none" stroke="white" stroke-width="4"/>
+  </g>
+  <g id="bug">
+    <path d="M-53 9l-21 12l23 5" fill="#734227" stroke="#603921" stroke-width="3"/>
+    <path d="M-36 32q2 11-10 16M-17 35q1 10-7 14M4 32q4 8-2 13M22 23q2 10-3 14" stroke="#693c25" stroke-width="7" fill="none"/>
+    <g class="flap far"><use href="#wing" transform="translate(7 -8) rotate(32) scale(.9)"/></g>
+    <path d="M-62 16C-65-12-36-34-6-32C18-34 36-13 33 7C30 29 4 42-20 41Q-56 41-62 16Z" fill="url(#fur)" stroke="#794521" stroke-width="3.6"/>
+    <path fill="#754525" d="M-50-9Q-54 21-35 38Q-22 42-14 39Q-38 13-33-22Q-42-19-50-9M-19-29Q-25 6 2 36L17 28Q-3 6-2-30Z"/>
+    <g class="flap"><use href="#wing"/></g>
+    <path d="M5-27Q3-34 12-34Q16-42 23-40Q32-47 40-42Q49-45 54-38Q63-38 65-30Q74-25 73-17Q80-7 75 1Q77 13 67 18Q64 24 55 24Q48 31 39 28Q31 33 24 28Q13 31 9 23Q-1 23 0 15Q-8 10-5 3Q-13-4-6-11Q-10-21 0-22Q-2-28 5-27Z" fill="url(#fur)" stroke="#995c28" stroke-width="3.2"/>
+    <path d="M24-38Q21-55 29-63M47-40Q51-57 63-57" fill="none" stroke="#754323" stroke-width="3.5"/>
+    <g fill="#693a21"><ellipse cx="30" cy="-63" rx="5" ry="4.3"/><ellipse cx="64" cy="-57" rx="5" ry="4.3"/></g>
+    <g fill="#f39060"><ellipse cx="17" cy="5" rx="8" ry="5.6"/><ellipse cx="67" cy="2" rx="7" ry="5.4"/></g>
+    <g class="blink" fill="#58311f"><ellipse cx="26" cy="-8" rx="4.5" ry="6.8"/><ellipse cx="60" cy="-10" rx="4.5" ry="6.8"/><g fill="white"><circle cx="27" cy="-10" r="1.65"/><circle cx="61" cy="-12" r="1.65"/></g></g>
+    <path d="M38 2q7 10 14-1" class="ink" stroke="#66391d" stroke-width="3.3"/>
+    <path d="M10-24l4-4m2 8l3-3" stroke="#fff1a0" stroke-width="3.4"/>
+  </g>
+  <path id="bottle" d="M-109 91L-106 113C-106 140-158 139-156 229Q-153 312-113 389Q-97 432-74 437Q0 454 74 437Q98 431 113 389Q153 312 156 229C158 139 106 140 106 113L109 91Z"/>
+  <path id="inside" d="M-95 117C-95 151-145 146-141 235Q-138 310-99 387Q-86 418-68 422Q0 437 68 422Q86 418 99 387Q138 310 141 235C145 146 95 151 95 117Z"/>
+  <clipPath id="jarClip"><use href="#inside"/></clipPath>
+  <g id="butterfly">
+    <path d="M0 5C-51 28-32-15-15-3C-46-51 2-37 0 5C6-42 43-48 19-5C39-11 42 26 0 5Z" fill="#e4bcf2" stroke="#996aa9" stroke-width="2.8"/>
+    <path d="M0 9V-9M0-6l-5-8M0-6l6-8" stroke="#784b47" stroke-width="3.4"/>
+    <g fill="#fff0de"><circle cx="-18" cy="-18" r="5"/><circle cx="19" cy="-19" r="5"/></g>
+  </g>
+</defs>
+<rect id="sky" x="-1200" y="-1100" width="4200" height="3200" fill="url(#skyPaint)"/>
+<g id="terrain"></g>
+<g id="pathLayer">
+  <path id="trail" class="ink" stroke="#cba478" stroke-opacity=".58" stroke-dasharray="11 14" stroke-width="4.5"/>
+  <path id="track" class="ink" stroke="#d69d42" stroke-dasharray="8 14" stroke-width="4.3" opacity=".74"/>
+</g>
+<g id="stand">
+  <ellipse cx="4" cy="500" rx="241" ry="24" fill="#698146" opacity=".23"/>
+  <g stroke="#9c6742" stroke-width="3.8">
+    <path d="M-211 469l14 43h34l4-43M211 469l-14 43h-34l-4-43" fill="url(#side)"/>
+    <path d="M-189 478l6 26m9-28l1 21M195 479l-5 16m-10-19l-6 28" stroke="#986038" stroke-width="2.6"/>
+    <path d="M-249 446L249 446V467Q249 477 238 477H-238Q-249 477-249 466Z" fill="url(#side)"/>
+    <path d="M-249 447L-195 394Q-191 390-181 390H181Q191 390 195 394L249 447Q249 452 242 452H-242Q-249 452-249 447Z" fill="url(#wood)"/>
+    <path d="M-187 403q66-4 101 0M-206 424q39-5 99 0M-224 441q98-6 146 0M162 402l29 2M130 415l74 2M91 436q73-4 110-1M-230 467q96 3 145-3M-163 459l-45 1M29 468q85-3 181 0M180 459h52" class="ink" stroke-width="2.5" opacity=".39"/>
+    <path d="M-229 446L226 446" stroke="#fff2cc" opacity=".62"/>
+  </g>
+  <ellipse cy="426" rx="161" ry="19" fill="#814721" opacity=".24"/>
+</g>
+<g id="garden"></g>
+<g id="jar">
+  <use href="#bottle" fill="url(#glass)" stroke="#758d86" stroke-width="4.6"/>
+  <use href="#inside" fill="#fff7d1" fill-opacity=".17" stroke="#92afa2" stroke-opacity=".4" stroke-width="3"/>
+  <g clip-path="url(#jarClip)">
+    <g id="liquid" transform="translate(0 465)">
+      <path id="syrup" fill="url(#amber)" stroke="#ce781a" stroke-width="3"/>
+      <path id="surface" fill="url(#gold)" stroke="#de8a24" stroke-width="3"/>
+      <path d="M-64-5C-107 7 2 10 30 3M60-8Q90-4 59 2" stroke="#fff4a1" class="ink" stroke-width="5" opacity=".86"/>
+      <g fill="#fff5b6" opacity=".82">
+        <use href="#star" transform="translate(-76 57) scale(.7)"/><use href="#star" transform="translate(73 97) scale(.6)"/>
+        <use href="#star" transform="translate(-28 184) scale(.52)"/><use href="#star" transform="translate(52 229) scale(.72)"/>
+      </g>
+      <g id="bubbles"></g>
+    </g>
+    <path d="M-139 181Q-166 245-108 378M122 195Q151 240 104 357" class="ink" stroke="#e29425" stroke-width="12" opacity=".13"/>
+    <path id="sweep" d="M-14 90h64l-83 360h-64z" opacity="0" fill="url(#shine)"/>
+  </g>
+  <path d="M-76 142C-122 174-132 215-113 287Q-104 315-98 295C-109 227-106 196-69 158Q-59 146-76 142Z" fill="white" opacity=".6"/>
+  <path d="M-99 315q7 28 14 36M109 174q21 25 19 67M-57 433q31 6 75 3" class="ink" stroke="white" stroke-width="7" opacity=".66"/>
+  <path d="M-122 64Q-118 52-95 49Q0 40 95 49Q118 52 122 64L119 85Q113 105 0 105Q-113 105-119 85Z" stroke="#7f968c" stroke-width="4" fill="url(#rim)"/>
+  <g id="cork" role="button" tabindex="0" aria-label="輕點木塞">
+    <g id="plug">
+      <path d="M-103 24Q-99 67-88 90Q0 104 88 90Q99 67 103 24Z" stroke="#925931" stroke-width="3.5" fill="url(#side)"/>
+      <path d="M-85 45l4 15m7-2l1 9m15-16l2 6m9 4l-1 7m24-13l2 9m62-9l-1 8m28-14l-4 15m15-16l-2 7" stroke="#9b5e32" stroke-width="3.5" opacity=".75"/>
+      <ellipse cy="24" rx="103" ry="21" fill="url(#wood)" stroke="#995d31" stroke-width="3.9"/>
+      <path d="M-82 24Q-55 12-4 14M-60 33Q-13 38 9 23T76 22M-17 23Q0 15 26 16M36 33l28-4" class="ink" stroke="#c78b52" stroke-width="2.7" opacity=".67"/>
+    </g>
+    <rect class="target" x="-112" y="-9" width="224" height="107" rx="35"/>
+  </g>
+  <g pointer-events="none">
+    <path d="M-122 64Q-119 81 0 81T122 64L119 85Q113 105 0 105Q-113 105-119 85Z" stroke="#7f968c" stroke-width="3.7" fill="url(#glass)"/>
+    <path d="M-106 78Q-86 90-23 89M14 88Q68 88 102 78" stroke="#fffef3" stroke-width="5" class="ink" opacity=".8"/>
+    <path id="twine" d="M-111 113Q4 151 114 113Q155 48 174 79Q189 109 114 113Q144 114 168 137" class="ink" stroke="#935f34" stroke-width="13"/>
+    <path d="M-111 113Q4 151 114 113Q155 48 174 79Q189 109 114 113Q144 114 168 137" class="ink" stroke="#eec082" stroke-width="7"/>
+    <path d="M-111 113Q4 151 114 113Q155 48 174 79Q189 109 114 113Q144 114 168 137" class="ink" stroke="#b9804f" stroke-width="6.6" stroke-dasharray="2 10"/>
+    <g transform="translate(126 131) rotate(-39)">
+      <path d="M0 0L31 20Q36 23 36 32V99Q36 107 28 107H-28Q-36 107-36 99V32Q-36 23-31 20Z" fill="url(#paper)" stroke="#a57146" stroke-width="3.6"/>
+      <path d="M0 8L28 28V99H-28V28Z" class="ink" stroke="#d2a873" stroke-dasharray="6 6" stroke-width="2.6"/>
+      <circle cy="21" r="7" fill="#b98756"/><use href="#heart" transform="translate(0 62) scale(1.16)" fill="#ec9c56"/>
+    </g>
+    <path d="M112 113q20 6 26 32" class="ink" stroke="#a96e39" stroke-width="9"/><circle cx="114" cy="113" r="10" fill="#e5ae6f" stroke="#935f34" stroke-width="3.7"/>
+  </g>
+  <g transform="translate(0 4)"><g id="crown">
+    <path d="M-39 0L-52-50L-20-30L0-64L21-30L51-50L39 0Q0 10-39 0Z" stroke="#ab6125" stroke-width="4" fill="url(#gold)"/>
+    <path d="M-39-10Q0-3 39-10" class="ink" stroke="#fff6bf" stroke-width="5"/>
+    <g fill="#ffd13e" stroke="#ae6e27" stroke-width="3"><circle cx="-52" cy="-51" r="7"/><circle cy="-64" r="8"/><circle cx="52" cy="-51" r="7"/></g>
+    <use href="#star" y="-27" fill="white"/>
+  </g></g>
+</g>
+<g id="sign">
+  <g class="shade">
+    <rect x="-195" width="390" height="196" rx="25" class="card"/>
+    <rect x="-184" y="11" width="368" height="174" rx="16" class="seam"/>
+  </g>
+  <use href="#cord" x="-157"/><use href="#cord" transform="translate(157) scale(-1 1)"/>
+  <g id="goal" aria-live="polite"></g>
+</g>
+<g id="title" class="shade">
+  <rect class="card" width="482" height="142" rx="27"/>
+  <rect class="seam" x="11" y="11" width="460" height="120" rx="19"/>
+  <text x="241" y="94" font-size="64" style="stroke-width:1.25">小蜜蜂採花蜜</text>
+</g>
+<g id="chooser" role="group" aria-label="難度">
+  <g class="shade">
+    <rect x="113" y="-6" width="131" height="93" rx="47" fill="#fffaf0" stroke="#eedfc7" stroke-width="2"/>
+    <rect x="119" width="119" height="81" rx="41" fill="#eed8bb" stroke="#d7b891" stroke-width="2.2"/>
+  </g>
+</g>
+<g id="reset" role="button" aria-label="按住零點八秒重置" tabindex="0">
+  <g class="shade"><circle r="62" fill="#fffaf0" stroke="#eadac3" stroke-width="2.5"/><circle r="53" fill="#e9d2b3"/><circle r="43" fill="url(#paper)" stroke="#cfaf88" stroke-width="2"/></g>
+  <circle id="ring" transform="rotate(-90)" r="49" fill="none" stroke="#e8a537" stroke-width="7" stroke-linecap="butt"/>
+  <path d="M-22-4A22 22 0 0 1 20-10L19-23M20-10L7-10M22 4A22 22 0 0 1-20 10L-19 23M-20 10H-7" class="ink" stroke="#946337" stroke-width="5.7"/>
+  <text y="106" font-size="36">重置</text><text y="140" font-size="24" style="font-weight:500;stroke-width:0">按住 0.8s</text>
+  <rect x="-68" y="-68" width="136" height="216" rx="48" class="target"/>
+</g>
+<g id="sound" role="button" tabindex="0" aria-label="音效" aria-pressed="true">
+  <circle r="35" class="card shade"/><circle r="29" class="seam" style="stroke-dasharray:5 6;stroke-width:2"/>
+  <path d="M-19-7h7l10-9V16L-12 7h-7Z" fill="#88542d" stroke="#88542d" stroke-width="2"/>
+  <path id="volume" d="M5-8q8 8 0 16M11-14q15 14 0 28" stroke="#88542d" stroke-width="4" class="ink"/>
+  <circle r="46" class="target"/>
+</g>
+<g id="message" role="status" aria-live="polite">
+  <g class="shade"><rect id="pill" y="-41" height="82" rx="41" class="card"/><rect id="dashes" y="-32" height="64" rx="32" class="seam"/></g>
+  <text id="prompt" y="12" font-size="35"></text>
+</g>
+<g id="bee" role="button" tabindex="0" aria-label="跟小蜜蜂打招呼">
+  <g id="beeArt">
+    <g id="twinkle" fill="#efb537">
+      <use href="#star" class="glint" transform="translate(-106 -22) scale(.84)"/>
+      <use href="#star" class="glint" style="animation-delay:-1s" transform="translate(-85 35) scale(.61)"/>
+      <circle cx="-126" cy="8" r="2.9"/><circle cx="-100" cy="24" r="2.2"/>
+    </g>
+    <g id="wiggle"><use href="#bug"/></g>
+    <g id="drop" opacity="0" transform="translate(7 57)"><path d="M0-21Q-28 12 0 16Q28 12 0-21" fill="url(#gold)" stroke="#b66b23" stroke-width="2.8"/><path d="M-6 2l1-4" stroke="#fff3b9" stroke-width="4"/></g>
+  </g>
+  <ellipse class="target" cx="2" cy="-8" rx="79" ry="64"/>
+</g>
+<g id="fx"></g>
+</svg>
+<svg id="grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;transform:translateZ(0)">
+<defs>
+  <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch" seed="43"/><feColorMatrix type="saturate" values="0"/></filter>
+  <pattern id="fibers" width="220" height="220" patternUnits="userSpaceOnUse"><rect width="220" height="220" filter="url(#noise)" opacity=".072"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#fibers)"/>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>
