@@ -1,0 +1,42 @@
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff6df}
+body{height:100dvh;display:grid;place-items:center;grid-template:100% / 100%;background:linear-gradient(#fff8e7 46%,#f2d8b6 46%,#f5debe)}
+main,svg#game{width:100%;height:100%;display:block;overflow:hidden}
+#game{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;fill:#6b4c35;font-weight:800}
+text{pointer-events:none}
+[role=button]{cursor:pointer;outline:none}
+[role=button]>*{pointer-events:visiblePainted}
+[role=button] text{pointer-events:none}
+[role=button]:focus-visible>.focus{opacity:1}
+.focus{opacity:0;stroke:#5784a0;stroke-width:4;stroke-dasharray:7 7;fill:none}
+.press,.art,.pal,.prop,.wave,.shine,.success,.wig,.starIn,.btnUp{transform-box:fill-box;transform-origin:center}
+.press,.art,.prop,.btnUp{transition:transform .15s ease}
+[role=button]:active .press,[role=button]:active .art{transform:scale(.945)}
+[role=button]:active .btnUp{transform:translateY(4px)}
+@media(hover:hover){[role=button]:hover .art,[role=button]:hover .prop{transform:translateY(-4px) scale(1.03)}[role=button]:hover .btnUp{transform:translateY(-2px)}}
+.halo,.mark,.glint,.cardHit{opacity:0;pointer-events:none}
+.lit .halo,.lit .glint{animation:pulse .75s ease-in-out 2}
+.lit .art{animation:breathe .75s ease-in-out 2}
+@keyframes pulse{0%,100%{opacity:.12}45%,65%{opacity:1}}
+@keyframes breathe{50%{transform:translateY(-4px) scale(1.045)}}
+.win .halo,.win .glint,.win .cardHit{opacity:1}
+.win .mark{opacity:1;animation:appear .39s .09s backwards;transform-box:fill-box;transform-origin:center}
+.win .art{animation:jump .64s both}
+.win .glint{animation:spark 1.2s infinite alternate;transform-box:fill-box;transform-origin:center}
+.wrong .wig,.jiggle .prop{animation:wiggle .48s ease}
+.happy .pal{animation:jump .65s}
+.wave{transform-origin:28% 85%}
+.happy .wave{animation:wave .34s alternate 3}
+.turn .prop{animation:spin .87s cubic-bezier(.3,.2,.28,1)}
+@keyframes jump{0%,100%{transform:translateY(0)}16%{transform:translateY(2px) scale(1.05,.93)}43%{transform:translateY(-13px) scale(1.035)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}
+@keyframes wave{0%{transform:rotate(-9deg)}100%{transform:rotate(25deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(6deg)}40%,80%{transform:rotate(-6deg)}}
+@keyframes spin{0%{transform:rotate(0)}86%{transform:rotate(370deg)}100%{transform:rotate(360deg)}}
+@keyframes spark{0%{transform:scale(.92);opacity:.68}100%{transform:scale(1.04);opacity:1}}
+@keyframes appear{0%{transform:scale(.36);opacity:0}70%{transform:scale(1.09);opacity:1}100%{transform:scale(1)}}
+.starIn,.success{animation:appear .38s both}
+.drop{animation:shower var(--time) ease-in var(--delay) both}
+@keyframes shower{0%{opacity:0;transform:translateY(-46px)}10%,72%{opacity:1}100%{opacity:0;transform:translate(var(--drift),var(--fall)) rotate(510deg)}}
+#fx{pointer-events:none}
+#live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(prefers-reduced-motion:reduce){.drop{display:none}.art,.prop,.pal,.wig,.wave,.success,.starIn{animation:none!important;transition:none!important}}
