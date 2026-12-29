@@ -26,6 +26,7 @@ export const GAME_ITEMS = [
   { id: 'seed-growth-time-lapse', category: 'game', theme: 'animal', quadrant: 'craft', printable: true, title: '小種子長大了：植物生長縮時屋', description: '觀察種子一步步長大，附植物學習卡', ageRange: '3 歲以上', href: 'games/seed-growth-time-lapse/index.html' },
   { id: 'lion-nutrition-plate', category: 'game', theme: 'animal', quadrant: 'craft', printable: true, title: '小獅子乖乖吃飯', description: '幫小獅子搭配營養餐盤，附食物剪貼單', ageRange: '3 歲以上', href: 'games/lion-nutrition-plate/index.html' },
   { id: 'frog-lily-hop', category: 'game', theme: 'animal', quadrant: 'puzzle', title: '小青蛙跳荷葉', description: '照花朵顏色順序，幫小青蛙跳到對岸', ageRange: '3 歲以上', href: 'games/frog-lily-hop/index.html' },
+  { id: 'rabbit-pull-carrot', category: 'game', theme: 'animal', quadrant: 'play', title: '小兔子拔蘿蔔', description: '看葉子或籃子上的圖，長按把蘿蔔拔出來', ageRange: '3 歲以上', href: 'games/rabbit-pull-carrot/index.html' },
   /* 益智解謎 */
   { id: 'balance-hamster-cheese', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '天平小倉鼠吃起司', description: '用食物把天平放平，餵飽小倉鼠', ageRange: '4 歲以上', href: 'games/balance-hamster-cheese/index.html' },
   { id: 'bird-untangle-string', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '小鳥解紅線', description: '交換小鳥位置，把紅線解成金線', ageRange: '4 歲以上', href: 'games/bird-untangle-string/index.html' },

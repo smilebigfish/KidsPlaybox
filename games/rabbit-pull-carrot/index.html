@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec">
+<title>小兔子拔蘿蔔</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="game" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-label="小兔子拔蘿蔔">
+<defs id="art">
+<radialGradient id="page"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#fbf4e6"/></radialGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#fff7e8"/></linearGradient>
+<linearGradient id="field" x2="0" y2="1"><stop stop-color="#eeeab8"/><stop offset=".5" stop-color="#e2e3a5"/><stop offset="1" stop-color="#dbe2a4"/></linearGradient>
+<radialGradient id="fur" cx=".58" cy=".4" r=".62"><stop stop-color="#fffef8"/><stop offset=".74" stop-color="#fff9ec"/><stop offset="1" stop-color="#e9d3b9"/></radialGradient>
+<radialGradient id="blush"><stop stop-color="#f9a284" stop-opacity=".78"/><stop offset="1" stop-color="#f9a284" stop-opacity="0"/></radialGradient>
+<linearGradient id="straw" x2=".35" y2="1"><stop stop-color="#fff0af"/><stop offset=".7" stop-color="#edc077"/><stop offset="1" stop-color="#ca8c4c"/></linearGradient>
+<linearGradient id="cloth" x2=".9" y2=".4"><stop stop-color="#bb7c44"/><stop offset=".5" stop-color="#dca564"/><stop offset="1" stop-color="#e5b479"/></linearGradient>
+<linearGradient id="cane"><stop stop-color="#be814c"/><stop offset=".22" stop-color="#e7b879"/><stop offset=".5" stop-color="#f4cb8a"/><stop offset="1" stop-color="#bd7f49"/></linearGradient>
+<linearGradient id="dirt" x2="0" y2="1"><stop stop-color="#d4a370"/><stop offset=".6" stop-color="#ba8054"/><stop offset="1" stop-color="#a76d48"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffce53"/><stop offset=".78" stop-color="#ffdc6d" stop-opacity=".65"/><stop offset="1" stop-color="#fff7b9" stop-opacity="0"/></radialGradient>
+<filter id="shadow" x="-30%" y="-35%" width="160%" height="185%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#80512f" flood-opacity=".23"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".47" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="texture" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" filter="url(#grain)" opacity=".13"/></pattern>
+<g id="spark"><path d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15" fill="#ffce52" stroke="#fff7d8" stroke-width="2"/></g>
+<g id="grass" fill="#9faa53"><path d="M-3 0Q-16-25-22-21Q-22-14-8 1M1 1Q-8-35 0-34Q7-30 5 1M9 0Q21-27 26-20Q26-16 13 1"/></g>
+<g id="sprout" stroke="#7b843f" stroke-width="3" fill="#a7bd60"><path d="M0 0Q-5-22 4-38" fill="none"/><path d="M3-34C-30-19-26-66 3-34C17-79 42-39 3-34C42-40 17-7 3-34"/></g>
+<g id="daisy" stroke="#cead62" stroke-width="1.4"><path fill="#fffdf3" d="M-5-5C-13-25 13-25 5-5C21-19 26 5 8 3C23 18 1 23 0 8C-6 27-22 12-8 3C-29 5-18-18-5-5Z"/><circle r="6" fill="#f7bc41"/></g>
+<g id="crown" stroke="#a66b29" stroke-width="3" fill="#ffcf42"><path d="M-24-20L-9-10L0-27L10-10L24-20L18 2H-18Z"/><circle cx="-24" cy="-20" r="3"/><circle cy="-27" r="3"/><circle cx="24" cy="-20" r="3"/><path d="M-15-4H15" stroke="#fff3a5"/></g>
+<g id="butterfly" stroke="#895439" stroke-width="2.8"><path d="M0 0Q-14-38-28-20Q-32-7-16-1Q-28 12-12 15Q-1 14 0 0M0 0Q14-38 28-20Q32-7 16-1Q28 12 12 15Q1 14 0 0" fill="#f5a599"/><path d="M0 9V-9M0-6L-6-15M0-6L6-15"/><circle cx="17" cy="-12" r="5" fill="#ffde9d" stroke="none"/><circle cx="-17" cy="-12" r="5" fill="#ffde9d" stroke="none"/></g>
+<g id="twine"><path d="M0-970V-3" stroke="#986234" stroke-width="15"/><path d="M0-970V-3" stroke="#ecc38a" stroke-width="10"/><path d="M0-970V-3" stroke="#bc8147" stroke-dasharray="2 9" stroke-width="10"/><path d="M-7-27Q-16-37-1-40Q13-40 10-30L5-27Z" fill="url(#straw)" stroke="#925a31" stroke-width="3"/><path d="M-5-36L3-29" stroke="#ac6b33" stroke-width="3"/></g>
+</defs>
+<rect x="-2500" y="-1500" width="6600" height="4100" fill="url(#page)"/>
+<g id="meadow" class="click">
+<path d="M85 688Q65 631 131 588Q167 548 315 549Q413 510 581 526Q710 498 880 515Q1029 481 1154 509Q1321 472 1397 518Q1518 529 1513 621Q1552 685 1494 747Q1458 821 1294 828Q1112 858 977 833Q839 864 686 839Q519 865 392 828Q226 847 144 783Q67 758 85 688Z" fill="url(#field)"/>
+<path fill="#bbcc80" opacity=".32" d="M88 685Q82 590 278 583T584 551Q358 605 400 692T697 795Q310 771 266 808Q99 795 88 685M989 801Q1416 808 1497 657Q1539 758 1398 796T989 801"/>
+<path fill="#fff3b6" opacity=".45" d="M136 666Q295 572 449 608Q333 653 456 722Q230 790 136 666M486 554Q814 487 1130 544L1010 583Q751 535 486 554"/>
+<g id="greenery"></g>
+</g>
+<g id="rabbitPlace">
+<ellipse cx="381" cy="917" rx="169" ry="31" fill="#856630" opacity=".19"/>
+<ellipse cx="381" cy="911" rx="138" ry="23" fill="#856630" opacity=".12"/>
+<g id="bunny" class="ink">
+<!-- Little farmer, feet and overalls -->
+<path fill="url(#fur)" d="M308 830Q276 873 245 843Q232 838 237 821Q220 797 245 789Q245 769 263 777Q273 755 294 780Z"/>
+<path fill="url(#fur)" d="M302 878Q286 921 325 929Q398 950 399 926Q395 910 371 907L368 875ZM417 867Q401 912 433 916Q512 928 505 905Q499 891 478 889L477 855Z"/>
+<path class="fine" d="M370 935Q368 924 360 922M383 934Q382 924 376 921M474 917Q473 906 467 904M488 915Q486 903 480 902"/>
+<path fill="url(#fur)" d="M310 769Q306 691 377 655L459 668Q500 737 491 792Z"/>
+<g id="rightPaw"><path fill="url(#fur)" d="M467 698Q495 722 522 694C568 658 597 744 493 767Z"/>
+<path class="fine" d="M553 698Q536 700 545 711Q534 720 549 723"/><ellipse cx="529" cy="716" rx="12" ry="15" fill="#f5b59e" stroke="none"/></g>
+<path fill="url(#cloth)" d="M316 709Q326 680 354 697L393 741L469 735L464 688Q482 683 491 712Q518 789 492 858L489 881Q455 901 398 891L394 870L389 898Q339 914 293 893L289 870Q254 801 316 709Z"/>
+<path fill="#edbe84" d="M287 871Q340 896 391 878L390 899Q334 916 293 894ZM396 873Q457 881 493 857L489 880Q449 903 398 892Z"/>
+<path class="fine" d="M395 870L397 857M306 827Q339 826 351 804M465 709L474 752Q485 774 498 752M296 786Q289 828 310 877" stroke-dasharray="9 7"/>
+<path fill="#efbd7f" stroke-width="3.5" d="M406 780L479 770L480 801C480 839 410 845 406 803Z"/>
+<path class="fine" stroke-dasharray="6 6" d="M412 788L472 780V801C470 831 419 834 414 804Z"/>
+<circle cx="485" cy="743" r="9" fill="#f5c98a" stroke-width="3.5"/>
+<g id="leftPaw"><path fill="url(#fur)" d="M292 759Q306 679 361 720Q372 736 395 720C451 684 465 757 398 778Q369 790 343 782Q326 809 297 782Q288 774 292 759Z"/>
+<path class="fine" d="M342 782L327 774M416 716Q428 714 432 722M421 730Q432 727 437 733"/></g>
+<g id="head">
+<path fill="url(#fur)" d="M282 631Q272 588 314 519Q347 475 436 480Q518 477 532 583Q582 651 509 688Q470 713 400 707Q320 702 297 666Q280 663 286 645L278 648Z"/>
+<path d="M294 595Q392 519 515 537L490 481L311 507Z" fill="#ad7a4a" opacity=".13" stroke="none"/>
+<ellipse cx="370" cy="646" rx="35" ry="27" fill="url(#blush)" stroke="none"/><ellipse cx="521" cy="626" rx="24" ry="22" fill="url(#blush)" stroke="none"/>
+<path class="fine" stroke-width="3.6" opacity=".65" d="M378 568Q383 559 394 559M490 549Q497 545 503 552M537 616L567 609M538 629L570 635"/>
+<g class="eyes" fill="#56331e" stroke="none"><ellipse cx="397" cy="611" rx="14.6" ry="18.7" transform="rotate(-8 397 611)"/><ellipse cx="502" cy="599" rx="11.7" ry="17.3" transform="rotate(-10 502 599)"/>
+<circle fill="white" cx="401" cy="605" r="4.4"/><circle fill="white" cx="506" cy="593" r="3.9"/></g>
+<path fill="#9d523e" d="M436 643Q451 697 478 641Z" stroke-width="3.6"/><path fill="#f6a390" stroke="none" d="M445 657Q458 646 467 658Q457 678 445 657"/>
+<path fill="#fffdf4" stroke-width="2.5" d="M457 641Q466 664 471 641Z"/>
+<path fill="url(#fur)" stroke-width="4" d="M435 640Q449 655 464 638Q473 648 486 635"/>
+<path stroke-width="3.8" d="M464 638L463 626"/><path fill="#d48772" stroke-width="2.5" d="M453 620Q464 615 474 618Q472 625 463 628Q454 625 453 620"/>
+<g id="hat" role="button" aria-label="小兔子的草帽" tabindex="0">
+<g id="earR"><path fill="url(#fur)" d="M397 467C319 256 468 338 456 463Z"/><path fill="#f6bcaa" stroke="none" d="M414 449Q356 295 442 446Z"/></g>
+<path fill="url(#straw)" d="M277 566Q268 456 373 428Q457 405 502 502Z"/>
+<path class="fine" opacity=".49" d="M337 462L346 507M351 452L361 495M334 478L369 464M333 469L367 455M420 438L432 462M432 438L445 460M417 447L448 445M421 455L458 451"/>
+<g id="earL"><path fill="url(#fur)" d="M318 513C181 447 221 300 309 394Q344 428 355 498Z"/><path fill="#f7baa6" stroke="none" d="M318 493Q257 452 255 403Q261 387 289 414Q317 445 334 488Z"/><path d="M261 398Q311 418 334 489" class="fine" opacity=".5"/></g>
+<path fill="#ba7846" d="M276 537Q381 466 482 465L496 485Q384 488 276 561Z"/>
+<path fill="url(#straw)" d="M283 644Q204 656 211 620Q210 607 237 584L228 581Q334 504 487 482L531 481L548 475L545 482Q628 485 562 548L571 548L534 574Q523 524 493 511Q455 493 292 571Q275 604 283 644Z"/>
+<path fill="#b17643" stroke="none" opacity=".39" d="M218 636Q226 603 293 571L282 641Q242 653 218 636M459 506Q583 485 534 565Q517 513 459 506"/>
+<path class="fine" d="M214 632Q227 582 439 517Q558 481 579 518M245 624L260 634M237 630L248 637M547 520Q557 534 543 546M557 519Q567 531 558 540M270 569L305 548M289 557L292 565M312 544L317 551M454 494L471 491" opacity=".69"/>
+<path class="hit focus" d="M214 605L289 480L466 422L583 492L571 544L499 512L317 567L213 650Z"/>
+</g></g></g></g>
+<g id="basketPlace">
+<ellipse rx="134" ry="19" cy="97" fill="#846037" opacity=".19"/>
+<g id="basketBounce" role="button" tabindex="0" aria-label="收成籃">
+<use href="#basketBack"/><g id="harvest"/><g id="arrival"/><use href="#basketFront"/>
+<ellipse class="hit focus" rx="129" ry="108"/>
+</g></g>
+<g id="plot"><g id="earth"/><g id="hint" class="pass"/><g id="beds"/><g id="front"/><g id="rings" class="pass"/></g>
+<g id="guide" class="pass"><path d="M0 0Q75-91 195-70M183-85L198-70L180-62" fill="none" stroke="#bd996c" stroke-width="5" stroke-dasharray="12 15" opacity=".9"/></g>
+<g id="sign" aria-live="polite">
+<rect class="card" width="495" height="205" rx="28" filter="url(#shadow)"/><rect class="stitch" x="11" y="11" width="473" height="183" rx="20"/>
+<g fill="#b19576" stroke="#dec3a0" stroke-width="4"><circle cx="53" cy="26" r="10"/><circle cx="442" cy="26" r="10"/></g>
+<use href="#twine" x="53" y="26"/><use href="#twine" x="442" y="26"/>
+<g transform="translate(92 116) scale(.49)"><use href="#basketBack"/><use href="#basketFront"/></g>
+<text id="goal" font-size="36" x="312" y="84"></text><g id="slots"/>
+</g>
+<g id="badge"><rect class="card" width="449" height="120" rx="27" filter="url(#shadow)"/><rect class="stitch" x="11" y="11" width="427" height="98" rx="19"/><text x="224" y="82" font-size="61" stroke-width="2.4" letter-spacing="2">小兔子拔蘿蔔</text></g>
+<g id="levels">
+<rect x="103" width="121" height="92" rx="46" class="card" filter="url(#shadow)"/>
+<rect x="112" y="9" width="103" height="74" rx="37" stroke="#d0ac85" stroke-width="2.5" fill="#ead2b6"/>
+<g id="options"></g>
+</g>
+<g id="reset" role="button" tabindex="0" aria-label="長按零點八秒重置">
+<circle r="69" class="card" filter="url(#shadow)"/><circle r="57" fill="#f1dfc7"/>
+<circle r="50" fill="url(#paper)" stroke="#dec1a0" stroke-width="2"/>
+<circle r="43" class="stitch"/>
+<path d="M-24-1A24 24 0 0 1 21-12L24-8M23-23L24-8L9-9M24 6A24 24 0 0 1-19 15" fill="none" stroke="#734326" stroke-width="6"/>
+<circle id="resetRing" r="62" fill="none" stroke="#dc9146" stroke-width="9" transform="rotate(-90)" stroke-linecap="butt"/>
+<text y="115" font-size="35">重置</text><text y="150" font-size="26" style="fill:#916747;stroke:none;font-weight:600">按住 0.8 秒</text>
+<rect x="-72" y="-73" width="144" height="228" rx="68" class="hit focus"/>
+</g>
+<g id="prompt" aria-live="polite" class="pass"><rect id="promptCard" class="card" rx="25" height="82" filter="url(#shadow)"/><rect id="promptStitch" class="stitch" y="9" height="64" rx="17"/><text id="message" y="54" font-size="36"/></g>
+<g id="effects" class="pass"></g>
+<rect class="pass" x="-2500" y="-1500" width="6600" height="4100" fill="url(#texture)" style="mix-blend-mode:multiply"/>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body></html>
