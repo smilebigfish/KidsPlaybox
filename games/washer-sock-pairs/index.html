@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fffdf7">
+<title>洗衣機泡泡襪子隊</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="room"><div id="floor"></div>
+<main id="game" aria-label="洗衣機泡泡襪子隊">
+<svg class="defs" aria-hidden="true"><defs>
+<linearGradient id="cloth" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+<linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#e7fbf6"/><stop offset=".58" stop-color="#cfeae5"/><stop offset="1" stop-color="#9cc9c2"/></linearGradient>
+<linearGradient id="steel" x2=".7" y2="1"><stop stop-color="#fcffff"/><stop offset=".45" stop-color="#cee3e6"/><stop offset="1" stop-color="#96b8be"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#ddae7e"/><stop offset=".22" stop-color="#ffe1ac"/><stop offset=".78" stop-color="#f3c48d"/><stop offset=".81" stop-color="#dfaa73"/></linearGradient>
+<linearGradient id="wicker" x2=".85" y2=".3"><stop stop-color="#ffe1ae"/><stop offset=".6" stop-color="#f7cf92"/><stop offset="1" stop-color="#dda66e"/></linearGradient>
+<linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#ceb298"/><stop offset="1" stop-color="#aa8771"/></linearGradient>
+<linearGradient id="glaze" x2=".55" y2="1"><stop stop-color="#7fbdce"/><stop offset=".55" stop-color="#c7f1f1"/><stop offset="1" stop-color="#9cd8e5"/></linearGradient>
+<radialGradient id="film" cx=".48" cy=".48" r=".53"><stop stop-color="#fffcf2" stop-opacity=".04"/><stop offset=".57" stop-color="#f3fdff" stop-opacity=".22"/><stop offset=".76" stop-color="#b9ddfb" stop-opacity=".52"/><stop offset=".87" stop-color="#ffdfed" stop-opacity=".78"/><stop offset="1" stop-color="#aeedee"/></radialGradient>
+<g id="bubble"><circle cx="50" cy="50" r="47" fill="url(#film)" stroke="#91bdc7" stroke-width="2.7"/><circle cx="50" cy="50" r="43" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M18 41Q22 23 39 18" fill="none" stroke="#fff" stroke-width="9"/><circle cx="18" cy="53" r="4" fill="white"/><path d="M58 83Q77 78 81 65" stroke="white" stroke-width="5" fill="none"/></g>
+<path id="star" d="M50 5Q55 5 59 14L69 32 90 35Q101 37 93 47L78 63 81 85Q82 96 71 91L50 81 29 91Q18 96 19 85L22 63 7 47Q-1 37 10 35L31 32 41 14Q45 5 50 5Z"/>
+<g id="smile"><use href="#star" fill="#ffcf52" stroke="#b57a35" stroke-width="5"/><path d="M12 42L35 38 49 13" stroke="#ffe99c" stroke-width="6" fill="none"/><g fill="#855322"><ellipse cx="35" cy="51" rx="3.7" ry="5"/><ellipse cx="65" cy="51" rx="3.7" ry="5"/></g><path d="M42 60Q50 71 58 60" stroke="#855322" stroke-width="3.6" fill="none"/><path d="M26 60h5m38 0h5" stroke="#f49c61" stroke-width="6"/></g>
+<path id="shine" d="M12 0Q13 10 24 12Q13 14 12 24Q10 14 0 12Q10 10 12 0"/>
+<g id="post" stroke="#ae805c" stroke-width="3">
+<ellipse cx="0" cy="239" rx="28" ry="10" fill="#ce9968" opacity=".28" stroke="none"/>
+<path d="M-13 23V235Q-12 245 0 244Q13 244 13 235V23Z" fill="url(#wood)"/>
+<ellipse cy="23" rx="13" ry="6.5" fill="#ffe1b1"/>
+<path d="M-15 46Q0 54 15 46M-15 53Q0 61 15 53" stroke-width="9"/><path d="M-15 46Q0 54 15 46M-15 53Q0 61 15 53" stroke="#f7d8a5" stroke-width="4.5"/>
+<path d="M-5 74v34m0 12v8" stroke="#ffedc8" stroke-width="3"/>
+</g>
+<g id="peg" stroke="#ab7952" stroke-width="2.4">
+<path d="M-2-25L12-23 7 25H-4Z" fill="#d49d65"/>
+<path d="M-10-24H3L5 26H-9Z" fill="url(#wood)"/>
+<path d="M-11 3L6 1 11-8" fill="none" stroke="#92755d" stroke-width="4"/><path d="M-11 2L6 0 11-9" fill="none" stroke="#d6c8af" stroke-width="2"/>
+<path d="M-5-19v13" stroke="#fff0c7"/>
+</g>
+</defs></svg>
+<header id="banner">
+<h1>洗衣機泡泡襪子隊</h1>
+<div id="score" role="status"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#smile"/></svg><span id="total">0</span></div>
+<button id="diffPlaque" type="button" aria-label="目前難度簡單，點一下選擇難度">簡單</button></header>
+<div id="tools">
+<button class="tool" id="sound" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 64 64" fill="none" stroke="#9c704f" stroke-width="5"><path d="M7 24H17L32 11V53L17 40H7Z" fill="#e3b67e"/><path class="waves" d="M42 22Q52 32 42 42M50 13Q67 32 50 51"/><path class="mute" d="M43 25L57 39M57 25L43 39"/></svg></button>
+<button class="tool" id="hint" aria-label="提示一雙襪子"><svg viewBox="0 0 60 60"><path d="M15 17C16-1 48 0 45 19C44 29 29 29 29 39" stroke="#aa7b56" stroke-width="10" fill="none"/><circle cx="29" cy="53" r="5.5" fill="#aa7b56"/></svg></button>
+<button class="tool" id="reset" aria-label="按住 0.8 秒重置本桶"><svg viewBox="0 0 100 100"><circle id="ring" cx="50" cy="50" r="45" fill="none" stroke="#e79446" stroke-width="7" style="stroke-linecap:butt"/></svg>重置<small>按住 0.8s</small></button>
+</div>
+<div id="machine" aria-hidden="true">
+<svg id="machineArt" viewBox="0 0 380 360" stroke="#6d9294" stroke-width="2.8">
+<defs><clipPath id="window"><circle cx="226" cy="185" r="65"/></clipPath></defs>
+<path d="M28 304Q7 311 38 322L126 354Q141 360 162 356L350 324Q379 316 339 303L254 278Z" fill="#d8ad7e" stroke="none" opacity=".46"/>
+<path d="M43 286v20q0 10 19 6v-19m61 30v19q0 10 25 5v-18m166-31v20q1 8 22 3v-18" fill="#8ca3a3"/>
+<path d="M29 39Q29 24 47 23L222 7Q240 5 255 10L332 33Q349 37 350 59V291Q350 310 336 312L145 341Q132 342 119 336L41 306Q29 302 29 289Z" fill="url(#mint)"/>
+<path d="M32 34L121 65 121 334 40 301Q32 298 32 287Z" fill="#acd2cd" stroke="none"/>
+<path d="M37 51L106 75Q118 80 118 98V290" fill="none" stroke="#8eb8b5"/>
+<path d="M55 30L223 15Q234 14 242 16L315 37 137 55Z" fill="#c0e3de" stroke="#a0c8c4"/>
+<path d="M53 32L136 56 314 38" fill="none" stroke="#edfffb" stroke-width="4"/>
+<path d="M120 74Q120 60 134 59L332 37Q349 36 350 58V269L120 304Z" fill="#fff9e9"/>
+<path d="M123 79Q123 63 137 63L328 42" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M120 114L350 86M196 53L196 104M119 305V336M120 304L103 297" stroke-width="2" fill="none"/>
+<g transform="matrix(1 -.12 0 1 0 0)">
+<rect x="135" y="102" width="48" height="16" rx="4" fill="#9cbfbd" stroke-width="2.2"/><path d="M140 113h38" stroke="#cfebe7" stroke-width="4"/>
+<circle cx="234" cy="105" r="16.5" fill="#abcac8"/><circle cx="237" cy="104" r="14" fill="#fffdf0" stroke-width="2"/><path d="M237 94v6M210 98h4m-4 8h4m-4 8h4m41-16h5m-5 8h5m-5 8h5" stroke-width="2.4"/>
+<rect x="273" y="87" width="61" height="20" rx="4" fill="#547886"/><path d="M283 94h17m-17 6h11m15 0h2m7 0h2" stroke="#b0f0d9" stroke-width="3"/>
+<path d="M277 117h5m7 0h5" stroke="#8dc4b9" stroke-width="6"/><path d="M305 117h5" stroke="#efba64" stroke-width="6"/><path d="M321 117h7" stroke="#ed8a75" stroke-width="6"/>
+</g>
+<path d="M293 316V299Q293 294 298 293L329 288Q336 287 336 294V309" fill="none" stroke="#88aeac" stroke-width="2"/>
+<circle cx="226" cy="185" r="84" fill="url(#mint)"/>
+<circle cx="226" cy="185" r="69" fill="#586f7b" stroke="#526e7b"/>
+<g clip-path="url(#window)">
+<g id="drum">
+<circle cx="230" cy="185" r="65" stroke="none" fill="#809aa8"/>
+<circle cx="246" cy="180" r="56" fill="#617d8c" stroke="#506d7d"/>
+<path d="M249 118L238 146Q227 149 229 125M284 215L261 207Q251 216 277 231M170 218L196 201Q197 189 166 201" fill="#9cb5be" stroke="#567382"/>
+<path d="M207 164Q202 152 215 151L233 154 228 175Q226 187 215 189L199 196Q183 194 188 181Z" fill="#f5bb78" stroke="#ca834c"/><path d="M207 160l22 4m-38 13l9 15" stroke="#fff3ca" stroke-width="4"/>
+<path d="M242 181Q239 173 251 169L260 167 274 196Q277 206 263 210L237 217Q226 215 227 203Q229 197 246 192Z" fill="#ba9adf" stroke="#8567a3"/><path d="M245 181l16-7" stroke="#ffecf6" stroke-width="4"/>
+</g>
+<path d="M153 217Q173 195 187 210Q193 195 208 211Q221 202 233 217Q244 201 256 210Q267 185 292 201V262H153Z" fill="#deeff1" stroke="#fff" stroke-width="5"/>
+<g fill="#f6ffff" stroke="#c2e7e7" stroke-width="2"><circle cx="212" cy="226" r="11"/><circle cx="179" cy="213" r="8"/><circle cx="233" cy="237" r="15"/><circle cx="267" cy="216" r="7"/></g>
+</g>
+<g fill="url(#film)" stroke="#edfaff" stroke-width="1.7"><circle cx="246" cy="152" r="8"/><circle cx="195" cy="149" r="5"/><circle cx="231" cy="182" r="6"/></g>
+<rect x="302" y="172" width="6" height="23" rx="3" fill="#91b8b4" stroke-width="1.8"/>
+<g stroke="#698793">
+<ellipse cx="94" cy="208" rx="58" ry="87" fill="#a4bbc4"/>
+<ellipse cx="103" cy="208" rx="56" ry="87" fill="url(#steel)"/>
+<ellipse cx="106" cy="208" rx="42" ry="69" fill="#7893a2"/>
+<ellipse cx="109" cy="208" rx="38" ry="65" fill="url(#glaze)"/>
+<path d="M80 193Q84 165 102 155M79 205v5M117 266Q143 246 141 207" stroke="#fff" opacity=".9" stroke-width="7" fill="none"/>
+<path d="M129 166L83 229M135 174L93 235" stroke="#f4ffff" stroke-width="6" opacity=".3"/>
+<rect x="150" y="182" width="16" height="44" rx="5" fill="url(#steel)"/><rect x="58" y="201" width="15" height="9" rx="3" fill="url(#steel)"/>
+</g></svg></div>
+<div id="rack" aria-label="晾衣架">
+<svg viewBox="0 0 722 260">
+<use href="#post" x="31"/><use href="#post" x="691"/>
+<path d="M31 50Q361 120 691 50" fill="none" stroke="#ac7b54" stroke-width="10"/>
+<path d="M31 50Q361 120 691 50" fill="none" stroke="#f4ce92" stroke-width="5"/>
+<g id="laundry"></g><g id="pins"></g>
+</svg></div>
+<div id="basket" aria-hidden="true">
+<svg viewBox="0 0 268 223" stroke="#af8058" stroke-width="3">
+<path d="M31 208v11h30l6-11M0 187l28-35h369v56H6Q0 208 0 201Z" fill="#dfad7e"/>
+<path d="M0 188l28-36h360v36Z" fill="#f6d5a6"/>
+<ellipse cx="135" cy="171" rx="112" ry="17" stroke="none" fill="#cc9464" opacity=".42"/>
+<ellipse cx="133" cy="52" rx="111" ry="31" fill="#c49061"/>
+<path d="M68 68Q70 44 104 42Q120 20 153 46Q187 42 212 69" fill="#ffe7a1" stroke="#c49765"/>
+<path d="M100 67Q144 38 163 42Q186 23 203 43L227 61 205 85Z" fill="#f4c6d0" stroke="#c78594"/>
+<path d="M34 65Q45 46 72 45Q89 30 114 46L161 70 134 90Z" fill="url(#mint)" stroke="#80a6a3"/>
+<path d="M65 59q22-12 43-5M173 53q13-8 27 0" fill="none" stroke="#ffffff85" stroke-width="5"/>
+<path d="M23 57L41 151Q48 177 133 178Q218 177 225 151L243 57Q134 101 23 57Z" fill="url(#wicker)"/>
+<g id="weave" fill="none" stroke="#be8657" stroke-width="3.5" opacity=".6"></g>
+<path d="M22 52C19 96 249 96 244 52" stroke-width="19" fill="none"/>
+<path d="M22 52C19 96 249 96 244 52" stroke-width="13" stroke="#f3c58d" fill="none"/>
+<path d="M24 56Q1-10 49 32M242 56Q265-10 217 32" stroke-width="16" fill="none"/>
+<path d="M24 56Q1-10 49 32M242 56Q265-10 217 32" stroke-width="10" fill="none" stroke="#f5ce94"/>
+<path d="M86 99Q86 91 95 93Q133 97 171 93Q180 91 180 99L176 148Q175 155 166 156Q133 161 100 156Q91 155 90 148Z" fill="#fff9e7" stroke-width="2.4"/>
+<g stroke-width="2.3" fill="#f3c789"><path d="M100 115L112 107Q121 116 129 107L141 115 135 124 131 122V142H110V122L106 124Z"/><path d="M150 111L166 114 162 135 151 145Q138 150 140 137L149 130Z"/><path d="M150 117l14 3M144 134q7 1 8 8" fill="none"/></g>
+</svg></div>
+<div id="helper">
+<button id="friend" aria-label="請小浣熊吹泡泡，幫忙找一雙襪子">
+<svg viewBox="0 0 272 310" stroke="#76533e" stroke-width="3.2">
+<defs>
+<clipPath id="tail"><path d="M115 217Q63 234 38 199Q14 163 25 139Q41 122 71 155Q85 191 119 188Z"/></clipPath>
+<g id="eye"><ellipse rx="10" ry="13" fill="#40291f" stroke="none"/><circle cx="3" cy="-5" r="3.9" fill="#fff" stroke="none"/><circle cx="-3" cy="6" r="1.9" fill="#bc9677" stroke="none"/></g>
+</defs>
+<g stroke="#aa7b52" fill="url(#wood)"><path d="M81 265L73 325H94L104 270M199 265L207 325H186L176 270M131 270V324H150V270"/></g>
+<g stroke="#749690" fill="#a5d3ca"><path d="M52 252V270C52 300 228 300 228 270V252Z"/><ellipse cx="140" cy="252" rx="88" ry="22" fill="url(#mint)"/><ellipse cx="141" cy="252" rx="58" ry="12" fill="#87b8b1" opacity=".45" stroke="none"/></g>
+<g id="buddy">
+<path d="M115 217Q63 234 38 199Q14 163 25 139Q41 122 71 155Q85 191 119 188Z" fill="url(#fur)"/>
+<path d="M21 164Q41 142 61 141M32 198Q38 174 78 162M63 228Q61 196 94 177M95 231Q85 204 111 185" fill="none" stroke="#73564a" stroke-width="16" clip-path="url(#tail)"/>
+<path d="M99 202Q91 218 106 247Q107 256 125 254Q140 255 133 244L128 208M155 210L160 244Q167 254 186 250Q193 243 183 237L181 204" fill="url(#fur)"/>
+<path d="M105 241Q116 234 131 242Q146 256 122 255Q103 257 105 241M159 240Q168 231 184 237Q197 249 181 251Q159 254 159 240" fill="#6e5142"/>
+<path d="M112 115Q86 152 94 204Q112 231 171 215Q206 207 185 154L173 115Z" fill="url(#fur)"/>
+<path d="M165 141Q181 152 211 139Q226 137 224 155Q209 174 173 171" fill="url(#fur)"/>
+<path d="M198 148L206 161Q228 164 225 143Q218 132 198 148" fill="#735448"/>
+<path d="M112 125L126 153 92 175 93 185 117 181 105 220Q139 239 192 220Q199 183 179 143L171 122 160 123 166 151 137 153 126 125Z" fill="#fff4d9"/>
+<path d="M130 192Q155 195 177 190Q181 214 155 214Q131 216 130 192Z" fill="#ffe3b0" stroke="#c7935d" stroke-width="2.5"/>
+<path d="M102 148Q82 170 118 184Q147 194 148 171Q143 161 130 163L118 153" fill="url(#fur)"/>
+<path d="M120 185Q123 173 132 164Q154 164 147 181Q142 192 120 185Z" fill="#735448"/>
+<g stroke="#86b6be" stroke-width="2" fill="white"><path d="M142 177Q132 163 145 163Q149 150 159 160Q175 151 176 167Q175 177 164 174Q161 185 150 177Z"/><circle cx="170" cy="153" r="4"/></g>
+<g transform="rotate(-7 133 81)">
+<path d="M68 80Q38 53 54 15Q65 2 108 32M151 30Q191-7 208 13Q222 31 203 71" fill="url(#fur)"/>
+<path d="M69 58Q56 38 63 24Q71 20 96 41M171 35Q202 4 201 33L193 57" fill="#76554a" stroke="none"/>
+<path d="M60 78Q71 36 116 27L127 16Q134 12 132 23Q151 12 145 25Q186 27 201 67Q207 84 220 91L212 96 220 101Q199 130 156 136Q86 144 49 106L55 101 44 96Q57 89 60 78Z" fill="url(#fur)"/>
+<path d="M51 95Q69 96 82 74Q101 49 121 59Q135 67 138 87Q148 45 174 55Q190 58 201 79L215 93Q204 130 155 134Q84 141 51 95Z" fill="#fff2db" stroke="none"/>
+<path d="M57 99Q71 95 87 77Q107 55 125 76Q141 94 114 110Q82 125 57 99M148 88Q155 52 182 69L212 96Q204 114 180 112Q152 110 148 88" fill="#6e5145" stroke="none"/>
+<path d="M111 119Q115 98 138 95Q166 93 176 119Q168 137 142 135Q116 135 111 119" fill="#fff9e9" stroke="none"/>
+<use href="#eye" x="109" y="89"/><use href="#eye" x="169" y="87"/>
+<path d="M86 104h10M182 101h10" stroke="#f29985" stroke-width="7" opacity=".9"/>
+<path d="M130 99Q142 94 151 99Q149 107 141 107Q135 107 130 99" fill="#50352c" stroke="#50352c"/>
+<path d="M130 112Q134 133 145 127Q152 124 153 112Z" fill="#6e4134" stroke-width="2.3"/>
+<path d="M135 122Q140 117 149 121Q143 132 135 122" fill="#fc9485" stroke="none"/>
+<path d="M141 107Q135 117 126 109M141 107Q148 116 156 108" stroke="#50352c" stroke-width="2.7" fill="none"/>
+</g>
+<path d="M212 166L228 121" stroke="#497e90" stroke-width="8"/><path d="M212 166L228 121" stroke="#8fd5db" stroke-width="3"/>
+<ellipse cx="231" cy="111" rx="10" ry="16" transform="rotate(19 231 111)" fill="#c8ebf4" stroke="#497e90" stroke-width="7"/>
+<ellipse cx="231" cy="111" rx="10" ry="16" transform="rotate(19 231 111)" fill="none" stroke="#9be2e7" stroke-width="3"/>
+<path d="M211 140Q228 137 221 152Q215 157 211 152" fill="#78594a"/>
+<use href="#bubble" transform="translate(238 78) scale(.37)"/>
+</g></svg></button>
+<div id="speech" role="status"><svg viewBox="0 0 32 35"><path d="M31 8Q16 11 2 2Q8 25 31 31" fill="#fffefa" stroke="#c9a081" stroke-width="3"/></svg><span id="cue"></span></div>
+</div>
+<div id="mat">
+<svg viewBox="0 0 1026 386" preserveAspectRatio="none" aria-hidden="true">
+<path id="rug" d="M88 3H940Q972 3 980 36L1022 329Q1030 381 979 381H47Q-4 381 4 329L46 36Q52 3 88 3Z" stroke="#c9a482" stroke-width="3.5" fill="url(#cloth)" style="filter:drop-shadow(0 8px 0 #d2a47755)"/>
+<path d="M93 16H933Q962 16 967 40L1009 330Q1014 368 975 368H51Q12 368 17 330L59 40Q64 16 93 16Z" fill="none" stroke="#d9c3a8" stroke-width="3.3" stroke-dasharray="11 10"/>
+</svg>
+<div id="grid" role="group" aria-label="襪子配對區"></div>
+<div id="finish" hidden><strong><svg viewBox="0 0 100 100"><use href="#smile"/></svg>全部晾好囉！</strong><button id="next">再洗一桶</button></div>
+</div>
+<div id="floaters"></div><div id="flights"></div><div id="effects" aria-hidden="true"></div>
+</main></div>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>

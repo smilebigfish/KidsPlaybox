@@ -1,0 +1,91 @@
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei','Noto Sans CJK TC',sans-serif;background:#fffdf7;color:#6b4c35;font-weight:800}
+#room{position:absolute;inset:0;overflow:hidden;height:100vh;height:100dvh;background-color:#fffdf7;background-image:radial-gradient(circle,#cce5dd 0 8px,transparent 9.5px),radial-gradient(circle,#ffe6b9 0 8px,transparent 9.5px),radial-gradient(circle,#f8d6cc 0 8px,transparent 9.5px),radial-gradient(circle,#ffe6b9 0 8px,transparent 9.5px),radial-gradient(circle,#f8d6cc 0 8px,transparent 9.5px),radial-gradient(circle,#cce5dd 0 8px,transparent 9.5px);background-size:384px 132px;background-position:0 0,128px 0,256px 0,64px 66px,192px 66px,320px 66px}
+#floor{position:absolute;inset:46% 0 0;background:linear-gradient(#ffedcf,#fff4dd 42%,#ffefd1);border-top:3px solid #e9cfae;box-shadow:inset 0 4px 0 #fffae68a}
+main{position:absolute;width:1600px;height:900px;transform-origin:0 0;isolation:isolate}
+svg{display:block;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+button{position:relative;cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:0;outline:none}
+button:focus-visible{outline:5px solid #388d96;outline-offset:2px}
+button:disabled{cursor:default}
+#banner,#tools,#machine,#basket,#rack,#helper,#mat,#grid,#finish,#effects,#floaters,#flights{position:absolute}
+#banner{left:-39px;top:36px;width:824px;height:118px;background:linear-gradient(#fffcf0,#fff6df);border-radius:31px;border:3px solid #c6a383;box-shadow:0 7px #b4835736,inset 0 -4px #f6e5c9;display:flex;align-items:center;justify-content:space-between;padding:0 30px 14px 92px}
+#banner:before,#finish:before{content:"";position:absolute;inset:9px;border:2.5px dashed #dec5a7;border-radius:22px;pointer-events:none}
+h1{font-size:48px;letter-spacing:2px;margin:0;line-height:1.2;color:#60422e;white-space:nowrap;text-shadow:0 2px #fff}
+#score{position:relative;border:2px solid #ddbb8d;border-radius:50px;background:#fff0c9;display:flex;gap:9px;align-items:center;justify-content:center;min-width:128px;height:56px;padding:0 15px 0 8px;box-shadow:inset 0 3px #f9e1b4;font-size:32px;font-variant-numeric:tabular-nums}
+#score svg{width:52px;height:52px}
+#diffPlaque{position:absolute;left:90px;bottom:-30px;min-width:148px;height:52px;padding:0 22px;border:3px solid #c69b6c;border-radius:40px;background:linear-gradient(#ffe2a8,#ffc977);color:#624023;font-size:26px;box-shadow:0 4px #a3714621}
+#tools{right:46px;top:41px;display:flex;align-items:center;gap:24px;z-index:9}
+.tool{width:90px;height:90px;border-radius:50%;border:3px solid #bf9a79;background:linear-gradient(#fffef9,#fff4d9);box-shadow:inset 0 -5px #f5dfba,0 6px #ac825637,inset 0 3px white;display:grid;place-items:center;transition:transform .14s}
+.tool:active,#next:active{transform:translateY(4px);box-shadow:inset 0 -3px #b6884936}
+.tool svg{width:56%;height:56%}
+#reset{width:108px;height:108px;font-size:29px;touch-action:none}
+#reset svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#reset small{font-weight:600;position:absolute;top:110%;font-size:19px;white-space:nowrap}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
+#machine{width:390px;left:62px;top:217px}
+#machine svg,#basket svg,#friend svg,#rack>svg,#mat>svg{width:100%;height:100%}
+#drum{transform-origin:226px 185px}
+.wash #drum{animation:spin .82s ease-in-out}
+.wash #machineArt{animation:rumble .17s ease-in-out 4;transform-origin:50% 95%}
+#rack{left:602px;top:200px;width:722px;height:260px}
+#basket{top:249px;left:1333px;width:268px}
+#helper{left:15px;bottom:0;width:520px;height:310px}
+#friend{position:absolute;bottom:0;left:0;width:272px;height:310px;border-radius:42%}
+#buddy{transform-origin:48% 82%;animation:breathe 4s ease-in-out infinite}
+#friend.blow #buddy{animation:bounce .55s ease}
+#speech{position:absolute;bottom:48px;left:225px;min-height:111px;width:286px;border:3px solid #c9a081;border-radius:26px;background:#fffefa;box-shadow:0 5px #d7a88140;display:grid;place-items:center;padding:12px 10px;font-size:23px;line-height:1.55;letter-spacing:.3px;text-align:center;white-space:pre-line;color:#674329}
+#speech svg{position:absolute;left:-29px;top:22px;width:32px}
+#mat{left:526px;top:473px;width:1026px;height:386px}
+#grid{inset:13px 53px 13px;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:stretch}
+.sock{display:grid;place-items:center;min-height:0;min-width:0;border-radius:45%;touch-action:manipulation}
+.sock svg,.fly svg{position:absolute;height:91%;width:96%;margin:auto;inset:0;transition:transform .22s cubic-bezier(.2,.8,.25,1.6);}
+.sock:before{content:'';position:absolute;height:89%;aspect-ratio:1;max-width:96%;background:#fff3ac80;border-radius:49%;box-shadow:0 0 0 5px #ffd469,inset 0 0 20px #ffea87,0 0 25px #ffdc7b;opacity:0;transition:opacity .18s}
+.sock.picked:before,.sock.tip:before{opacity:1}
+.sock.picked svg{transform:translateY(-10px) rotate(-5deg) scale(1.045);filter:drop-shadow(0 9px 4px #e8ab4866)}
+.sock.tip:before{animation:pulse .72s ease-in-out infinite;background:#fff8b688}
+.sock.tip svg{animation:nudge .72s ease-in-out infinite}
+.sock.miss svg{animation:wobble .47s ease}
+.sock.gone{visibility:hidden;pointer-events:none}
+@media(hover:hover){.sock:not(.picked):hover svg{transform:translateY(-5px) scale(1.04)}.tool:hover{background:#ffedc6}}
+#flights,#effects,#floaters{inset:0;pointer-events:none}
+#flights{z-index:4}#effects{z-index:10}#floaters{z-index:3}
+.fly,.bit,.soap{position:absolute;pointer-events:none}
+.fly svg{height:100%;width:100%}
+.soap{pointer-events:auto;cursor:pointer;animation:float var(--t) ease-in-out infinite alternate;border-radius:50%}
+.soap svg{width:100%;height:100%}
+#finish{inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:21px;animation:appear .38s ease-out}
+#finish[hidden]{display:none}
+#finish:before{display:none}
+#finish strong{display:flex;align-items:center;gap:18px;font-size:42px}
+#finish svg{width:85px;height:85px;animation:nudge 1.7s ease-in-out infinite}
+#next{font-size:36px;background:linear-gradient(#ffe597,#ffc365);border:3px solid #ba8351;box-shadow:0 7px #daa46b,inset 0 4px #fff0be;padding:13px 52px 17px;border-radius:60px}
+@keyframes breathe{50%{transform:rotate(-1.5deg) scaleY(1.014)}}
+@keyframes bounce{45%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes rumble{25%{transform:rotate(.9deg)}75%{transform:rotate(-.9deg)}}
+@keyframes spin{to{transform:rotate(720deg)}}
+@keyframes pulse{50%{transform:scale(.93);box-shadow:0 0 0 7px #ffbe47,0 0 17px #ffc959}}
+@keyframes nudge{50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes wobble{20%,60%{transform:translateX(-9px) rotate(-4deg)}40%,80%{transform:translateX(9px) rotate(4deg)}}
+@keyframes float{to{transform:translate(var(--dx),-24px)}}
+@keyframes appear{0%{opacity:0;transform:scale(.82)}70%{transform:scale(1.04)}}
+@keyframes wag{0%{transform:rotate(-16deg)}50%{transform:rotate(10deg)}100%{transform:rotate(0deg)}}
+.hung{transform-origin:0 0;animation:wag .65s ease-out}
+.tall{width:1000px;height:1420px}
+.tall #banner{transform-origin:0 0;transform:scale(.83);top:34px}
+.tall #tools{right:22px;transform:scale(.86);transform-origin:100% 0;top:40px;gap:16px}
+.tall #rack{left:40px;top:185px;width:920px;height:331px}
+.tall #mat{left:10px;top:542px;width:980px;height:476px}
+.tall #machine{width:363px;left:30px;top:1050px}
+.tall #basket{display:none}
+.tall #helper{left:412px;transform-origin:0 100%;transform:scale(1.12)}
+.tall #grid{inset:26px 40px}
+.compact.tall #mat{left:0;width:1000px;height:506px;top:525px}
+.compact.tall #grid{inset:3px 0}
+.compact.tall .sock svg{height:81%}
+.compact:not(.tall) #mat{top:461px!important;height:434px!important}
+.compact:not(.tall) #grid{inset:1px 33px}
+.compact:not(.tall) .sock svg{height:81%}
+.compact .sock:before{height:78%}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}
