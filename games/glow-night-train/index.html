@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#665d82">
+<title>夜光小火車</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="scene" viewBox="0 0 1600 900" stroke-linecap="round" stroke-linejoin="round" aria-label="夜光小火車">
+<defs id="defs">
+ <linearGradient id="skyBlue" x1="0" y1="0" x2=".79" y2=".74"><stop stop-color="#64587d"/><stop offset=".31" stop-color="#70668e"/><stop offset=".69" stop-color="#537698"/><stop offset="1" stop-color="#70a9ad"/></linearGradient>
+ <linearGradient id="sunset" x1=".12" y1="1" x2=".5" y2=".02"><stop stop-color="#f6bc94" stop-opacity=".69"/><stop offset=".52" stop-color="#f2bcad" stop-opacity=".29"/><stop offset="1" stop-color="#fbd0ab" stop-opacity="0"/></linearGradient>
+ <linearGradient id="cream" x2=".21" y2="1"><stop stop-color="#fff8e8"/><stop offset=".62" stop-color="#f9ecd3"/><stop offset="1" stop-color="#f1dbb7"/></linearGradient>
+ <linearGradient id="caramel" x2="0" y2="1"><stop stop-color="#f0c283"/><stop offset="1" stop-color="#b37e55"/></linearGradient>
+ <linearGradient id="gold" x2=".18" y2="1"><stop stop-color="#ffe797"/><stop offset="1" stop-color="#f5ad41"/></linearGradient>
+ <linearGradient id="cloudPaper" x2=".27" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#d9d6de"/></linearGradient>
+ <linearGradient id="red" x2=".1" y2="1"><stop stop-color="#fb9a70"/><stop offset="1" stop-color="#d34e42"/></linearGradient>
+ <linearGradient id="beam"><stop stop-color="#fff5a6" stop-opacity=".95"/><stop offset="1" stop-color="#ffed81" stop-opacity="0"/></linearGradient>
+ <linearGradient id="navy" x2=".15" y2="1"><stop stop-color="#7688a3"/><stop offset="1" stop-color="#435374"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fffdd7" stop-opacity=".91"/><stop offset=".38" stop-color="#ffe489" stop-opacity=".65"/><stop offset="1" stop-color="#ffcc67" stop-opacity="0"/></radialGradient>
+ <radialGradient id="misty"><stop stop-color="#fff5bd" stop-opacity=".67"/><stop offset="1" stop-color="#ffedaa" stop-opacity="0"/></radialGradient>
+ <filter id="lift" x="-32%" y="-40%" width="170%" height="200%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="4" stdDeviation=".45" flood-color="#ad7954" flood-opacity=".9"/><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#302038" flood-opacity=".4"/></filter>
+ <filter id="slight" x="-45%" y="-48%" width="200%" height="215%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#34212a" flood-opacity=".38"/></filter>
+ <path id="star" d="M-2-18Q0-22 2-18L7-8L18-6Q22-5 19-2L11 6L13 17Q14 21 10 19L0 14L-10 19Q-14 21-13 17L-11 6L-19-2Q-22-5-18-6L-7-8Z"/>
+ <path id="glint" d="M0-18Q3-2 14 0Q3 2 0 18Q-3 2-14 0Q-3-2 0-18"/>
+ <g id="cloud" fill="url(#cloudPaper)" stroke="#fff7e4" stroke-width="1.3"><path d="M-83 9Q-85-23-51-19C-42-59 4-59 15-26Q43-42 54-11Q75-15 83 9Z"/></g>
+ <g id="rabbit">
+  <path d="M-13-6C-43-69-6-71-4-11H5C9-68 43-69 14-6C38 26 18 36 0 36C-19 36-37 23-13-6Z"/>
+ </g>
+ <g id="bear">
+  <path d="M-31-9C-45-28-23-43-13-28Q0-33 13-28C24-44 45-27 31-9C54 43-55 43-31-9Z"/>
+ </g>
+ <g id="cat">
+  <path d="M-29-7Q-34-42-24-37L-9-26Q0-29 9-26L24-37Q34-42 29-7C46 42-46 42-29-7Z"/>
+  <path d="M-25 2l-13-2M-26 8l-11 3M25 2l13-2M26 8l11 3" fill="none" stroke="currentColor" stroke-width="4.8"/>
+ </g>
+ <g id="duck">
+  <path d="M-28-10Q-50-14-37-20L-29-22C-19-48 11-34 2-10Q21 0 34-13C49 38-46 47-28-1L-25-7Z"/>
+ </g>
+ <g id="elephant">
+  <path d="M-38 10Q-43 6-44 17Q-52-14-29-22Q-18-30-4-26Q31-45 40-12Q46 7 42 22Q29 35 26 21Q32 24 31 14L27 7H18V24H4V13H-17V24H-32Q-36 16-34 1Z"/>
+  <path d="M-5-24Q-21 1 3 6" fill="none" stroke="#f4d396" stroke-width="3"/>
+  <circle cx="23" cy="-8" r="2.4" fill="#ffe7b2"/>
+ </g>
+ <g id="whale">
+  <path d="M-24-11C-4-40 29-21 36-1Q36 25 7 27Q-24 30-33 3Q-52 4-51-15Q-38-13-35-7Q-35-24-20-27Q-16-18-24-11Z"/>
+  <path d="M6-30Q9-46 21-42M6-30Q3-43-4-40" fill="none" stroke="currentColor" stroke-width="5"/>
+  <circle cx="23" cy="-3" r="2.8" fill="#ffe3ac"/>
+ </g>
+ <path id="check" d="M-10-1L-3 7L11-9" fill="none" stroke="white" stroke-width="5"/>
+ <g id="lantern">
+  <circle cy="7" r="30" fill="url(#halo)"/>
+  <path d="M0-19v11" stroke="#8c5634" stroke-width="3.2"/>
+  <path d="M-8-3L-6 13H6L8-3Z" fill="#ffeb99" stroke="#af7134" stroke-width="2.6"/>
+  <path d="M-9-3L-4-9H4L9-3Z" fill="#ae6735" stroke="#91502a" stroke-width="2"/>
+  <path d="M-3 8V1" stroke="#fff9d3" stroke-width="3.5"/>
+ </g>
+ <g id="station">
+  <path d="M-76-56H76L93-25H81V32H90V58H-90V32H-81V-25H-93Z" fill="url(#cream)" stroke="#ffebc6" stroke-width="12"/>
+  <g stroke="#935b37" stroke-width="3.4">
+   <path d="M-74-29H-63V37H-74ZM74-29H63V37H74Z" fill="url(#caramel)"/>
+   <path d="M-68-3L-45-27M68-3L45-27" fill="none" stroke-width="5"/>
+   <path d="M-89-28L-73-54H73L89-28Z" fill="url(#caramel)"/>
+   <path d="M-80-39H79" stroke="#f1c585" stroke-width="3.5"/>
+   <rect x="-88" y="35" width="176" height="20" rx="3" fill="url(#caramel)"/>
+   <path d="M-81 42H46M55 42H80" stroke="#f4c991" opacity=".66"/>
+   <path d="M-26 19V34H-18V19M26 19V34H18V19" fill="url(#caramel)"/>
+   <rect x="-33" y="13" width="66" height="9" rx="2.5" fill="#dfac76" stroke-width="3"/>
+  </g>
+  <use href="#lantern" x="-49" y="-1"/><use href="#lantern" x="49" y="-1"/>
+ </g>
+ <g id="wheel" stroke="#6b4632" stroke-width="3.7">
+  <circle r="21" fill="#645850"/><circle r="16.4" fill="#7e8081" stroke="#a4947f" stroke-width="2.8"/>
+  <path d="M0-14V14M-14 0H14M-10 10L10-10M-10-10L10 10" stroke="#585357" stroke-width="3"/>
+  <circle r="6.8" fill="#ffbc52"/>
+ </g>
+ <g id="loco">
+  <path d="M-83 2V-17H-73V-81H-81V-99H-9V-81H-15V-64H27V-73H35L29-95L35-105H61L68-95L61-78V-63H73L83-41L77-19L96 11H64C57 25 35 28 24 17Q7 31-13 15C-25 41-65 40-76 4Z" stroke="#fff0cc" stroke-width="14" fill="#fff0cc"/>
+  <g stroke="#79432e" stroke-width="3.6">
+   <path d="M31-98H64L59-84H37Z" fill="#d4543e"/>
+   <path d="M39-84H57V-62H39Z" fill="#716161"/>
+   <path d="M29-98L34-106H62L67-98Z" fill="url(#gold)"/>
+   <path d="M-5-62Q-2-85 10-82Q20-81 21-62" fill="url(#gold)"/>
+   <rect x="-32" y="-65" width="99" height="48" rx="12" fill="url(#red)"/>
+   <path d="M-11-57H56" stroke="#ffb17a" stroke-width="6"/>
+   <path d="M35-65Q28-42 35-17H43Q38-42 43-65Z" fill="url(#gold)"/>
+   <ellipse cx="66" cy="-41" rx="9" ry="23" fill="#ffe38c"/>
+   <path d="M-73-89H-15V-16H-73Z" fill="url(#red)"/>
+   <rect x="-62" y="-76" width="34" height="30" rx="5" fill="#fff1cd"/>
+   <path d="M-56-69H-35" stroke="#fffdf5" stroke-width="4"/>
+   <rect x="-81" y="-100" width="73" height="14" rx="4" fill="url(#gold)"/>
+   <rect x="-76" y="-17" width="145" height="15" rx="3" fill="#816458"/>
+   <rect x="-85" y="-15" width="9" height="18" rx="2" fill="#817775"/>
+   <path d="M65-17H79L96 11H66Z" fill="#e7664d"/>
+   <path d="M72-12L78 5M79-9L87 5" fill="none"/>
+  </g>
+  <ellipse cx="76" cy="-40" rx="9" ry="14" fill="#fff8c7" stroke="#e4ac44" stroke-width="3"/>
+ </g>
+</defs>
+<g id="sky">
+ <rect x="-1800" y="-1450" width="5300" height="4200" fill="url(#skyBlue)"/>
+ <rect id="horizon" fill="url(#skyBlue)"/>
+ <rect id="haze" fill="url(#sunset)"/>
+ <g id="moon">
+  <circle r="111" fill="url(#misty)"/>
+  <circle r="53" fill="#fff0b4"/>
+  <path d="M14-51A53 53 0 1 1-51 13Q-24 41 11 19Q40-6 14-51" fill="#fffae1" opacity=".69"/>
+  <g fill="#eac984" opacity=".46"><circle cx="-23" cy="-19" r="13"/><circle cx="-18" cy="25" r="9"/><circle cx="20" cy="-21" r="8"/><circle cx="34" cy="-6" r="4.8"/><circle cx="-3" cy="-40" r="4.4"/></g>
+ </g>
+ <g id="clouds" class="lite"></g><g id="stars"></g>
+</g>
+<g id="track"></g>
+<g id="stops"></g>
+<g id="lamps"></g>
+<g id="mist"></g>
+<g id="engine">
+ <g id="train">
+  <g id="car">
+   <path d="M76-47L315-104V27L76-32Z" fill="url(#beam)" opacity=".86"/>
+   <circle cx="83" cy="-40" r="46" fill="url(#halo)"/>
+   <g class="card">
+    <use href="#loco"/>
+    <use id="w1" href="#wheel" transform="translate(-44 1)"/>
+    <use id="w2" href="#wheel" transform="translate(6 4) scale(.78)"/>
+    <use id="w3" href="#wheel" transform="translate(44 4) scale(.78)"/>
+    <g id="rod"><path d="M-44 2L44 5" stroke="#71462f" stroke-width="9"/><path d="M-44 2L44 5" stroke="#ffc256" stroke-width="5"/></g>
+   </g>
+  </g>
+ </g>
+</g>
+<g id="title" class="card">
+ <path d="M-800 3H332Q356 3 356 28V113Q356 137 332 137H-800Z" class="paper"/>
+ <path d="M4 66H332" stroke="#dbb68d" stroke-dasharray="6 7" stroke-width="2.8"/>
+ <text x="177" y="46" font-size="57" style="stroke:#fff1d3;stroke-width:18;letter-spacing:2.3px">夜光小火車</text>
+ <text x="177" y="46" font-size="57" style="stroke-width:2;letter-spacing:2.3px">夜光小火車</text>
+ <g id="tabs" role="group" aria-label="難度"><rect x="120" y="76" width="112" height="51" rx="24" fill="#e6c79f"/></g>
+</g>
+<g id="route">
+ <g id="board" class="card"></g>
+ <g id="slots"></g>
+</g>
+<g id="hintButton" role="button" aria-label="提示下一站" tabindex="0">
+ <g class="card">
+  <circle r="56" class="paper"/>
+  <g class="face"><circle r="47" fill="#d4ac81"/><circle cy="-3" r="46" fill="url(#cream)" stroke="#c6a07a" stroke-width="2.5"/>
+  <path d="M-14-19C-11-40 23-33 15-13Q13-9 4-3Q0 0 0 6" stroke="#805135" fill="none" stroke-width="10"/><circle r="6" cy="23" fill="#805135"/></g>
+ </g>
+ <circle class="hit" r="63"/>
+</g>
+<g id="reset" tabindex="0" role="button" aria-label="長按零點八秒重置">
+ <g class="card"><circle r="69" class="paper"/><circle r="60" stroke="#d5b68d" stroke-width="10" fill="#fff1d9"/>
+ <circle r="60" id="ring" transform="rotate(-90)" stroke="#f5af44" stroke-width="10" stroke-linecap="butt" fill="none"/>
+ <text y="1" font-size="32">重置</text><text y="27" font-size="16.5" style="letter-spacing:0;stroke-width:.25">按住 0.8 秒</text></g>
+ <circle r="75" class="hit"/>
+</g>
+<g id="conductor">
+ <g id="bubble" class="card">
+  <path d="M-83-61H80Q105-61 105-36V31Q105 55 81 55H-45Q-45 70-34 85Q-59 78-67 55H-83Q-106 55-106 31V-36Q-106-61-83-61Z" class="paper"/>
+  <g id="speech" role="status" aria-live="polite"><text id="line1" y="-10" font-size="29"></text><text id="line2" y="27" font-size="29"></text></g>
+ </g>
+ <g id="owl" role="button" tabindex="0" aria-label="貓頭鷹車長，提示下一站">
+  <g class="card">
+   <path d="M-46-88Q-49-122 8-115Q46-111 44-94Q76-92 52-62Q72-30 58-4Q90 14 90 61Q85 77 66 76Q79 96 43 89L41 107H-27L-29 90Q-52 76-51 44L-88 34L-92 1L-77-13L-48-6L-50-57L-65-88Z" fill="#ffebc7" stroke="#ffebc7" stroke-width="9"/>
+   <g stroke="#774932" stroke-width="3.3">
+    <path d="M28 63Q73 66 71 83Q64 89 41 84L47 90Q16 90 16 70Z" fill="#9e653f"/>
+    <path d="M-13 83L-17 98M-28 100L-17 95L-7 100M-17 97V105M23 84L20 96M10 100L19 95L29 99M20 96L21 104" fill="none" stroke-width="8.5"/>
+    <path d="M-13 83L-17 98M-28 100L-17 95L-7 100M-17 97V105M23 84L20 96M10 100L19 95L29 99M20 96L21 104" fill="none" stroke="#f8bc50" stroke-width="4.2"/>
+    <path d="M-32 10Q-50 14-74-7C-99-21-102 15-68 35Q-48 44-35 40Z" fill="#b4794c"/>
+    <path d="M-40 1C-84 113 91 119 57 6Z" fill="#b97e4f"/>
+    <path d="M-36 22C-64 83 13 98 39 70Q38 15 14 9Z" fill="#f3cf9b" stroke="none"/>
+    <path d="M-29 35q5 11 11 0m7 0q5 11 11 0m7 0q5 11 11 0M-21 50q5 11 11 0m7 0q5 11 11 0M-11 63q5 11 11 0" stroke="#c08a57" fill="none" stroke-width="2.8"/>
+    <path d="M45 0Q75 1 82 65Q41 62 35 27" fill="#a97046"/>
+    <path d="M46 27q8 13 11 5q11 13 10 1M54 47l7 6M65 46l8 10" fill="none"/>
+    <g id="owlHead">
+     <path d="M-49-54Q-73-94-50-83Q-25-70 1-76Q25-69 54-86Q68-91 51-54C82 16-18 37-47 1Q-61-24-49-54Z" fill="#c48852"/>
+     <path d="M-42-3C-72-48-21-78 1-40C24-79 67-46 42-6Q30 10 1 13Q-30 12-42-3Z" fill="#fff0c8" stroke="#93613e"/>
+     <g id="eyes">
+      <circle cx="-22" cy="-24" r="13" fill="#fffdf0"/><circle cx="23" cy="-24" r="13" fill="#fffdf0"/>
+      <g fill="#543021" stroke="none"><circle cx="-23" cy="-24" r="8.4"/><circle cx="22" cy="-24" r="8.4"/></g>
+      <g fill="#fff8e6" stroke="none"><circle cx="-20" cy="-28" r="3.2"/><circle cx="25" cy="-28" r="3.2"/></g>
+     </g>
+     <path d="M-7-10Q0-26 7-10Q2-2-1 0Q-7-3-7-10Z" fill="#f7b336"/>
+     <path d="M-38-9l8 1M32-8l8-1" stroke="#ef9f7f" stroke-width="5"/>
+     <g transform="rotate(5 0 -76)">
+      <path d="M-30-70L-42-91Q-45-103-15-109Q8-115 40-100Q46-97 34-73Z" fill="url(#navy)"/>
+      <path d="M-30-70L-32-81Q0-91 35-81V-69Z" fill="#cc5641"/>
+      <path d="M-31-70Q2-81 33-70" stroke="#ffce68" stroke-width="4"/>
+      <path d="M-34-68Q-8-79 33-68Q-2-52-34-62Z" fill="#41425c"/>
+      <circle cy="-89" r="8" fill="url(#gold)"/>
+     </g>
+    </g>
+    <g id="lamp">
+     <path d="M-86 20Q-106-10-79-9Q-63-8-74 20" fill="none"/>
+     <path d="M-97 22H-63L-56 66Q-60 76-80 74Q-102 76-104 66Z" fill="#f7c57b" stroke="#ffebc6" stroke-width="12"/>
+     <path d="M-97 22H-63L-56 66Q-60 76-80 74Q-102 76-104 66Z" fill="#ffdf8a"/>
+     <path d="M-98 25L-90 11H-70L-62 25ZM-96 74L-92 64H-68L-64 74Z" fill="#df7850"/>
+     <path d="M-92 29L-95 60M-68 29L-65 60" stroke="#a55e38"/>
+     <circle cx="-80" cy="47" r="47" fill="url(#halo)" stroke="none"/>
+     <path d="M-80 34C-105 65-56 65-80 34Z" fill="#fff9c0" stroke="#eda743" stroke-width="2.2"/>
+    </g>
+   </g>
+  </g>
+  <rect x="-113" y="-125" width="214" height="246" class="hit" rx="64"/>
+ </g>
+ <g id="counter">
+  <rect x="-85" y="-23" width="170" height="48" rx="24" fill="#fff2d4" opacity=".92" class="lite"/>
+  <g id="starsEarned"></g>
+  <text id="score" x="42" y="10" font-size="25">0 / 2</text>
+ </g>
+</g>
+<g id="sound" role="button" tabindex="0" aria-label="音效" aria-pressed="true">
+ <g class="face card">
+ <circle r="34" class="paper"/><path d="M-19-7H-12L-2-16V16L-12 7H-19Z" fill="#86512e" stroke="#86512e" stroke-width="3"/>
+ <path id="volume" d="M6-8q7 8 0 16M12-14q14 14 0 28" fill="none" stroke="#86512e" stroke-width="4"/>
+ </g><circle r="45" class="hit"/>
+</g>
+<g id="control" role="button" tabindex="0" aria-pressed="false" aria-label="按住前進，放開停車">
+ <g class="card">
+  <rect x="-181" y="-62" width="362" height="123" rx="31" class="paper"/>
+  <rect x="-169" y="-52" width="338" height="104" rx="25" fill="#ba7036"/>
+  <g class="press">
+   <rect class="surface" x="-169" y="-53" width="338" height="96" rx="25" fill="url(#gold)" stroke="#b87b41" stroke-width="3.5"/>
+   <path d="M-156-30Q-154-43-140-43H136" stroke="#fff1af" stroke-width="5.8" fill="none"/>
+   <text x="-9" y="-5" font-size="39" style="stroke-width:1.35">按住前進</text>
+   <text x="-9" y="28" font-size="24" style="letter-spacing:3px">放開停車</text>
+   <g transform="translate(122 5)">
+    <circle r="23" stroke="#ffedbb" stroke-width="4" fill="#e6a447"/>
+    <circle class="ringlet" r="28" stroke="#fffadb" stroke-width="4" fill="none"/>
+    <g id="finger">
+     <path d="M13 32L-5 6C-12-5-2-10 5-3L17 12Q20 3 28 8Q29 0 38 5Q42-1 49 6C62 23 63 40 52 51Q35 65 17 53L-1 42Q-7 36-3 31Q2 27 13 32Z" fill="#ffd0aa" stroke="#8e5836" stroke-width="3"/>
+     <path d="M17 12l4 7M28 8l4 7M38 5l4 7" stroke="#aa7149" stroke-width="2.7"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <rect class="hit" x="-219" y="-74" width="438" height="159" rx="39"/>
+</g>
+<g id="fx"></g>
+</svg>
+<svg id="grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+ <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".53" numOctaves="3" seed="65" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <pattern id="fibres" width="182" height="182" patternUnits="userSpaceOnUse"><rect width="182" height="182" filter="url(#noise)"/></pattern>
+</defs><rect width="100%" height="100%" fill="url(#fibres)"/></svg>
+<div id="diagnostic" hidden></div>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>

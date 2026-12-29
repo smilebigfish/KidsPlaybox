@@ -1,0 +1,57 @@
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;height:100%;width:100%;overflow:hidden;background:#706589;overscroll-behavior:none}
+#scene,#grain{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+#grain{pointer-events:none;transform:translateZ(0);opacity:.085}
+text{font-family:ui-rounded,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-weight:700;text-anchor:middle;fill:#5c3927;stroke:#5c3927;stroke-width:.65;letter-spacing:1px;paint-order:stroke;pointer-events:none}
+[role=button]{cursor:pointer;outline:none;touch-action:none}
+[role=button]:focus-visible>.hit{stroke:#fff9ba;stroke-dasharray:8 8;stroke-width:4}
+.hit{pointer-events:all;fill:transparent}
+.card{filter:url(#lift)}
+.lite{filter:url(#slight)}
+.paper{fill:url(#cream);stroke:#fff0d5;stroke-width:4}
+.tab text{font-size:28px;fill:#805a43;stroke:none}
+.tab[aria-pressed=true] text{fill:#58371e;stroke:#58371e}
+.tab[aria-pressed=false] .selected{display:none}
+.tab:active text{transform:translateY(2px)}
+#sky,#stars,#clouds,#track,#mist,#route,#engine,#fx,#seats,#lamps,.station,#shine{pointer-events:none}
+.twinkle{animation:twinkle 2.3s ease-in-out infinite alternate}
+.station .glow{opacity:0;transition:opacity .35s}
+.station .lit{opacity:0;transition:opacity .24s}
+.station.active .glow{opacity:1;animation:pulse .72s ease-in-out infinite alternate}
+.station.active .lit{opacity:1}
+[data-state=moving] .station.close .platform{opacity:1;animation:pulse .46s ease-in-out infinite alternate}
+.platform{opacity:0;transition:opacity .18s}
+.station.active .sign{animation:bob .93s ease-in-out infinite}
+.station .taken{display:none}
+.station.picked .taken{display:inline}
+#owlHead{animation:curious 6s ease-in-out infinite;transform-origin:0 -26px}
+#eyes{animation:blink 4.5s ease-in-out infinite;transform-origin:1px -21px}
+#lamp{animation:swing 2.8s ease-in-out infinite alternate;transform-origin:-66px -6px}
+#owl.cheer{animation:cheer .66s ease-out}
+#owl.cheer #owlHead{animation:nod .33s ease-out 2}
+#control .press{transition:transform .1s}
+#control[aria-pressed=true] .press{transform:translateY(7px)}
+#control[aria-pressed=true] .surface{fill:#f2ac50}
+#control .ringlet{animation:ripple 1.8s ease-out infinite}
+#control[aria-pressed=true] .ringlet{animation-duration:.93s}
+#finger{animation:tap 1.8s ease-in-out infinite;transform-origin:0 0}
+#control[aria-pressed=true] #finger{opacity:0}
+#hintButton:active .face,#sound:active .face{transform:translateY(3px)}
+#route .reveal{animation:flip .32s ease-out}
+#train.shake{animation:shake .25s ease-out}
+#starsEarned .on{animation:pop .36s ease-out}
+@keyframes pulse{from{opacity:.77}to{opacity:1}}
+@keyframes twinkle{from{opacity:.44}to{opacity:1}}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes curious{0%,25%,56%,100%{transform:rotate(0)}36%,46%{transform:rotate(-7deg)}}
+@keyframes blink{0%,46%,52%,100%{transform:scaleY(1)}49%{transform:scaleY(.06)}}
+@keyframes cheer{30%{transform:translateY(-19px) rotate(-4deg)}74%{transform:translateY(1px) rotate(3deg)}}
+@keyframes nod{45%{transform:translateY(6px) rotate(-6deg)}}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
+@keyframes pop{from{transform:scale(.25)}60%{transform:scale(1.21)}}
+@keyframes flip{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes tap{0%,55%,100%{transform:translate(6px,8px)}19%,34%{transform:translate(0,0)}}
+@keyframes ripple{0%,14%{transform:scale(.38);opacity:0}22%{opacity:.99}75%,100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.twinkle,#owlHead,#lamp,#eyes,#control .ringlet,#finger,.station.active .sign,.station.active .glow{animation:none}}
+#diagnostic{position:fixed;left:5%;top:5%;background:#fff4dc;color:#75361c;border-radius:14px;padding:16px;font:bold 18px sans-serif}
