@@ -1,0 +1,50 @@
+*{margin:0;box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#9bd6df;color:#6b4c35}
+body{height:100dvh;display:grid;grid-template:100% / 100%;place-items:center}
+main,#game{width:100%;height:100%;display:block;overflow:hidden}
+@media (orientation:portrait){main{width:100vh;width:100dvh;height:100vw;transform:rotate(90deg)}}
+#game{font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei','Noto Sans CJK TC',sans-serif;fill:#6b4c35;font-weight:800}
+text,#stations,#course,#shower,#trail,#effects,#dolphin,#glimmer,#pointer,#assist{pointer-events:none}
+[role=button]{cursor:pointer;outline:none}
+.focus{stroke:#367da0;stroke-width:4;stroke-dasharray:6 6;opacity:0;fill:none;pointer-events:none}
+[role=button]:focus-visible .focus{opacity:1}
+[data-key=go],[data-key=go] *,[data-key=reset],[data-key=reset] *{touch-action:none}
+#live{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+.press,.tide,.spark,.bob,.sway,.pop,.blink,.nudge,.shake,.paddle,.flap,.scuttle,.breath,.tap,.pulse,.tail,.fan,.shine,.jump,.palm{transform-box:fill-box;transform-origin:center}
+.press{transition:transform .15s ease}
+[role=button]:active .press,.down .press{transform:translateY(4px) scale(.972)}
+@media(hover:hover){[role=button]:hover:not(:active):not(.down) .press{transform:translateY(-2px)}}
+.palm{animation:sway 3.8s infinite alternate ease-in-out;transform-origin:50% 100%}
+.tide{animation:tide 3.8s ease-in-out infinite alternate}
+.spark{animation:spark 1s infinite alternate ease-in-out}
+.pulse{animation:pulse .82s infinite alternate ease-in-out}
+.bob{animation:bob 2.2s infinite alternate ease-in-out}
+.breath{animation:breath 2.4s infinite alternate ease-in-out;transform-origin:center bottom}
+.pop{animation:pop .43s both}
+.blink{animation:blink 5.9s infinite}
+.shake{animation:shake .52s}
+.jump{animation:jump .79s ease-in-out}
+.paddle{animation:paddle .4s alternate 4}
+.scuttle{animation:scuttle .95s ease}
+.openShell{animation:pearl 1.75s ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pearl{22%,72%{transform:translateY(-22px) scaleY(.77)}}
+.flap{animation:flap .28s alternate 6;transform-origin:75% 80%}
+.nudge{animation:nudge 2.35s infinite}
+.tail{animation:tail .48s ease-in-out infinite alternate;transform-origin:82% 55%}
+.fast .tail{animation-duration:.22s}
+@keyframes tide{0%{opacity:.5;transform:translateX(-4px)}100%{opacity:1;transform:translateX(5px)}}
+@keyframes sway{to{transform:rotate(2.3deg)}}
+@keyframes pulse{from{opacity:.69;transform:scale(.97)}to{opacity:1;transform:scale(1.04)}}
+@keyframes spark{0%{transform:scale(.44);opacity:.46}100%{transform:scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(.35);opacity:.1}73%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes blink{0%,50%,54%,100%{transform:scaleY(1)}52%{transform:scaleY(.07)}}
+@keyframes shake{20%,62%{transform:translateX(-6px) rotate(-6deg)}40%,80%{transform:translateX(7px) rotate(5deg)}}
+@keyframes jump{25%{transform:translateY(-17px) rotate(-7deg)}48%{transform:translateY(0)}76%{transform:translateY(-11px) rotate(6deg)}}
+@keyframes paddle{to{transform:rotate(-10deg) translateX(12px)}}
+@keyframes scuttle{25%{transform:translateX(-21px) rotate(-10deg)}70%{transform:translateX(22px) rotate(9deg)}}
+@keyframes flap{to{transform:rotate(24deg)}}
+@keyframes tail{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes breath{to{transform:scale(1.01,.978)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+@keyframes nudge{0%,12%,78%,100%{transform:translate(8px,9px)}36%,48%{transform:translate(-4px,-4px)}}
+@media(prefers-reduced-motion:reduce){.palm,.tide,.spark,.bob,.nudge,.blink,.breath,.tail{animation:none}}
