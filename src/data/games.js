@@ -97,6 +97,7 @@ export const GAME_ITEMS = [
   { id: 'gear-linkage-machine', category: 'game', theme: 'create', quadrant: 'craft', printable: true, title: '齒輪轉轉連動機', description: '組合齒輪看連動，附 A4 紙板 DIY 版型', ageRange: '4 歲以上', href: 'games/gear-linkage-machine/index.html' },
   { id: 'kitten-sandwich-stack', category: 'game', theme: 'create', quadrant: 'play', title: '小貓咪疊三明治', description: '照點餐單由下往上疊出三明治', ageRange: '3 歲以上', href: 'games/kitten-sandwich-stack/index.html' },
   { id: 'cat-ribbon-paint', category: 'game', theme: 'create', quadrant: 'craft', title: '貓咪畫彩帶', description: '選顏料，照規律幫彩帶塗上顏色', ageRange: '3 歲以上', href: 'games/cat-ribbon-paint/index.html' },
+  { id: 'bear-bakery', category: 'game', theme: 'create', quadrant: 'play', title: '小熊木窯烤麵包', description: '按住烤麵包，金黃色時放開出爐', ageRange: '3 歲以上', href: 'games/bear-bakery/index.html' },
   /* 識字與語文 */
   { id: 'abc-tracing-letter-house', category: 'game', theme: 'literacy', quadrant: 'craft', printable: true, title: 'ABC 運筆軌道與字母變身屋', description: '沿軌道運筆認字母，附 A4 學習卡', ageRange: '4 歲以上', href: 'games/abc-tracing-letter-house/index.html' },
   { id: 'zhuyin-tracing-house', category: 'game', theme: 'literacy', quadrant: 'craft', printable: true, title: 'ㄅㄆㄇ 運筆軌道與注音變身屋', description: '沿軌道運筆認注音，附 A4 學習卡', ageRange: '4 歲以上', href: 'games/zhuyin-tracing-house/index.html' },
