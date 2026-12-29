@@ -1,0 +1,56 @@
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fffdf7;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+text{font-family:ui-rounded,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-weight:700;fill:#6b4c35;stroke:#6b4c35;stroke-width:.55;text-anchor:middle;letter-spacing:1px;pointer-events:none}
+[role=button]{cursor:pointer;outline:none;touch-action:none}
+[role=button]:focus-visible>.hit{stroke:#a56842;stroke-width:4;stroke-dasharray:8 10}
+.hit{fill:transparent;pointer-events:all}
+.doll{cursor:grab;touch-action:none}
+[data-state=DRAGGING],[data-state=DRAGGING] .doll{cursor:grabbing}
+#fx,#hint,#wall,#table,#moving,#lid,#bowl,#back,#closed,#arrows,#family,#dropZone,#prompt,#title{pointer-events:none}
+.shadow{filter:url(#soft)}
+.tab text{font-size:35px;fill:#967055;stroke:none}
+.tab[aria-pressed=true] text{fill:#69452f;stroke:#69452f}
+.tab[aria-pressed=false] .pill{display:none}
+.theme .tile{fill:#fffaf0;stroke:#eddcca;stroke-width:1.5}
+.theme[aria-pressed=true] .tile{fill:#fff0d4;stroke:#ef9c6c;stroke-width:4}
+.tab:active text,.theme:active text{transform:translateY(2px)}
+.theme text{font-size:19px;letter-spacing:0}
+#silhouette{animation:pulse 1.65s ease-in-out infinite alternate}
+#guide{animation:point 2.4s ease-in-out infinite}
+#sparkles{animation:pulse 1.05s ease-in-out infinite alternate}
+#stage.near #silhouette{animation:none;opacity:1;stroke-width:8;stroke:#edac34;fill-opacity:.72}
+#stage.near #aura{opacity:1}
+#aura{opacity:.47;transition:opacity .14s}
+#stage[data-state=DRAGGING] #arrows{opacity:.17}
+#stage[data-state=NESTED_STEP] #arrows,#stage[data-state=WIN] #arrows{opacity:0}
+#arrows{transition:opacity .2s}
+#owlHead{animation:curious 6.4s ease-in-out infinite;transform-origin:0 -14px}
+#owlWave{animation:wave 4s ease-in-out infinite;transform-origin:41px 4px}
+#owlBody.hoot{animation:hoot .68s ease-in-out}
+#owlBody.hoot #owlHead{animation:nod .32s ease-in-out 2}
+#owlBody.hoot #owlWave{animation:flap .175s ease-in-out 4}
+#owlBody.hoot #owlLeft{animation:flap2 .175s ease-in-out 4;transform-origin:-47px 7px}
+#owlBody.look #owlHead{animation:look .85s}
+.doll.help .sign{display:block;animation:float 1s ease-in-out infinite}
+.sign{display:none}
+.doll.happy .art{animation:hop .51s ease-in-out;transform-origin:0 180px}
+.doll.tiny.happy .art{animation:bounce .54s ease-in-out}
+.art .wink{display:none}
+.happy .art .wink{display:block;animation:blush .55s ease-in-out both}
+#waiting .doll .art{transition:filter .2s}
+@media(hover:hover){.doll:hover .art{filter:brightness(1.035)}}
+@keyframes point{50%{transform:translateX(-13px)}}
+@keyframes pulse{from{opacity:.72}to{opacity:1}}
+@keyframes curious{0%,23%,50%,100%{transform:rotate(0)}33%,40%{transform:rotate(6deg)}}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-11deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-8deg)}}
+@keyframes flap{50%{transform:rotate(-32deg)}}
+@keyframes flap2{50%{transform:rotate(39deg)}}
+@keyframes hoot{50%{transform:translateY(-12px)}}
+@keyframes nod{50%{transform:translateY(10px) rotate(5deg)}}
+@keyframes look{44%{transform:rotate(-12deg)}}
+@keyframes float{50%{transform:translateY(-13px)}}
+@keyframes hop{42%{transform:rotate(6deg) scale(1.035,.96)}76%{transform:rotate(-4deg)}}
+@keyframes bounce{30%{transform:translateY(-46px) rotate(5deg)}66%{transform:translateY(4px) scale(1.04,.94)}}
+@keyframes blush{0%,100%{opacity:0}18%,80%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#guide,#silhouette,#owlHead,#owlWave,#sparkles,.doll.help .sign{animation:none}}

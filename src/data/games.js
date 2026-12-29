@@ -80,6 +80,7 @@ export const GAME_ITEMS = [
   { id: 'constellation-link', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '星星星座連連卡', description: '點選兩顆一樣的星星，把它們連起來', ageRange: '3 歲以上', href: 'games/constellation-link/index.html' },
   { id: 'fence-pasture', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '柵欄圍牧場', description: '放柵欄，讓同一種動物住在一起', ageRange: '5 歲以上', href: 'games/fence-pasture/index.html' },
   { id: 'washer-sock-pairs', category: 'game', theme: 'puzzle', quadrant: 'puzzle', title: '洗衣機泡泡襪子隊', description: '找出一樣的襪子，掛上晾衣架', ageRange: '3 歲以上', href: 'games/washer-sock-pairs/index.html' },
+  { id: 'nesting-doll-home', category: 'game', theme: 'puzzle', quadrant: 'knowledge', title: '套娃找家', description: '把娃娃由大到小裝回套娃裡', ageRange: '3 歲以上', href: 'games/nesting-doll-home/index.html' },
   /* 創作與探索 */
   { id: 'prism-tiles', category: 'game', theme: 'create', quadrant: 'play', title: '磁力片積木', description: '用彩色磁力片拼出立體造型', ageRange: '3 歲以上', href: 'games/prism-tiles/index.html' },
   { id: 'chase-monsters-away', category: 'game', theme: 'create', quadrant: 'play', title: '趕走小怪獸', description: '移動家具、切換燈光，把小怪獸送到窗邊', ageRange: '3 歲以上', href: 'games/chase-monsters-away/index.html' },
