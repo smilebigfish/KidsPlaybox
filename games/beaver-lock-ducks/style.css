@@ -1,0 +1,42 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+body,html{margin:0;width:100%;height:100%;background:#FAF4E6;overflow:hidden}
+body{height:100dvh;display:grid;place-items:center;grid-template:100% / 100%}
+main,#game{display:block;width:100%;height:100%;touch-action:none;overflow:hidden}
+@media(orientation:portrait){main{width:100vh;width:100dvh;height:100vw;transform:rotate(90deg)}}
+#game{fill:#694329;font:800 26px 'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif}
+#read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+text,#count,#flock,#weather,#surface,#flow,#tip,#paper,#foamFx,#burst,#progress,#slots,#ripple,#shadows,#resetRing{pointer-events:none}
+[data-k]{cursor:pointer;outline:none}
+[data-k]:focus-visible .focus{stroke:#367ca4;stroke-width:4;stroke-dasharray:7 5}
+.press,.wag,.breathe,.blink,.pop,.pulse,.spark,.wave,.splash,.float,.tada,.guide,.halo{transform-box:fill-box;transform-origin:center}
+.press{transition:transform .14s}
+[data-k]:active .press{transform:translateY(3px) scale(.97)}
+@media(hover:hover){[data-k]:hover:not(:active) .press{transform:translateY(-2px)}[data-k^=gate]:hover .focus{stroke:#fff6c7;stroke-width:4}}
+.wag{animation:wag 1.7s infinite alternate ease-in-out;transform-origin:95% 95%}
+.breathe{animation:breathe 2.6s infinite alternate ease-in-out;transform-origin:50% 100%}
+.blink{animation:blink 5s infinite}
+.pop{animation:pop .47s both}
+.pulse{animation:pulse .74s infinite alternate ease-in-out}
+.spark{animation:spark .86s infinite alternate}
+.wave{animation:wave 3.2s infinite alternate ease-in-out}
+.splash{animation:splash .74s both}
+.float{animation:float 1.42s infinite alternate ease-in-out}
+.tada{animation:tada .8s ease-in-out 2}
+.guide{animation:guide 1.4s ease-in-out infinite}
+.halo{animation:halo 1.68s infinite ease-out}
+.stream{animation:flow 1.22s infinite linear}
+.stream2{animation:flow 1.64s infinite linear}
+@keyframes wag{to{transform:rotate(-9deg)}}
+@keyframes breathe{to{transform:scale(1.01,.982) rotate(-1deg)}}
+@keyframes blink{0%,80%,84%,100%{transform:scaleY(1)}82%{transform:scaleY(.065)}}
+@keyframes pulse{from{opacity:.52}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.28);opacity:.1}70%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes spark{from{transform:scale(.51);opacity:.56}to{transform:scale(1.11)}}
+@keyframes wave{to{transform:translate(7px,2px)}}
+@keyframes splash{0%{opacity:0}25%{opacity:.96}100%{transform:translateY(-23px);opacity:0}}
+@keyframes float{from{transform:translateY(1px) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+@keyframes tada{26%{transform:translateY(-17px) rotate(-6deg)}64%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes guide{0%,100%{transform:translate(7px,7px)}40%,68%{transform:translate(-6px,-5px) scale(.96)}}
+@keyframes halo{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.23);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-126}}
+@media(prefers-reduced-motion:reduce){.wag,.breathe,.blink,.pop,.pulse,.spark,.wave,.float,.tada,.guide,.halo,.stream,.stream2{animation:none}}
