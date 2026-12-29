@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f6e5c7">
+<title>刷牙泡泡大作戰</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div id="status" class="sr" aria-live="polite"></div>
+<svg id="game" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="group" aria-label="刷牙泡泡大作戰">
+<defs>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#fbf3e3"/></linearGradient>
+<linearGradient id="silk" x2=".15" y2="1"><stop stop-color="#fff0cd"/><stop offset=".5" stop-color="#fff9e9"/><stop offset="1" stop-color="#f4d8ad"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#f1ce95"/><stop offset=".52" stop-color="#dbab72"/><stop offset="1" stop-color="#c28b54"/></linearGradient>
+<linearGradient id="gold" x2=".1" y2="1"><stop stop-color="#ffe797"/><stop offset=".48" stop-color="#ffd16a"/><stop offset="1" stop-color="#ffbb4d"/></linearGradient>
+<linearGradient id="base" x2="0" y2="1"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#ffeac6"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".2"><stop stop-color="#abe3eb"/><stop offset=".22" stop-color="#f5ffff"/><stop offset=".76" stop-color="#d6f2f7"/><stop offset="1" stop-color="#a1cddd"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#ace9ff"/><stop offset=".65" stop-color="#73c6e6"/><stop offset="1" stop-color="#56b4d3"/></linearGradient>
+<radialGradient id="body" cx=".45" cy=".3" r=".79"><stop stop-color="#dec7ba"/><stop offset=".7" stop-color="#bba49f"/><stop offset="1" stop-color="#997e7a"/></radialGradient>
+<radialGradient id="face" cx=".46" cy=".18" r=".78"><stop stop-color="#dfcbc0"/><stop offset=".55" stop-color="#c7afab"/><stop offset="1" stop-color="#a48686"/></radialGradient>
+<radialGradient id="nose" cx=".47" cy=".18" r=".82"><stop stop-color="#edd8c9"/><stop offset=".64" stop-color="#d7b8b0"/><stop offset="1" stop-color="#bd9993"/></radialGradient>
+<radialGradient id="jaw" cx=".5" cy=".46" r=".55"><stop stop-color="#e6c3b6"/><stop offset=".82" stop-color="#f0d4c3"/><stop offset="1" stop-color="#d2aea3"/></radialGradient>
+<radialGradient id="pink"><stop stop-color="#ff9a90" stop-opacity=".92"/><stop offset=".58" stop-color="#ffaaa1" stop-opacity=".61"/><stop offset="1" stop-color="#fda99e" stop-opacity="0"/></radialGradient>
+<linearGradient id="ear" x2="0" y2="1"><stop stop-color="#ae6862"/><stop offset=".46" stop-color="#eb998c"/><stop offset="1" stop-color="#f7c1aa"/></linearGradient>
+<linearGradient id="eye" x2=".08" y2="1"><stop stop-color="#372224"/><stop offset=".64" stop-color="#563128"/><stop offset="1" stop-color="#ac6b40"/></linearGradient>
+<radialGradient id="throat"><stop stop-color="#5f3036"/><stop offset=".8" stop-color="#a14e49"/><stop offset="1" stop-color="#803937"/></radialGradient>
+<radialGradient id="tongue" cx=".54" cy=".31" r=".75"><stop stop-color="#ffb4ac"/><stop offset=".65" stop-color="#e78a85"/><stop offset="1" stop-color="#c96f6a"/></radialGradient>
+<linearGradient id="gum" x2="0" y2="1"><stop stop-color="#cd6e66"/><stop offset=".53" stop-color="#ffb2a2"/><stop offset="1" stop-color="#eb8c80"/></linearGradient>
+<radialGradient id="ivory" cx=".45" cy=".4" r=".65"><stop stop-color="#fffefb"/><stop offset=".66" stop-color="#fffae8"/><stop offset=".9" stop-color="#f6e5ce"/><stop offset="1" stop-color="#e9ceaf"/></radialGradient>
+<radialGradient id="clean"><stop stop-color="white"/><stop offset=".79" stop-color="#fff"/><stop offset="1" stop-color="#d4f0f8"/></radialGradient>
+<radialGradient id="bubble" cx=".45" cy=".37" r=".65"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#d5f6ff" stop-opacity=".49"/><stop offset=".8" stop-color="#a0dfef" stop-opacity=".8"/><stop offset="1" stop-color="#ffdad9" stop-opacity=".86"/></radialGradient>
+<radialGradient id="suds" cx=".4" cy=".23" r=".8"><stop stop-color="white"/><stop offset=".57" stop-color="#f2fdff"/><stop offset="1" stop-color="#b3ddea"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#ffd745" stop-opacity=".86"/><stop offset=".7" stop-color="#ffdf63" stop-opacity=".6"/><stop offset="1" stop-color="#ffe467" stop-opacity="0"/></radialGradient>
+<linearGradient id="fur" x2=".1" y2="1"><stop stop-color="#e5b47e"/><stop offset=".64" stop-color="#c38b5e"/><stop offset="1" stop-color="#996643"/></linearGradient>
+<linearGradient id="mint" x2=".18" y2="1"><stop stop-color="#dcfaed"/><stop offset="1" stop-color="#8bc9b8"/></linearGradient>
+<linearGradient id="berry" x2=".45" y2="1"><stop stop-color="#ff8870"/><stop offset="1" stop-color="#e43739"/></linearGradient>
+<linearGradient id="leaf" x2=".15" y2="1"><stop stop-color="#9bd15e"/><stop offset="1" stop-color="#459649"/></linearGradient>
+<filter id="shadow" x="-35%" y="-40%" width="170%" height="200%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#82552c" flood-opacity=".26"/></filter>
+<filter id="lightshadow" x="-40%" y="-50%" width="180%" height="220%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#663e21" flood-opacity=".23"/></filter>
+<path id="star" d="M0-1 Q.12-.15 .85 0 Q.12 .1 0 1 Q-.12 .12-.85 0 Q-.14-.12 0-1Z"/>
+<g id="orb">
+ <circle r="19" fill="url(#bubble)" stroke="#7cb7ca" stroke-width="1.65"/>
+ <path d="M-14-3A14 14 0 0 1-5-14" fill="none" stroke="white" stroke-width="4.5"/>
+ <circle cx="1" cy="-14" r="2.1" fill="#fff"/>
+ <path d="M4 14Q12 12 14 5" fill="none" stroke="#fff8ea" stroke-width="2.8"/>
+</g>
+<g id="badgeTooth" stroke="#91674e" stroke-width="3.2">
+ <path d="M0-19C-22-29-31-10-20 6C-15 19-17 25-9 25C-2 25-6 8 0 8C6 8 2 25 10 25C17 25 15 17 21 5C30-13 18-29 0-19Z" fill="url(#clean)"/>
+ <path d="M-11-13Q-15-12-15-7" fill="none" stroke="white" stroke-width="5"/>
+ <use href="#star" transform="translate(20 -18) scale(12)" fill="#ffcb3d" stroke="#c48a3b" stroke-width=".14"/>
+</g>
+<g id="coin">
+ <circle r="58" cy="3" fill="#bf8650" stroke="#ac7948" stroke-width="3"/>
+ <circle r="58" fill="url(#rim)" stroke="#b58350" stroke-width="2.8"/>
+ <path d="M-49-23A54 54 0 0 1 34-42" fill="none" stroke="#ffe3af" stroke-width="3.5"/>
+ <circle r="48" fill="url(#base)" stroke="#b68352" stroke-width="2.6"/>
+ <circle r="44.5" fill="none" stroke="#fff9df" stroke-width="3"/>
+</g>
+<g id="droplet"><path d="M0-18C-2-9-12 1-10 8A10.4 10.4 0 0 0 10 8C12 0 3-8 0-18Z" fill="url(#water)" stroke="#548599" stroke-width="2.6"/><path d="M-4 1Q-7 7-3 9" stroke="white" stroke-width="3" fill="none"/></g>
+<!-- Tooth-local shapes keep the food artwork inside its own enamel. -->
+<path id="enamel" d="M-49-2C-49-32-34-49-5-49C28-51 47-36 49-6L48 22Q46 44 26 47Q0 52-26 47Q-47 44-48 23Z"/>
+<clipPath id="toothMask"><use href="#enamel"/></clipPath>
+<g id="strawberry" stroke-linejoin="round">
+ <path d="M-28-6C-26-22-9-23-2-19C10-24 24-18 24-6C24 8 5 28-4 28C-14 28-30 6-28-6Z" fill="url(#berry)" stroke="#a64132" stroke-width="3.6"/>
+ <path d="M-20-21Q-13-26-5-23L-8-31Q3-30 5-24Q15-28 20-22L9-18L13-11Q4-10 0-16Q-6-10-15-12L-11-18Z" fill="#75ad48" stroke="#537537" stroke-width="2.7"/>
+ <path d="M-19-7l1 3m13-2 1 3M11-6l-1 3M-12 5l1 3M4 5L3 8M-4 15v2" stroke="#ffdf86" stroke-width="3.5"/>
+ <path d="M-23-8q1-4 4-5" stroke="#ffd7c5" stroke-width="3" fill="none"/>
+ <path d="M15 15q8-10 12-4q4 6-3 8q0 8-7 6q-8-3-2-10" fill="#ee6250" stroke="#b74436" stroke-width="2.5"/>
+</g>
+<g id="broccoli" stroke="#3f703d" stroke-width="3.2">
+ <path d="M-11 25Q-7 6-23-3L-14-7L-4 2L-5-16H5L5 1L17-9L23-2Q8 8 8 25Q1 32-11 25Z" fill="#b2d96a"/>
+ <path d="M-24-13Q-24-23-14-22C-9-32 6-30 9-23Q21-25 23-15C35-8 22 8 13 1C8 6 3 4 0-1Q-7 5-13 0C-26 6-34-7-24-13Z" fill="url(#leaf)"/>
+ <path d="M-17-13q1-5 6-5m6 7q1-5 7-5m7 5q2-4 6-2" stroke="#c2e978" fill="none"/>
+ <path d="M-3 21L-2 10" stroke="#ecf5ad"/>
+</g>
+<g id="cookie">
+ <path d="M12-24Q4-13 16-10Q10 3 25 2C24 20 6 32-12 24C-33 15-31-13-15-23Q-2-30 12-24Z" fill="url(#fur)" stroke="#794431" stroke-width="3.6"/>
+ <path d="M-21-5Q-18-19-4-20" fill="none" stroke="#ffda98" stroke-width="4"/>
+ <g fill="#663627" stroke="#673826" stroke-width="1"><circle cx="-8" cy="-11" r="4"/><circle cx="-15" cy="6" r="3"/><circle cx="7" cy="13" r="4.4"/><circle cx="1" cy="0" r="3"/><circle cx="-6" cy="17" r="2"/><circle cx="25" cy="-14" r="3"/><circle cx="20" cy="21" r="2.5"/></g>
+</g>
+<g id="plaque">
+ <path d="M-24 6C-36-4-22-21-12-17C-9-31 11-28 13-14C34-12 30 9 20 11Q17 27 2 21C-11 32-28 22-24 6Z" fill="url(#gold)" stroke="#d89f39" stroke-width="3.2"/>
+ <path d="M-17-6Q-17-10-11-10M-4-14Q0-19 5-14" stroke="#fff5b2" stroke-width="5" fill="none"/>
+ <path d="M-10 6L-6 9M8-3L13-1M4 12H7" stroke="#e39832" stroke-width="4"/>
+ <circle cx="23" cy="22" r="3.5" fill="#efba44"/>
+</g>
+<g id="foam">
+ <path d="M-47 17C-62 14-56-9-42-8Q-43-27-24-25C-19-47 10-49 17-30Q37-35 41-16C62-16 62 8 52 13Q51 30 31 27C26 41 10 42 2 34Q-15 47-28 30Q-46 34-47 17Z" fill="url(#suds)" stroke="#80b6ca" stroke-width="3"/>
+ <g fill="url(#suds)"><circle cx="-24" cy="-9" r="16"/><circle cx="23" cy="5" r="19"/><circle cy="-4" r="23"/><circle cx="-19" cy="13" r="13"/><circle cx="43" cy="5" r="11"/></g>
+ <path d="M-10-24Q-6-34 4-32M-44 6Q-47 0-40-2M15 8Q13-1 21-4" stroke="white" stroke-width="6" fill="none"/>
+ <use href="#orb" transform="translate(-39 -30) scale(.39)"/><use href="#orb" transform="translate(33 -34) scale(.24)"/>
+ <use href="#star" transform="translate(8 -15) scale(11)" fill="#fff"/>
+</g>
+</defs>
+<rect id="card" x="22" y="22" rx="32" fill="url(#paper)" stroke="#e7cfaa" stroke-width="2" filter="url(#shadow)"/>
+<rect id="stitch" x="33" y="33" rx="25" class="trim"/>
+<g id="scene">
+<g id="decor" opacity=".62">
+ <use href="#orb" transform="translate(419 405) scale(1.17)"/><use href="#orb" transform="translate(383 438) scale(.51)"/>
+ <use href="#star" transform="translate(366 383) scale(13)" fill="#e8b352"/>
+ <use href="#orb" transform="translate(1235 336) scale(1.58)"/><use href="#orb" transform="translate(1280 293) scale(.69)"/>
+ <use href="#star" transform="translate(1291 362) scale(19)" fill="#edba56"/><use href="#star" transform="translate(1194 301) scale(9)" fill="#e7ad47"/>
+ <use href="#orb" transform="translate(1406 475) scale(.87)"/><use href="#orb" transform="translate(1440 447) scale(.39)"/>
+ <use href="#star" transform="translate(177 465) scale(15)" fill="#efc165"/>
+</g>
+<g id="hippo" stroke="#705048" stroke-width="5.8">
+ <defs>
+ <path id="smile" d="M550 445C622 486 699 409 800 409C901 409 978 486 1050 445C1116 630 1008 758 800 758C592 758 484 630 550 445Z"/>
+ <clipPath id="mouthClip"><use href="#smile"/></clipPath>
+ <g id="leftEar">
+  <path d="M642 203C584 215 602 139 546 149C485 160 489 254 580 251L623 247" fill="url(#face)"/>
+  <path d="M595 232C564 213 577 172 548 176C517 180 515 236 595 232Z" fill="url(#ear)" stroke="#89615b" stroke-width="4"/>
+  <path d="M520 184Q530 157 556 159" stroke="#f6ded0" fill="none" stroke-width="6"/>
+  <path d="M559 216L586 229" stroke="#ba7e75" stroke-width="3"/>
+ </g>
+ <g id="leftEye">
+  <path d="M599 238Q614 215 638 223Q613 223 599 238" fill="#745147" stroke-width="3.3"/>
+  <g id="lid">
+   <ellipse cx="634" cy="308" rx="49" ry="57" fill="#9e7770" opacity=".31" stroke="none"/>
+   <ellipse cx="634" cy="311" rx="44" ry="52" fill="#fff9eb" stroke="#5a3c34" stroke-width="5" transform="rotate(-12 634 311)"/>
+   <g id="iris">
+    <ellipse cx="643" cy="314" rx="33" ry="41" fill="url(#eye)" stroke="#4c2d25" stroke-width="2"/>
+    <path d="M622 334Q643 351 663 333" stroke="#c38458" fill="none" opacity=".55" stroke-width="4"/>
+    <circle cx="651" cy="293" r="10" fill="#fff" stroke="none"/><circle cx="628" cy="316" r="4.2" fill="#fff7db" stroke="none"/>
+   </g>
+  </g>
+  <path id="happy" d="M602 314Q632 269 666 309" fill="none" stroke="#583831" stroke-width="10" display="none"/>
+ </g>
+ <g id="nostril">
+  <path d="M658 349C642 311 700 288 729 322" stroke="#88655b" fill="url(#nose)" stroke-width="4.7"/>
+  <path d="M706 345C686 333 671 348 671 331C671 310 701 318 706 345Z" fill="url(#ear)" stroke="#83564e" stroke-width="3.8"/>
+  <path d="M673 333Q683 323 703 341Q687 313 674 327" fill="#71453e" stroke="none"/>
+  <path d="M662 318Q675 302 696 309" stroke="#fff0df" opacity=".6" stroke-width="5" fill="none"/>
+ </g>
+ <g id="cheek">
+  <ellipse cx="549" cy="415" rx="60" ry="50" fill="url(#pink)" stroke="none"/>
+  <path d="M508 414l4-11m10 14 5-13m9 12 4-10" stroke="#fff2de" stroke-width="4" opacity=".83"/>
+  <path d="M556 394Q583 356 659 335" stroke="#89645e" stroke-width="3.1" fill="none" opacity=".64"/>
+  <g fill="#966c5c" opacity=".74" stroke="none"><circle cx="599" cy="399" r="3.6"/><circle cx="625" cy="376" r="3.7"/><circle cx="636" cy="404" r="3.2"/><circle cx="615" cy="413" r="3"/><circle cx="609" cy="385" r="2.7"/></g>
+ </g>
+ </defs>
+ <g id="trunk"><path d="M503 1120C493 910 552 722 661 688L938 688C1050 731 1107 906 1097 1120" fill="url(#body)"/>
+ <path d="M617 1120C584 922 658 769 800 769C945 769 1014 924 983 1120" fill="url(#jaw)" stroke="#a88a7e" stroke-width="3.2"/>
+ <path d="M572 959Q571 886 596 831L590 866M1028 959Q1029 886 1004 831L1010 866" fill="none" stroke-width="4"/>
+ <path d="M576 795L567 819M558 845l-4 12M1030 802l9 18" stroke="#fdeadd" stroke-width="9" opacity=".45"/>
+ <ellipse cx="800" cy="750" rx="200" ry="81" fill="#77453e" opacity=".18" stroke="none"/>
+ </g><use href="#leftEar"/><use href="#leftEar" transform="translate(1600) scale(-1 1)"/>
+ <path d="M523 429C557 232 637 158 755 147Q786 143 799 113Q806 120 800 139Q830 116 839 123Q844 127 826 143Q857 130 865 139Q867 143 855 149C978 160 1040 247 1077 429Z" fill="url(#face)"/>
+ <path d="M595 243Q646 174 757 160M863 163Q947 173 996 236" stroke="#ffebd9" stroke-width="8" opacity=".41" fill="none"/>
+ <path d="M722 189l12-5m15-4 4-1m-43 22 3-1M748 197l3-1" stroke="#fff0dc" stroke-width="7" opacity=".51"/>
+ <use href="#leftEye"/><use href="#leftEye" transform="translate(1600) scale(-1 1)"/>
+ <path d="M535 374C439 435 421 609 505 702C569 773 674 806 800 806C926 806 1031 773 1095 702C1179 609 1161 435 1065 374Q799 234 535 374Z" fill="url(#jaw)"/>
+ <path d="M495 436C420 610 523 775 747 791M1107 440C1165 579 1100 732 964 765" stroke="#fff2e0" stroke-width="9" opacity=".36" fill="none"/>
+ <path d="M707 775Q799 792 893 775" stroke="#aa776d" stroke-width="3" opacity=".5" fill="none"/>
+ <path d="M496 428C558 384 649 301 800 301C951 301 1042 384 1104 428Q1093 458 1050 465C980 507 847 439 800 438C750 436 623 507 550 465Q510 463 496 428Z" fill="url(#nose)" stroke="none"/>
+ <path d="M658 334Q800 266 942 334" fill="none" stroke-width="4.7"/>
+ <path d="M727 319Q794 301 864 317" stroke="#fff1dd" stroke-width="8" fill="none" opacity=".42"/>
+ <use href="#nostril"/><use href="#nostril" transform="translate(1600) scale(-1 1)"/>
+ <use href="#cheek"/><use href="#cheek" transform="translate(1600) scale(-1 1)"/>
+ <use href="#smile" fill="url(#throat)" stroke="#9c6157" stroke-width="16" opacity=".63"/>
+ <g clip-path="url(#mouthClip)">
+  <rect x="500" y="390" width="600" height="380" fill="url(#throat)" stroke="none"/>
+  <path d="M680 635C660 558 718 529 772 540C795 545 763 570 800 572C837 570 805 545 828 540C882 529 940 558 920 635Z" fill="#663035" stroke="#6f3738" stroke-width="4"/>
+  <path d="M570 705Q615 549 763 587Q800 597 837 587Q985 551 1030 705L941 790H650Z" fill="url(#tongue)" stroke="#8c4741" stroke-width="4"/>
+  <path d="M720 604Q752 596 795 614" stroke="#ffd6c4" stroke-width="9" opacity=".6" fill="none"/>
+  <path d="M520 490Q566 511 645 479Q800 430 955 479Q1034 511 1080 490V365H520Z" fill="url(#gum)" stroke="#9d4e45" stroke-width="4"/>
+  <path d="M500 543Q578 543 623 615Q664 679 800 681Q936 679 977 615Q1022 543 1100 543L1040 792H560Z" fill="url(#gum)" stroke="#aa554b" stroke-width="4"/>
+  <path d="M621 674Q794 812 979 674" fill="none" stroke="#ffcab4" stroke-width="8"/>
+  <g id="teeth" stroke="none"></g>
+ </g>
+ <use href="#smile" fill="none" stroke-width="6.7" stroke="#693d32"/>
+ <path d="M515 444Q526 415 542 424M526 428Q534 444 553 447M1085 444Q1074 415 1058 424M1074 428Q1066 444 1047 447" stroke-width="6" fill="none"/>
+ <path d="M553 451C622 492 699 415 800 415C901 415 978 492 1047 451" stroke-width="6" stroke="#7d4937" fill="none" opacity=".21"/>
+</g>
+<g id="mouthFx">
+ <g id="rings"></g><g id="foamLayer"></g>
+ <g clip-path="url(#mouthClip)" id="wash">
+  <path id="wave" fill="url(#water)" stroke="#eefeff" stroke-width="9" opacity=".93"/>
+  <path id="trail" fill="none" stroke="#c4f5ff" stroke-width="6"/>
+ </g>
+ <g id="shine"></g>
+</g>
+<g id="brushLayer">
+ <defs>
+  <pattern id="stripes" width="84" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+   <rect width="84" height="80" fill="#ffefbe"/><rect width="21" height="80" fill="#fa9994"/>
+   <rect x="21" width="16" height="80" fill="#ffda6e"/><rect x="37" width="23" height="80" fill="#82d8c4"/>
+   <rect x="60" width="13" height="80" fill="#a5d9f4"/>
+  </pattern>
+  <linearGradient id="gloss" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".52"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#804033" stop-opacity=".31"/></linearGradient>
+  <path id="handle" d="M-61-38Q-61-55-42-56H26C58-55 52-44 79-43C134-43 173-64 244-64H348C393-64 395-13 350-12H248C172-12 145-34 80-26C42-22 54-17 25-17H-42Q-61-17-61-38Z"/>
+ </defs>
+ <g id="brush" transform="translate(866 570) rotate(26)">
+  <g filter="url(#lightshadow)">
+   <g id="bristles" stroke="#7f6959" stroke-linejoin="round" stroke-width="2.6"></g>
+   <use href="#handle" fill="url(#stripes)" stroke="#734b37" stroke-width="4.6"/>
+   <use href="#handle" fill="url(#gloss)"/>
+   <path d="M-50-39Q-50-47-39-47H25M191-49Q242-56 294-55H347Q365-55 369-44" fill="none" stroke="#fffbea" stroke-width="6" opacity=".79"/>
+   <path d="M238-20H349Q363-20 369-31" fill="none" stroke="#7e553e" stroke-width="3.6" opacity=".25"/>
+   <ellipse cx="349" cy="-38" rx="12" ry="9" fill="#fff6d8" stroke="#916150" stroke-width="3"/>
+  </g>
+  <g id="idleWave">
+   <use href="#foam" transform="translate(-7 13) scale(.76 .49)"/>
+   <use href="#orb" transform="translate(-58 8) scale(.51)"/>
+   <use href="#orb" transform="translate(-81 21) scale(.32)"/>
+   <use href="#star" transform="translate(-78 -18) scale(11)" fill="#fff9cb"/>
+  </g>
+ </g>
+</g>
+<rect id="play" x="454" y="280" width="692" height="540" rx="150" fill="transparent" aria-label="按住並在牙齒上來回刷動"/>
+<path id="grip" stroke="transparent" stroke-width="90" fill="none" style="cursor:grab"/>
+</g>
+<!-- The stitched controls reflow independently on portrait screens. -->
+<g id="panel">
+ <g id="title" filter="url(#shadow)" stroke="#ae8355" stroke-width="3">
+  <path d="M55 43L5 50L28 88L8 129L89 120L106 58M412 43L462 50L439 88L459 129L378 120L361 58" fill="url(#silk)"/>
+  <path d="M56 52L18 57L38 88L22 119L80 113M411 52L449 57L429 88L445 119L387 113" class="seam"/>
+  <path d="M50 104L89 120L86 77M417 104L378 120L381 77" fill="#cf995f"/>
+  <path d="M48 32Q47 23 60 21Q233 7 407 21Q420 23 419 32L415 99Q414 108 405 107Q233 97 61 107Q51 108 51 99Z" fill="url(#silk)"/>
+  <path d="M58 32Q233 16 409 32L406 98Q233 87 61 98Z" class="seam"/>
+  <text x="233" y="77" font-size="43" style="stroke-width:1.4" letter-spacing="1">刷牙泡泡大作戰</text>
+ </g>
+ <g id="levels" transform="translate(30 151)">
+  <rect x="130" y="1" width="147" height="77" rx="39" fill="url(#rim)" stroke="#c89e69" stroke-width="2.6" filter="url(#shadow)"/>
+  <rect x="136" y="5" width="135" height="66" rx="33" fill="url(#base)" stroke="#fee5bd" stroke-width="3"/>
+  <g id="choices"></g>
+ </g>
+ <g id="badge" transform="translate(92 275)">
+  <use href="#badgeTooth" transform="scale(.92)"/>
+  <text x="74" y="10" font-size="28" id="count" style="font-variant-numeric:tabular-nums">0 / 6</text>
+  <g id="dots"></g>
+ </g>
+</g>
+<g id="actions" filter="url(#shadow)">
+ <g role="button" tabindex="0" id="sound" aria-pressed="true" aria-label="音效" transform="translate(52 82)">
+  <g class="press"><use href="#coin" transform="scale(.84)"/>
+   <path d="M-28-9H-18L-3-22Q1-25 1-19V19Q1 25-3 22L-18 9H-28Z" fill="#c38a4d" stroke="#825536" stroke-width="3.8"/>
+   <path id="waves" d="M11-10Q20 0 11 10M20-18Q36 0 20 18" stroke="#835338" stroke-width="5.5" fill="none"/>
+   <path id="muteLine" d="M11-9L27 9M27-9L11 9" stroke="#99553b" stroke-width="6"/>
+  </g>
+ </g>
+ <g role="button" tabindex="0" id="hint" aria-label="提示" transform="translate(179 82)">
+  <g class="press">
+   <use href="#coin" transform="scale(.94)"/>
+   <path d="M-17-15C-14-38 26-31 14-9Q-1 1-1 9M-1 25V26" fill="none" stroke="#805032" stroke-width="14"/>
+   <path d="M-17-15C-14-38 26-31 14-9Q-1 1-1 9M-1 25V26" fill="none" stroke="#c28b53" stroke-width="8"/>
+  </g>
+ </g>
+ <g role="button" tabindex="0" id="reset" aria-label="按住零點八秒重置" transform="translate(336 82)">
+  <circle r="82" fill="none" stroke="#d9c0a1" stroke-width="3"/>
+  <g class="press"><use href="#coin" transform="scale(1.15)"/>
+   <text y="1" font-size="34" style="stroke-width:1">重置</text><text y="28" font-size="17">按住 0.8s</text>
+  </g>
+  <circle id="ring" r="82" fill="none" stroke="#ef9b31" stroke-width="9" stroke-linecap="butt" transform="rotate(-90)" stroke-dasharray="515.221195188726" stroke-dashoffset="515.221195188726"/>
+ </g>
+</g>
+<g id="guide">
+ <g id="speech" filter="url(#shadow)" transform="translate(140 0)">
+  <path d="M39 0H243Q279 0 279 36V83Q279 119 243 119H73Q61 136 29 145Q37 133 39 119Q0 118 0 82V35Q0 0 39 0Z" fill="#fffaf0" stroke="#be966a" stroke-width="3"/>
+  <rect x="10" y="10" width="259" height="99" rx="24" class="seam"/>
+  <text id="cue1" x="140" y="50" font-size="25">刷一刷牙齒，</text>
+  <text id="cue2" x="140" y="86" font-size="25">冒出泡泡變乾淨！</text>
+ </g>
+ <g id="otter" role="button" tabindex="0" aria-label="請小水獺牙醫幫忙提示" transform="translate(0 100)">
+ <rect width="246" height="282" fill="transparent"/>
+ <g class="press" stroke="#69432d" stroke-width="3.5">
+  <ellipse cx="107" cy="275" rx="84" ry="10" fill="#c49362" opacity=".25" stroke="none"/>
+  <path d="M53 221L42 269Q50 276 58 270L70 226M143 221L157 269Q164 274 172 267L160 218" fill="url(#rim)"/>
+  <path d="M56 252L103 263L156 249L155 242L103 254L58 245Z" fill="#d9a362"/>
+  <path d="M96 224L97 281Q106 286 114 280V223Z" fill="url(#rim)"/>
+  <ellipse cx="107" cy="218" rx="69" ry="18" fill="#c38a50"/>
+  <ellipse cx="107" cy="211" rx="69" ry="16" fill="#e9ba78"/>
+  <path d="M82 169C52 195 35 199 4 200Q2 207 20 211Q51 219 82 202" fill="url(#fur)"/>
+  <path d="M63 136Q37 210 96 213Q161 219 151 157Z" fill="url(#fur)"/>
+  <path d="M136 108Q158 129 180 115L187 139L150 150" fill="url(#mint)"/>
+  <path d="M174 118L191 114L195 132L180 139Z" fill="url(#fur)"/>
+  <path d="M73 105Q56 128 52 158Q87 188 159 176Q153 134 137 105" fill="url(#mint)"/>
+  <path d="M72 111L90 133L99 131L116 140L135 117M110 153L143 148Q150 175 126 172Q109 172 110 153Z" fill="#e9fff2" stroke-width="2.3"/>
+  <path d="M66 126Q63 142 79 156L94 141L86 127" fill="url(#mint)"/>
+  <path d="M80 155Q103 173 111 158Q112 149 92 141Z" fill="url(#fur)"/>
+  <path d="M143 208Q161 181 172 183Q184 187 172 201Q166 214 150 213ZM86 207Q91 182 104 187Q117 183 114 201Q111 222 94 218Q84 217 86 207Z" fill="url(#fur)"/>
+  <path d="M98 187l-1 6m8-6-1 6m61-8-4 5m10-5-4 6" stroke-width="2.3"/>
+  <g id="otterHead" transform="rotate(-8 105 80)">
+   <circle cx="47" cy="56" r="15" fill="url(#fur)"/><circle cx="161" cy="54" r="15" fill="url(#fur)"/>
+   <path d="M47 62Q37 48 51 51M156 51Q171 45 164 60" stroke-width="6" fill="none"/>
+   <path d="M41 78C46 8 160 7 169 75Q173 114 109 122Q42 120 41 78Z" fill="url(#fur)"/>
+   <path d="M44 90Q54 78 76 88Q106 58 136 88Q159 78 166 90Q156 119 108 120Q55 118 44 90Z" fill="#fff0cd" stroke="none"/>
+   <ellipse cx="76" cy="71" rx="6.6" ry="8.5" fill="url(#eye)" stroke="none"/><ellipse cx="138" cy="71" rx="6.6" ry="8.5" fill="url(#eye)" stroke="none"/>
+   <path d="M73 56l6-2m54 0 6 2" stroke="#ffe9c1" stroke-width="3.3"/>
+   <path d="M76 68h.4m61.6 0h.4" stroke="white" stroke-width="4"/>
+   <ellipse cx="62" cy="83" rx="16" ry="10" fill="url(#pink)" stroke="none"/><ellipse cx="151" cy="83" rx="16" ry="10" fill="url(#pink)" stroke="none"/>
+   <path d="M99 94Q108 118 118 94" fill="#ec8878" stroke-width="2.5"/>
+   <path d="M86 89Q100 103 107 85Q114 103 127 89M107 87V82" fill="none" stroke-width="2.7"/>
+   <ellipse cx="107" cy="78" rx="11" ry="6.6" fill="url(#eye)" stroke-width="2.2"/>
+   <path d="M103 76h5" stroke="#dcac83" stroke-width="2.5"/>
+   <path d="M67 89Q41 84 28 89M68 94Q43 96 32 104M147 89Q172 84 185 89M147 94Q175 96 182 104" stroke-width="1.9" fill="none"/>
+   <path d="M68 12Q102-5 139 12L133 42Q102 33 74 42Z" fill="url(#clean)"/>
+   <path d="M99 11H108V18H115V26H108V33H99V26H92V18H99Z" fill="#7ccdbc" stroke="#4c8b7a" stroke-width="2"/>
+  </g>
+  <g id="mirror">
+   <path d="M185 145L207 81" stroke-width="10"/><path d="M185 145L207 81" stroke="#aec2c9" stroke-width="5"/>
+   <ellipse cx="211" cy="74" rx="16" ry="21" transform="rotate(28 211 74)" fill="#ddd6c7"/>
+   <ellipse cx="211" cy="74" rx="12" ry="17" transform="rotate(28 211 74)" fill="url(#glass)" stroke="#72848d" stroke-width="2"/>
+   <path d="M203 75l12-10m-8 16 9-8" stroke="white" stroke-width="3"/>
+  </g>
+  <ellipse cx="193" cy="119" rx="8.5" ry="12" fill="url(#fur)" stroke-width="3"/>
+ </g></g>
+</g>
+<g id="cup" role="button" tabindex="0" aria-label="漱口沖水">
+ <g class="pulse">
+ <ellipse class="glow" rx="160" ry="160" fill="url(#halo)"/>
+ <g class="press" filter="url(#shadow)">
+  <rect x="-99" y="-95" width="198" height="198" rx="39" fill="url(#rim)" stroke="#ac7749" stroke-width="3.4"/>
+  <rect x="-97" y="-99" width="194" height="195" rx="38" fill="url(#rim)" stroke="#bd8a53" stroke-width="3"/>
+  <rect x="-87" y="-89" width="174" height="174" rx="31" fill="url(#base)" stroke="#b37c46" stroke-width="2.8"/>
+  <rect x="-80" y="-82" width="160" height="160" rx="25" class="seam" style="stroke-width:2;stroke-dasharray:5 6"/>
+  <g id="cupArt" class="glass" stroke="#537588" stroke-width="3.4">
+   <path d="M-38-42L-30 23C-28 40 28 40 30 23L38-42Z" fill="url(#glass)"/>
+   <path d="M-30-14L-25 20C-24 31 24 31 25 20L30-14Z" fill="url(#water)" stroke="none"/>
+   <ellipse cy="-14" rx="30" ry="7" fill="#bdeefe" stroke="#6aaac1" stroke-width="2"/>
+   <ellipse cy="-42" rx="38" ry="10.5" fill="url(#glass)"/>
+   <path d="M-28-27L-23 10M-22 17v2" stroke="#fff" stroke-width="5" opacity=".86"/>
+   <path d="M-6 5v1M10 15h1M16 0v1" stroke="#e6ffff" stroke-width="4"/>
+   <use href="#droplet" transform="translate(-6 -58) scale(.79)"/>
+   <use href="#droplet" transform="translate(16 -64) rotate(52) scale(.48 -.48)"/>
+  </g>
+  <g id="againArt" display="none"><path d="M27-46A40 40 0 1 0 41-9" fill="none" stroke="#ae7543" stroke-width="14"/><path d="M33-70L37-33L0-36Z" fill="#ae7543" stroke="#ae7543" stroke-width="5"/><use href="#badgeTooth" transform="translate(-1 -16) scale(.78)"/></g>
+  <text y="66" font-size="29" id="cupLabel" style="stroke-width:.9">漱口沖水</text>
+ </g>
+ <g class="rays" fill="#ffc339" stroke="#da9237" stroke-width=".08"><use href="#star" transform="translate(-106 -80) scale(24)"/><use href="#star" transform="translate(89 -104) scale(17)"/><use href="#star" transform="translate(-86 97) scale(16)"/></g>
+ </g>
+</g>
+<g id="fx" pointer-events="none"></g>
+</svg>
+<canvas id="grain" aria-hidden="true"></canvas>
+</main>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+</body>
+</html>
