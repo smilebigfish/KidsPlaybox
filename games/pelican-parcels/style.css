@@ -1,0 +1,42 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf7f0}
+body{height:100dvh;display:grid;grid-template:100% / 100%;place-items:center}
+main,#game{width:100%;height:100%;display:block;overflow:hidden;touch-action:none}
+@media (orientation:portrait){main{width:100vh;width:100dvh;height:100vw;transform:rotate(90deg)}}
+#game{font:800 26px 'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;fill:#644531}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-k]{cursor:pointer;outline:none}
+[data-k]:focus-visible .focus{stroke:#3676a9;stroke-width:4;stroke-dasharray:6 6}
+text,#fx,#guide,#flurry,#glows,#deck,#resetRing{pointer-events:none}
+.press,.breathe,.wink,.sea,.shimmer,.puff,.wing,.cheer,.shake,.float,.pulse,.pop,.demofinger,.blink,.glitter{transform-box:fill-box;transform-origin:center}
+.press{transition:transform .15s ease}
+[data-k]:active .press{transform:scale(.96) translateY(3px)}
+@media(hover:hover){[data-k]:hover:not(:active) .press{transform:translateY(-2px)}.ready [data-k^="box"]:hover .focus{stroke:#ffdc82;stroke-width:4}}
+.breathe{animation:breathe 2.55s ease-in-out infinite alternate;transform-origin:40% 90%}
+.wink{animation:wink 4.7s infinite}
+.sea{animation:sea 5.8s ease-in-out alternate infinite}
+.shimmer{animation:sea 3.3s ease-in-out alternate-reverse infinite}
+.puff{animation:drift 7.5s ease-in-out infinite alternate}
+.wing{animation:flap .38s ease-in-out 5 alternate;transform-origin:12% 40%}
+.cheer{animation:cheer .62s ease-in-out 3}
+.shake{animation:shake .46s}
+.float{animation:float 1.12s ease-in-out infinite alternate}
+.pulse{animation:pulse .75s ease-in-out infinite alternate}
+.pop{animation:pop .42s both}
+.demofinger{animation:point 1.9s ease-in-out infinite}
+.blink{animation:flash .62s ease-in-out infinite alternate}
+.glitter{animation:glitter 1.15s ease-out both}
+@keyframes breathe{to{transform:scale(1.012,.981) rotate(-1deg)}}
+@keyframes wink{0%,50%,55%,100%{transform:scaleY(1)}52%{transform:scaleY(.08)}}
+@keyframes sea{from{transform:translateX(-11px)}to{transform:translateX(10px) translateY(-4px)}}
+@keyframes drift{to{transform:translateX(24px)}}
+@keyframes flap{to{transform:rotate(-36deg)}}
+@keyframes cheer{30%{transform:translateY(-16px) rotate(-4deg)}70%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes shake{20%,60%{transform:translateX(-7px) rotate(-3deg)}40%,80%{transform:translateX(7px) rotate(3deg)}}
+@keyframes float{to{transform:translateY(-6px)}}
+@keyframes pulse{from{opacity:.59}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.33)}64%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes point{0%,100%{transform:translate(-19px,2px)}50%{transform:translate(18px,-3px)}}
+@keyframes flash{from{transform:scale(.65);opacity:.55}to{transform:scale(1.03);opacity:1}}
+@keyframes glitter{0%{transform:translateY(6px);opacity:0}26%{opacity:1}100%{transform:translateY(-29px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.breathe,.wink,.sea,.shimmer,.puff,.wing,.cheer,.shake,.float,.pulse,.pop,.demofinger,.blink,.glitter{animation:none}}
