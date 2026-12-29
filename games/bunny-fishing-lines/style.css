@@ -1,0 +1,47 @@
+*{box-sizing:border-box;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{width:100%;height:100%;overflow:hidden;margin:0;background:#fffdf7;color:#6b4c35}
+body{height:100dvh;display:grid;grid-template:100% / 100%;place-items:center;background-image:radial-gradient(#f3e8d6 1.7px,transparent 1.8px);background-size:24px 24px}
+main,#game{display:block;width:100%;height:100%;overflow:hidden}
+#game{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;font-weight:800;fill:#6b4c35}
+#sea,#sea *{touch-action:none}
+#overlay,#motion,#splash,#coach,#confetti,text{pointer-events:none}
+[role=button]{cursor:pointer;outline:none}
+[role=button] .focus{opacity:0;stroke:#327294;stroke-width:4;stroke-dasharray:6 6;fill:none;pointer-events:none}
+[role=button]:focus-visible .focus{opacity:1}
+[role=button].done{cursor:default}
+.press,.bob,.gift,.newStar,.sparkle,.wag,.swim,.wiggle,.party,.scuttle,.ringlet,.loopHand,.breath,.tail,.reel,.wave{transform-box:fill-box;transform-origin:center}
+.press,.gift{transition:transform .17s ease}
+[role=button]:active .press{transform:scale(.95)}
+@media(hover:hover){[role=button]:not(.done):hover .press,[role=button]:not(.done):hover .gift{transform:scale(1.04)}}
+.waterShine{animation:float 4.3s ease-in-out infinite alternate}
+.bob{animation:float 1.9s ease-in-out infinite alternate}
+.swim{animation:swim 4s ease-in-out infinite alternate}
+.tail{transform-origin:right center;animation:tail .65s ease-in-out infinite alternate}
+.breath{transform-origin:center bottom;animation:breath 2.7s ease-in-out infinite alternate}
+.newStar,.party{animation:pop .5s both}
+.ringlet{animation:beat 1.18s ease-in-out infinite}
+.loopHand{animation:drag 2.6s ease-in-out infinite}
+.sparkle{animation:twinkle 1.35s ease-in-out infinite alternate}
+.wiggle{animation:wiggle .48s ease-in-out}
+.wave{transform-origin:bottom center;animation:wiggle .46s ease-in-out 2}
+.scuttle{animation:scuttle 1.16s ease-in-out}
+.reel{transform-origin:0% 65%;animation:reel .4s ease-in-out 3}
+.caught .gift{animation:hop .83s ease both}
+.done .gift{opacity:.66}
+.caught .tick{animation:pop .45s .2s backwards;transform-origin:center;transform-box:fill-box}
+.landed .bob{opacity:.4;animation:none}
+.wag{animation:hop .84s ease}
+@keyframes float{to{transform:translateY(-3px)}}
+@keyframes swim{from{transform:translateX(-13px)}to{transform:translate(14px,-6px)}}
+@keyframes tail{to{transform:scaleX(.74) rotate(8deg)}}
+@keyframes breath{to{transform:scale(1.014,.985)}}
+@keyframes beat{0%,100%{transform:scale(.82);opacity:.66}55%{transform:scale(1.14);opacity:1}}
+@keyframes twinkle{from{transform:scale(.6);opacity:.42}to{transform:scale(1);opacity:1}}
+@keyframes drag{0%,12%{opacity:0;transform:translate(0,9px)}22%,70%{opacity:1}90%,100%{opacity:0;transform:translate(76px,9px)}}
+@keyframes wiggle{20%,62%{transform:rotate(8deg)}42%,84%{transform:rotate(-7deg)}}
+@keyframes scuttle{20%{transform:translateX(-38px) rotate(-5deg)}55%{transform:translateX(46px) rotate(6deg)}80%{transform:translateX(-12px)}}
+@keyframes reel{20%{transform:rotate(-1.4deg)}70%{transform:rotate(1.2deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}32%{transform:translateY(-19px) rotate(-6deg)}58%{transform:translateY(2px) scale(1.06,.94)}78%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes pop{0%{transform:scale(.25);opacity:0}70%{transform:scale(1.13)}100%{transform:scale(1);opacity:1}}
+#say{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.swim,.tail,.waterShine,.breath,.bob,.loopHand,.sparkle,.ringlet{animation:none}}
