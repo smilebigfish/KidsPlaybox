@@ -25,9 +25,9 @@ function findBrowser() {
   return candidates.find((p) => fs.existsSync(p));
 }
 
-async function loadHrefs() {
+async function loadTargets() {
   const mod = await import(pathToFileURL(path.join(ROOT, 'src', 'data', 'index.js')).href);
-  return ['index.html', ...mod.CONTENT_ITEMS.map((i) => i.href)];
+  return [{ id: null, href: 'index.html' }, ...mod.CONTENT_ITEMS.map((i) => ({ id: i.id, href: i.href }))];
 }
 
 class CDPClient {
@@ -92,13 +92,15 @@ async function main() {
   const filterArg = args.find((a) => a.startsWith('--filter='))?.slice(9);
   const limitArg = Number(args.find((a) => a.startsWith('--limit='))?.slice(8) || 0);
   const screenshotArg = args.find((a) => a.startsWith('--screenshot='))?.slice(13);
+  const captureMissingThumbs = args.includes('--capture-missing-thumbs');
 
   const browserPath = findBrowser();
   if (!browserPath) throw new Error('找不到 Chromium / Google Chrome 執行檔');
 
-  let hrefs = await loadHrefs();
-  if (filterArg) hrefs = hrefs.filter((h) => h.includes(filterArg));
-  if (limitArg > 0) hrefs = hrefs.slice(0, limitArg);
+  let targets = await loadTargets();
+  if (filterArg) targets = targets.filter((t) => t.href.includes(filterArg));
+  if (limitArg > 0) targets = targets.slice(0, limitArg);
+  let capturedThumbs = 0;
 
   const { server, url: baseUrl } = await startStaticServer({ port: 0 });
   const tmpProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'kpb-smoke-'));
@@ -171,8 +173,8 @@ async function main() {
       urls: ['*fonts.googleapis.com*', '*fonts.gstatic.com*'],
     });
 
-    for (let i = 0; i < hrefs.length; i++) {
-      const href = hrefs[i];
+    for (let i = 0; i < targets.length; i++) {
+      const { id, href } = targets[i];
       pageErrors.length = 0;
       local404s.length = 0;
       consoleErrors.length = 0;
@@ -213,10 +215,27 @@ async function main() {
         pageErrors.push('Blank page: no visible text or non-zero canvas/svg');
       }
 
-      if (screenshotArg && hrefs.length === 1) {
+      if (screenshotArg && targets.length === 1) {
         const { data } = await sendSession('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
         fs.mkdirSync(path.dirname(path.resolve(ROOT, screenshotArg)), { recursive: true });
         fs.writeFileSync(path.resolve(ROOT, screenshotArg), Buffer.from(data, 'base64'));
+      }
+
+      if (captureMissingThumbs && id) {
+        const thumbPath = path.join(ROOT, 'assets', 'thumbs', `${id}.jpg`);
+        if (!fs.existsSync(thumbPath)) {
+          await sendSession('Runtime.evaluate', {
+            expression: `(() => { const p = document.getElementById('kpb-back-pill'); if (p) { p.dataset.prevDisplay = p.style.display; p.style.display = 'none'; } })()`,
+          });
+          await new Promise((r) => setTimeout(r, 50));
+          const { data } = await sendSession('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
+          fs.mkdirSync(path.dirname(thumbPath), { recursive: true });
+          fs.writeFileSync(thumbPath, Buffer.from(data, 'base64'));
+          capturedThumbs++;
+          await sendSession('Runtime.evaluate', {
+            expression: `(() => { const p = document.getElementById('kpb-back-pill'); if (p) { p.style.display = p.dataset.prevDisplay || ''; delete p.dataset.prevDisplay; } })()`,
+          });
+        }
       }
 
       if (pageErrors.length || local404s.length || consoleErrors.length) {
@@ -241,7 +260,8 @@ async function main() {
   }
 
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
-  console.log(`Smoke-tested ${hrefs.length} pages in ${elapsed}s | Failures: ${failures.length}`);
+  const thumbNote = captureMissingThumbs ? ` | Thumbs captured: ${capturedThumbs}` : '';
+  console.log(`Smoke-tested ${targets.length} pages in ${elapsed}s${thumbNote} | Failures: ${failures.length}`);
   if (failures.length) {
     for (const f of failures) {
       console.log(`FAIL ${f.href}`);
