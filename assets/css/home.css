@@ -58,6 +58,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .bg-art {
@@ -916,9 +917,16 @@ body {
   }
 }
 
+.is-page-hidden .page-backdrop *,
+.is-page-hidden .home-logo * {
+  animation-play-state: paused !important;
+}
+
 .content-card {
   position: relative;
   height: 100%;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
 }
 
 .content-card.is-entering {
@@ -1025,6 +1033,7 @@ body {
 .content-thumb {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 8 / 5;
   background: var(--paper-deep);
   object-fit: cover;

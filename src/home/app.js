@@ -113,7 +113,7 @@ const createFavoriteButton = (item) => {
     event.stopPropagation();
     toggleFavorite(item.id);
     if (filterState.favoritesOnly) {
-      renderCategoryTabs();
+      updateFavoriteTabCount();
       renderContentList();
       return;
     }
@@ -127,12 +127,12 @@ const createFavoriteButton = (item) => {
       button.classList.add('just-favored');
       window.setTimeout(() => button.classList.remove('just-favored'), 600);
     }
-    renderCategoryTabs();
+    updateFavoriteTabCount();
   });
   return button;
 };
 
-const createContentItem = (item) => {
+const createContentItem = (item, index = 0) => {
   const cat = getCategoryDef(item.category);
   const listItem = document.createElement('li');
   const card = document.createElement('div');
@@ -153,7 +153,15 @@ const createContentItem = (item) => {
   const thumb = document.createElement('img');
   const thumbSrc = `assets/thumbs/${item.id}.jpg`;
   thumb.alt = '';
-  thumb.loading = 'lazy';
+  thumb.width = 960;
+  thumb.height = 600;
+  thumb.decoding = 'async';
+  if (index < 8) {
+    thumb.loading = 'eager';
+    thumb.fetchPriority = 'high';
+  } else {
+    thumb.loading = 'lazy';
+  }
   thumb.className = 'content-thumb';
   thumb.addEventListener('error', () => {
     if (thumb.dataset.retried) return;
@@ -231,7 +239,7 @@ const renderContentList = () => {
   const keyword = filterState.keyword.trim();
 
   const nodes = matchedItems.map((item, idx) => {
-    const li = createContentItem(item);
+    const li = createContentItem(item, idx);
     if (idx < 12) {
       const card = li.firstElementChild;
       if (card) {
@@ -308,6 +316,11 @@ const updateButtonGroupActive = (container, activeId, baseClass) => {
     button.className = isActive ? `${baseClass} is-active` : baseClass;
     button.setAttribute('aria-pressed', String(isActive));
   });
+};
+
+const updateFavoriteTabCount = () => {
+  const countEl = document.querySelector('#category-tabs [data-tab-id="favorites"] .tab-count');
+  if (countEl) countEl.textContent = String(favoriteIds.length);
 };
 
 const renderCategoryTabs = () => {
@@ -448,11 +461,26 @@ const renderDynamicFilters = () => {
 const init = () => {
   const searchInput = document.getElementById('search-input');
   searchInput.value = filterState.keyword;
-  searchInput.addEventListener('input', (event) => {
-    filterState.keyword = event.target.value;
+  let searchTimer = 0;
+  const applySearch = () => {
+    filterState.keyword = searchInput.value;
     syncUrlQuery();
     renderContentList();
+  };
+  searchInput.addEventListener('input', () => {
+    window.clearTimeout(searchTimer);
+    if (!searchInput.value.trim()) {
+      applySearch();
+      return;
+    }
+    searchTimer = window.setTimeout(applySearch, 80);
   });
+
+  const syncVisibilityState = () => {
+    document.documentElement.classList.toggle('is-page-hidden', document.hidden);
+  };
+  syncVisibilityState();
+  document.addEventListener('visibilitychange', syncVisibilityState);
 
   const filterBar = document.querySelector('.filter-bar');
   const syncScrollState = () => {

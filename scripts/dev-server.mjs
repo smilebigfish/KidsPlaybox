@@ -35,6 +35,12 @@ export function startStaticServer({ port = 0, root = ROOT } = {}) {
 
   const server = http.createServer((req, res) => {
     try {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8', Allow: 'GET, HEAD' });
+        res.end('405 Method Not Allowed');
+        return;
+      }
+
       const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
       let relPath;
       try {
@@ -83,7 +89,12 @@ export function startStaticServer({ port = 0, root = ROOT } = {}) {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
         'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'same-origin',
       });
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
       fs.createReadStream(realFile).pipe(res);
     } catch {
       res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

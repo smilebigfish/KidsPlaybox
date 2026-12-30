@@ -3,7 +3,7 @@
   const createScopedStorage = (scope = 'global') => {
     const prefix = `kpb:${scope}:`;
     return {
-      get(key, legacyKey = key) {
+      get(key, legacyKey = null) {
         try {
           const val = window.localStorage.getItem(prefix + key);
           if (val !== null) return val;
@@ -21,7 +21,7 @@
           return false;
         }
       },
-      remove(key, legacyKey = key) {
+      remove(key, legacyKey = null) {
         try {
           window.localStorage.removeItem(prefix + key);
           if (legacyKey) window.localStorage.removeItem(legacyKey);

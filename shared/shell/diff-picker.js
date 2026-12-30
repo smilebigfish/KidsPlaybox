@@ -11,7 +11,7 @@
     if (root) return;
     const style = document.createElement('style');
     style.textContent = `
-#kpb-diff-picker{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(62,42,28,.38)}
+#kpb-diff-picker{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(62,42,28,.38)}
 #kpb-diff-picker[hidden]{display:none}
 #kpb-diff-picker .kpb-diff-card{width:min(360px,92vw);padding:22px 20px 18px;border:3px solid #d7b48a;border-radius:28px;background:#fffaf0;box-shadow:0 10px 24px rgba(72,46,24,.22);color:#5a3b24;font:700 20px/1.3 "PingFang TC","Noto Sans TC",system-ui,sans-serif;text-align:center}
 #kpb-diff-picker h2{margin:0 0 14px;font-size:24px}

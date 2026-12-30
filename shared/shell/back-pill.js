@@ -11,28 +11,33 @@
     'bottom-right': 'bottom: var(--kpb-pill-bottom, max(10px, env(safe-area-inset-bottom, 10px))); right: var(--kpb-pill-right, max(10px, env(safe-area-inset-right, 10px)));',
   };
   const posCss = posMap[pos] || posMap['top-left'];
-  const fallbackHref = (() => {
+  const fallbackUrl = (() => {
     if (scriptEl && scriptEl.src) {
-      return new URL('../../index.html', scriptEl.src).href;
+      return new URL('../../index.html', scriptEl.src);
     }
     const parts = window.location.pathname.split('/').filter(Boolean);
     const knownRoots = new Set(['games', 'stories', 'sticker-books', 'tools', 'lessons']);
     const markerIdx = parts.findIndex((p) => knownRoots.has(p));
-    if (markerIdx >= 0) {
-      const depth = parts.length - markerIdx - (parts[parts.length - 1].endsWith('.html') ? 1 : 0);
-      return '../'.repeat(Math.max(1, depth)) + 'index.html';
-    }
-    return '../../index.html';
+    const rel = markerIdx >= 0
+      ? '../'.repeat(Math.max(1, parts.length - markerIdx - (parts[parts.length - 1].endsWith('.html') ? 1 : 0))) + 'index.html'
+      : '../../index.html';
+    return new URL(rel, window.location.href);
   })();
+  const fallbackHref = fallbackUrl.href;
+  const faviconHref = (scriptEl && scriptEl.src)
+    ? new URL('../../assets/favicon.svg', scriptEl.src).href
+    : new URL('assets/favicon.svg', fallbackUrl).href;
 
   let targetHref = fallbackHref;
   try {
     const saved = sessionStorage.getItem('kpb:lastHomeUrl');
     if (saved) {
       const parsed = new URL(saved, window.location.origin);
+      const isHomePath = parsed.pathname === fallbackUrl.pathname || parsed.pathname === fallbackUrl.pathname.replace(/index\.html$/, '');
       if (
         parsed.origin === window.location.origin &&
-        (parsed.protocol === 'http:' || parsed.protocol === 'https:')
+        (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+        isHomePath
       ) {
         targetHref = parsed.href;
       }
@@ -43,6 +48,14 @@
 
   const mount = () => {
     if (document.getElementById('kpb-back-pill')) return;
+
+    if (!document.querySelector('link[rel~="icon"]')) {
+      const iconLink = document.createElement('link');
+      iconLink.rel = 'icon';
+      iconLink.type = 'image/svg+xml';
+      iconLink.href = faviconHref;
+      document.head.appendChild(iconLink);
+    }
 
     const style = document.createElement('style');
     style.textContent = `
