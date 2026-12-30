@@ -162,7 +162,7 @@ const circumference=2*Math.PI*45;
 ring.setAttribute('stroke-dasharray',circumference);
 const DIFFS=['easy','normal','hard'], SIZE={easy:2,normal:3,hard:4}, DIFF_NAMES={easy:'簡單',normal:'普通',hard:'困難'};
 const store=window.KPBStorage('overlap-line-finder');
-function readDiff(){try{const v=store.get('diff');if(DIFFS.includes(v))return v}catch{}return 'normal'}
+function readDiff(){try{const v=store.get('diff');if(DIFFS.includes(v))return v}catch{}return 'easy'}
 function persistDiff(){try{store.set('diff',diffKey)}catch{}}
 function paintDiff(){
  const name=DIFF_NAMES[diffKey];

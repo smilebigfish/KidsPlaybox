@@ -726,7 +726,7 @@ const action=(id,label,more='')=>`data-action="${id}" role="button" aria-label="
 const TIER_KEY={1:'easy',2:'normal',3:'hard'}, KEY_TIER={easy:1,normal:2,hard:3};
 const DIFF_LABELS=(window.KPBDiffPicker&&KPBDiffPicker.labels)||{easy:'簡單',normal:'普通',hard:'困難'};
 function diffLabel(tier){
-  const key=TIER_KEY[tier]||'normal';
+  const key=TIER_KEY[tier]||'easy';
   return (window.KPBDiffPicker&&KPBDiffPicker.label(key))||DIFF_LABELS[key];
 }
 function starBar(tier){
@@ -1410,9 +1410,9 @@ class RescueGame{
     this.eggs=new EasterEggs(this);this.state='new';
     this.store=window.KPBStorage?KPBStorage('ambulance-rescue'):null;
     const saved=this.store&&this.store.get('diff');
-    const start=KEY_TIER[saved]||2;
+    const start=KEY_TIER[saved]||1;
     this.level(start,start===2);this.input();
-    if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>TIER_KEY[this.L.tier]||'normal',setDiff:key=>this.setDiff(key)});
+    if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>TIER_KEY[this.L.tier]||'easy',setDiff:key=>this.setDiff(key)});
   }
   setDiff(key){
     const tier=KEY_TIER[key];

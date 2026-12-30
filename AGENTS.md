@@ -31,7 +31,7 @@
 當使用者說「處理 `_inbox`」、丟入新檔案、要求分類／重構，或要求全站遊戲產品規則時，啟動 `kpb-ingest` 技能。判斷細節以該技能的 `judgment.md` 與 `product-rules.md` 為準；使用者更正後就地更新該技能。
 
 - **已知類型（自動完成、不重複詢問）**：
-  - `game`：可歸入既有 6 大 `theme` × 4 大 `quadrant`（偵測 `@media print` 自動標記 `printable: true`）。遊戲預設可無限玩，並提供簡單／普通／困難；點原本難度提示區塊，用 `shared/shell/diff-picker.js` 切換。
+  - `game`：可歸入既有 6 大 `theme` × 4 大 `quadrant`（偵測 `@media print` 自動標記 `printable: true`）。遊戲預設可無限玩，並提供簡單／普通／困難（所有提供三檔難度的遊戲，預設難度一律為 簡單 / easy）；點原本難度提示區塊，用 `shared/shell/diff-picker.js` 切換。
   - `story`：`sticker`（含 `SPR` + `STORY` + `BOOK`）或 `scroll`（3D 立體長卷），可歸入既有 4 大 `kind`，並串接同名 `storyId`。
   - `sticker-book`：符合主題貼紙書結構。
 - **強制暫停討論條件**：

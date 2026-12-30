@@ -531,7 +531,7 @@ const GAME=(()=>{
  }
  function boot(){
    const saved=KEYS.indexOf(store?.get('diff'));
-   newPuzzle(saved>=0?saved:1,saved<0||saved===1);R.layout(s);INPUT.bind();
+   newPuzzle(saved>=0?saved:0,saved===1);R.layout(s);INPUT.bind();
    if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[s.mode],setDiff})
  }
  return {state:s,boot,newPuzzle,reset,place,legal,select,rotate,hint,forgetHint,say,remove,setDiff};

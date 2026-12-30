@@ -252,7 +252,7 @@ function toolArt(){
  text(0,156,intro,29)+text(0,196,'再點一下就能清除',23,'#876341'))
 }
 const DIFFS=['easy','normal','hard'],store=window.KPBStorage('seal-bay-rafts');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 let puzzle,mode=readDiff(),tool=2,won=false,mute=false,found=1,marked=0,water=0,strokeState=null,hold=null;
 let step=112,origin=581,flash=null,tipTimer=0,demoTimer=0,talkTimer=0,winTimer=0;
 const xy=i=>[origin+i%puzzle.n*step,origin-280+Math.floor(i/puzzle.n)*step];

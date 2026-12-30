@@ -524,7 +524,7 @@ const EASTER_EGGS=(()=>{
 // 8. GAME
 const GAME=(()=>{
  const store=window.KPBStorage('tent-camping-logic');
- function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 1}
+ function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 0}
  function persistMode(){try{store.set('diff',DIFFS[s.mode])}catch{}}
  const s={p:null,mode:readMode(),cells:[],hint:-1,win:false,help:false,eval:null},seen=new Set();
  const tents=()=>s.cells.flatMap((v,i)=>v===1?[i]:[]);

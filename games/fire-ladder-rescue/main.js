@@ -296,7 +296,7 @@ function newRound(difficulty,previous,first=false){
 }
 const game=$('game'),facade=$('facade'),px=n=>n+'px',mod=$('modal'),cells=new Map();
 const store=window.KPBStorage('fire-ladder-rescue');
-let mode=LEVELS[store.get('diff')]?store.get('diff'):'normal',jobs=[],rescued=[],col=1,floor=0,misses=0,busy=false,victory=false,serial=0,moveLoop=0,queue=[],rise=0,unit=1,W,H,base,spacing,offset,focusBack;
+let mode=LEVELS[store.get('diff')]?store.get('diff'):'easy',jobs=[],rescued=[],col=1,floor=0,misses=0,busy=false,victory=false,serial=0,moveLoop=0,queue=[],rise=0,unit=1,W,H,base,spacing,offset,focusBack;
 
 const timers=new Set();
 function after(ms,fn){

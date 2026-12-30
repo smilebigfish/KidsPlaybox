@@ -258,7 +258,7 @@ const voices=['bell','mallet','knock','horn','shaker'],names=['清脆鈴鐺','�
 const scale=[261.6,329.6,392,523.3,659.3],freeScale=[261.63,293.66,329.63,392,440,523.25];
 const configs=[{pairs:2,pitches:[0,2,3,4]},{pairs:3,pitches:[0,1,2,3,4]},{pairs:4,pitches:[0,1,2,3,4]}];
 const DIFFS=['easy','normal','hard'],store=window.KPBStorage('forest-pitch-band');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 let mode=0,difficulty=readDiff(),timbre=0,values=[],chosen=-1,matched=new Set(),isAnimating=false,preview=false;
 let recent=[],labels=[];
 function guide(which=-1){

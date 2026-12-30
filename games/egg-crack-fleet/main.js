@@ -378,5 +378,5 @@ window.SELF_CHECK=()=>{
     fleetSync:list.length===found.length&&list.every((el,k)=>Number(el.dataset.vehicle)===found[k])
   }
 };
-begin((()=>{const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1})());
+begin((()=>{const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0})());
 })();

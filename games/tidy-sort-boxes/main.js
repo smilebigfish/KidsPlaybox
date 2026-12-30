@@ -212,7 +212,7 @@ function badge(key,i,n){
 }
 const DIFFS=['easy','normal','hard'],DIFF_NAMES=['簡單','普通','困難'];
 const store=window.KPBStorage('tidy-sort-boxes');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 let mode=0,diff=readDiff(),round,selected=-1,placed,counts,isAnimating=false,gesture=null,epoch=0,muted=false,audio;
 function paintDiff(){const plaque=$('#diffPlaque');plaque.textContent=DIFF_NAMES[diff];plaque.setAttribute('aria-label','目前難度'+DIFF_NAMES[diff]+'，點一下選擇難度');window.KPBDiffPicker?.refresh()}
 let nextTimer,hintTimer,speechTimer,resetting=null;
@@ -427,4 +427,4 @@ window.SELF_CHECK=function(){
  checks.push({name:'完成時鎖定',passed:lock},{name:'重置環待機留白',passed:!resetting&&parseFloat(getComputedStyle(ring).strokeDashoffset)===100});
  const result={passed:checks.every(v=>v.passed),checks};console.info('小小整理師',result.passed?'通過':'請檢查',checks);return result
 };
-fit();start(false,true);window.SELF_CHECK();
+fit();start(false,diff===1);window.SELF_CHECK();

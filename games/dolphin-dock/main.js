@@ -156,7 +156,7 @@ const curves=[
  [697,431,376,367,419,519,0]
 ];
 const DIFFS=['easy','normal','hard'],store=window.KPBStorage('dolphin-dock');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 let H=900,W=1600,x0=0,route,mode=readDiff();
 const screenY=y=>y+(H-900)*cap((y-110)/620);
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);

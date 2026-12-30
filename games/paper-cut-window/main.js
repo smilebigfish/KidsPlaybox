@@ -627,7 +627,7 @@ function SELF_CHECK(){
  });
 }
 const DIFFS=['easy','normal','hard'],store=window.KPBStorage('paper-cut-window');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[MODES.indexOf(S.mode)],setDiff:key=>{const i=DIFFS.indexOf(key);if(i<0||MODES[i]===S.mode)return;store.set('diff',key);newPuzzle(MODES[i])}});
 S.mode=MODES[readDiff()];
 SELF_CHECK();hud();mat();scenery();frame();dock();helpDiagram();layout();loadPuzzle(PRESETS[readDiff()===0?0:readDiff()===2?16:8]);

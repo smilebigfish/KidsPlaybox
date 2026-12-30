@@ -149,7 +149,7 @@ function shuffled(arr){
  const a=arr.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a
 }
 const DIFFS=['easy','normal','hard'],diffStore=window.KPBStorage('bear-bakery');
-function readDiff(){const i=DIFFS.indexOf(diffStore.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(diffStore.get('diff'));return i>=0?i:0}
 let tier=readDiff(),recipe=book[tier][0],done=0,phase='idle',stateStart=0,press=null,resetHold=null;
 let previewUntil=0,hintUntil=0,coachUntil=0,coachStart=0,steamStart=0;
 let idleHand=true,lastMessage='',lastZone='',showingUpcoming=true;

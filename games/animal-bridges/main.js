@@ -514,7 +514,7 @@ const EASTER_EGGS=(()=>{
 const GAME=(()=>{
  const DIFFS=['easy','normal','hard'];
  const store=window.KPBStorage('animal-bridges');
- function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 1}
+ function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 0}
  function persistMode(){try{store.set('diff',DIFFS[s.mode])}catch{}}
  const state={mode:readMode(),history:[],past:[],selected:-1,hint:-1,modal:null},s=state,R=RENDERER,F=EASTER_EGGS;
  function load(p){

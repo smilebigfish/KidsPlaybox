@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id),game=$('game'),modes=[$('diffPlaque')];
 const DIFFS=['easy','normal','hard'],DIFF_NAMES=['簡單','普通','困難'],store=window.KPBStorage('capybara-stamp');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 function paintDiff(){const name=DIFF_NAMES[mode];$('diffLabel').textContent=name;$('diffPlaque').setAttribute('aria-label','目前難度'+name+'，點一下選擇難度');window.KPBDiffPicker?.refresh()}
 const config=[{k:3,preview:4000},{k:4,preview:3000},{k:5,preview:2500}];
 const palette=['#6bc4a6','#3b76b8','#eb6355','#f6ca56','#9a86c8','#f2995a'];

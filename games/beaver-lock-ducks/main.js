@@ -260,7 +260,7 @@ function mascot(){
  return at(1420,745,base+def('beaver',tail+feet+arm+cl('breathe',body+scarf+head)))
 }
 const DIFFS=['easy','normal','hard'],store=window.KPBStorage('beaver-lock-ducks');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 let mode=readDiff(),puzzle,board,mask=0,opened=[],ducks=[],won=false,mute=false;
 let reset=null,frameId=0,partyId=0,lastTime=0,hintTimer=0,handTimer=0,flags=[],currentTalk='',lastHint=-1;
 const set=(id,k,v)=>$(id).setAttribute(k,String(v)),move=(id,x,y,k=1,r=0)=>set(id,'transform',tr(x,y,k,r));

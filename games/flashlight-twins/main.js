@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const game=$('game'),board=$('board'),friend=$('friend'),goal=$('goal'),bubble=$('bubble'),choices=$('choices');
 const DIFFS=['easy','normal','hard'], DIFF_NAMES=['簡單','普通','困難'];
 const store=window.KPBStorage('flashlight-twins');
-function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 1}
+function readMode(){try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}return 0}
 function persistMode(){try{store.set('diff',DIFFS[mode])}catch{}}
 function paintDiff(){
  const name=DIFF_NAMES[mode];

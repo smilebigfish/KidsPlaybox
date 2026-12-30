@@ -520,7 +520,7 @@ const GAME=(()=>{
  const R=RENDERER,E=EASTER_EGGS;
  const KEYS=['easy','normal','hard'],store=window.KPBStorage?.('shape-domino-cards');
  const savedDiff=store?.get('diff'),savedLevel=KEYS.indexOf(savedDiff);
- const state={level:savedLevel>=0?savedLevel:1,p:PRESETS[3],dominoes:[],selected:null,over:null,help:false,hint:[],message:null};
+ const state={level:savedLevel>=0?savedLevel:0,p:PRESETS[3],dominoes:[],selected:null,over:null,help:false,hint:[],message:null};
  const s=state,recent=[[],[s.p.grid.join('')],[]];
  let msgTimer,partyTimer;
  function clearHint(){clearTimeout(s.timeout);s.hint=[];R.$('hints').innerHTML=''}

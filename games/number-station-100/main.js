@@ -6,7 +6,7 @@ const KEYS=['easy','normal','hard'],LABELS=['簡單','普通','困難'],store=wi
 const rowColors=['#F8BBD0','#FFCCBC','#FFF0A5','#C8E6C9','#B2DFDB','#B3E5FC','#C5CAE9','#D1C4E9','#E1BEE7','#F0C6DC'];
 const config=[{max:20,guide:true,decades:.35},{max:50,guide:false,decades:.35},{max:100,guide:false,decades:.35}];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let mode=1,level=Math.max(0,KEYS.indexOf(store?.get('diff')||'normal')),target=24,enabled=true,scale=1,seen=new Set(),lastCount=0,drag=null,isAnimating=false;
+let mode=1,level=Math.max(0,KEYS.indexOf(store?.get('diff')||'easy')),target=24,enabled=true,scale=1,seen=new Set(),lastCount=0,drag=null,isAnimating=false;
 if(level<0)level=1;
 let audio=null,hold=null,hintTimer,reminder;
 const pending=new Set();

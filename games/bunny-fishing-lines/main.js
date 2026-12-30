@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),game=$('game'),sea=$('sea');
 const ink='#6b4c35',brown='#5d4037',cream='#fffdf7',coral='#f4a287',gold='#fcd77f',mint='#8dd3b6';
 const hues=['#e87a6d','#64b597','#5c9ad6','#e6b34b','#a18cd1'],levels=['簡單','普通','困難'];
 const DIFFS=['easy','normal','hard'],LINES=[2,3,4],store=window.KPBStorage('bunny-fishing-lines');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return LINES[i>=0?i:1]}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return LINES[i>=0?i:0]}
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),pick=a=>a[Math.floor(Math.random()*a.length)];
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const g=(c,a='')=>'<g '+a+'>'+c+'</g>';

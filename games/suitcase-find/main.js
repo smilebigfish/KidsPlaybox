@@ -129,7 +129,7 @@ const bags=colors.map((_,i)=>suitcase(i));
 /* PUZZLES */
 const types=['找相同','找不同'],difficulties=['簡單','普通','困難'];
 const DIFFS=['easy','normal','hard'],BOXES=[2,3,4],store=window.KPBStorage('suitcase-find');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return BOXES[i>=0?i:1]}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return BOXES[i>=0?i:0]}
 const occurrences=rows=>{const counts=new Map();for(const row of rows)for(const it of new Set(row))counts.set(it,(counts.get(it)||0)+1);return counts};
 const answers=(rows,m)=>[...occurrences(rows)].filter(([,n])=>n===(m?1:rows.length)).map(([id])=>id);
 function generate(m,n,previous='',intro=false){

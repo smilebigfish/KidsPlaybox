@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id),svg=$('farm'),S=208,
   shapes=[[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[0,2],[1,2]]],
   names=['長柵欄','短柵欄','轉角柵欄'], reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const DIFFS=['easy','normal','hard'],store=window.KPBStorage('fence-pasture');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 let mode=readDiff(),level,solution,won=false,stars=0,selected=-1,pieces=[],drag=null,reset=null,modal=false,
  W,H,X,Y,tray,portrait,scale,seed=Date.now()>>>0,animId=0,priorLayout='',used=new Set();
 const range=n=>Array.from({length:n},(_,i)=>i);
@@ -683,4 +683,4 @@ function selfCheck(){
  console.info('柵欄圍牧場 | '+(count-errors)+'/'+count+' checks passed | '+SOLVER.length+' boards')
 }
 window.KPBDiffPicker?.mount({getDiff:()=>DIFFS[mode],setDiff:key=>{const i=DIFFS.indexOf(key);if(i<0||i===mode)return;mode=i;store.set('diff',key);newPuzzle()}});
-buildPresets();selfCheck();tokenDefs();loadLevel(reference);window.addEventListener('resize',layout);
+buildPresets();selfCheck();tokenDefs();mode===1?loadLevel(reference):newPuzzle();window.addEventListener('resize',layout);

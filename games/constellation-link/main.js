@@ -132,7 +132,7 @@ sound.onclick=()=>{
  if(master)master.gain.value=enabled?1:0;
  if(enabled)notes([659,784])
 };
-let mode=(()=>{const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1})(),seed=0,stars=[],done=new Set(),selected=null,flashTimer,winTimer,hit,size,holdTimer,pointer;
+let mode=(()=>{const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0})(),seed=0,stars=[],done=new Set(),selected=null,flashTimer,winTimer,hit,size,holdTimer,pointer;
 function paintDiff(){const plaque=$('diffPlaque');plaque.textContent=DIFF_NAMES[mode];plaque.setAttribute('aria-label','目前難度'+DIFF_NAMES[mode]+'，點一下選擇難度');window.KPBDiffPicker?.refresh()}
 const pairs=()=>stars.filter(p=>p.id%2===0),mate=p=>stars[p.id^1],el=p=>nodes.children[p.id];
 function progress(){

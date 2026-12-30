@@ -28,8 +28,8 @@ function makeRound(setting,prev){
  return {hue,order,light:setting.light.slice()};
 }
 const KEYS=['easy','normal','hard'],store=window.KPBStorage?.('color-palette-painter');
-let mode='sort',difficulty=Math.max(0,KEYS.indexOf(store?.get('diff')||'normal')),lastHue=-1,lastTarget='',lastShape=-1,order=[],selected=null,target,first='',isAnimating=false;
-if(difficulty<0)difficulty=1;
+let mode='sort',difficulty=Math.max(0,KEYS.indexOf(store?.get('diff')||'easy')),lastHue=-1,lastTarget='',lastShape=-1,order=[],selected=null,target,first='',isAnimating=false;
+if(difficulty<0)difficulty=0;
 function paintDiff(){
  const cfg=config[difficulty],btn=$('#diff');
  btn.innerHTML='<svg viewBox="0 0 '+(24*(difficulty+1))+' 24" fill="currentColor" aria-hidden="true">'+Array.from({length:difficulty+1},(_,j)=>'<use href="#star" x="'+(12+j*24)+'" y="12"/>').join('')+'</svg><span>'+cfg.name+'</span>';

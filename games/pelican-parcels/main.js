@@ -227,7 +227,7 @@ function doubleArrow(i){
 }
 let openness=0;
 const DIFFS=['easy','normal','hard'],store=window.KPBStorage('pelican-parcels');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 let mode=readDiff(),puzzle,order,scale=1,spacing=218,used=0,muted=false,selected=-1;
 let phase='loading',press=null,reset=null,tip=-1,queuedHint=false;
 let sequence=0,after=0,moveRAF=0,partyRAF=0,assistTimer=0,speakTimer=0;

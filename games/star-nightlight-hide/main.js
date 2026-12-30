@@ -180,7 +180,7 @@ function victory(){
 $('#sound').onclick=()=>{muted=!muted;$('#sound').setAttribute('aria-pressed',muted);$('#sound').setAttribute('aria-label',muted?'開啟聲音':'靜音');if(bus)bus.gain.value=muted?0:.44;if(!muted)bells([523.25,783.99])};
 const levels=[{n:6,m:2},{n:9,m:2},{n:12,m:3}],times=all('#timeOptions button'),ring=$('#ring'),reset=$('#reset'),hint=$('#hint');
 const DIFFS=['easy','normal','hard'],DIFF_NAMES=['簡單','普通','困難'],store=window.KPBStorage('star-nightlight-hide');
-function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:1}
+function readDiff(){const i=DIFFS.indexOf(store.get('diff'));return i>=0?i:0}
 function paintDiff(){const plaque=$('#diffPlaque');plaque.textContent=DIFF_NAMES[size];plaque.setAttribute('aria-label','目前難度'+DIFF_NAMES[size]+'，點一下選擇難度');window.KPBDiffPicker?.refresh()}
 let size=readDiff(),mode='5s',phase='init',targets=[],tiles=[],found=new Set(),errors=0,hold=null,timers=new Set(),first=true;
 const circumference=2*Math.PI*55;

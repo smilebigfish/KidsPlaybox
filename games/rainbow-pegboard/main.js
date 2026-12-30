@@ -96,7 +96,7 @@ function runSelfCheck(){
 window.__SELF_CHECK__=runSelfCheck();window.runSelfCheck=runSelfCheck;
 const KEYS=["easy","normal","hard"],store=window.KPBStorage?.("rainbow-pegboard");
 let savedMode=KEYS.indexOf(store?.get("diff"));
-let mode=savedMode>=0?savedMode:1,params=modes[mode],grid,goal,goalBits,lines=new Map(),historyList=[],recent=[];
+let mode=savedMode>=0?savedMode:0,params=modes[mode],grid,goal,goalBits,lines=new Map(),historyList=[],recent=[];
 let lastDiff=mode;
 let color=0,armed=null,drag=null,hintTimer,resetting=null,won=false,muted=false,ctx,custom;
 let portrait=false,layoutHeight=720;
@@ -416,4 +416,4 @@ document.addEventListener("keydown",e=>{
 });
 window.addEventListener("resize",layout);layout();
 if(window.KPBDiffPicker)KPBDiffPicker.mount({getDiff:()=>KEYS[mode===3?lastDiff:mode],setDiff});
-start(true);
+start(mode===1);

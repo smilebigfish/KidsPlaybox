@@ -711,7 +711,7 @@ function findCats(){
 // GAME
 const DIFFS=['easy','normal','hard'];
 const diffStore=KPBStorage('cats-in-boxes');
-function readMode(){try{const i=DIFFS.indexOf(diffStore.get('diff'));if(i>=0)return i}catch{}return 1}
+function readMode(){try{const i=DIFFS.indexOf(diffStore.get('diff'));if(i>=0)return i}catch{}return 0}
 function persistMode(){try{diffStore.set('diff',DIFFS[mode])}catch{}}
 let level=INTRO,pp=INTRO.positions,steps=[],mode=readMode(),wins=0,busy=false,won=false,helpOpen=false;
 let selected=null,hint=null,fadeTimer;

@@ -165,7 +165,7 @@ const DIFFS=['easy','normal','hard'], DIFF_NAMES=['簡單','普通','困難'];
 const store=window.KPBStorage('flip-card-patterns');
 function readMode(){
   try{const i=DIFFS.indexOf(store.get('diff'));if(i>=0)return i}catch{}
-  return 1;
+  return 0;
 }
 function persistMode(){try{store.set('diff',DIFFS[mode])}catch{}}
 function paintDiff(){

@@ -138,7 +138,7 @@ function runSelfCheck({L,R,target}){
  solve(0,0);
  return count===1
 }
-let mode=Math.max(0,KEYS.indexOf(store?.get('diff')||'normal')),round,layout=[],parts=[],solved=new Map(),selected=null,pointer=null,portrait=false,lockedInput=false,epoch=0,hold=null,hintTimer,feedback;
+let mode=Math.max(0,KEYS.indexOf(store?.get('diff')||'easy')),round,layout=[],parts=[],solved=new Map(),selected=null,pointer=null,portrait=false,lockedInput=false,epoch=0,hold=null,hintTimer,feedback;
 if(mode<0)mode=1;
 function paintDiff(){
  const name=profiles[mode].name;
