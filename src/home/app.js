@@ -1,4 +1,11 @@
 import { CATEGORY_LIST, CONTENT_ITEMS } from '../data/index.js';
+import {
+  TAB_ICONS,
+  TAB_BG_SVGS,
+  FILTER_ICONS,
+  RESULT_STAR_SVG,
+  FAV_STAR_SVG,
+} from './icons.js';
 
 const DEFAULT_CATEGORY = CATEGORY_LIST[0];
 const FAVORITES_TAB = { id: 'favorites', label: '最愛' };
@@ -100,7 +107,7 @@ const createFavoriteButton = (item) => {
   button.className = favored ? 'fav-btn is-active' : 'fav-btn';
   button.setAttribute('aria-pressed', String(favored));
   button.setAttribute('aria-label', favored ? `取消最愛：${item.title}` : `加入最愛：${item.title}`);
-  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 14.5 9l6 .5-4.6 3.9 1.4 5.8L12 16.8 6.7 19.2l1.4-5.8L3.5 9.5l6-.5L12 3.6z"/></svg>';
+  button.innerHTML = FAV_STAR_SVG;
   button.addEventListener('click', (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -114,6 +121,12 @@ const createFavoriteButton = (item) => {
     button.className = nowFavored ? 'fav-btn is-active' : 'fav-btn';
     button.setAttribute('aria-pressed', String(nowFavored));
     button.setAttribute('aria-label', nowFavored ? `取消最愛：${item.title}` : `加入最愛：${item.title}`);
+    if (nowFavored) {
+      button.classList.remove('just-favored');
+      void button.offsetWidth;
+      button.classList.add('just-favored');
+      window.setTimeout(() => button.classList.remove('just-favored'), 600);
+    }
     renderCategoryTabs();
   });
   return button;
@@ -217,29 +230,69 @@ const renderContentList = () => {
   const matchedItems = getMatchedItems();
   const keyword = filterState.keyword.trim();
 
-  listElement.replaceChildren(...matchedItems.map((item) => createContentItem(item)));
+  const nodes = matchedItems.map((item, idx) => {
+    const li = createContentItem(item);
+    if (idx < 12) {
+      const card = li.firstElementChild;
+      if (card) {
+        card.classList.add('is-entering');
+        card.style.setProperty('--enter-delay', `${idx * 24}ms`);
+      }
+    }
+    return li;
+  });
+  listElement.replaceChildren(...nodes);
   emptyElement.classList.toggle('hidden', matchedItems.length > 0);
+
+  let countText = '';
   if (filterState.favoritesOnly && favoriteIds.length === 0 && !keyword) {
     emptyElement.textContent = '還沒有最愛。點封面星星就能加入。';
-    countElement.textContent = '共 0 個最愛';
+    countText = '共 0 個最愛';
   } else if (filterState.favoritesOnly) {
     emptyElement.textContent = '找不到符合的內容，換個關鍵字或篩選條件試試。';
-    countElement.textContent = `共 ${matchedItems.length} 個最愛`;
+    countText = `共 ${matchedItems.length} 個最愛`;
   } else {
     emptyElement.textContent = '找不到符合的內容，換個關鍵字或篩選條件試試。';
-    countElement.textContent = `共 ${matchedItems.length} ${cat.unit}`;
+    countText = `共 ${matchedItems.length} ${cat.unit}`;
   }
+
+  const star = document.createElement('span');
+  star.className = 'result-star is-cheering';
+  star.setAttribute('aria-hidden', 'true');
+  star.innerHTML = RESULT_STAR_SVG;
+  star.addEventListener('animationend', () => star.classList.remove('is-cheering'), { once: true });
+  countElement.replaceChildren(document.createTextNode(countText), star);
 };
 
-const createButtonList = (optionList, activeId, baseClass, onClick, getCount) => optionList.map((option) => {
+const createButtonList = (optionList, activeId, baseClass, onClick, getCount, iconMap) => optionList.map((option) => {
   const button = document.createElement('button');
   const isActive = option.id === activeId;
   button.type = 'button';
   button.dataset.optionId = option.id;
   button.className = isActive ? `${baseClass} is-active` : baseClass;
   button.setAttribute('aria-pressed', String(isActive));
+
+  if (iconMap && iconMap[option.id]) {
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'pill-icon';
+    iconSpan.setAttribute('aria-hidden', 'true');
+    iconSpan.innerHTML = iconMap[option.id];
+    button.append(iconSpan);
+  }
+
+  const labelSpan = document.createElement('span');
+  labelSpan.className = 'btn-label';
+  labelSpan.textContent = option.label;
+  button.append(labelSpan);
+
   const count = getCount ? getCount(option) : null;
-  button.textContent = count === null ? option.label : `${option.label} ${count}`;
+  if (count !== null) {
+    const countSpan = document.createElement('span');
+    countSpan.className = 'btn-count';
+    countSpan.textContent = String(count);
+    button.append(countSpan);
+  }
+
   if (option.hint) button.title = option.hint;
   button.addEventListener('click', () => onClick(option.id));
   return button;
@@ -264,28 +317,60 @@ const renderCategoryTabs = () => {
     ...CATEGORY_LIST,
     FAVORITES_TAB,
   ];
-  const buttons = createButtonList(
-    tabs,
-    activeId,
-    'category-btn',
-    (tabId) => {
-      if (tabId === FAVORITES_TAB.id) {
+  const buttons = tabs.map((tab) => {
+    const isActive = tab.id === activeId;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.optionId = tab.id;
+    button.dataset.tabId = tab.id;
+    button.className = isActive ? 'category-btn is-active' : 'category-btn';
+    button.setAttribute('aria-pressed', String(isActive));
+
+    const bg = document.createElement('span');
+    bg.className = 'tab-bg';
+    bg.setAttribute('aria-hidden', 'true');
+    bg.innerHTML = TAB_BG_SVGS[tab.id] || '';
+
+    const inner = document.createElement('span');
+    inner.className = 'tab-inner';
+
+    const icon = document.createElement('span');
+    icon.className = 'tab-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = TAB_ICONS[tab.id] || '';
+
+    const label = document.createElement('span');
+    label.className = 'tab-label';
+    label.textContent = tab.label;
+
+    const count = document.createElement('span');
+    count.className = 'tab-count';
+    count.textContent = String(
+      tab.id === FAVORITES_TAB.id
+        ? favoriteIds.length
+        : CONTENT_ITEMS.filter((item) => item.category === tab.id).length,
+    );
+
+    inner.append(icon, label, count);
+    button.append(bg, inner);
+
+    button.addEventListener('click', () => {
+      if (tab.id === FAVORITES_TAB.id) {
         if (filterState.favoritesOnly) return;
         filterState.favoritesOnly = true;
       } else {
-        if (!filterState.favoritesOnly && filterState.categoryId === tabId) return;
+        if (!filterState.favoritesOnly && filterState.categoryId === tab.id) return;
         filterState.favoritesOnly = false;
-        filterState.categoryId = tabId;
+        filterState.categoryId = tab.id;
       }
       syncUrlQuery();
-      updateButtonGroupActive(container, tabId, 'category-btn');
+      updateButtonGroupActive(container, tab.id, 'category-btn');
       renderDynamicFilters();
       renderContentList();
-    },
-    (tab) => (tab.id === FAVORITES_TAB.id
-      ? favoriteIds.length
-      : CONTENT_ITEMS.filter((item) => item.category === tab.id).length),
-  );
+    });
+
+    return button;
+  });
   container.replaceChildren(...buttons);
 };
 
@@ -314,7 +399,7 @@ const renderDynamicFilters = () => {
         syncUrlQuery();
         updateButtonGroupActive(row, optId, 'pill-btn');
         renderContentList();
-      }, getCount),
+      }, getCount, FILTER_ICONS),
     );
     rows.push(row);
   });
@@ -350,7 +435,7 @@ const renderDynamicFilters = () => {
         syncUrlQuery();
         renderContentList();
       });
-      label.append(checkbox, document.createTextNode(` ${t.label}`));
+      label.append(checkbox, document.createTextNode(t.label));
       subRow.append(label);
     });
 
@@ -368,6 +453,25 @@ const init = () => {
     syncUrlQuery();
     renderContentList();
   });
+
+  const filterBar = document.querySelector('.filter-bar');
+  const syncScrollState = () => {
+    filterBar?.classList.toggle('is-scrolled', window.scrollY > 20);
+  };
+  syncScrollState();
+  window.addEventListener('scroll', syncScrollState, { passive: true });
+
+  const logo = document.querySelector('.home-logo');
+  if (logo) {
+    logo.addEventListener('click', () => {
+      logo.classList.remove('is-bouncing');
+      void logo.offsetWidth;
+      logo.classList.add('is-bouncing');
+    });
+    logo.addEventListener('animationend', (event) => {
+      if (event.target === logo) logo.classList.remove('is-bouncing');
+    });
+  }
 
   renderCategoryTabs();
   renderDynamicFilters();

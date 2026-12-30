@@ -4,25 +4,292 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>小小遊樂箱</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="assets/css/home.css" />
 </head>
 <body>
+  <!-- 共用 SVG 濾鏡：水彩暈染邊緣與手繪墨線（僅套用於底色/邊框，不套用文字確保清晰） -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="kpb-wc-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032 0.048" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="kpb-ink-sketch" x="-8%" y="-16%" width="116%" height="132%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045 0.06" numOctaves="2" seed="11" result="sketch" />
+        <feDisplacementMap in="SourceGraphic" in2="sketch" scale="1.35" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 繪本風淺色大波浪與小花點點背景層（可大方延伸並疊在中間區塊下方） -->
+  <div class="page-backdrop" aria-hidden="true">
+    <!-- 右上角大波浪色塊 + 嫩綠小葉枝 + 雙朵小花 + 點點 -->
+    <svg class="bg-art bg-art-top-right" viewBox="0 0 640 500" fill="none">
+      <g class="bg-wave bg-wave-1">
+        <path d="M640 0V430C572 418 518 378 486 322C452 262 436 206 378 168C316 128 242 152 178 112C112 72 86 32 48 0H640Z" fill="#efe2ca" opacity="0.88" />
+      </g>
+      <g class="bg-wave bg-wave-2">
+        <path d="M640 0V336C590 322 544 282 522 232C498 178 456 150 398 128C334 104 286 68 256 0H640Z" fill="#e6d5b8" opacity="0.46" />
+      </g>
+      <!-- 暖橘手繪弧線 -->
+      <path class="anim-float-dot d-1" d="M482 326C494 344 516 346 528 332" stroke="#e2af80" stroke-width="2.6" stroke-linecap="round" opacity="0.68" />
+      <path class="anim-float-dot d-2" d="M510 308C524 302 538 308 542 320" stroke="#e9cb94" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+      <!-- 右上五瓣小花（大） -->
+      <g transform="translate(422 114) rotate(-12)">
+        <g class="anim-flower f-1">
+          <ellipse cx="0" cy="-12" rx="7" ry="9.8" fill="#fffaf0" opacity="0.95" />
+          <ellipse cx="11.4" cy="-3.7" rx="7" ry="9.8" transform="rotate(72 11.4 -3.7)" fill="#f8e3df" opacity="0.92" />
+          <ellipse cx="7.1" cy="9.7" rx="7" ry="9.8" transform="rotate(144 7.1 9.7)" fill="#fffaf0" opacity="0.95" />
+          <ellipse cx="-7.1" cy="9.7" rx="7" ry="9.8" transform="rotate(-144 -7.1 9.7)" fill="#f8e3df" opacity="0.92" />
+          <ellipse cx="-11.4" cy="-3.7" rx="7" ry="9.8" transform="rotate(-72 -11.4 -3.7)" fill="#fffaf0" opacity="0.95" />
+          <circle cx="0" cy="0" r="5.6" fill="#f3cf72" />
+        </g>
+      </g>
+      <!-- 右上五瓣小花（小） -->
+      <g transform="translate(226 68) rotate(18)">
+        <g class="anim-flower f-2">
+          <ellipse cx="0" cy="-8.5" rx="5" ry="7" fill="#fffaf0" opacity="0.92" />
+          <ellipse cx="8.1" cy="-2.6" rx="5" ry="7" transform="rotate(72 8.1 -2.6)" fill="#fae8d6" opacity="0.9" />
+          <ellipse cx="5" cy="6.9" rx="5" ry="7" transform="rotate(144 5 6.9)" fill="#fffaf0" opacity="0.92" />
+          <ellipse cx="-5" cy="6.9" rx="5" ry="7" transform="rotate(-144 -5 6.9)" fill="#fae8d6" opacity="0.9" />
+          <ellipse cx="-8.1" cy="-2.6" rx="5" ry="7" transform="rotate(-72 -8.1 -2.6)" fill="#fffaf0" opacity="0.92" />
+          <circle cx="0" cy="0" r="3.9" fill="#f4d078" />
+        </g>
+      </g>
+      <!-- 搖曳嫩綠小葉枝 -->
+      <g transform="translate(556 178) rotate(-18)">
+        <g class="anim-sway s-1">
+          <path d="M0 64C-2 42 -6 22 -14 0" stroke="#85a779" stroke-width="2.4" stroke-linecap="round" opacity="0.82" />
+          <path d="M-7 32C-22 24 -32 10 -28 -2C-16 0 -8 14 -7 32Z" fill="#a2c193" opacity="0.86" />
+          <path d="M-5 24C8 14 18 2 18 -10C6 -8 -4 6 -5 24Z" fill="#93b485" opacity="0.86" />
+          <path d="M-14 0C-18 -12 -14 -24 -6 -30C2 -20 0 -8 -14 0Z" fill="#adc99f" opacity="0.86" />
+        </g>
+      </g>
+      <!-- 閃爍四角星與粉彩點點 -->
+      <path class="anim-twinkle t-1" d="M336 168L340.5 180L352.5 184.5L340.5 189L336 201L331.5 189L319.5 184.5L331.5 180L336 168Z" fill="#f4d378" opacity="0.78" />
+      <circle class="anim-float-dot d-3" cx="534" cy="368" r="5.6" fill="#ecc4a0" opacity="0.78" />
+      <circle class="anim-float-dot d-1" cx="566" cy="276" r="4" fill="#9ec3d0" opacity="0.72" />
+      <circle class="anim-float-dot d-2" cx="318" cy="96" r="4.8" fill="#f1d380" opacity="0.74" />
+      <circle class="anim-float-dot d-3" cx="468" cy="48" r="6" fill="#f1d5b4" opacity="0.68" />
+      <circle class="anim-float-dot d-4" cx="592" cy="414" r="4.4" fill="#e7b4b8" opacity="0.68" />
+      <circle class="anim-float-dot d-2" cx="176" cy="136" r="4" fill="#e8b8a8" opacity="0.66" />
+    </svg>
+
+    <!-- 左側中段大波浪 + 雙朵小花 + 四角星 + 綠葉 + 點點 -->
+    <svg class="bg-art bg-art-left" viewBox="0 0 420 620" fill="none">
+      <g class="bg-wave bg-wave-3">
+        <path d="M0 10C76 34 134 94 128 172C122 246 218 274 246 350C274 428 198 486 126 522C74 548 34 584 0 614V10Z" fill="#efe2ca" opacity="0.82" />
+      </g>
+      <g class="bg-wave bg-wave-1">
+        <path d="M0 112C56 142 88 204 82 268C76 332 138 378 118 442C100 502 42 530 0 560V112Z" fill="#e5d5b7" opacity="0.42" />
+      </g>
+      <!-- 閃爍四角金星 -->
+      <path class="anim-twinkle t-2" d="M168 438L174 454L190 460L174 466L168 482L162 466L146 460L162 454L168 438Z" fill="#f3d072" opacity="0.78" />
+      <path class="anim-twinkle t-3" d="M108 188L112 199L123 203L112 207L108 218L104 207L93 203L104 199L108 188Z" fill="#f2d68a" opacity="0.64" />
+      <!-- 左側五瓣小花（大） -->
+      <g transform="translate(68 278) rotate(12)">
+        <g class="anim-flower f-3">
+          <ellipse cx="0" cy="-13" rx="7.4" ry="10.2" fill="#fffaf0" opacity="0.95" />
+          <ellipse cx="12.4" cy="-4" rx="7.4" ry="10.2" transform="rotate(72 12.4 -4)" fill="#f6dedc" opacity="0.92" />
+          <ellipse cx="7.6" cy="10.5" rx="7.4" ry="10.2" transform="rotate(144 7.6 10.5)" fill="#fffaf0" opacity="0.95" />
+          <ellipse cx="-7.6" cy="10.5" rx="7.4" ry="10.2" transform="rotate(-144 -7.6 10.5)" fill="#f6dedc" opacity="0.92" />
+          <ellipse cx="-12.4" cy="-4" rx="7.4" ry="10.2" transform="rotate(-72 -12.4 -4)" fill="#fffaf0" opacity="0.95" />
+          <circle cx="0" cy="0" r="6" fill="#efc665" />
+        </g>
+      </g>
+      <!-- 左側小花（小） -->
+      <g transform="translate(152 332) rotate(-20)">
+        <g class="anim-flower f-1">
+          <ellipse cx="0" cy="-7.8" rx="4.6" ry="6.4" fill="#fffaf0" opacity="0.92" />
+          <ellipse cx="7.4" cy="-2.4" rx="4.6" ry="6.4" transform="rotate(72 7.4 -2.4)" fill="#e8f0f4" opacity="0.9" />
+          <ellipse cx="4.6" cy="6.3" rx="4.6" ry="6.4" transform="rotate(144 4.6 6.3)" fill="#fffaf0" opacity="0.92" />
+          <ellipse cx="-4.6" cy="6.3" rx="4.6" ry="6.4" transform="rotate(-144 -4.6 6.3)" fill="#e8f0f4" opacity="0.9" />
+          <ellipse cx="-7.4" cy="-2.4" rx="4.6" ry="6.4" transform="rotate(-72 -7.4 -2.4)" fill="#fffaf0" opacity="0.92" />
+          <circle cx="0" cy="0" r="3.6" fill="#f3cf72" />
+        </g>
+      </g>
+      <!-- 嫩綠小葉枝 -->
+      <g transform="translate(46 132) rotate(22)">
+        <g class="anim-sway s-2">
+          <path d="M0 44C0 28 2 14 6 0" stroke="#89aa7d" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+          <path d="M2 22C-10 16 -18 6 -16 -4C-6 -2 2 8 2 22Z" fill="#a8c59a" opacity="0.84" />
+          <path d="M4 14C16 8 24 -2 24 -12C14 -10 6 0 4 14Z" fill="#97b789" opacity="0.84" />
+        </g>
+      </g>
+      <!-- 點點 -->
+      <circle class="anim-float-dot d-2" cx="136" cy="392" r="6" fill="#e5ac96" opacity="0.72" />
+      <circle class="anim-float-dot d-4" cx="206" cy="264" r="4.2" fill="#9fc3cf" opacity="0.64" />
+      <circle class="anim-float-dot d-1" cx="76" cy="508" r="5.4" fill="#f1d58c" opacity="0.74" />
+      <circle class="anim-float-dot d-3" cx="152" cy="148" r="4.4" fill="#e8b8bc" opacity="0.64" />
+      <circle class="anim-float-dot d-2" cx="256" cy="378" r="4.6" fill="#b4cea6" opacity="0.62" />
+    </svg>
+
+    <!-- 右下角大波浪山丘 + 搖曳鼠尾草綠葉枝 + 雙朵小花 + 點點 -->
+    <svg class="bg-art bg-art-bottom-right" viewBox="0 0 600 460" fill="none">
+      <g class="bg-wave bg-wave-2">
+        <path d="M600 44C518 76 456 128 424 202C390 282 308 308 228 348C152 386 102 424 62 460H600V44Z" fill="#eee0c7" opacity="0.86" />
+      </g>
+      <g class="bg-wave bg-wave-3">
+        <path d="M600 162C542 188 498 232 476 286C450 348 378 374 310 412C274 432 248 446 226 460H600V162Z" fill="#e5d4b6" opacity="0.46" />
+      </g>
+      <!-- 手繪鼠尾草綠搖曳大葉枝 -->
+      <g transform="translate(462 276) rotate(-10)">
+        <g class="anim-sway s-3">
+          <path d="M0 108C4 72 16 38 34 0" stroke="#80a173" stroke-width="2.9" stroke-linecap="round" opacity="0.88" />
+          <path d="M16 52C-4 44 -20 24 -18 8C-2 10 14 28 16 52Z" fill="#9fbe90" opacity="0.9" />
+          <path d="M23 38C40 26 56 10 56 -6C40 -4 24 14 23 38Z" fill="#8faf80" opacity="0.9" />
+          <path d="M34 0C34 -18 42 -34 52 -42C58 -26 48 -8 34 0Z" fill="#a8c699" opacity="0.9" />
+          <path d="M11 74C28 66 44 54 50 40C34 40 18 54 11 74Z" fill="#b1cda3" opacity="0.82" />
+          <path d="M8 82C-8 78 -20 66 -22 52C-8 54 4 68 8 82Z" fill="#b7d1a9" opacity="0.78" />
+        </g>
+      </g>
+      <!-- 右下五瓣小花（大） -->
+      <g transform="translate(302 362) rotate(18)">
+        <g class="anim-flower f-2">
+          <ellipse cx="0" cy="-12" rx="6.8" ry="9.5" fill="#fffaf0" opacity="0.95" />
+          <ellipse cx="11.4" cy="-3.7" rx="6.8" ry="9.5" transform="rotate(72 11.4 -3.7)" fill="#f8e3d2" opacity="0.92" />
+          <ellipse cx="7.1" cy="9.7" rx="6.8" ry="9.5" transform="rotate(144 7.1 9.7)" fill="#fffaf0" opacity="0.95" />
+          <ellipse cx="-7.1" cy="9.7" rx="6.8" ry="9.5" transform="rotate(-144 -7.1 9.7)" fill="#f8e3d2" opacity="0.92" />
+          <ellipse cx="-11.4" cy="-3.7" rx="6.8" ry="9.5" transform="rotate(-72 -11.4 -3.7)" fill="#fffaf0" opacity="0.95" />
+          <circle cx="0" cy="0" r="5.5" fill="#f1ca69" />
+        </g>
+      </g>
+      <!-- 右下五瓣小花（小） -->
+      <g transform="translate(186 416) rotate(-15)">
+        <g class="anim-flower f-4">
+          <ellipse cx="0" cy="-7.6" rx="4.4" ry="6.2" fill="#fffaf0" opacity="0.92" />
+          <ellipse cx="7.2" cy="-2.3" rx="4.4" ry="6.2" transform="rotate(72 7.2 -2.3)" fill="#f6e0e0" opacity="0.9" />
+          <ellipse cx="4.5" cy="6.1" rx="4.4" ry="6.2" transform="rotate(144 4.5 6.1)" fill="#fffaf0" opacity="0.92" />
+          <ellipse cx="-4.5" cy="6.1" rx="4.4" ry="6.2" transform="rotate(-144 -4.5 6.1)" fill="#f6e0e0" opacity="0.9" />
+          <ellipse cx="-7.2" cy="-2.3" rx="4.4" ry="6.2" transform="rotate(-72 -7.2 -2.3)" fill="#fffaf0" opacity="0.92" />
+          <circle cx="0" cy="0" r="3.4" fill="#f2cf74" />
+        </g>
+      </g>
+      <!-- 閃星與粉彩點點 -->
+      <path class="anim-twinkle t-4" d="M532 294L536 304L546 308L536 312L532 322L528 312L518 308L528 304L532 294Z" fill="#f3d276" opacity="0.74" />
+      <circle class="anim-float-dot d-1" cx="508" cy="148" r="5.6" fill="#e8b3b8" opacity="0.72" />
+      <circle class="anim-float-dot d-3" cx="534" cy="202" r="4" fill="#9fc4cf" opacity="0.74" />
+      <circle class="anim-float-dot d-2" cx="372" cy="296" r="4.8" fill="#f1d380" opacity="0.7" />
+      <circle class="anim-float-dot d-4" cx="468" cy="402" r="6.2" fill="#ecc09c" opacity="0.68" />
+      <circle class="anim-float-dot d-1" cx="256" cy="364" r="4.2" fill="#a8c9d4" opacity="0.6" />
+    </svg>
+
+    <!-- 左下角柔和波浪尾端 + 雙葉小花枝 + 點點 -->
+    <svg class="bg-art bg-art-bottom-left" viewBox="0 0 420 340" fill="none">
+      <g class="bg-wave bg-wave-1">
+        <path d="M0 96C68 106 126 146 154 202C184 262 268 292 368 340H0V96Z" fill="#efe2ca" opacity="0.8" />
+      </g>
+      <g transform="translate(88 238) rotate(-14)">
+        <g class="anim-sway s-4">
+          <path d="M0 78C2 54 6 32 10 8" stroke="#85a679" stroke-width="2.4" stroke-linecap="round" opacity="0.8" />
+          <path d="M4 44C-12 38 -22 24 -20 12C-6 14 4 28 4 44Z" fill="#a2c093" opacity="0.84" />
+          <path d="M6 34C20 26 30 14 30 2C16 4 6 18 6 34Z" fill="#95b587" opacity="0.84" />
+          <g transform="translate(10 4)">
+            <ellipse cx="0" cy="-9.5" rx="5.5" ry="7.8" fill="#fffaf0" opacity="0.95" />
+            <ellipse cx="9" cy="-2.9" rx="5.5" ry="7.8" transform="rotate(72 9 -2.9)" fill="#f7e0df" opacity="0.92" />
+            <ellipse cx="5.6" cy="7.7" rx="5.5" ry="7.8" transform="rotate(144 5.6 7.7)" fill="#fffaf0" opacity="0.95" />
+            <ellipse cx="-5.6" cy="7.7" rx="5.5" ry="7.8" transform="rotate(-144 -5.6 7.7)" fill="#f7e0df" opacity="0.92" />
+            <ellipse cx="-9" cy="-2.9" rx="5.5" ry="7.8" transform="rotate(-72 -9 -2.9)" fill="#fffaf0" opacity="0.95" />
+            <circle cx="0" cy="0" r="4.4" fill="#f2cd72" />
+          </g>
+        </g>
+      </g>
+      <circle class="anim-float-dot d-3" cx="166" cy="182" r="4.6" fill="#a5c6d2" opacity="0.68" />
+      <circle class="anim-float-dot d-2" cx="212" cy="264" r="5.4" fill="#ecc29e" opacity="0.68" />
+      <circle class="anim-float-dot d-4" cx="304" cy="306" r="4.2" fill="#e8b8bc" opacity="0.64" />
+    </svg>
+  </div>
+
   <main class="home-main">
     <header class="home-header">
-      <h1>小小遊樂箱</h1>
-      <p>給孩子的遊戲、故事與教材</p>
+      <div class="home-brand">
+        <svg class="home-logo" viewBox="4 2 80 80" fill="none" aria-hidden="true">
+          <defs>
+            <!-- 箱口前緣以上裁切區，確保筆桿與星星下端精準收進箱口內側不穿幫 -->
+            <clipPath id="kpb-logo-opening-clip">
+              <path d="M0 0V38H21L44 46L66 37H88V0Z"/>
+            </clipPath>
+          </defs>
+          <!-- 1. 底部陰影與飄浮閃光 -->
+          <ellipse cx="44" cy="75" rx="25" ry="4" fill="#d5bea0" opacity="0.52"/>
+          <path class="logo-sparkle" d="M23 11L24.6 15.2L28.8 16.8L24.6 18.4L23 22.6L21.4 18.4L17.2 16.8L21.4 15.2L23 11Z" fill="#f7d26a"/>
+          <circle class="logo-dot ld-1" cx="14.5" cy="24.5" r="2.2" fill="#9bc6da"/>
+          <circle class="logo-dot ld-2" cx="32.5" cy="9.5" r="1.7" fill="#e9a098"/>
+          <circle class="logo-dot ld-3" cx="69.5" cy="21" r="2.1" fill="#e9a098"/>
+          <!-- 2. 後側開蓋與紙箱內部深色開口 -->
+          <path d="M21 38L13 30L34 25L44 31Z" fill="#efd0a2" stroke="#5f3d26" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M44 31L54 25L74 30.5L66 37Z" fill="#e3b680" stroke="#5f3d26" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M21 38L44 31L66 37L44 46Z" fill="#b48554" stroke="#5f3d26" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- 3. 箱內冒出的物件（位於後蓋前、前壁與前蓋後） -->
+          <g clip-path="url(#kpb-logo-opening-clip)">
+            <!-- 藍色星星 -->
+            <g class="logo-item logo-item-star">
+              <path d="M35.2 21.5L37.4 26L42.4 26.7L38.8 30.2L39.6 35.1L35.2 32.7L30.8 35.1L31.6 30.2L28 26.7L33 26L35.2 21.5Z" fill="#8fbbd7" stroke="#5f3d26" stroke-width="1.8" stroke-linejoin="round"/>
+            </g>
+            <!-- 黃色鉛筆 -->
+            <g class="logo-item logo-item-pencil">
+              <g transform="rotate(-14 45 28)">
+                <rect x="42" y="14.5" width="6.2" height="31" fill="#f6d272" stroke="#5f3d26" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M43.8 15V43" stroke="#fce9ad" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M42 14.5L45.1 7.6L48.2 14.5Z" fill="#f5e3c6" stroke="#5f3d26" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M44.1 10.1L46.1 10.1L45.1 7.6Z" fill="#5f3d26"/>
+              </g>
+            </g>
+            <!-- 紅橘畫筆 -->
+            <g class="logo-item logo-item-brush">
+              <g transform="rotate(22 55 30)">
+                <path d="M52.3 21.5H57.7L56.9 45.5H53.1Z" fill="#d99661" stroke="#5f3d26" stroke-width="1.7" stroke-linejoin="round"/>
+                <rect x="52.1" y="17.8" width="5.8" height="3.9" rx="0.8" fill="#d9dfe3" stroke="#5f3d26" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M52.1 17.8C51.9 13.6 54.6 10.8 55.6 9.6C56.8 11.4 58.2 14 57.9 17.8Z" fill="#dc6b4b" stroke="#5f3d26" stroke-width="1.6" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <!-- 4. 前側箱壁、前側開蓋與裝飾（最上層） -->
+          <path d="M21 38L44 46L44 72L22 63Z" fill="#e8be8c" stroke="#5f3d26" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M44 46L66 37L65 64L44 72Z" fill="#d5a673" stroke="#5f3d26" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M21 38L10.5 45L32.5 54L44 46Z" fill="#f3d2a4" stroke="#5f3d26" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M44 46L56 54.5L76.5 44L66 37Z" fill="#ecc48f" stroke="#5f3d26" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M32 58.2L33.1 60.4L35.5 60.8L33.7 62.5L34.1 64.9L32 63.7L29.9 64.9L30.3 62.5L28.5 60.8L30.9 60.4L32 58.2Z" fill="#f7d26a" stroke="#5f3d26" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M12 37L8 34.5" stroke="#d59a4a" stroke-width="1.4" stroke-linecap="round" opacity="0.58"/>
+          <path d="M74 27L79 24.5" stroke="#d59a4a" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
+        </svg>
+        <div class="home-brand-text">
+          <h1>小小遊樂箱</h1>
+          <p>給孩子的遊戲、故事與教材</p>
+        </div>
+      </div>
+
+      <!-- 預留右上角選單位置：目前規劃但不顯示 -->
+      <nav class="home-nav-slot" aria-label="頁首選單預留區" hidden>
+        <!-- 未來可放入：家長與教師指南、教材下載、關於我們、我的收藏 -->
+      </nav>
     </header>
 
     <div class="filter-bar">
-      <div id="category-tabs" role="group" aria-label="內容類型" class="category-tabs"></div>
-      <label for="search-input" class="sr-only">搜尋</label>
-      <input
-        id="search-input"
-        type="search"
-        placeholder="搜尋名稱或關鍵字"
-        autocomplete="off"
-        class="search-input"
-      />
+      <div class="tabs-shell">
+        <div id="category-tabs" role="group" aria-label="內容類型" class="category-tabs"></div>
+        <svg class="tabs-baseline-svg" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 6.8C120 4.4 260 7.6 410 5.6C560 4.2 720 7.2 880 5.2C1010 3.8 1110 6.4 1198 5.4" stroke="#c3a380" stroke-width="1.9" stroke-linecap="round" fill="none" filter="url(#kpb-ink-sketch)"/>
+          <path d="M6 8.2C180 6.8 340 8.5 520 7.2C740 5.9 960 7.8 1192 6.6" stroke="#d8c0a2" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <circle cx="9.6" cy="9.6" r="6.2" stroke="#8a6c54" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M14.3 14.3L18.9 18.8" stroke="#8a6c54" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <label for="search-input" class="sr-only">搜尋</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="搜尋名稱或關鍵字..."
+          autocomplete="off"
+          class="search-input"
+        />
+      </div>
+
       <div id="dynamic-filters"></div>
     </div>
 
