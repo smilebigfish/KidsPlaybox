@@ -186,10 +186,10 @@ function newPuzzle(size=n){
  stopHold();clearHelp();pending.forEach(clearTimeout);pending=[];completed=false;mistakes=0;found.clear();n=size;$('main').dataset.size=n;
  canvas.classList.remove('solved');next.hidden=true;$('#hint').disabled=false;
  $('#party').replaceChildren();
- const rules=modes[n];let pool,stamp;
+ const rules=modes[n],intro=!roundNo&&n===3;let pool,stamp;
  do{
   pool=shuffle(lib.keys());targets=pool.slice(0,n);
-  if(!roundNo){targets=['bag','boot','umbrella'];pool=targets.concat(['ball','apple','bear'])}
+  if(intro){targets=['bag','boot','umbrella'];pool=targets.concat(['ball','apple','bear'])}
   stamp=targets.slice().sort().join('/');
  }while(recent.get(n).includes(stamp));
  recent.get(n).push(stamp);if(recent.get(n).length>96)recent.get(n).shift();
@@ -200,7 +200,7 @@ function newPuzzle(size=n){
  const poses=targets.map((id,i)=>{
    let a=phase+i*2*Math.PI/n,off=2*rules.offset;
    let dx=off*Math.cos(a),dy=off*Math.sin(a),angle=rand(-rules.tilt,rules.tilt);
-   if(roundNo===1){[dx,dy,angle]=[[26,12,5],[-25,19,-6],[0,-25,12]][i]}
+   if(intro){[dx,dy,angle]=[[26,12,5],[-25,19,-6],[0,-25,12]][i]}
    return {dx,dy,angle,s:rand(.9,1.1)};
  });
  canvas.innerHTML=targets.map(id=>'<g class="piece" data-id="'+id+'"><g transform="translate(-120 -120)"><g class="colors">'+icon(id)+'</g><g class="outlines">'+icon(id,'contour')+'</g></g></g>').join('');
