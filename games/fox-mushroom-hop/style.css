@@ -1,0 +1,39 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+body,html{margin:0;width:100%;height:100%;background:#FAF4E6;overflow:hidden}
+body{height:100dvh;display:grid;place-items:center;grid-template:100% / 100%}
+main,#game{display:block;width:100%;height:100%;touch-action:none;overflow:hidden}
+@media(orientation:portrait){main{width:100vh;width:100dvh;height:100vw;transform:rotate(90deg)}}
+#game{fill:#694329;font:800 26px 'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif}
+#read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+text,#pieces,#hints,#animation,#party,#grain,#target,#rings,#ring,#awards,#tip,#resetRing{pointer-events:none}
+[data-k]{cursor:pointer;outline:none}
+[data-k]:focus-visible .focus{stroke:#527da1;stroke-width:5;stroke-dasharray:7 5}
+.press,.breathe,.blink,.bob,.tail,.sprout,.pulse,.spark,.pop,.guide,.tada,.flutter,.shake,.glitter{transform-box:fill-box;transform-origin:center}
+.press{transition:transform .15s ease}
+[data-k]:active .press{transform:translateY(3px) scale(.96)}
+@media(hover:hover){[data-k]:hover:not(:active) .press{transform:translateY(-2px)}[data-k^=cell]:hover .focus{stroke:#ffde84;stroke-width:4}}
+.breathe{animation:breathe 2.9s ease-in-out infinite alternate;transform-origin:50% 98%}
+.blink{animation:blink 5.35s infinite}
+.bob{animation:bob 1s infinite alternate ease-in-out}
+.tail{animation:tail 2.25s alternate infinite ease-in-out;transform-origin:15% 87%}
+.pulse{animation:pulse .75s infinite alternate ease-in-out}
+.spark{animation:spark .82s infinite alternate ease-in-out}
+.pop{animation:pop .43s both}
+.guide{animation:guide 1.42s ease-in-out infinite}
+.tada{animation:tada .76s ease-in-out 2}
+.flutter{animation:flutter .37s alternate 4;transform-origin:90% 30%}
+.shake{animation:shake .46s}
+.glitter{animation:glitter .73s ease-out both}
+@keyframes breathe{to{transform:scale(1.012,.982) rotate(-1deg)}}
+@keyframes blink{0%,68%,72%,100%{transform:scaleY(1)}70%{transform:scaleY(.065)}}
+@keyframes bob{to{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes tail{to{transform:rotate(7deg)}}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+@keyframes spark{from{transform:scale(.43);opacity:.48}to{transform:scale(1.09)}}
+@keyframes pop{0%{opacity:.2;transform:scale(.45)}60%{transform:scale(1.11)}100%{transform:scale(1)}}
+@keyframes guide{0%,100%{transform:translate(8px,8px)}40%,66%{transform:translate(-3px,-4px) scale(.96)}}
+@keyframes tada{28%{transform:translateY(-19px) rotate(-7deg)}66%{transform:translateY(-10px) rotate(5deg)}}
+@keyframes flutter{to{transform:rotate(42deg)}}
+@keyframes shake{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(5deg)}}
+@keyframes glitter{0%{opacity:.2}21%{opacity:1}100%{opacity:0;transform:translateY(-35px)}}
+@media(prefers-reduced-motion:reduce){.breathe,.blink,.bob,.tail,.pulse,.spark,.guide,.tada,.flutter,.shake,.pop{animation:none}}

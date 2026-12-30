@@ -1,0 +1,39 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#faf4e6}
+#game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+text{font:700 26px "PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;text-anchor:middle;fill:#694125;paint-order:stroke;pointer-events:none}
+path,rect,circle,ellipse,text{stroke-linejoin:round;stroke-linecap:round}
+[role=button]{cursor:pointer;outline:none}
+[role=button]:focus-visible .edge,.cell:focus-visible{stroke:#2682aa;stroke-width:5px}
+.hit,.cell{fill:transparent;pointer-events:all}
+#cells{cursor:crosshair}
+.cell.taken{cursor:pointer}
+.cell{outline:none}
+#ground,#yards,#animals,#tips,#selection,#party,.deco,#helper,#guide{pointer-events:none}
+.tap{transition:transform .16s ease}
+.pressed .tap{transform:translateY(3px) scale(.96)}
+@media(hover:hover){[role=button]:hover .edge{stroke:#aa722e;stroke-width:4}.cell:not(.taken):hover{fill:#fff8c9;fill-opacity:.16}}
+.mode text{font-size:25px}
+.mode .edge{fill:transparent;stroke:transparent}
+.mode.chosen .edge{fill:url(#blue);stroke:#4e7b92;stroke-width:2.5}
+.mode.chosen text{fill:#fffbf4}
+.star{fill:#c39060;stroke:#8a5935;stroke-width:2.6}
+.won .star{fill:url(#honey);stroke:#ce802f}
+.small{font-size:21px}
+#next,#joy,.won #eyes{display:none}
+.won #next,.won #joy{display:inline}
+.won #guide{display:none}
+#eyes{animation:blink 5.8s infinite}
+#head{animation:tilt 6s ease-in-out infinite}
+#tail{animation:wiggle 5s infinite;transform-origin:56px 55px}
+#hintBox{animation:hint 1s ease-in-out infinite alternate}
+.dash{animation:march 1s linear infinite}
+#fing{animation:draw 4s ease-in-out infinite}
+#live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@keyframes blink{0%,47%,51%,92%,96%,100%{transform:scaleY(1)}49%,94%{transform:scaleY(.08)}}
+@keyframes tilt{0%,38%,100%{transform:rotate(0deg)}55%,75%{transform:rotate(-4deg)}}
+@keyframes wiggle{0%,68%,79%,90%,100%{transform:rotate(0deg)}74%,85%{transform:rotate(12deg)}}
+@keyframes hint{from{opacity:.57}to{opacity:1}}
+@keyframes march{to{stroke-dashoffset:-20}}
+@keyframes draw{0%,14%{transform:translate(var(--sx),var(--sy))}44%,83%{transform:translate(var(--ex),var(--ey))}100%{transform:translate(var(--sx),var(--sy))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

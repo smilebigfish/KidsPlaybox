@@ -1,0 +1,39 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf3e6}
+body{height:100dvh;display:grid;grid-template:100% / 100%;place-items:center}
+main,#game{width:100%;height:100%;display:block;overflow:hidden;touch-action:none}
+@media (orientation:portrait){main{width:100vh;width:100dvh;height:100vw;transform:rotate(90deg)}}
+#game{font:800 26px 'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;fill:#633e29}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-k]{cursor:pointer;outline:none}
+#game.keys [data-k]:focus-visible .focus{stroke:#387c91;stroke-width:4;stroke-dasharray:6 6}
+#game,[data-k]{touch-action:none;user-select:none;-webkit-user-select:none}
+text,#grain,#beams,#effects,#celebrate,#flowers,#warning,#hints,#resetRing,#stars,#status,#speech,#glass{pointer-events:none}
+.press,.pop,.blink,.flap,.sway,.bob,.happy,.pulse,.spark,.tickle,.light,.rays,.coin,.drift{transform-box:fill-box;transform-origin:center}
+.pivot{transform-origin:0 0;transform-box:view-box;transition:transform .2s cubic-bezier(.23,.72,.32,1.17)}
+.press,.coin{transition:transform .16s ease}
+[data-k]:active .press{transform:translateY(3px) scale(.96)}
+[data-k]:active .coin{transform:scale(.94)}
+@media(hover:hover){[data-k]:hover:not(:active) .press{transform:translateY(-2px)}[data-k^=mirror]:hover .coin{transform:scale(1.037)}}
+[data-k][aria-disabled=true]{cursor:default}
+.pop{animation:pop .38s ease-out both}
+.pulse{animation:pulse .57s ease-in-out alternate infinite}
+.blink{animation:blink 4.36s infinite}
+.spark{animation:spark 1s ease-in-out alternate infinite}
+.rays{animation:spin 29s linear infinite}
+.bob{animation:bob 2.23s ease-in-out infinite alternate;transform-origin:50% 93%}
+.happy{animation:happy .74s ease-in-out 3;transform-origin:50% 90%}
+.flap{animation:flap .21s ease-in-out alternate 12;transform-origin:16% 58%}
+.drift{animation:drift .84s ease-in-out alternate infinite}
+.tickle{animation:tickle .54s ease-in-out both}
+@keyframes pop{0%{transform:scale(.43)}66%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes pulse{from{opacity:.46}to{opacity:1}}
+@keyframes blink{0%,65%,71%,100%{transform:scaleY(1)}68%{transform:scaleY(.07)}}
+@keyframes spark{from{opacity:.5;transform:scale(.42)}to{opacity:1;transform:scale(1.09)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{to{transform:scale(1.009,.975) rotate(-2deg)}}
+@keyframes happy{27%{transform:translateY(-18px) rotate(4deg)}65%{transform:translateY(-5px) rotate(-4deg)}}
+@keyframes flap{to{transform:rotate(-58deg)}}
+@keyframes drift{to{transform:translate(-10px,-10px)}}
+@keyframes tickle{0%{transform:scale(.4)}43%{transform:translate(-6px,-8px) scale(1.18)}100%{transform:scale(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tickle{opacity:0}}

@@ -1,0 +1,58 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf7f0;overscroll-behavior:none}
+body{display:block;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+text{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;font-weight:700;fill:#523f32;text-anchor:middle;pointer-events:none;stroke:currentColor;stroke-width:0;paint-order:stroke;stroke-linejoin:round}
+path,rect,circle,ellipse,polygon{stroke-linecap:round;stroke-linejoin:round}
+[role=button]{cursor:pointer;outline:none}
+.hit{fill:transparent;pointer-events:all}
+.tap{transition:transform .16s ease}
+[role=button]:active>.tap{transform:scale(.94)}
+.rim{transition:fill .16s,stroke .16s}
+[role=button]:focus-visible .rim{stroke:#297eac;stroke-width:5}
+@media(hover:hover){#controls [role=button]:hover .rim,#next:hover .rim{stroke:#df9f34;fill:#fff7dc}.mode:not(.active):hover .rim{fill:#ffedbb}.tile:hover .guide{opacity:1}.tile:hover .halo{opacity:1}}
+.mode .rim{fill:#fffaf0;stroke:#d7c9b4;stroke-width:2.8}
+.mode text{fill:#806c55;font-size:25px}
+.active .rim,.mode.active:hover .rim{fill:url(#choice);stroke:#3883b9}
+.active text{fill:#fff}
+.tile{cursor:pointer}
+.tile .guide,.halo{opacity:0;transition:opacity .17s;pointer-events:none}
+.tile.first .guide,.tile.suggest .guide,.tile:focus-visible .guide,.tile:focus-visible .halo,.tile.first .halo,.tile.suggest .halo{opacity:1}
+.tile.suggest .halo{animation:pulse .65s ease-in-out infinite alternate}
+.tile.suggest .guide{animation:nudge .65s ease-in-out infinite alternate}
+#board.done .tile{cursor:default}
+#board.done .guide,#board.done .halo{display:none}
+.pipe{stroke:#9aa6b2;stroke-width:29}
+.core{stroke:#b8c3cd;stroke-width:22}
+.sheen{stroke:#e0e8ed;stroke-width:5.5}
+.lit .pipe{stroke:#409ec3}
+.lit .core{stroke:#78d9ee}
+.lit .sheen{stroke:#c6f6fc;stroke-width:9}
+.glow{opacity:0;stroke:#5bc0de;stroke-width:41}
+.lit .glow{opacity:.26}
+.pipe,.core,.sheen,.glow{transition:stroke .15s,opacity .15s;fill:none}
+.flow{display:none;stroke:#fff;stroke-width:5;stroke-dasharray:9 27;fill:none;animation:flow 1.25s linear infinite}
+.lit .flow{display:block}
+.lantern{opacity:0;transition:opacity .22s}
+.lit .lantern{opacity:1}
+.star{fill:#fffaf0;stroke:#bda98d;stroke-width:2.8}
+.won .star{fill:url(#gold);stroke:#df922e}
+#pengBody{animation:breathe 3.6s ease-in-out infinite;transform-origin:0 125px}
+#eyes{animation:blink 6s infinite}
+#happy,.won #eyes{display:none}
+.won #happy{display:inline}
+#wing{transform-origin:58px 8px}
+.won #wing{animation:wave .48s ease-in-out infinite alternate}
+.twinkle{animation:shine 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#ring{pointer-events:none;stroke:#efa835;stroke-width:7;fill:none}
+#next{display:none}
+.won #next{display:inline}
+#live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes pulse{from{stroke-width:4}to{stroke-width:9}}
+@keyframes nudge{to{transform:scale(1.16) rotate(18deg)}}
+@keyframes breathe{50%{transform:scale(1.012,.981)}}
+@keyframes blink{0%,40%,44%,90%,94%,100%{transform:scaleY(1)}42%,92%{transform:scaleY(.06)}}
+@keyframes wave{from{transform:rotate(-68deg)}to{transform:rotate(-106deg)}}
+@keyframes shine{0%,100%{opacity:.3;transform:scale(.73)}50%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

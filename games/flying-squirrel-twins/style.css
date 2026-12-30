@@ -1,0 +1,34 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-touch-callout:none}
+html,body{margin:0;overflow:hidden;width:100%;height:100%;overscroll-behavior:none;background:#fbf7ef}
+body{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+svg{display:block;width:100%;height:100%;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif;font-weight:700;fill:#2f4550;text-anchor:middle}
+text{pointer-events:none}
+.btn{cursor:pointer;outline:none}
+.btn[aria-disabled=true]{cursor:default}
+.btn:focus-visible>.face{stroke:#357878;stroke-width:5;stroke-dasharray:6 5}
+.presser{transform-box:fill-box;transform-origin:center;transition:transform .13s}
+.pressed .presser,.btn:active .presser{transform:scale(.92)}
+@media(hover:hover){.btn:not([aria-disabled=true]):hover .face{filter:brightness(1.035)}}
+#undo{transition:opacity .2s}
+#undo[aria-disabled=true]{opacity:.60}
+#coachFloat{animation:breathe 4.4s ease-in-out infinite;transform-origin:1420px 553px}
+@keyframes breathe{50%{transform:translateY(-3px) scaleY(1.007)}}
+.blink{transform-origin:0px 1px;animation:blink 5.3s infinite}
+@keyframes blink{0%,46%,49%,100%{transform:scaleY(1)}47.5%{transform:scaleY(.075)}}
+.glow{animation:warm 3.1s infinite ease-in-out}
+@keyframes warm{50%{opacity:.56}}
+.rise{animation:rise 1.5s ease-in-out infinite}
+@keyframes rise{50%{transform:translateY(-4px)}}
+#celebrate{pointer-events:none}
+.halo{opacity:0;pointer-events:none}
+.hinted .halo{animation:pulse .47s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
+#guide{pointer-events:none}
+#guide path{animation:guide .75s infinite}
+@keyframes guide{50%{stroke-dashoffset:-11}}
+#coachHappy{display:none}
+.solved #coachHappy{display:inline}
+.solved #coachNormal{display:none}
+.solved #coachFloat{animation:yippee .54s ease-in-out 4}
+@keyframes yippee{50%{transform:translateY(-20px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.hinted .halo{opacity:1}}

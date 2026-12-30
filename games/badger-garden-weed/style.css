@@ -1,0 +1,51 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#faf4e6}
+#game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+text{font:700 26px "PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;text-anchor:middle;fill:#694125;paint-order:stroke;pointer-events:none}
+path,rect,circle,ellipse,text{stroke-linejoin:round;stroke-linecap:round}
+[role=button]{cursor:pointer;outline:none}
+[role=button]:focus-visible .edge,.cell:focus-visible{stroke:#2682aa;stroke-width:5px}
+.hit{fill:transparent;pointer-events:all}
+#party,.deco{pointer-events:none}
+.tap{transition:transform .16s ease}
+.pressed .tap{transform:translateY(3px) scale(.96)}
+@media(hover:hover){[role=button]:hover .edge{stroke:#aa722e;stroke-width:4}}
+.mode text{font-size:25px}
+.mode .edge{fill:transparent;stroke:transparent}
+.mode.chosen .edge{fill:url(#blue);stroke:#708646;stroke-width:2.5}
+.mode.chosen text{fill:#fffbf4}
+.star{fill:#c39060;stroke:#8a5935;stroke-width:2.6}
+.won .star{fill:url(#honey);stroke:#ce802f}
+.small{font-size:21px}
+#next,#joy,.won #eyes{display:none}
+.won #next,.won #joy{display:inline}
+.won #guide{display:none}
+#eyes{animation:blink 5.8s infinite}
+#head{animation:tilt 6s ease-in-out infinite}
+#tail{animation:wiggle 5s infinite;transform-origin:56px 55px}
+#live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@keyframes blink{0%,47%,51%,92%,96%,100%{transform:scaleY(1)}49%,94%{transform:scaleY(.08)}}
+@keyframes tilt{0%,38%,100%{transform:rotate(0deg)}55%,75%{transform:rotate(-4deg)}}
+@keyframes wiggle{0%,68%,79%,90%,100%{transform:rotate(0deg)}74%,85%{transform:rotate(12deg)}}
+.tile{cursor:pointer;outline:none}
+.tile:focus-visible .hit{stroke:#fff8be;stroke-width:5}
+.tile>*:not(.hit){pointer-events:none}
+.dup{visibility:hidden;fill:none;stroke:#fff6cc;stroke-width:3.4;opacity:.92;stroke-dasharray:6 7}
+.reveal .duplicate .dup{visibility:visible}
+.tile .rock,.tile.removed .veg{display:none}
+.tile.removed .rock{display:inline}
+.tile.pulling .piece{animation:tug .52s ease-in forwards}
+.tile.pulling>.dup{visibility:hidden!important}
+.won .tile{cursor:default}
+#demo{stroke-dasharray:195;animation:demo 3.4s ease-in-out infinite}
+#finger{animation:finger 3.4s ease-in-out infinite}
+#holdRing{filter:drop-shadow(0 0 5px #ffcd4e)}
+.alert,.island{animation:alert .8s ease-in-out infinite alternate}
+.island{fill:#ffdd72;fill-opacity:.32;stroke:#fff3ad;stroke-width:4;stroke-dasharray:8 7}
+.hint{animation:flash .72s ease-in-out infinite alternate}
+@keyframes flash{0%{opacity:.62;transform:scale(.93)}100%{opacity:1;transform:scale(1.04)}}
+@keyframes alert{0%{opacity:.46}100%{opacity:1}}
+@keyframes demo{0%,10%{stroke-dashoffset:195;opacity:0}14%{stroke-dashoffset:195;opacity:1}45%,65%{stroke-dashoffset:0;opacity:1}74%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes finger{0%,100%,76%{transform:translate(10px,9px)}14%,60%{transform:scale(.94)}}
+@keyframes tug{0%{transform:scale(1)}30%{transform:rotate(-3deg) scale(.94)}65%{transform:rotate(3deg) scale(.98)}100%{transform:scale(1.08) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

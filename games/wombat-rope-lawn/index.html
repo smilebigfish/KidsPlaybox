@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>小袋熊拉繩分草坪</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="小袋熊拉繩分草坪">
+<defs>
+ <pattern id="dots" width="25" height="25" x="12" y="12" patternUnits="userSpaceOnUse"><circle cx="12.5" cy="12.5" r="2.1" fill="#e8e0d0" opacity=".73"/></pattern>
+ <filter id="shadow" x="-40%" y="-45%" width="180%" height="220%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="6.2" flood-color="#775538" flood-opacity=".19"/><feDropShadow dx="0" dy="1.5" stdDeviation="1.3" flood-color="#906a42" flood-opacity=".13"/></filter>
+ <filter id="glow" x="-65%" y="-65%" width="230%" height="230%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffce61"/><stop offset="1" stop-color="#f2a333"/></linearGradient>
+ <linearGradient id="mint" x2=".2" y2="1"><stop stop-color="#8cd4bf"/><stop offset="1" stop-color="#63b6a6"/></linearGradient>
+ <linearGradient id="coral" x2=".1" y2="1"><stop stop-color="#f59373"/><stop offset="1" stop-color="#e77660"/></linearGradient>
+ <linearGradient id="fur" x1=".23" y1="0" x2=".4" y2="1"><stop stop-color="#c39f80"/><stop offset=".7" stop-color="#af896c"/><stop offset="1" stop-color="#967053"/></linearGradient>
+ <linearGradient id="cheek" x2=".26" y2="1"><stop stop-color="#d6b595"/><stop offset=".62" stop-color="#b89070"/><stop offset="1" stop-color="#ac8669"/></linearGradient>
+ <linearGradient id="muzzle" x2=".26" y2="1"><stop stop-color="#f1d7b2"/><stop offset="1" stop-color="#cbb099"/></linearGradient>
+ <linearGradient id="nose" x2="0" y2="1"><stop stop-color="#795445"/><stop offset="1" stop-color="#543a30"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#91bb77"/><stop offset="1" stop-color="#82ab64"/></linearGradient>
+ <linearGradient id="bark"><stop stop-color="#875637"/><stop offset=".27" stop-color="#b58352"/><stop offset=".73" stop-color="#a37349"/><stop offset="1" stop-color="#855735"/></linearGradient>
+ <linearGradient id="wood" x2=".2" y2="1"><stop stop-color="#f4d59d"/><stop offset="1" stop-color="#d7ae81"/></linearGradient>
+ <radialGradient id="sunlit" cx=".34" cy=".2" r=".87"><stop stop-color="#fffddd" stop-opacity=".16"/><stop offset="1" stop-color="#fff6b8" stop-opacity="0"/></radialGradient>
+ <path id="star" d="M-2-15Q0-19 2-15L6-7L15-6Q19-5 16-2L10 4L11 13Q12 17 8 15L0 11L-8 15Q-12 17-11 13L-10 4L-16-2Q-19-5-15-6L-6-7Z" stroke-width="2"/>
+ <path id="spark" d="M0-16Q2-2 14 0Q2 2 0 16Q-2 2-14 0Q-2-2 0-16Z"/>
+ <g id="grass"><path d="M-13 0Q-13-10-20-18Q-10-16-7 0M-4 0Q-3-17-9-26Q2-20 3 0M7 0Q10-15 18-16Q12-7 13 0"/></g>
+ <g id="sprout"><path d="M0 0Q-5-14-25-13Q-22-2 0 0Q-11-11-6-31Q8-21 0 0Q3-19 23-21Q20-6 0 0"/></g>
+ <g id="house"><path d="M-13-3V13H-4V4H4V13H13V-3L0-14Z"/><path d="M-19-3L0-19L19-3L16 1L0-12L-16 1Z"/></g>
+ <g id="check"><circle r="16" fill="#5bc489" stroke="#fffdf4" stroke-width="3.3"/><path d="M-8 0L-2 6L9-6" stroke="#fffdf9" stroke-width="4.3" fill="none"/></g>
+ <g id="stump">
+  <ellipse cy="12" rx="24" ry="19" fill="#506538" opacity=".22"/>
+  <path d="M-20-2V10A20 18 0 0 0 20 10V-2Z" stroke="#845431" stroke-width="2.4" fill="url(#bark)"/>
+  <path d="M-15 10V19M-9 14V24M1 16V26M14 11V21" fill="none" stroke="#835531" opacity=".67" stroke-width="2.3"/>
+  <circle cy="-4" r="20.5" fill="url(#wood)" stroke="#895c3b" stroke-width="2.8"/>
+  <circle cy="-4" r="14.5" stroke="#bd8c5b" stroke-width="1.75" fill="none"/>
+  <path d="M-10-2Q-10-13 0-13C12-13 11 2 3 4Q-5 6-6-2Q-5-9 1-7" fill="none" stroke="#c69662" stroke-width="2"/>
+  <path d="M-16-11Q-10-23 5-21" stroke="#ffe7b4" stroke-width="2" fill="none"/>
+ </g>
+ <pattern id="braid" patternUnits="userSpaceOnUse" width="15" height="14">
+  <rect width="15" height="14" fill="#c69862"/>
+  <path d="M-9 0Q-7 9 3 14H14Q5 7 4 0ZM6 0Q8 9 18 14H29Q20 7 19 0Z" fill="#efd19a"/>
+  <path d="M-2 0Q-1 6 9 14M13 0Q14 6 24 14" stroke="#9e7140" fill="none" stroke-width="2"/>
+  <path d="M4 2L10 8" opacity=".7" stroke="#ffe5b2" stroke-width="2" fill="none"/>
+ </pattern>
+ <!-- 袋熊頭部。眼睛、鼻頭與耳朵共用，保留圖案的表情和輪廓。 -->
+ <g id="ear">
+  <path d="M-31-16Q-44-30-39-44Q-31-51-16-34Z" fill="#977055" stroke="#77543e" stroke-width="2.1"/>
+  <path d="M-32-25Q-38-34-35-40Q-30-41-23-33Z" fill="#74503e"/>
+  <path d="M-35-38L-29-33" stroke="#c8997b" stroke-width="2.7"/>
+ </g>
+ <g id="eye"><ellipse rx="6" ry="7.3" fill="#ebcca8"/><ellipse rx="4.35" ry="5.15" fill="#482f22"/><circle cx="-1.1" cy="-1.9" r="1.46" fill="#fffcf1"/></g>
+ <g id="head">
+  <use href="#ear"/><use href="#ear" transform="scale(-1 1)"/>
+  <path d="M-42 5Q-33-29-19-34Q-6-39 0-38L5-43L6-39L12-41L11-37Q32-34 41 4L46 10L42 9Q43 17 40 21L38 19Q33 36 1 37Q-35 37-40 18L-42 21V9L-46 11Z" fill="url(#cheek)" stroke="#74533e" stroke-width="2.2"/>
+  <path d="M-33-15Q-27-30-9-34" stroke="#e7c5a0" stroke-width="2.8" fill="none" opacity=".65"/>
+  <g class="awake"><g class="blink"><use href="#eye" x="-18"/><use href="#eye" x="18"/></g></g>
+  <path class="joy" d="M-23 1Q-18-7-13 1M13 1Q18-7 23 1" fill="none" stroke="#5a392d" stroke-width="3.2"/>
+  <g fill="#efbd9a" opacity=".77"><ellipse cx="-28" cy="11" rx="6.5" ry="4.1"/><ellipse cx="28" cy="11" rx="6.5" ry="4.1"/></g>
+  <ellipse cy="17" rx="18" ry="15.5" fill="url(#muzzle)"/>
+  <path d="M-10 11Q-10 3 0 3Q10 3 10 11Q10 16 1 20Q-10 17-10 11" fill="url(#nose)"/>
+  <path d="M-6 8Q-3 5 2 6" fill="none" stroke="#aa8068" stroke-width="2" opacity=".8"/>
+  <path d="M0 18V21Q-4 28-10 22M0 21Q4 28 10 22" fill="none" stroke="#5c3d2c" stroke-width="2.15"/>
+ </g>
+ <g id="paw" stroke="#744b36" stroke-width="1.45" fill="#604331">
+  <path d="M0 0l5 3-1-5 5 3-2-5 5 2-3-5"/>
+ </g>
+ <g id="wombat">
+  <path d="M-39 18Q-34 38-20 40L-9 40Q-7 37-14 33L-9 18M17 19Q23 41 39 44L45 40L39 32L46 13" stroke="#714e36" stroke-width="2.3" fill="#936a50"/>
+  <path d="M-65 9Q-72-2-54-25Q-32-48 2-35Q38-30 42 4Q39 36-2 33Q-37 34-53 22Q-61 19-63 2Z" fill="url(#fur)" stroke="#78543b" stroke-width="2.2"/>
+  <path d="M-52-23Q-30-43-4-33" stroke="#ddba95" stroke-width="3.2" fill="none"/>
+  <path d="M-36 19Q-12 23 12 17Q18 29 6 31Q-17 34-36 19" fill="#caa181"/>
+  <path d="M-62 0Q-62 15-55 29L-54 40Q-51 46-31 46Q-24 44-33 37Q-21 15-31 4M-8 18Q-4 38 10 46H25Q32 44 22 37L24 22" stroke="#78543b" stroke-width="2.3" fill="#ae876a"/>
+  <use href="#paw" x="-35" y="45"/><use href="#paw" x="19" y="46"/>
+  <path d="M-5 0Q11 30 49 19L44 5Z" fill="#78543b" opacity=".4"/>
+  <use href="#head" transform="translate(31 -10) rotate(2) scale(.94)"/>
+ </g>
+ <clipPath id="lawn"><circle cx="760" cy="460" r="290"/></clipPath>
+</defs>
+<rect x="-2400" y="-1600" width="6400" height="4100" fill="#fbf7ef"/>
+<rect x="-2400" y="-1600" width="6400" height="4100" fill="url(#dots)"/>
+<g transform="translate(42 38)" filter="url(#shadow)">
+ <rect width="596" height="84" rx="19" fill="#fffefa"/>
+ <rect x="5" y="5" width="586" height="74" rx="15" fill="#dfeee6"/>
+ <text x="184" y="56" font-size="39" stroke="#304851" stroke-width=".6">小袋熊拉繩分草坪</text>
+ <g id="diffPlaque" class="btn" role="button" tabindex="0" aria-label="目前難度普通，點一下選擇難度">
+  <rect class="hit" x="347" y="12" width="100" height="60" rx="26"/>
+  <g class="press">
+   <rect x="357" y="22" width="80" height="40" rx="20" fill="#edac4e"/>
+   <text x="397" y="51" font-size="24" id="level" fill="#fffdf3">普通</text>
+  </g>
+ </g>
+ <g transform="translate(470 42)" fill="#fffae9" stroke="#dfa144">
+  <use href="#star"/><use href="#star" x="43"/><use href="#star" x="86"/>
+  <g id="stars" stroke="#e69e37" fill="url(#gold)"></g>
+ </g>
+</g>
+<g id="sound" class="btn" role="button" aria-label="音效" aria-pressed="true" tabindex="0" transform="translate(1210 111)">
+ <circle class="hit" r="47"/>
+ <g class="press" filter="url(#shadow)">
+  <circle r="35" stroke="white" stroke-width="5.6" fill="#e2f0e5"/>
+  <path d="M-18-7H-10L-3-14Q1-17 1-12V12Q1 17-3 14L-10 7H-18Z" fill="#538978"/>
+  <g stroke="#538978" stroke-width="4" fill="none"><path id="loud" d="M8-8Q15 0 8 8M15-14Q26 0 15 14"/><path id="muted" display="none" d="M9-6L21 6M9 6L21-6"/></g>
+ </g>
+</g>
+<g id="hint" class="btn" role="button" aria-label="提示" tabindex="0" transform="translate(1331 111)">
+ <circle class="hit" r="62"/>
+ <g class="press" filter="url(#shadow)">
+  <circle r="49" fill="url(#mint)" stroke="white" stroke-width="6"/>
+  <path d="M-13-14C-10-33 21-26 13-9C9-1 0-3 0 8" fill="none" stroke="#fffef9" stroke-width="8"/>
+  <circle cy="23" r="5" fill="white"/>
+ </g>
+</g>
+<g id="reset" class="btn" role="button" aria-label="重置，按住 0.8 秒" tabindex="0" transform="translate(1480 111)">
+ <circle r="82" class="hit"/>
+ <circle r="69" fill="#e9dfcd"/>
+ <circle r="57" fill="#fffbf1"/>
+ <circle id="ring" r="63" stroke="#eca942" fill="none" stroke-width="11" transform="rotate(-90)" visibility="hidden"/>
+ <text font-size="31" y="1">重置</text><text font-size="17" fill="#706759" y="29" font-weight="500">按住 0.8 秒</text>
+</g>
+<g class="pass">
+ <ellipse cx="760" cy="474" rx="302" ry="297" fill="#786741" opacity=".09" filter="url(#glow)"/>
+ <g id="sprouts" fill="#93b975"></g>
+ <circle cx="760" cy="460" r="301" fill="url(#rim)"/>
+ <circle cx="760" cy="460" r="290" fill="#b5d59c"/>
+ <g id="regions" clip-path="url(#lawn)"></g>
+ <circle cx="760" cy="460" r="290" fill="url(#sunlit)"/>
+ <g id="tufts" fill="#69904e"></g>
+ <circle cx="760" cy="460" r="290" fill="none" stroke="url(#rim)" stroke-width="18"/>
+ <g id="animals"></g>
+</g>
+<g id="ropes"></g>
+<g id="guides" class="pass"></g>
+<g id="preview" class="pass"></g>
+<g id="pins"></g>
+<g id="badges" class="pass"></g>
+<g id="tipBox" transform="translate(1370 378)">
+ <path d="M-113-66H113Q144-66 144-33V22Q144 52 113 52H-57V79L-88 52H-113Q-144 52-144 22V-33Q-144-66-113-66" fill="#fffefd" stroke="#e6dac7" stroke-width="3" filter="url(#shadow)"/>
+ <text id="tip" font-size="26" aria-live="polite"></text>
+</g>
+<g transform="translate(1264 489)">
+ <ellipse cx="109" cy="208" rx="136" ry="28" fill="#c5d388"/>
+ <use href="#grass" transform="translate(16 205) scale(2.2)" fill="#b8c966"/>
+ <use href="#grass" transform="translate(200 202) scale(2.2)" fill="#9bb95c"/>
+ <use href="#grass" transform="translate(19 216) scale(.64)" fill="#9aaa57"/>
+ <use href="#grass" transform="translate(204 214) scale(.62)" fill="#a1b55b"/>
+ <ellipse cx="111" cy="203" rx="89" ry="16" fill="#798c43" opacity=".34"/>
+ <g id="buddy">
+  <path d="M65 88C18 99 22 183 60 192Q106 212 161 197C216 183 215 92 125 72Z" fill="url(#fur)" stroke="#76503a" stroke-width="3.3"/>
+  <path d="M54 117C44 154 66 195 101 191Q123 171 120 107Z" fill="url(#muzzle)"/>
+  <path d="M52 197Q35 202 14 178Q1 151 26 158Q49 164 52 197M142 179C141 143 173 136 180 153C198 192 168 216 148 200Z" fill="#ab8263" stroke="#79503b" stroke-width="3"/>
+  <ellipse cx="29" cy="177" rx="9" ry="16" transform="rotate(-36 29 177)" fill="#885c49"/>
+  <ellipse cx="157" cy="185" rx="10" ry="16" transform="rotate(-18 157 185)" fill="#885c49"/>
+  <path d="M49 129Q46 148 54 176L51 195Q58 206 75 199L81 154M110 159Q108 185 96 200Q112 213 129 199C146 174 133 142 164 134" fill="#b58e6f" stroke="#77513b" stroke-width="3.3"/>
+  <path d="M55 197L55 203M62 198V205M70 198L69 204M98 200L95 205M105 202L103 208M112 203L111 208M146 165L142 158M151 163L148 155M157 161L155 154M15 165L10 159M19 161L15 154M25 159L22 152" stroke="#69432f" stroke-width="3.1" fill="none"/>
+  <path d="M35 96Q58 159 125 127L145 90" opacity=".38" fill="#80583c"/>
+  <use href="#head" transform="translate(83 81) scale(1.72)"/>
+ </g>
+</g>
+<g transform="translate(1216 749)">
+ <rect width="338" height="110" rx="22" stroke="#e4d7c1" stroke-width="3" fill="#fffaf0" filter="url(#shadow)"/>
+ <g id="houses"></g>
+ <text id="status" x="224" y="47" font-size="27" aria-live="polite">已分 0 / 4 房</text>
+ <text id="limit" x="224" y="84" font-weight="500" font-size="22" fill="#746751">繩子：0 / 2 條</text>
+</g>
+<g id="next" class="btn" role="button" tabindex="0" aria-label="下一題" display="none" transform="translate(222 468)">
+ <rect class="hit" x="-132" y="-60" rx="60" width="264" height="120"/>
+ <g class="press" filter="url(#shadow)">
+  <rect x="-117" y="-44" width="234" height="88" rx="44" fill="#4b9e88" stroke="#fffdf9" stroke-width="7"/>
+  <text x="-17" y="12" fill="#fffdf9" font-size="33">下一題</text>
+  <path d="M56-13L69 0L56 13" stroke="#fffdf9" stroke-width="6" fill="none"/>
+ </g>
+</g>
+<g id="fx" class="pass"></g>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body>
+</html>

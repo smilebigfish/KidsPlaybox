@@ -1,0 +1,29 @@
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;width:100%;height:100%;background:#fbf7ef}
+body{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+svg{width:100%;height:100%;display:block;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif;font-weight:700;fill:#304851;text-anchor:middle}
+text,.pass{pointer-events:none}
+path,rect,circle,ellipse{stroke-linecap:round;stroke-linejoin:round}
+.btn,.rope,.post{cursor:pointer;outline:none}
+.post{cursor:grab}
+.post:active{cursor:grabbing}
+.hit{fill:transparent;pointer-events:all}
+.btn:focus-visible .hit,.post:focus-visible .hit{stroke:#388674;stroke-width:4;stroke-dasharray:6 6}
+.rope:focus-visible .ropeHit{stroke:#fff4bc;stroke-opacity:.34}
+.press{transform-box:fill-box;transform-origin:center;transition:transform .12s ease}
+.down .press{transform:scale(.93)}
+@media(hover:hover){.btn:hover .press,.post:hover .peg{filter:brightness(1.065)}.rope:hover .ropeHit{stroke:#fff6c6;stroke-opacity:.17}}
+#ring{stroke-linecap:butt}
+.blink{transform-origin:0px 0px;animation:blink 4.9s infinite}
+@keyframes blink{0%,52%,55%,100%{transform:scaleY(1)}53.5%{transform:scaleY(.1)}}
+.warn{animation:pulse 1.75s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.93}}
+.highlight{animation:pulse .72s ease-in-out infinite}
+#buddy{transform-origin:106px 202px;animation:breathe 3.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-2px) scaleY(1.012)}}
+.win #buddy{animation:jump .56s ease-in-out 4}
+@keyframes jump{50%{transform:translateY(-22px) rotate(-3deg)}}
+.win .awake,.joy{display:none}.win .joy{display:inline}
+.dashes{animation:run 1.65s linear infinite}
+@keyframes run{to{stroke-dashoffset:-46}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

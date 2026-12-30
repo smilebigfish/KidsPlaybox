@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>小孔雀花窗填彩片</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="group" aria-label="小孔雀花窗填彩片">
+<defs>
+ <filter id="shadow" x="-35%" y="-38%" width="170%" height="190%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#74411a" flood-opacity=".23"/><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#754421" flood-opacity=".13"/></filter>
+ <filter id="lift" x="-40%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#713918" flood-opacity=".26"/></filter>
+ <filter id="aura" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="fiber" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <pattern id="paper" width="192" height="192" patternUnits="userSpaceOnUse"><rect width="192" height="192" filter="url(#fiber)"/></pattern>
+ <radialGradient id="page" cx=".47" cy=".41" r=".76"><stop stop-color="#fffdf6"/><stop offset=".67" stop-color="#fbf5e9"/><stop offset="1" stop-color="#f4e8ce"/></radialGradient>
+ <linearGradient id="wood" x2=".15" y2="1"><stop stop-color="#f7d6a7"/><stop offset=".31" stop-color="#e2be96"/><stop offset=".74" stop-color="#e7b984"/><stop offset="1" stop-color="#c89b6e"/></linearGradient>
+ <linearGradient id="lightwood" x2=".1" y2="1"><stop stop-color="#fff1cf"/><stop offset=".54" stop-color="#f4d9ad"/><stop offset="1" stop-color="#e6bb85"/></linearGradient>
+ <linearGradient id="cream" x2=".2" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f8e2bb"/></linearGradient>
+ <linearGradient id="empty" x1="0" y1="0" x2=".95" y2="1"><stop stop-color="#e9dfc9"/><stop offset=".24" stop-color="#fffcf1"/><stop offset=".67" stop-color="#f2ede2"/><stop offset="1" stop-color="#ddd2bc"/></linearGradient>
+ <radialGradient id="c0" cx=".32" cy=".2" r=".85"><stop stop-color="#f5ad96"/><stop offset=".27" stop-color="#ee9f8e"/><stop offset=".75" stop-color="#de7a65"/><stop offset="1" stop-color="#bb5842"/></radialGradient>
+ <radialGradient id="c1" cx=".31" cy=".26" r=".85"><stop stop-color="#ffe9a2"/><stop offset=".36" stop-color="#f8dc88"/><stop offset=".72" stop-color="#f1c453"/><stop offset="1" stop-color="#dc9331"/></radialGradient>
+ <radialGradient id="c2" cx=".33" cy=".21" r=".89"><stop stop-color="#a1d8d6"/><stop offset=".31" stop-color="#87bdc4"/><stop offset=".74" stop-color="#5fa0a8"/><stop offset="1" stop-color="#397d8b"/></radialGradient>
+ <radialGradient id="c3" cx=".31" cy=".18" r=".91"><stop stop-color="#d9bfe3"/><stop offset=".35" stop-color="#bca4d0"/><stop offset=".77" stop-color="#9a7db3"/><stop offset="1" stop-color="#765888"/></radialGradient>
+ <radialGradient id="brass" cx=".31" cy=".24" r=".83"><stop stop-color="#fff6b5"/><stop offset=".34" stop-color="#f6d98b"/><stop offset=".68" stop-color="#d9a74a"/><stop offset="1" stop-color="#8f6422"/></radialGradient>
+ <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="white" stop-opacity=".45"/><stop offset=".24" stop-color="white" stop-opacity=".08"/><stop offset=".245" stop-color="white" stop-opacity=".27"/><stop offset=".35" stop-color="white" stop-opacity=".03"/><stop offset=".76" stop-color="white" stop-opacity="0"/><stop offset=".765" stop-color="#fffcdd" stop-opacity=".15"/><stop offset="1" stop-color="white" stop-opacity=".04"/></linearGradient>
+ <linearGradient id="beam"><stop stop-color="#fffddd" stop-opacity="0"/><stop offset=".34" stop-color="#fff9ca" stop-opacity=".19"/><stop offset=".55" stop-color="white" stop-opacity=".95"/><stop offset="1" stop-color="#fffad1" stop-opacity="0"/></linearGradient>
+ <pattern id="oak" patternUnits="userSpaceOnUse" width="225" height="62">
+  <g fill="none" stroke="#975a2c" stroke-width="1.5" opacity=".16"><path d="M0 3Q35 3 67 9T153 7T225 3M0 18C62 18 56 36 118 22S198 18 225 18M0 39C69 39 94 24 162 35S190 39 225 39M0 54C48 54 51 44 93 49S163 55 225 54"/><ellipse cx="91" cy="16" rx="22" ry="4"/><ellipse cx="91" cy="16" rx="9" ry="1.5"/></g>
+  <path d="M0 31Q36 33 63 28M126 43Q171 40 218 50M30 60Q77 55 114 59" stroke="#fff3d8" stroke-width="2" opacity=".33" fill="none"/>
+ </pattern>
+ <pattern id="polka" patternUnits="userSpaceOnUse" width="18" height="18"><g fill="#a74230" opacity=".21"><circle cx="5" cy="5" r="2.25"/><circle cx="14" cy="14" r="2.25"/></g></pattern>
+ <path id="twinkle" d="M0-21C3-7 7-3 18 0C7 3 3 7 0 21C-3 7-7 3-18 0C-7-3-3-7 0-21Z"/>
+ <path id="star" d="M-3-20Q0-25 3-20L9-10L20-8Q26-7 22-2L14 6L15.5 18Q16 23 11 21L0 16L-11 21Q-16 23-15.5 18L-14 6L-22-2Q-26-7-20-8L-9-10Z"/>
+ <g id="medal" stroke="#a5754a" stroke-width="2.8" fill="url(#wood)"><use href="#star"/><use href="#star" transform="scale(.75)" fill="#f8dfb2" stroke="#bf8d59"/></g>
+ <g id="pin"><circle cy="2" r="10.4" fill="#704322" opacity=".45"/><circle r="9.25" fill="url(#brass)" stroke="#91612b" stroke-width="2.3"/><path d="M-6-2Q-3-8 3-6" stroke="#fff9d5" stroke-width="2.6" fill="none"/></g>
+ <g id="dots" fill="#a54732"><circle r="13"/><circle cx="-23" cy="-23" r="5.5"/><circle cx="23" cy="-23" r="5.5"/><circle cx="-23" cy="23" r="5.5"/><circle cx="23" cy="23" r="5.5"/></g>
+ <g id="sun" stroke="#a86517" stroke-width="4.6" fill="none">
+  <circle r="22"/><path id="rays" d="M0-31V-43M0 31V43M-31 0H-43M31 0H43"/><use href="#rays" transform="rotate(30)"/><use href="#rays" transform="rotate(60)"/>
+ </g>
+ <g id="waves" fill="none" stroke="#225d72" stroke-width="5.5"><path id="wave" d="M-43 0Q-23-15 0 0T43 0"/><use href="#wave" y="-20"/><use href="#wave" y="20"/></g>
+ <g id="spark" fill="#fff2dc" stroke="#5e386c" stroke-width="4">
+  <use href="#twinkle" transform="translate(-10 0) scale(1.35)"/><use href="#twinkle" transform="translate(21 -24) scale(.74)"/><use href="#twinkle" transform="translate(22 23) scale(.61)"/>
+ </g>
+ <g id="leaf"><path d="M0 0Q-4-44 61-47Q58-3 0 0" fill="currentColor"/><path d="M0 0Q21-19 42-30" stroke="#6d8655" stroke-width="3" fill="none" opacity=".5"/></g>
+
+ <g id="button">
+  <circle r="47" stroke="#fffdf8" stroke-width="8" fill="#fffdf8"/>
+  <circle r="46" cy="1" stroke="#98683f" stroke-width="2.6" fill="url(#wood)"/>
+  <circle r="43" fill="url(#oak)"/>
+  <path d="M-41-9A42 42 0 0 1 33-26" fill="none" stroke="#ffdfaf" stroke-width="2.7"/>
+  <circle r="37" fill="#8d5b37" stroke="#a77444" stroke-width="2"/>
+  <circle r="35.5" cy="-1" fill="url(#cream)" stroke="#fff4d7" stroke-width="1.6"/>
+ </g>
+ <path id="tailShape" d="M0 8 C-16-37-42-124-32-158 C-21-206 27-201 33-156 C39-114 16-39 0 8Z"/>
+ <g id="feather">
+  <use href="#tailShape" stroke="#fffdf8" stroke-width="12" fill="#fffdf8"/>
+  <use href="#tailShape" fill="currentColor" stroke="#725140" stroke-width="3.2"/>
+  <path d="M0-9Q-3-88 1-144" stroke="#fff2bd" opacity=".62" stroke-width="3.4" fill="none"/>
+  <path d="M-1-47L-18-87M-1-70L16-105" stroke="#603e46" opacity=".2" stroke-width="3" fill="none"/>
+  <path d="M-25-148Q-25-174-6-180" stroke="#ffe8bf" stroke-width="5" opacity=".5" fill="none"/>
+  <path d="M0-110Q-26-132-19-153C-10-178 17-171 20-149Q23-128 0-110" fill="#facd75" stroke="#8a5a49" stroke-width="2.3"/>
+  <ellipse cy="-143" rx="13.6" ry="17" fill="#78b7a5"/><ellipse cy="-141" rx="9.3" ry="11.6" fill="#53628b"/>
+  <circle cx="-3" cy="-146" r="3" fill="#f5e9bc"/>
+ </g>
+ <linearGradient id="plumage" x1=".23" y1="0" x2=".6" y2="1"><stop stop-color="#9ed6c4"/><stop offset=".4" stop-color="#6db1ae"/><stop offset="1" stop-color="#38758b"/></linearGradient>
+ <linearGradient id="bark" x2=".11" y2="1"><stop stop-color="#d5a269"/><stop offset="1" stop-color="#a87547"/></linearGradient>
+ <path id="log" d="M40 282Q43 324 16 342Q7 356 42 350L70 344Q61 365 96 356Q121 348 148 359Q167 361 157 344Q182 350 211 352Q239 354 220 337Q204 324 207 282Z"/>
+ <path id="birdBody" d="M83 137C111 160 59 175 61 210Q55 245 99 252Q108 267 123 256Q145 269 155 251Q191 247 220 211Q181 165 153 169Q130 165 139 130Z"/>
+ <path id="birdHead" d="M111 54C72 53 51 78 49 110Q45 151 99 155Q153 162 161 113C168 83 146 55 111 54Z"/>
+ <g id="eye"><ellipse ry="10" rx="7.6" fill="#523429"/><circle cx="-2" cy="-4" r="2.8" fill="#fff"/><circle cx="2" cy="4" r="1.3" fill="#e6ba89"/></g>
+</defs>
+<rect width="5000" height="3600" x="-1700" y="-1350" fill="#fbf5e9"/>
+<rect width="1600" height="900" fill="url(#page)"/>
+<g class="ghost" opacity=".25">
+ <g transform="translate(-5 737) rotate(-9)">
+  <path d="M0 47Q93-63 77-208M47-35Q98-124 218-133" stroke="#bbac69" stroke-width="7" fill="none"/>
+  <g color="#b6bd78"><use href="#leaf" transform="translate(37 -16) rotate(-20) scale(2 1)"/><use href="#leaf" transform="translate(59 -58) rotate(-92) scale(1.5)"/><use href="#leaf" transform="translate(72 -119) rotate(-35) scale(1.5)"/><use href="#leaf" transform="translate(76 -160) rotate(-69) scale(1.44)"/>
+   <use href="#leaf" transform="translate(80 -87) rotate(31) scale(1.26)"/><use href="#leaf" transform="translate(129 -111) rotate(-21)"/><use href="#leaf" transform="translate(164 -127) rotate(34) scale(.98)"/><use href="#leaf" transform="translate(194 -130) rotate(13) scale(1.12)"/>
+  </g>
+ </g>
+ <g color="#dfbc75"><use href="#leaf" transform="translate(1580 20) rotate(157) scale(1.5)"/><use href="#leaf" transform="translate(1595 75) rotate(142) scale(1.25)"/></g>
+</g>
+<g fill="#dca553" opacity=".58"><use href="#twinkle" transform="translate(329 288) scale(.7)"/><use href="#twinkle" transform="translate(353 265) scale(.36)"/><use href="#twinkle" transform="translate(1055 622) scale(.64)"/><use href="#twinkle" transform="translate(1076 595) scale(.34)"/></g>
+<!-- 橡木標牌 -->
+<g transform="translate(34 22)" filter="url(#shadow)">
+ <g fill="url(#wood)" stroke="#a2754c" stroke-width="3.6">
+  <path id="ribbon" d="M76 24H11Q-4 24 4 38L22 67L4 98Q-1 110 13 110H75Q86 110 86 99L85 65Z"/>
+  <use href="#ribbon" transform="translate(491 0) scale(-1 1)"/>
+  <path d="M48 82L83 100V78M443 82L408 100V78" fill="#a7754e"/>
+  <path d="M46 21Q46 3 66 3H425Q445 3 445 23V76Q445 91 426 91H66Q46 91 46 77Z" fill="url(#wood)"/>
+  <rect x="53" y="11" width="385" height="71" rx="11" fill="url(#lightwood)" stroke-width="2.2"/>
+ </g>
+ <rect x="54" y="12" width="383" height="69" rx="11" fill="url(#oak)" opacity=".73"/>
+ <path d="M57 25Q57 15 69 15H420" stroke="#fff1ce" stroke-width="3" fill="none"/>
+ <text x="245" y="60" font-size="38" stroke="#644023" stroke-width=".8">小孔雀花窗填彩片</text>
+</g>
+<g transform="translate(272 170)">
+ <g id="diffPlaque" class="btn" role="button" tabindex="0" aria-label="目前難度普通，點一下選擇難度">
+  <rect class="hit" x="-139" y="-32" width="113" height="65" rx="30"/>
+  <g class="push">
+   <rect x="-129" y="-22" width="93" height="45" rx="22.5" fill="#e9ac46" stroke="#fff9e8" stroke-width="3"/>
+   <text id="level" x="-82" y="10" font-size="27" style="fill:#fffdf5">普通</text>
+  </g>
+ </g>
+ <g filter="url(#lift)"><use href="#medal" x="-1"/><use href="#medal" x="55"/><use href="#medal" x="111"/></g>
+ <g id="rating"></g>
+</g>
+<!-- 紙板按鍵 -->
+<g id="sound" class="btn" role="button" aria-label="音效" tabindex="0" aria-pressed="true" transform="translate(1145 70)">
+ <circle class="hit" r="47"/>
+ <g class="push" filter="url(#lift)">
+  <circle r="31" fill="url(#cream)" stroke="#c89b6e" stroke-width="3"/>
+  <path d="M-17-6H-11L-2-13Q1-15 1-10V11Q1 14-2 13L-11 6H-17Z" fill="#96683d"/>
+  <g fill="none" stroke="#96683d" stroke-width="3.2"><path id="loud" d="M7-7Q13 0 7 7M13-12Q22 0 13 12"/><path display="none" id="muted" d="M7-5L17 5M7 5L17-5"/></g>
+ </g>
+</g>
+<g id="undo" class="btn" role="button" aria-label="退一步" tabindex="0" transform="translate(1253 70)">
+ <circle class="hit" r="60"/>
+ <g class="push" filter="url(#shadow)">
+  <use href="#button"/>
+  <g class="glyph">
+   <path d="M-13-14H4Q16-14 16-5Q16 4 6 4H-6M-6-21L-14-14-6-7" stroke="#81522d" stroke-width="4.5" fill="none"/>
+   <text y="25" font-size="17.8">退一步</text>
+  </g>
+ </g>
+</g>
+<g id="hint" class="btn" role="button" aria-label="提示" tabindex="0" transform="translate(1368 70)">
+ <circle class="hit" r="60"/>
+ <g class="push" filter="url(#shadow)">
+  <use href="#button"/><circle cy="-1" r="36" fill="url(#c2)" stroke="#476c6f" stroke-width="2"/>
+  <path d="M-11-12C-10-28 16-27 12-10Q11-6 4-1Q0 2 0 6" stroke="#42737b" stroke-width="12" fill="none"/>
+  <path d="M-11-13C-10-29 16-28 12-11Q11-7 4-2Q0 1 0 5" stroke="#fffdf8" stroke-width="8" fill="none"/>
+  <circle cy="18" r="5.4" fill="#fffdf8" stroke="#477579" stroke-width="1.8"/>
+ </g>
+</g>
+<g id="reset" class="btn" role="button" aria-label="重置，按住 0.8 秒" tabindex="0" transform="translate(1500 74)">
+ <circle class="hit" r="72"/>
+ <g filter="url(#shadow)"><circle r="57" fill="#f2e3cc" stroke="#fffdf8" stroke-width="6"/><circle r="45" fill="url(#cream)" stroke="#d1af88" stroke-width="3.3"/>
+ <text font-size="25" y="9">重置</text></g>
+ <circle id="holdArc" fill="none" stroke="#e29b30" stroke-width="8" r="53" transform="rotate(-90)" visibility="hidden" style="stroke-linecap:butt"/>
+ <text y="85" font-size="20">按住 0.8 秒</text>
+</g>
+<!-- 玫瑰花窗 -->
+<g id="window">
+ <g filter="url(#shadow)">
+  <circle cx="710" cy="432" r="295" fill="url(#wood)" stroke="#fffdf8" stroke-width="10"/>
+  <circle cx="710" cy="432" r="292" fill="url(#wood)" stroke="#98673e" stroke-width="3"/>
+  <circle cx="710" cy="432" r="290" fill="url(#oak)" opacity=".8"/>
+  <circle cx="710" cy="432" r="286" fill="none" stroke="#ffe5b9" stroke-width="3"/>
+  <circle cx="710" cy="432" r="279" fill="none" stroke="#b58051" stroke-width="2"/>
+  <circle cx="710" cy="432" r="272" fill="url(#cream)" stroke="#a87543" stroke-width="4"/>
+ </g>
+ <g id="glass"></g><g id="frame" class="ghost"></g><g id="alerts" class="ghost"></g>
+ <g id="rivets" class="ghost"></g><g id="shine" class="ghost"></g>
+ <g id="gesture"></g>
+</g>
+<g id="palette">
+ <g filter="url(#shadow)">
+  <rect x="454" y="760" width="512" height="104" rx="25" fill="#fffdf8" stroke="#fffdf8" stroke-width="10"/>
+  <rect x="454" y="760" width="512" height="104" rx="25" fill="url(#wood)" stroke="#99673d" stroke-width="3"/>
+  <rect x="458" y="764" width="504" height="96" rx="22" fill="url(#oak)" stroke="#f9d59f" stroke-width="2.5"/>
+ </g>
+ <g id="wells"></g>
+</g>
+<g id="next" class="btn" role="button" aria-label="下一張花窗" tabindex="0" display="none" transform="translate(710 812)">
+ <rect class="hit" x="-185" y="-59" width="370" height="118" rx="56"/>
+ <g class="push" filter="url(#shadow)">
+  <rect x="-165" y="-46" width="330" height="92" rx="46" fill="url(#wood)" stroke="#fffdf8" stroke-width="9"/>
+  <rect x="-161" y="-42" width="322" height="84" rx="42" fill="url(#wood)" stroke="#93603f" stroke-width="3"/>
+  <rect x="-152" y="-33" width="304" height="66" rx="33" fill="url(#c2)" stroke="#49767b" stroke-width="2.5"/>
+  <text y="11" x="-15" font-size="32" style="fill:#fffdf8" stroke="#fffdf8" stroke-width=".5">下一張花窗</text>
+  <path d="M90-11L102 0 90 11" stroke="#fffdf8" stroke-width="6" fill="none"/>
+ </g>
+</g>
+<!-- 小孔雀的提示 -->
+<g transform="translate(1341 293)">
+ <path d="M-168-64H168Q202-64 202-32V24Q202 54 169 54H-86Q-94 65-113 75Q-110 66-111 54H-168Q-202 54-202 24V-32Q-202-64-168-64Z" fill="#fffaf0" stroke="#d4b997" stroke-width="3.4" filter="url(#shadow)"/>
+ <text id="speech" font-size="31" aria-live="polite"></text>
+</g>
+<g transform="translate(1341 431)" aria-live="polite">
+ <g filter="url(#lift)"><rect x="-168" y="-42" width="336" height="84" rx="21" fill="url(#lightwood)" stroke="#b08358" stroke-width="3"/><rect x="-163" y="-37" width="326" height="74" rx="17" stroke="#fff0cc" fill="url(#oak)" stroke-width="2"/></g>
+ <text id="progress" font-size="28" y="-4">已填彩</text>
+ <g id="slots"></g>
+</g>
+<!-- 紙雕孔雀，扇尾和樹樁可分開點按 -->
+<g transform="translate(1164 489)">
+ <g id="stump" class="btn" tabindex="0" role="button" aria-label="搖搖樹樁">
+  <rect class="hit" x="-7" y="261" width="307" height="114" rx="32"/>
+  <ellipse cx="134" cy="346" rx="147" ry="19" fill="#d5d692"/>
+  <g color="#9fae5d">
+   <use href="#leaf" transform="translate(37 337) rotate(-88) scale(.93)"/><use href="#leaf" transform="translate(28 341) rotate(-126) scale(.65)"/>
+   <use href="#leaf" transform="translate(206 342) rotate(-32) scale(.98)"/><use href="#leaf" transform="translate(215 341) rotate(7) scale(.85)"/>
+  </g>
+  <g filter="url(#lift)" class="push">
+   <use href="#log" stroke="#fffdf8" stroke-width="13" fill="#fffdf8"/>
+   <use href="#log" stroke="#83542f" stroke-width="3" fill="url(#bark)"/>
+   <path d="M50 299Q50 335 26 344Q57 338 61 331L64 300M95 301Q89 334 75 351L96 343L104 302M171 299Q175 333 201 341L187 324L183 296" fill="#f1c187" opacity=".45"/>
+   <path d="M71 296L66 327L77 303M145 304L154 333L148 305M190 301Q195 330 212 340L197 302M120 302Q115 329 122 336L127 308" fill="#8c5732" opacity=".74"/>
+   <ellipse cx="123.5" cy="283" rx="84" ry="22" stroke="#89603c" stroke-width="3.4" fill="url(#lightwood)"/>
+   <g stroke="#d09c62" fill="none" stroke-width="2"><ellipse cx="123" cy="282" rx="69" ry="15"/><ellipse cx="120" cy="282" rx="49" ry="10"/><ellipse cx="117" cy="282" rx="28" ry="6"/></g>
+  </g>
+  <path d="M39 355Q35 341 27 333Q43 333 46 347Q46 334 54 330L54 348Q64 339 69 342L61 357M171 356Q170 342 160 334Q171 334 179 349Q177 329 187 324L186 346Q196 336 204 339Q195 348 194 358" fill="#a4b457" stroke="#778448" stroke-width="2.5"/>
+ </g>
+ <g id="peacock" class="btn" role="button" aria-label="小孔雀開屏" tabindex="0">
+  <rect class="hit" x="26" y="32" width="335" height="224" rx="80"/>
+  <g id="tail" transform="translate(160 223)" filter="url(#lift)"></g>
+  <path d="M101 234L101 279M101 279L81 286M101 279L94 292M101 279L111 286M140 238L141 278M141 278L125 288M141 278L140 292M141 278L154 287" id="legs" stroke="#754529" stroke-width="9" fill="none"/>
+
+  <path d="M101 234L101 279M101 279L81 286M101 279L94 292M101 279L111 286M140 238L141 278M141 278L125 288M141 278L140 292M141 278L154 287" stroke="#eab15c" stroke-width="4.4" fill="none"/>
+  <g id="bird">
+   <g id="crest">
+    <path d="M97 65L78 27M105 65Q114 45 109 18M111 61L137 29" stroke="#fffdf8" stroke-width="13" fill="none"/>
+    <path d="M97 65L78 27M105 65Q114 45 109 18M111 61L137 29" stroke="#416a74" stroke-width="3.6" fill="none"/>
+    <g fill="url(#c1)" stroke="#536462" stroke-width="2.5"><ellipse cx="78" cy="25" rx="7" ry="12" transform="rotate(-28 78 25)"/><ellipse cx="109" cy="19" rx="7" ry="12"/><ellipse cx="138" cy="29" rx="7" ry="12" transform="rotate(34 138 29)"/></g>
+   </g>
+   <g stroke="#fffdf8" fill="#fffdf8" stroke-width="14"><use href="#birdBody"/><use href="#birdHead"/></g>
+   <use href="#birdBody" fill="url(#plumage)" stroke="#365c69" stroke-width="3.4"/>
+   <path d="M89 164C70 205 72 232 109 245Q72 240 69 212Q69 193 89 164" fill="#abd5c3" opacity=".55"/>
+   <path d="M83 183Q83 194 90 192Q89 201 97 196Q101 205 106 194M83 214Q84 221 91 220Q92 228 101 223" fill="none" stroke="#387583" opacity=".72" stroke-width="3"/>
+   <g id="wing" stroke-width="3" stroke="#37636c">
+    <path d="M149 190Q190 183 222 220Q209 238 154 227" fill="url(#c1)"/>
+    <path d="M176 210Q190 225 219 222M181 200L218 217" stroke="#b57938" fill="none"/>
+    <path d="M128 171Q161 157 193 196Q198 207 185 205Q194 219 181 216Q184 230 169 223Q168 236 150 226Q111 210 128 182" fill="url(#plumage)"/>
+    <path d="M141 192Q147 206 156 200Q161 210 169 207" stroke="#468782" fill="none"/>
+   </g>
+   <use href="#birdHead" fill="url(#plumage)" stroke="#365c69" stroke-width="3.5"/>
+   <path d="M65 84Q74 66 96 63" stroke="#ddf2cf" opacity=".6" stroke-width="5" fill="none"/>
+   <g fill="#d4e8ce"><ellipse cx="72" cy="107" rx="15" ry="21"/><ellipse cx="122" cy="108" rx="19" ry="22"/></g>
+   <path d="M65 83Q70 79 75 82M120 79Q127 78 132 82" fill="none" stroke="#3e6971" stroke-width="3"/>
+   <g id="eyes"><g transform="translate(74 108)"><g class="blink"><use href="#eye"/></g></g><g transform="translate(120 108)"><g class="blink"><use href="#eye"/></g></g></g>
+   <path id="happyEyes" d="M66 109Q73 96 82 109M111 109Q120 96 129 109" fill="none" stroke="#523429" stroke-width="5.4"/>
+   <g fill="#ef9c87" opacity=".9"><ellipse cx="63" cy="125" rx="9.6" ry="7"/><ellipse cx="137" cy="128" rx="12" ry="7.8"/></g>
+   <path d="M82 126Q93 145 107 123" stroke="#8a542f" stroke-width="2.4" fill="#dd8048"/>
+   <path d="M78 128Q87 100 108 122Q100 128 78 128" stroke="#895330" stroke-width="2.6" fill="url(#c1)"/>
+   <path d="M87 120L91 117" stroke="#fff6cc" stroke-width="2.3"/>
+  </g>
+ </g>
+</g>
+<g id="fx" class="ghost"></g>
+<rect width="1600" height="900" fill="url(#paper)" opacity=".052" class="ghost"/>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body>
+</html>

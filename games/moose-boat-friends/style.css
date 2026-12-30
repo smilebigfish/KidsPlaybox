@@ -1,0 +1,43 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fbf7ef}
+body{height:100dvh;display:grid;grid-template:100% / 100%;place-items:center}
+main,#game{width:100%;height:100%;display:block;overflow:hidden;touch-action:none}
+@media (orientation:portrait){main{width:100vh;width:100dvh;height:100vw;transform:rotate(90deg)}}
+#game{font:800 26px 'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;fill:#264655}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-k]{cursor:pointer;outline:none}
+#game.keys [data-k]:focus-visible .focus{stroke:#387c91;stroke-width:4;stroke-dasharray:6 6}
+#game,[data-k]{user-select:none;-webkit-user-select:none;touch-action:none}
+text,#surf,#boatFace,#arrow,#badge,#talk,#coach,#score,#stars,#resetRing,#hintLayer,#effect,#confetti,#drag,#puffs{pointer-events:none}
+.press,.pulse,.flash,.nod,.ears,.wink,.oar,.bob,.pop,.drift,.hop,.wiggle,.wobble,.glide,.splash,.sway{transform-box:fill-box;transform-origin:center}
+.press{transition:transform .15s ease}
+[data-k]:active .press{transform:scale(.96)}
+[data-k^=friend]{cursor:grab}
+[data-k^=friend]:active{cursor:grabbing}
+[data-k][aria-disabled=true]{cursor:default}
+@media(hover:hover){[data-k]:hover:not(:active) .press{transform:translateY(-3px)}}
+.pulse{animation:pulse .55s ease alternate infinite}
+.nod{animation:nod 2.35s ease-in-out alternate infinite;transform-origin:55% 92%}
+.ears{animation:ears 3.8s ease-in-out infinite}
+.wink{animation:wink 4.19s ease-in-out infinite}
+.bob{animation:bob 2.3s ease-in-out alternate infinite}
+.pop{animation:pop .33s ease-out both}
+.drift{animation:drift 3.7s ease-in-out alternate infinite}
+.hop{animation:hop .65s ease-in-out 3;transform-origin:center 90%}
+.wiggle{animation:wiggle .4s ease-in-out}
+.wobble{animation:wiggle .39s ease-in-out infinite}
+.glide{animation:glide 1.7s linear infinite}
+.splash{animation:splash .66s ease-out both}
+.sway{animation:sway 2.86s ease-in-out alternate infinite;transform-origin:center bottom}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
+@keyframes nod{to{transform:rotate(-4deg) translateY(3px)}}
+@keyframes wink{0%,68%,75%,100%{transform:scaleY(1)}71%{transform:scaleY(.05)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+@keyframes pop{0%{opacity:.3;transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes drift{from{transform:translate(-8px,1px)}to{transform:translate(9px,5px)}}
+@keyframes hop{30%{transform:translateY(-28px) rotate(5deg)}66%{transform:rotate(-4deg)}}
+@keyframes wiggle{20%,64%{transform:rotate(-7deg)}43%,82%{transform:rotate(7deg)}}
+@keyframes glide{to{stroke-dashoffset:-48}}
+@keyframes splash{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.4) translateY(-8px)}}
+@keyframes sway{to{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.splash{opacity:0}}

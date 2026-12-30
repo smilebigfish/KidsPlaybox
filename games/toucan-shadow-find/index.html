@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>小大嘴鳥找影子</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="group" aria-label="小大嘴鳥找影子">
+<defs>
+ <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle r="1.9" cx="12.5" cy="12.5" fill="#ede4d0"/></pattern>
+ <filter id="shadow" x="-25%" y="-45%" width="150%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="5.4" flood-color="#916036" flood-opacity=".19"/></filter>
+ <filter id="lift" x="-34%" y="-40%" width="168%" height="198%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#8c613d" flood-opacity=".16"/></filter>
+ <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+ <linearGradient id="lemon" x2="0" y2="1"><stop stop-color="#ffe9ac"/><stop offset="1" stop-color="#ffe1a1"/></linearGradient>
+ <linearGradient id="teal" x2=".2" y2="1"><stop stop-color="#8bd4aa"/><stop offset="1" stop-color="#66ba97"/></linearGradient>
+ <linearGradient id="coral" x2=".22" y2="1"><stop stop-color="#f79570"/><stop offset="1" stop-color="#e86a5a"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe28b"/><stop offset="1" stop-color="#f5b34d"/></linearGradient>
+ <radialGradient id="warm"><stop stop-color="#ffdda0" stop-opacity=".97"/><stop offset=".57" stop-color="#ffdc7c" stop-opacity=".61"/><stop offset="1" stop-color="#ffcd64" stop-opacity="0"/></radialGradient>
+ <radialGradient id="night"><stop stop-color="#fff2b8"/><stop offset=".57" stop-color="#ffe3a7"/><stop offset="1" stop-color="#e7d8cf"/></radialGradient>
+ <path id="star" d="M-2-15Q0-19 2-15L6-7L15-5.5Q19-5 16-2L10 4L11 13Q12 17 8 15L0 11L-8 15Q-12 17-11 13L-10 4L-16-2Q-19-5-15-5.5L-6-7Z" stroke-width="2"/>
+ <path id="spark" d="M0-17Q2-2 14 0Q2 2 0 17Q-2 2-14 0Q-2-2 0-17"/>
+ <path id="moon" d="M5-16A16 16 0 1 0 16 5Q4 10-1 0Q-5-8 5-16Z"/>
+ <g id="tick"><circle r="13" fill="#6db893" stroke="#fffdf2" stroke-width="3"/><path d="M-6 0L-2 4L6-5" stroke="white" fill="none" stroke-width="3.2"/></g>
+ <g id="mirror"><circle r="17" fill="#fffcf1" stroke="#e2d2b5" stroke-width="2"/><path d="M-10-4H9L4-9M10 4H-9L-4 9" fill="none" stroke="#846446" stroke-width="2.7"/></g>
+ <g id="lamp">
+  <use href="#moon" fill="#977645" transform="scale(1.35)"/>
+  <use href="#spark" transform="translate(13 -10) scale(.46)" fill="#cf9041"/><use href="#spark" transform="translate(24 -21) scale(.24)" fill="#b28552"/>
+ </g>
+</defs>
+<rect x="-3000" y="-2000" width="7500" height="6000" fill="#fbf7ec"/>
+<rect x="-3000" y="-2000" width="7500" height="6000" fill="url(#grid)"/>
+<g id="header" transform="translate(0 48)">
+ <rect x="-75" width="462" height="81" rx="41" fill="url(#lemon)" filter="url(#shadow)"/>
+ <text x="206" y="56" font-size="41" letter-spacing="1.5" fill="#b87a27" stroke="#b87a27" stroke-width=".85">小大嘴鳥找影子</text>
+ <g id="diffPlaque" class="btn" role="button" tabindex="0" aria-label="目前難度普通，點一下選擇難度" transform="translate(48 98)">
+  <rect class="hit" x="-8" y="-8" width="302" height="65" rx="28"/>
+  <g class="press">
+   <rect width="286" height="49" rx="24.5" fill="#fff5dc" stroke="#e9d8b9" stroke-width="2.6"/>
+   <text id="round" font-size="24" x="92" y="33">普通</text>
+   <g id="stars" transform="translate(189 24)"></g>
+  </g>
+ </g>
+</g>
+<g id="modes" transform="translate(589 53)">
+ <rect width="364" height="72" rx="36" fill="#fffbf0" stroke="#e7d8bd" stroke-width="3"/>
+ <g id="modeButtons"></g>
+</g>
+<g id="settings" transform="translate(975 89)">
+ <g id="black" class="btn" role="button" aria-label="純黑影" aria-pressed="false" tabindex="0" transform="translate(60 0)">
+  <rect class="hit" x="-66" y="-34" width="132" height="68" rx="28"/>
+  <g class="press"><rect id="blackBg" x="-60" y="-24" width="120" height="48" rx="24" fill="#fff4dc" stroke="#e9dbc2" stroke-width="2.5"/>
+  <circle id="blackDot" cx="-36" r="11" fill="#2b2b2e"/><text id="blackText" x="13" y="8" font-size="21" fill="#46423b">純黑影</text></g>
+ </g>
+ <g id="nightlight" class="btn" role="button" aria-label="小夜燈" aria-pressed="false" tabindex="0" transform="translate(196 0)">
+  <rect class="hit" x="-66" y="-34" width="132" height="68" rx="28"/>
+  <g class="press"><rect id="nightBg" x="-60" y="-24" width="120" height="48" rx="24" fill="#e6eff5" stroke="#d6e1e9" stroke-width="2.5"/>
+  <use href="#moon" id="nightMoon" transform="translate(-36 0) scale(.72)" fill="#7995ad"/><text id="nightText" x="13" y="8" font-size="21" fill="#64809a">小夜燈</text></g>
+ </g>
+</g>
+<g id="actions" transform="translate(1291 89)">
+ <g id="sound" class="btn" role="button" aria-label="音效" aria-pressed="true" tabindex="0">
+  <circle class="hit" r="36"/>
+  <g class="press" filter="url(#lift)">
+   <circle r="26" fill="#fff7e5" stroke="#e8d9bd" stroke-width="2"/>
+   <path d="M-15-5H-9L-3-10Q0-13 0-9V9Q0 13-3 10L-9 5H-15Z" fill="#9f8054"/>
+   <g fill="none" stroke="#9f8054" stroke-width="2.9"><path id="loud" d="M5-6Q11 0 5 6M10-10Q19 0 10 10"/><path id="muted" d="M5-5L15 5M5 5L15-5" display="none"/></g>
+  </g>
+ </g>
+ <g id="hint" class="btn" role="button" tabindex="0" aria-label="提示" transform="translate(84 0)">
+  <circle class="hit" r="48"/>
+  <g class="press" filter="url(#shadow)">
+   <circle r="40" fill="#ffcf6b"/>
+   <path d="M-11-11Q-10-21 1-21C15-21 16-7 8-2Q-1 3 0 7" stroke="#ba7b23" stroke-width="7" fill="none"/>
+   <circle cy="19" r="4.8" fill="#ba7b23"/>
+  </g>
+ </g>
+ <g id="reset" class="btn" role="button" aria-label="重置，按住 0.8 秒" tabindex="0" transform="translate(205 0)">
+  <circle r="68" class="hit"/>
+  <circle r="60" fill="#fff9ec" filter="url(#lift)"/>
+  <circle r="46" fill="url(#coral)"/>
+  <circle id="holdRing" r="54" stroke="#f4b956" stroke-width="7.5" fill="none" transform="rotate(-90)" visibility="hidden"/>
+  <text y="2" font-size="26" fill="#fffdf3">重置</text><text y="22" font-size="14.5" fill="#fffdf3">按住 0.8 秒</text>
+ </g>
+</g>
+<g id="tray" transform="translate(800 201)">
+ <rect x="-339" y="-49" width="678" height="98" rx="22" fill="#fbf1db" stroke="#eadcc3" stroke-width="2.8"/>
+ <g id="slots"></g><g id="badges"></g>
+</g>
+<g id="coach" transform="translate(1314 321)">
+ <g id="bubble" filter="url(#lift)">
+  <path d="M20 3H198Q226 3 226 31V54Q226 81 199 81H69L69 104L43 81H20Q-7 81-7 54V31Q-7 3 20 3Z" fill="#fff9ea" stroke="#e6d6b8" stroke-width="3"/>
+  <text id="tip" x="110" y="52" font-size="25">連起來找影子！</text>
+ </g>
+ <g id="bird" transform="translate(0 122)" class="btn" tabindex="0" role="button" aria-label="小大嘴鳥">
+  <rect class="hit" x="0" y="-3" width="253" height="247" rx="48"/>
+  <g id="plume">
+   <path d="M181 157L250 240Q249 253 227 247Q212 255 203 239L165 182Z" fill="#26394b"/>
+   <path d="M108 87C110 53 104 15 133 7Q176-3 190 39C196 55 189 71 206 93Q234 137 210 179Q179 198 133 171Q95 147 108 87" fill="#293d50"/>
+   <path d="M128 18Q169 5 172 43Q176 73 158 91Q149 119 127 125Q106 132 105 105Q113 86 111 65Z" fill="#fff0cc"/>
+   <path d="M112 91Q107 103 108 118Q138 129 151 103Q137 147 114 139Q105 124 104 103Z" fill="#fceac3"/>
+   <path d="M111 75Q125 75 129 56Q151 61 162 48Q171 20 133 13Z" fill="#f6b145"/>
+   <path d="M5 88Q-1 48 39 28Q78 8 124 9Q131 62 108 78Q34 68 5 88" fill="#f8b648"/>
+   <path d="M5 88Q0 53 39 28Q51 37 50 75Q23 77 5 88" fill="#f58356"/>
+   <path d="M5 88Q35 46 124 56Q117 70 108 78Q36 68 5 88" fill="#f0983d"/>
+   <path d="M5 88Q19 67 48 61L52 75Q19 80 5 88" fill="#db5f4c"/>
+   <path d="M9 81Q40 46 125 55Q42 53 9 81" fill="#bd6941"/>
+   <path d="M11 55Q39 11 123 9L124 13Q57 16 11 55" fill="#ffd57b"/>
+   <circle cx="148" cy="37" r="12.5" fill="#fff9ec"/>
+   <g transform="translate(149 37)">
+    <g id="eye"><ellipse rx="8" ry="9.5" fill="#243442"/><circle cx="-2.1" cy="-3.8" r="2.6" fill="white"/></g>
+    <path id="smile" d="M-7 2Q0-9 7 2" stroke="#283b4b" stroke-width="3.8" fill="none"/>
+   </g>
+   <g id="wing">
+    <path d="M165 107C175 69 223 89 241 184Q179 176 165 130Q162 119 165 107" fill="#42566a"/>
+    <path d="M177 110Q188 84 211 115Q192 97 177 110" fill="#586f81"/>
+   </g>
+  </g>
+  <g fill="#8f9b4f">
+   <path d="M53 166Q184 186 373 207L374 226Q192 198 53 172Z"/>
+   <path d="M74 170Q39 183 3 161Q43 140 74 170M94 175Q56 178 55 128Q89 143 94 175M97 175Q87 216 47 216Q55 186 97 175"/>
+  </g>
+  <g fill="#ef9c3a"><path id="foot" d="M129 189Q125 175 137 174Q156 174 152 192L144 186Q144 194 138 193L135 185L133 191Z"/><use href="#foot" transform="translate(35 5)"/></g>
+ </g>
+ <g id="totalGroup" transform="translate(122 385)">
+  <rect x="-108" y="-27" width="216" height="54" rx="27" fill="#fff2d9" stroke="#e8d7b7" stroke-width="3"/>
+  <text id="total" y="8" aria-live="polite" font-size="23.5">已配對 0 / ∞</text>
+ </g>
+</g>
+<g id="field"></g>
+<g id="lights" class="pass"></g>
+<g id="drag" class="pass"></g>
+<g id="flying" class="pass"></g>
+<g id="victory" display="none" transform="translate(800 522)">
+ <g id="bigStars"></g>
+ <g id="next" class="btn" transform="translate(0 85)" role="button" tabindex="0" aria-label="下一題">
+  <rect x="-172" y="-63" width="344" height="126" rx="63" class="hit"/>
+  <g class="press" filter="url(#shadow)">
+   <rect x="-155" y="-51" width="310" height="102" rx="51" fill="url(#teal)" stroke="#fffdf5" stroke-width="8"/>
+   <text x="-16" y="14" font-size="39" fill="#fffef4">下一題</text>
+   <path d="M73-17L99 0L73 17Z" fill="#fffef4" stroke="#fffef4" stroke-width="4"/>
+  </g>
+ </g>
+</g>
+<g id="fx" class="pass"></g>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body>
+</html>

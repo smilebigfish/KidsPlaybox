@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>小企鵝轉轉軌道站</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="live" role="status" aria-live="polite"></div>
+<svg id="game" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="小企鵝轉轉軌道站">
+<defs>
+ <pattern id="paper" width="50" height="50" x="2" y="0" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2.35" fill="#e8e0d0"/></pattern>
+ <linearGradient id="banner" x2="0" y2="1"><stop stop-color="#ffda83"/><stop offset="1" stop-color="#fac666"/></linearGradient>
+ <linearGradient id="choice" x2="0" y2="1"><stop stop-color="#529fd1"/><stop offset="1" stop-color="#3885bd"/></linearGradient>
+ <linearGradient id="tray" x2=".25" y2="1"><stop stop-color="#d7eef2"/><stop offset=".65" stop-color="#cde8f0"/><stop offset="1" stop-color="#c4e2ea"/></linearGradient>
+ <linearGradient id="ice" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf7fb"/></linearGradient>
+ <linearGradient id="blue" x2=".1" y2="1"><stop stop-color="#5ba7d9"/><stop offset="1" stop-color="#3d83be"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff5a6"/><stop offset="1" stop-color="#ffc047"/></linearGradient>
+ <linearGradient id="frost" x1=".24" y1="0" x2=".7" y2="1"><stop stop-color="white" stop-opacity=".73"/><stop offset=".55" stop-color="white" stop-opacity=".29"/><stop offset="1" stop-color="white" stop-opacity=".05"/></linearGradient>
+ <linearGradient id="coat" x2=".75" y2="1"><stop stop-color="#465e78"/><stop offset="1" stop-color="#293f5a"/></linearGradient>
+ <linearGradient id="scarf" x2=".2" y2="1"><stop stop-color="#ff9381"/><stop offset="1" stop-color="#ef6559"/></linearGradient>
+ <radialGradient id="lamp" cy=".67" r=".73"><stop stop-color="#fffbd9"/><stop offset=".65" stop-color="#ffe28a"/><stop offset="1" stop-color="#ffb04d"/></radialGradient>
+ <radialGradient id="light"><stop stop-color="#ffdf78" stop-opacity=".92"/><stop offset="1" stop-color="#ffe28a" stop-opacity="0"/></radialGradient>
+ <filter id="soft" x="-40%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feDropShadow dy="5" stdDeviation="4" flood-color="#84673f" flood-opacity=".15"/></filter>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feDropShadow dy="5" stdDeviation="4" flood-color="#39617c" flood-opacity=".21"/></filter>
+ <filter id="shine" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feDropShadow stdDeviation="6" flood-color="#ffc439" flood-opacity=".85"/></filter>
+ <path id="spark" d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z"/>
+ <path id="star" d="M-2-15Q0-19 2-15L6-6 16-5Q20-4 17-1L9 6 11 16Q11 19 8 17L0 12-9 17Q-12 19-11 15L-9 6-17-1Q-20-4-16-5L-6-6Z"/>
+ <g id="crystal" fill="none" stroke="currentColor" stroke-width="3.8">
+   <path id="twig" d="M0-24V24M-6-18L0-12 6-18M-6 18L0 12 6 18"/>
+   <use href="#twig" transform="rotate(60)"/><use href="#twig" transform="rotate(-60)"/>
+ </g>
+ <g id="station" stroke="#2d5778" stroke-width="3.4">
+   <path d="M-50-17H50V48H-50Z" fill="#ffd279"/>
+   <path d="M-48-9H48" stroke="#e8a759" stroke-width="10"/>
+   <path d="M-59-12L-48-34H48L59-12Z" fill="#ff9956"/>
+   <path d="M-47-30H47" stroke="#ffc288" stroke-width="4"/>
+   <path d="M-22 47V-39L0-54 22-39V47" fill="#ffedb9"/>
+   <path d="M-27-38L0-57 27-38" stroke-width="10" fill="none"/>
+   <path d="M-27-38L0-57 27-38" stroke="#ffab5d" stroke-width="4.5" fill="none"/>
+   <path d="M-14 46V25A14 14 0 0 1 14 25V46Z" fill="#345879" stroke="#fff4d5" stroke-width="5"/>
+   <path d="M-9 46L-6 33M9 46L6 33" stroke="#79cde5"/>
+   <path id="window" d="M-44 29V16A7 7 0 0 1-30 16V29Z" fill="url(#blue)"/>
+   <use href="#window" x="74"/>
+   <rect x="-57" y="42" width="114" height="10" rx="3" fill="#bed3db"/>
+   <g transform="translate(0 -23)" fill="#2b506c" stroke="none">
+    <path d="M-6-11L-4-15H4L6-11Z"/>
+    <rect x="-10.5" y="-11" width="21" height="22" rx="5"/>
+    <rect x="-7" y="-7.5" width="14" height="9" rx="1.8" fill="#e2fbff"/>
+    <circle cx="-5" cy="6" r="1.8" fill="#ffdd76"/><circle cx="5" cy="6" r="1.8" fill="#ffdd76"/>
+    <path d="M-5 10L-10 16M5 10L10 16M-7 14H7" stroke="#2b506c" stroke-width="3.2"/>
+   </g>
+ </g>
+</defs>
+<g pointer-events="none">
+ <rect x="-3200" y="-3200" width="8000" height="7300" fill="#faf7f0"/>
+ <rect x="-3200" y="-3200" width="8000" height="7300" fill="url(#paper)"/>
+ <g id="flakes" color="#d5e6e6" opacity=".76">
+  <use href="#crystal" transform="translate(151 401) rotate(14) scale(.94)"/>
+  <use href="#crystal" transform="translate(270 726) rotate(-10) scale(1.28)"/>
+  <use href="#crystal" transform="translate(988 118) rotate(17) scale(.74)"/>
+  <use href="#crystal" transform="translate(1506 299) rotate(-12) scale(.72)"/>
+  <use href="#spark" fill="#eac988" transform="translate(100 643)"/>
+  <use href="#spark" fill="#eac988" transform="translate(302 343) scale(.7)"/>
+  <use href="#spark" fill="#eac988" transform="translate(1512 536) scale(.8)"/>
+ </g>
+</g>
+<g id="heading">
+ <rect id="ribbon" x="-900" y="0" width="1382" height="85" rx="42.5" fill="url(#banner)"/>
+ <text x="246" y="59" style="font-size:46px;letter-spacing:1.85px;fill:#573b24;stroke:#573b24;stroke-width:.55px">小企鵝轉轉軌道站</text>
+ <g id="modes" transform="translate(0 127)" role="group" aria-label="難度">
+  <g id="diffPlaque" class="mode active" role="button" tabindex="0" transform="translate(104 0)" aria-label="目前難度普通，點一下選擇難度"><rect class="hit" x="-66" y="-38" width="132" height="76"/><g class="tap"><rect class="rim" x="-52" y="-23" width="104" height="46" rx="23"/><text id="diffLabel" y="9">普通</text></g></g>
+  <g transform="translate(212 0)" id="stars"><g><use href="#star" class="star"/></g><g transform="translate(42)"><use href="#star" class="star"/></g><g transform="translate(84)"><use href="#star" class="star"/></g></g>
+ </g>
+</g>
+<g id="controls">
+ <g id="audio" role="button" tabindex="0" aria-label="音效" aria-pressed="true" transform="translate(-353 0)">
+  <title>音效開關</title><circle r="52" class="hit"/><g class="tap">
+   <circle class="rim" r="38" fill="#fffaf0" stroke="#d6c8b2" stroke-width="3" filter="url(#soft)"/>
+   <path d="M-20-7H-12L0-17V17L-12 7H-20Z" fill="#997f61" stroke="#997f61" stroke-width="4"/>
+   <g stroke="#997f61" stroke-width="4.5" fill="none"><path id="waves" d="M8-9Q16 0 8 9M15-16Q29 0 15 16"/><path id="mute" display="none" d="M9-7L22 7M9 7L22-7"/></g>
+  </g>
+ </g>
+ <g id="fresh" role="button" aria-label="換題" tabindex="0" transform="translate(-245 0)">
+  <title>換一題</title><circle r="56" class="hit"/><g class="tap">
+   <circle class="rim" r="42" fill="#fffaf0" stroke="#d6c8b2" stroke-width="3" filter="url(#soft)"/>
+   <text y="9" font-size="25" style="fill:#80694f">換題</text>
+  </g>
+ </g>
+ <g id="hint" role="button" aria-label="提示" tabindex="0" transform="translate(-127 0)">
+  <title>提示</title><circle r="60" class="hit"/><g class="tap">
+   <circle class="rim" r="46" fill="#fffaf0" stroke="#d6c8b2" stroke-width="3" filter="url(#soft)"/>
+   <text y="20" font-size="60" style="fill:#a48d6f;stroke:#a48d6f;stroke-width:2">?</text>
+  </g>
+ </g>
+ <g id="reset" role="button" aria-label="按住 0.8 秒重置" tabindex="0">
+  <circle r="70" class="hit"/><circle class="rim" r="48" fill="#fffaf0" stroke="#cbbb9f" stroke-width="3.5" filter="url(#soft)"/>
+  <circle id="ring" r="54" transform="rotate(-90)" visibility="hidden"/>
+  <text y="10" font-size="28">重置</text><text y="84" font-size="20" style="fill:#806e57;font-weight:500">按住 0.8 秒</text>
+ </g>
+</g>
+<g id="board" role="group" aria-label="軌道棋盤"></g>
+<g id="friend" pointer-events="none">
+ <g id="bubble">
+  <path d="M-113-38H113Q140-38 140-11V11Q140 38 113 38H16L0 58-16 38H-113Q-140 38-140 11V-11Q-140-38-113-38Z" fill="#fffefa" stroke="#d5c6ae" stroke-width="3.2" filter="url(#soft)"/>
+  <text id="speech" y="10" x="4" font-size="26">轉動軌道連通冰屋！</text>
+ </g>
+ <g id="penguin">
+  <ellipse cx="0" cy="126" rx="94" ry="15" fill="#cee4e6"/>
+  <g id="hop">
+   <g stroke="#283e55" stroke-width="3.6" fill="#ffbd56">
+    <path id="foot" d="M-46 104Q-78 122-55 123Q-55 137-39 128Q-29 138-19 114Z"/>
+    <use href="#foot" transform="scale(-1 1)"/>
+   </g>
+   <g id="pengBody">
+    <g stroke="#293f58" stroke-width="4" fill="url(#coat)">
+     <path d="M-47-21Q-83 3-101 45C-118 86-69 52-56 32Z"/>
+     <path id="wing" d="M46-21Q85 5 103 45C118 86 71 52 56 32Z"/>
+     <path d="M-54-25C-96 53-75 117 0 117C75 117 96 53 54-25Z"/>
+     <path d="M-62-24C-90-74-54-137 0-137C55-137 91-74 62-24Q0 14-62-24Z"/>
+    </g>
+    <path d="M-39-7C-73 61-55 108 0 108C55 108 73 61 39-7Z" fill="#fff9e9"/>
+    <path d="M0-71C-11-113-58-107-59-62C-60 3 60 3 59-62C58-107 11-113 0-71Z" fill="#fff9e9"/>
+    <path d="M-40-116Q-26-128-8-128" fill="none" stroke="#69849b" stroke-width="5" opacity=".59"/>
+    <g fill="#f8ad9b" opacity=".68"><ellipse cx="-41" cy="-54" rx="10" ry="5"/><ellipse cx="41" cy="-54" rx="10" ry="5"/></g>
+    <g transform="translate(0 -69)">
+     <g id="eyes" fill="#24394c"><ellipse cx="-31" rx="7.2" ry="10"/><ellipse cx="31" rx="7.2" ry="10"/><circle cx="-33" cy="-4" r="2.35" fill="white"/><circle cx="29" cy="-4" r="2.35" fill="white"/></g>
+     <path id="happy" d="M-41 3Q-31-13-21 3M21 3Q31-13 41 3" fill="none" stroke="#263c51" stroke-width="5"/>
+    </g>
+    <path d="M-17-55Q0-75 17-55Q0-31-17-55Z" fill="#ffc454" stroke="#293f58" stroke-width="3.4"/>
+    <path d="M-15-55Q0-48 15-55" fill="none" stroke="#916237" stroke-width="2.8"/>
+    <path d="M13-3Q22 14 19 44Q19 50 25 49L47 46Q53 45 51 38L44-6Z" fill="url(#scarf)" stroke="#283f56" stroke-width="3.6"/>
+    <path d="M22 35L48 31" stroke="#ffb499" stroke-width="5"/>
+    <path d="M-58-35Q0-10 58-35Q65-39 68-29L70-17C70-3 25 5 0 5S-70-3-70-17L-68-29Q-65-39-58-35Z" fill="url(#scarf)" stroke="#293f58" stroke-width="3.8"/>
+    <path d="M-57-28Q-36-19-17-18" stroke="#ffb09b" stroke-width="4" fill="none"/>
+   </g>
+  </g>
+ </g>
+ <g id="countBadge"><rect x="-96" y="-29" width="192" height="58" rx="29" fill="#fffbf0" stroke="#d3c4ae" stroke-width="3.2"/><text id="count" y="11" font-size="30">已連 3 / 5</text></g>
+</g>
+<g id="next" role="button" tabindex="0" aria-label="下一題">
+ <rect class="hit" x="-119" y="-47" width="238" height="94"/>
+ <g class="tap"><rect class="rim" x="-105" y="-33" width="210" height="66" rx="33" fill="url(#banner)" stroke="#efa847" stroke-width="3" filter="url(#soft)"/><text x="-13" y="11" font-size="30">下一題</text><path d="M54-10L65 0 54 10" stroke="#754821" stroke-width="5" fill="none"/></g>
+</g>
+<g id="party" pointer-events="none"></g>
+</svg>
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="main.js"></script>
+<script src="../../shared/shell/back-pill.js" defer data-pos="bottom-left"></script>
+</body>
+</html>
