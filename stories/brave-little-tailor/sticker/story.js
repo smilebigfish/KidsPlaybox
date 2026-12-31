@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const tl=(a,b,x,o={})=>Q('c_bo.'+a,x,{y:975,s:.62,ts:1.1,a:{p:['c_bo.'+b,'c_bo.'+a],sp:.8,hop:[1,8]},f:{p:['c_bo.'+b,'c_bo.'+a],sp:3,w:[.3,4.8],hop:[4,30,.3,3.6]},snd:[['tweet',[.3,.8],760]],...o});
 const gi=(a,b,x,o={})=>Q('j_g.'+a,x,{y:975,s:.95,ts:1.05,a:{p:['j_g.'+b,'j_g.'+a],sp:.7},f:{p:['j_g.'+b,'j_g.'+a],sp:2,w:[.4,4.8],hop:[2,14,.4,3]},snd:[['hey',[.5],110],['hey',[1.4],98]],...o});
@@ -30,7 +30,7 @@ const fl=(x,y,o={})=>th('flies',x,{y,s:.8,a:{p:['flies.b','flies'],sp:6,hop:[2,1
 const bt=(x,y,o={})=>th('belt',x,{y,s:.66,f:{p:['belt.b','belt'],sp:3,w:[.3,5],hop:[3,20,.3,3]},snd:[['win',[.4]]],...o});
 const bo=(x,o={})=>th('boar',x,{s:.78,a:{p:['boar.b','boar'],sp:2},f:{p:['boar.b','boar'],sp:7,w:[.3,4.8],kf:[[0,0,0],[1.6,-110,0],[3.2,-110,0],[5,0,0]]},snd:[['wood',[.3,.5,.7,.9,1.1,1.3],180],['hey',[1.8],120]],...o});
 const ht=(x,o={})=>Q('hut',x,{y:975,s:.6,a:{p:['hut'],sp:1},f:{p:['hut','hut.b'],sp:2,w:[.3,4]},snd:[['wood',[.3,1.3],120]],...o});
-KIT({side:'#8a5a3a',tray:'#f8ecd8',seek:['button','button.w',.66],pages:[
+KIT({side:'#8a5a3a',tray:'#f8ecd8',pages:[
 P(1315,{tailor:tl('stand','joy',785),sew:th('sew',1070,{s:.68}),bird:bird(785,420),bfly:bfly()},[W('縫呀縫',990,500,.4,4,'blue'),['notes',800,560,.4,4]]),
 P(700,{bread:th('bread',980,{f:{p:['bread.b','bread'],sp:2,w:[.3,4.8]},snd:[['note',[.4],784],['note',[1.2],880]]}),tailor:tl('think','stand',800),flies:fl(1120,600),frog:frog(1270,{y:992,s:.46})},[W('好香喔',980,480,.4,2.8,'red'),W('嗡嗡嗡',1140,460,2,5,'blue')]),
 P(1315,{tailor:tl('point','think',815,{f:{p:['c_bo.point','c_bo.joy'],sp:4,w:[.3,3.6],hop:[4,30,.3,3]},snd:[['wood',[.6],90],['win',[1.4]]]}),flies:fl(1060,620,{f:{p:['flies.b','flies'],sp:14,w:[.3,4],kf:[[0,0,0],[.6,0,0],[1.4,150,-190],[3.2,150,-190],[5,0,0]]}}),bread:th('bread',980),bird:bird(1210,430)},[W('啪！',960,640,.6,2.8,'red'),['spark',990,660,.6,2.6,150],W('七個！',820,450,2.4,5,'gold')]),

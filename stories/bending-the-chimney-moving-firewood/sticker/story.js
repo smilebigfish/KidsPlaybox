@@ -1,0 +1,65 @@
+{
+const Q=(img,x,o={})=>({img,x,...o});
+// 人物：C(前綴,姿勢,另一個姿勢,x)
+const C=(p,k,b,x,o={})=>Q(p+'.'+k,x,{y:945,s:.55,a:{p:[p+'.'+b,p+'.'+k],sp:2.2},f:{p:[p+'.'+b,p+'.'+k],sp:2.4,w:[.4,4.8]},snd:[['note',[.3,.9],440]],...o});
+const WK=(p,x,o={})=>C(p,'walk','walk2',x,{a:{p:[p+'.walk2',p+'.walk'],sp:3,hop:[2,20]},f:{p:[p+'.walk2',p+'.walk'],sp:5,w:[.3,4.8],kf:[[0,0,0],[1.6,80,0],[3.4,-60,0],[4.8,0,0]]},snd:[['wood',[.3,.8,1.3,1.8,2.3],220]],...o});
+const JP=(p,x,o={})=>C(p,'joy','joy2',x,{a:{p:[p+'.joy2',p+'.joy'],sp:4,hop:[2,40]},f:{p:[p+'.joy2',p+'.joy'],sp:4,w:[.3,5],hop:[5,26,.3,4.8]},snd:[['laugh',[.3]]],...o});
+// 東西：T(名字,x)，名字和名字.b 兩格
+const T=(k,x,o={})=>Q(k,x,{y:968,s:.7,ts:1.15,a:{p:[k+'.b',k],sp:2.4},f:{p:[k+'.b',k],sp:3,w:[.3,5],hop:[2,18,.3,3]},snd:[['wood',[.3,.7],420]],...o});
+// 指定兩格的動物或角色：A(圖1,圖2,x)
+const A=(i,j,x,o={})=>Q(i,x,{y:968,s:.7,ts:1.2,a:{p:[j,i],sp:1.8,hop:[1,24]},f:{p:[j,i],sp:3,w:[.3,5],hop:[3,24,.3,3.6]},snd:[['note',[.3,.8],520]],...o});
+// 天上飛的
+const F=(i,j,x,y,o={})=>Q(i,x,{y,s:.7,ts:1.25,a:{p:[j,i],sp:5,hop:[3,30,.2,1.7]},f:{p:[j,i],sp:6,w:[.3,5],kf:[[0,0,0],[1.3,110,-50],[2.8,-40,-70],[4,-90,-30],[5.2,0,0]]},snd:[['tweet',[.3,.9]]],...o});
+const bird=(x=790,y=440,o={})=>F('bird','bird.f',x,y,{s:.66,...o});
+const bfly=(x=1200,y=430,o={})=>F('bfly','bfly.b',x,y,{s:.66,f:{p:['bfly.b','bfly'],sp:6,w:[.3,5],kf:[[0,0,0],[1.4,-110,-70],[3,-190,20],[4.2,-90,-30],[5.2,0,0]]},snd:[['tweet',[.4],900]],...o});
+const frog=(x,o={})=>A('frog','frog.p',x,{y:988,s:.46,ts:1.5,snd:[['wood',[.3,.9],220]],...o});
+const dog=(x,o={})=>Q('wf.dog',x,{y:975,s:.46,ts:1.3,a:{hop:[2,40],wig:[9]},f:{hop:[6,24,.3,4.6],wig:[6,.3,4.8]},snd:[['hey',[.3],420],['hey',[.6],460]],...o});
+const cat=(x,o={})=>Q('wf.cat',x,{y:988,s:.42,ts:1.4,a:{hop:[1,60],wig:[8]},f:{hop:[3,30,.6,4],wig:[10,.3,4.8]},snd:[['blip',[.3]],['tweet',[.6],600]],...o});
+const sheep=(x,o={})=>A('wf.sh.stand','wf.sh.happy',x,{y:988,s:.42,snd:[['note',[.3,.9],392]],...o});
+const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:['sun.o','sun'],sp:3,w:[.3,5],wig:[8,.3,4.8]},snd:[['note',[.3,1],880]],...o});
+const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
+const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
+// 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
+//h
+KPBKit.PROP.lan=[{swing:.2,fx:['bell']},1];KPBKit.PROP.jr=[{hop:22,fx:['wood']},1];KPBKit.PROP['wf.cat']=[{hop:24,fx:['tweet']},.46];
+const air=(p,a,d=[])=>Object.assign(p,{air:a,dec:d});
+const per=(n,s)=>(k,b,x,o={})=>C(n,k,b,x,{s,y:958,...o}),dad=per('dad',.63),kid=per('kid',.5),an=per('an',.59),un=per('un',.62),anh=per('anh',.59),unh=per('unh',.62),ped=per('ped',.63);
+const th=(n,x,o={})=>T(n,x,{y:972,s:.7,ts:1.1,...o});
+// 屋頂煙囪、牆角木柴：當貼紙或當背景都在同一個位置
+const CX=1105,CY=566,WX=1262,WY=915;
+const ch=(n,o={})=>Q(n,CX,{y:CY,s:.78,ts:1.25,a:{p:[n+'.b',n],sp:5,w:[.2,1.9]},f:{p:[n]},snd:[['wood',[.3,.7],300]],...o});
+const wood=(o={})=>th('wood',WX,{y:WY,s:.6,ts:1.15,a:{p:['wood.b','wood'],sp:6},f:{p:['wood']},...o});
+const dch=n=>({img:n,x:CX,y:CY,s:.78}),dwd=(n='wood')=>({img:n,x:WX,y:WY,s:.6}),far={img:'wood',x:708,y:836,s:.42};
+const moon=(x,y,o={})=>Q('tu.moon',x,{y,s:.7,ts:1.2,a:{wig:[9]},f:{wig:[6,.3,4.8]},snd:[['bell',[.3,.9]]],...o});
+const ember=(o={})=>Q('ember',1232,{y:440,s:.72,ts:1.35,a:{p:['ember.b','ember'],sp:5,hop:[2,26]},f:{p:['ember.b','ember'],sp:5,w:[.3,5]},snd:[['blip',[.3,.6,.9],800]],...o});
+const bub=(n,x,y,o={})=>Q(n,x,{y,s:.66,ts:1.05,a:{p:[n+'.b',n],sp:3},f:{p:[n+'.b',n],sp:2.5,w:[.3,5]},snd:[['puff',[.3]],['note',[.8,1.2],880]],...o});
+// 煙囪的煙：一直慢慢飄
+const m=(e,a,b)=>e>=a&&e<b;
+KPBKit.FX.smoke=(A,t,x,y)=>{if(thumb)return;for(let i=0;i<4;i++){const k=(A.t*.16+i/4+.1)%1;KPBKit.fade(A,Math.sin(k*Math.PI)*.85,()=>A.put('puff',x+Math.sin(k*4+i)*14+k*34,y-k*120,.35+k*.5));}};
+// 火星從煙囪口沿弧線掉到木柴
+KPBKit.FX.sparks=(A,t,a,b,n=7,x1=WX,y1=780)=>{if(!m(t,a,b)||thumb)return;for(let i=0;i<n;i++){const d=(b-a)*.45,s=a+(b-a-d)*i/(n-1||1);if(t<s||t>s+d)continue;const k=(t-s)/d,x=CX+(x1+(i%3-1)*44-CX)*k,y=390+(y1-390)*k*k-Math.sin(k*Math.PI)*90;KPBKit.fade(A,Math.min(1,(1-k)*6),()=>A.put('em',x,y,1.1,k*300));}};
+KPBKit.FX.wind=(A,t,a,b)=>{if(!m(t,a,b)||thumb)return;const c=A.c;c.save();c.globalAlpha*=hump(a,a+.4,b-.5,b,t)*.8;c.strokeStyle='#dfe8f8';c.lineWidth=8;c.lineCap='round';for(let i=0;i<5;i++){const u=((t-a)*.55+i*.23)%1,x=520+u*900,y=340+i*92;c.globalAlpha=Math.sin(u*Math.PI)*.75*hump(a,a+.4,b-.5,b,t);c.beginPath();c.moveTo(x-130,y);c.bezierCurveTo(x-60,y-26,x-10,y+20,x+50,y-6);c.bezierCurveTo(x+96,y-28,x+76,y-62,x+48,y-44);c.stroke();}c.restore();};
+// 木柴上的火：貼好演到 b 秒以後就熄了，不再回來
+KPBKit.FX.burn=(A,t,b)=>{if(t>b-1.2)A.put('woodb',WX,WY,.684);if(t>=b)return;const z=t>b-1.6?1-ss(b-1.6,b,t)*.95:1;A.put(Math.floor(A.t*5)%2?'fire.b':'fire',WX,812,.78*z);};
+KPBKit.FX.steam=(A,t,x,y,a,b,w=34,h=190,z=.6)=>{if(!m(t,a,b)||thumb)return;for(let i=0;i<5;i++){const k=((t-a)*.5+i/5)%1;KPBKit.fade(A,Math.sin(k*Math.PI)*hump(a,a+.4,b-.4,b,t),()=>A.put('puff',x+(i-2)*w+Math.sin(k*5+i)*w*.47,y-k*h,z+k*z*1.17));}};
+KPBKit.FX.pop=(A,t,n,x,y,s,a,b)=>{const k=hump(a,a+.4,b-.4,b,t);if(k>0&&!thumb)A.put(n,x,y,s*k);};
+// 火星走到彎彎的地方，停住、滅掉
+KPBKit.FX.stuck=(A,t,a,b)=>{if(!m(t,a,b)||thumb)return;for(let i=0;i<3;i++){const d=(b-a)/3,s=a+i*d;if(t<s||t>s+d)continue;const k=(t-s)/d;KPBKit.fade(A,Math.min(1,(1-k)*3),()=>A.put('em',CX+8*Math.sin(k*30)*(k>.4?1:0),CY-10-Math.min(k/.4,1)*62,1.5*(k>.6?1-(k-.6)*1.8:1),0));}};
+const up=['smoke',CX,382],upb=['smoke',CX+75,390],sunny=[['note',[.5],523],['note',[1.1],659],['note',[1.7],784]],low=[['note',[.5],330],['note',[1.3],294],['note',[2.2],247]];
+KIT({side:'#3f7a8a',tray:'#f6ecd0',pages:[
+air(P(1330,{ch:ch('chs'),dad:dad('hold2','joy',800,{a:{p:['dad.joy','dad.joy2'],sp:3,hop:[2,34]},f:{p:['dad.joy','dad.joy2'],sp:3,w:[.4,4.8],hop:[4,30,.5,4.2]},snd:[['laugh',[.4]]]}),kid:kid('wave','wave2',1000,{f:{p:['kid.joy','kid.joy2'],sp:4,w:[1.4,5],hop:[4,40,1.5,4.8]}}),wood:wood()},[up,W('蓋好了！',800,420,.4,2.4,'gold'),W('請大家吃包子！',930,440,2.5,5.2,'red'),['confetti',.4,4.4]],sunny),[['cloud',960,190,.6],['cloud',1270,210,.6],['bird',830,300,.45]]),
+air(P(662,{stove:Q('stove',1010,{y:975,s:.84,ts:.82,a:{p:['stove.b','stove'],sp:6},f:{p:['stove.b','stove'],sp:6,w:[.3,5]},snd:[['puff',[.3,.8,1.3]]]}),dad:dad('point','hold',748,{f:{p:['dad.point2','dad.point'],sp:2,w:[.3,4.8]},snd:[['hey',[.3],220]]}),kid:kid('hold','clap',1262,{f:{p:['kid.clap','kid.joy'],sp:3,w:[.8,4.8],hop:[3,30,1,4]},snd:[['laugh',[.4]]]}),lan:Q('lan',1300,{y:560,s:.9,ts:1.3,a:{wig:[12]},f:{wig:[10,.3,4.8]},snd:[['bell',[.3]]]})},[['steam',1010,640,.4,5],W('呼呼呼',800,500,.4,2.4,'blue'),W('好香喔！',1130,570,2.2,4.8,'gold')],sunny),[['jr',730,431,.5],['jr',815,431,.5]]),
+air(P(660,{ped:ped('point','stand',980,{f:{p:['ped.point2','ped.point'],sp:2,w:[.3,4.8]},snd:[['hey',[.3],240]]}),em:ember(),wood:wood(),kid:kid('stand','oh',760,{a:{p:['kid.oh'],w:[.3,2]},f:{p:['kid.oh'],w:[1.4,5]},snd:[['hey',[.4],420]]})},[up,['sparks',.4,4.8],W('你們看！',900,450,.4,2.6,'blue'),W('好危險！',900,540,2.7,5,'red')],[['blip',[.5,1.2,1.9,2.6,3.3],820]]),[['cloud',720,210,.7],['cloud',990,190,.5],['bird',800,330,.45]],[dch('chs')]),
+air(P(1000,{ped:ped('wave','point',760,{f:{p:['ped.point','ped.wave2'],sp:1.2,w:[.3,4.8]},snd:[['hey',[.3],240]]}),ba:bub('bubA',790,540,{s:.68}),bb:bub('bubB',1222,346,{s:.63}),dad:dad('hold','wave',1130,{a:{p:['dad.wave','dad.wave2'],sp:3},f:{p:['dad.wave','dad.wave2'],sp:3,w:[1.8,4.8]},snd:[['laugh',[.4]]]})},[W('改彎、搬遠！',845,295,.4,2.4,'blue'),W('不用啦！',1185,545,2.5,5,'red')],sunny),[['cloud',1000,180,.55],['bfly',960,760,.4]],[dch('chs'),dwd()]),
+air(P(1335,{kid:Q('kid.log',985,{y:958,s:.54,a:{p:['kid.log2','kid.log'],sp:3,kf:[[0,0,0],[1.1,-46,0],[2.2,0,0]],hop:[4,14,.1,2.1]},f:{seq:[[.2,'kid.log'],[.7,'kid.log2'],[1.2,'kid.log'],[1.7,'kid.log2'],[2.2,'kid.log'],[2.7,'kid.log2']],end:4.8,kf:[[0,0,0],[2.2,-60,0],[4.8,0,0]],hop:[5,14,.2,2.4]},snd:[['wood',[.3,.9,1.5],220]]}),logs:th('logs',745,{y:975,s:.6}),wood:wood(),dog:dog(1140,{y:978})},[up,W('嘿咻！',900,560,.4,2.4,'gold'),W('好重喔……',960,560,2.8,5.2,'blue')],[['wood',[.4,1,1.6,2.2],240],['note',[3],294]]),[['cloud',960,200,.6],['cloud',1280,220,.6],['bird',860,330,.45]],[dch('chs')]),
+air(P(662,{moon:moon(735,300),em:ember(),wood:wood(),kid:kid('think','oh',900,{a:{p:['kid.sad2','kid.think'],sp:1.4},f:{seq:[[3.2,'kid.oh']],end:5.4},snd:[['note',[.4],330]]})},[up,['wind',.2,4.4],['sparks',.6,3.8,11],['steam',WX,790,2.8,5.6],W('呼！呼！',880,430,.4,2.8,'blue'),W('冒煙了！',1110,690,3,5.4,'red')],low),[['cloud',990,190,.6],['wf.cat',700,900,.42]],[dch('chs')]),
+air(P(662,{fire:Q('fire',WX,{y:812,s:.68,ts:1.15,a:{p:['fire.b','fire'],sp:7,w:[.2,2.1]},f:{p:['fire.b','fire'],sp:7,w:[.2,5.4]},snd:[['puff',[.3,.7,1.1]]]}),gong:th('gong',920,{y:966,s:.6,ts:1.05,a:{p:['gong.b','gong'],sp:8,w:[.3,2]},f:{p:['gong.b','gong'],sp:8,w:[.3,5]},snd:[['dong',[.3,1.1]]]}),kid:Q('kid.gong',745,{y:958,s:.52,a:{p:['kid.gong2','kid.gong'],sp:4},f:{p:['kid.gong2','kid.gong'],sp:4,w:[.3,5]},snd:[['dong',[.3,.8,1.3]]]}),dad:dad('oh','sad',1080,{y:950,s:.6,a:{p:['dad.sad','dad.oh'],sp:1.5},f:{p:['dad.oh'],hop:[3,24,1,3]},snd:[['hey',[.4],200]]})},[['steam',WX,680,.2,5.6],W('鏘！鏘！鏘！',850,560,.3,3,'gold'),W('大家快來！',850,470,2.8,5.4,'red')],[['dong',[.3,.9,1.5,2.1,2.7,3.3]]]),[['cloud',990,190,.6],['cloud',720,220,.6]],[dch('chs'),dwd()]),
+air(P(662,{kid:kid('joy','joy2',722,{s:.42,y:950,f:{p:['kid.joy2','kid.joy'],sp:4,w:[.3,5],hop:[5,30,.4,5]}}),dad:Q('dad.pail',836,{y:958,s:.58,a:{p:['dad.pail'],hop:[4,22,.2,1.9]},f:{seq:[[3.5,'dad.joy']],end:5.4,hop:[6,20,.3,3.2]},snd:[['wood',[.3,.7,1.1],240]]}),un:Q('un.lift',1076,{y:958,s:.58,a:{p:['un.pour'],w:[.5,1.7]},f:{seq:[[.6,'un.pour'],[1.6,'un.lift'],[2.2,'un.pour'],[3.4,'un.joy']],end:5.4},snd:[['water',[.6]]]}),an:Q('an.side',956,{y:958,s:.55,a:{p:['an.lift'],w:[.4,1.9]},f:{seq:[[.6,'an.lift'],[1.3,'an.side'],[2,'an.lift'],[2.7,'an.side'],[3.6,'an.joy']],end:5.4},snd:[['hey',[.4],330]]})},[['burn',3.4],['steam',WX,790,2.4,5.8],W('嘩啦！嘩啦！',930,520,.4,3,'blue'),W('火熄了！',980,480,3.5,5.6,'gold')],[['water',[.4,.8,1.2,2,2.4,2.8]],['note',[3.6],659],['note',[4.1],784]]),[['cloud',720,220,.6],['cloud',1010,190,.5]],[dch('chs'),dwd()]),
+air(P(1335,{un:unh('wave','hold',905,{y:925,f:{p:['unh.wave','unh.joy'],sp:2,w:[1,4.8]},snd:[['laugh',[.4]]]}),an:anh('hold','joy',1095,{y:925,f:{p:['anh.joy','anh.wave'],sp:2,w:[1,4.8]},snd:[['laugh',[.4]]]}),table:th('table',1000,{y:985,s:.74,ts:.8}),dad:Q('dad.bow',725,{y:962,s:.63,a:{p:['dad.stand'],w:[.4,1.5]},f:{seq:[[.3,'dad.stand'],[1,'dad.bow'],[2.6,'dad.clap'],[3.1,'dad.hold2'],[3.6,'dad.clap']],end:4.8},snd:[['note',[.4,.9],392]]})},[W('謝謝大家！',815,520,.4,2.6,'gold'),['steam',1000,800,.5,5,6,85,.28],['hearts',1000,560,2.4,5]],sunny),[['cloud',980,190,.6],['cloud',1280,220,.6],['bird',860,330,.45]],[dch('chs'),dwd('woodb')]),
+air(P(1000,{seat:th('seat',1235,{y:975,s:.72}),kid:kid('point','point2',1050,{s:.52,snd:[['hey',[.3],430]]}),an:anh('hold','point',715,{f:{p:['anh.point2','anh.point'],sp:2,w:[.3,2.4]},snd:[['hey',[.3],330]]}),dad:dad('oh','think',890,{a:{p:['dad.think'],w:[.2,1.8]},f:{seq:[[.3,'dad.think'],[2.1,'dad.oh'],[4,'dad.sad']],end:5.5},snd:[['note',[.4],294]]})},[W('是誰呢？',1100,560,.3,2.1,'blue'),['pop','bubg',960,590,.86,2.1,5.5]],[['note',[.5],392],['note',[1.2],440],['note',[2.1],784]]),[['cloud',720,210,.6],['cloud',1270,200,.55],['bfly',1295,600,.4]],[dch('chs'),dwd('woodb')]),
+air(P(1000,{chb:ch('chb'),wood:th('wood',708,{y:836,s:.42,ts:1.5,a:{p:['wood.b','wood'],sp:6},f:{p:['wood']}}),ped:ped('stand','clap',1235,{f:{p:['ped.clap','ped.joy'],sp:2,w:[1.8,4.8]},snd:[['laugh',[.4]]]}),dad:Q('dad.bow',1035,{y:958,s:.63,a:{p:['dad.stand'],w:[.4,1.5]},f:{seq:[[2.2,'dad.clap'],[2.7,'dad.hold2'],[3.2,'dad.clap'],[3.7,'dad.hold2']],end:4.6},snd:[['note',[.4,.9],392]]}),kid:Q('kid.log',830,{y:962,s:.5,a:{p:['kid.log2','kid.log'],sp:3,kf:[[0,0,0],[1.1,-40,0],[2.2,0,0]],hop:[4,14,.1,2.1]},f:{p:['kid.log2','kid.log'],sp:3,w:[.3,4.6],hop:[5,16,.3,4.2]},snd:[['wood',[.3,.9,1.5],220]]})},[upb,W('對不起！',960,430,.4,2.2,'blue'),W('安全了！',900,430,2.4,5,'gold'),['hearts',1130,640,2.4,5]],sunny),[['cloud',720,200,.6],['cloud',980,190,.5],['bird',800,330,.45]]),
+air(P(662,{ped:ped('hold','joy',1000,{y:925,f:{p:['ped.joy','ped.joy2'],sp:3,w:[2.6,5.2]},snd:[['laugh',[.4]]]}),table:th('table',1000,{y:985,s:.74,ts:.8}),kid:kid('joy','joy2',760,{a:{p:['kid.joy2','kid.joy'],sp:4,hop:[2,40]},f:{seq:[[.4,'kid.oh'],[2.6,'kid.joy2'],[3.1,'kid.joy'],[3.6,'kid.joy2'],[4.1,'kid.joy']],end:5.2,hop:[4,40,2.7,5]},snd:[['laugh',[.3]]]}),dad:dad('hold2','clap',1235,{f:{p:['dad.clap','dad.hold2'],sp:3,w:[2.6,5.2]},snd:[['hey',[.3],220]]}),moon:moon(735,300)},[upb,['wind',.2,3],['stuck',.5,2.9],W('叩！飛不出來',930,430,.8,2.9,'blue'),W('安心吃包子！',930,430,3.1,5.6,'gold'),['confetti',2.8,5.6]],END),[['cloud',980,190,.6],['wf.cat',1330,900,.4]],[dch('chb'),far])]});
+}
+
+START();

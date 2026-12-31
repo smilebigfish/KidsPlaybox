@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const an=(k,b,x,o={})=>Q('ans.'+k,x,{y:962,s:.56,ts:1.25,a:{p:['ans.'+b,'ans.'+k],sp:2.4,hop:[1,18]},f:{p:['ans.'+b,'ans.'+k],sp:4,w:[.3,5],hop:[3,30,.3,3.6]},snd:[['tweet',[.3,.8],900]],...o});
 const hu=(k,b,x,o)=>C('hu',k,b,x,o);
@@ -30,7 +30,7 @@ const water=(x,o={})=>T('water',x,{y:985,s:.72,a:{p:['water.b','water'],sp:2},f:
 const leaf=(x,o={})=>T('leaf',x,{y:988,s:.8,a:{p:['leaf.b','leaf'],sp:1.4,hop:[1,10]},f:{p:['leaf.b','leaf'],sp:2,w:[.3,5],kf:[[0,0,0],[2.4,50,-6],[4.8,0,0]]},snd:[['blip',[.4,1.4,2.4]]],...o});
 const net=(x,o={})=>T('net',x,{y:975,s:.8,a:{p:['net.b','net'],sp:2,wig:[4]},f:{p:['net.b','net'],sp:4,w:[.3,5],wig:[10,.3,3]},snd:[['wood',[.3,.9],200]],...o});
 const fsh=(x,o={})=>A('fish','fish.j',x,{y:975,s:.66,ts:1.4,a:{p:['fish.j','fish'],sp:1.5,hop:[1,40]},f:{p:['fish.j','fish'],sp:3,w:[.3,5],kf:[[0,0,0],[.8,-40,-150],[1.6,-80,0],[2.6,-40,-120],[3.4,0,0]]},snd:[['blip',[.3,1.8]]],...o});
-KIT({side:'#4a7a5a',tray:'#e4efd8',seek:['acorn','acorn.w',.66],pages:[
+KIT({side:'#4a7a5a',tray:'#e4efd8',pages:[
 P(700,{ant:an('walkA','walkB',975,{f:{p:['ans.walkB','ans.walkA'],sp:5,w:[.3,4.8],kf:[[0,0,0],[2.4,60,0],[4.8,0,0]]},snd:[['wood',[.3,.8,1.3,1.8],500]]}),dove:dv('dove',1180,620),water:water(770),bfly:bfly(1260,420)},[W('早安！',975,560,.4,3.6),['notes',975,720,1,4.5]]),
 P(700,{ant:an('stand','clap',975,{f:{p:['ans.stand','ans.clap'],sp:1.4,w:[.3,5]}}),water:water(765),frog:frog(1270,{y:985}),dove:dv('rdove',800,560)},[W('好渴',975,600,.4,3.6,'blue')]),
 P(1315,{ant:an('happy','stand',975,{y:985,s:.5,f:{p:['ans.happy','ans.stand'],sp:6,w:[.3,5],hop:[5,20,.3,4.8],wig:[10,.3,4.8]},snd:[['tweet',[.3,.6,.9,1.2],1100]]}),water:water(765,{s:.8}),fish:fsh(1225),frog:frog(1285,{y:988,s:.46})},[W('救命！',975,640,.4,4,'red'),['drops',975,860,.3,4.6],['drops',800,880,.3,2.4]],[['blip',[.3,.5,.7]],['note',[2],262]]),

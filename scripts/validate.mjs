@@ -84,6 +84,17 @@ async function main() {
               errors.push(`[${item.id}] Missing stories/${sid}/sticker/${reqFile}`);
             }
           }
+          const sprFile = path.join(ROOT, 'stories', sid, 'sticker', 'sprites.js');
+          if (fs.existsSync(sprFile)) {
+            const sprTxt = fs.readFileSync(sprFile, 'utf-8');
+            const storyLine = sprTxt.match(/\nconst STORY=(\{.*\});/)?.[1] || '';
+            if (storyLine.includes('"seek":')) {
+              errors.push(`[${item.id}] Residual STORY.seek detected in stories/${sid}/sticker/sprites.js`);
+            }
+            if (!storyLine.includes('"parent":')) {
+              errors.push(`[${item.id}] Missing STORY.parent in stories/${sid}/sticker/sprites.js`);
+            }
+          }
         }
       } else if (hrefPath === 'sticker-books/play.html') {
         const sbid = new URLSearchParams(hrefQuery).get('id') || '';

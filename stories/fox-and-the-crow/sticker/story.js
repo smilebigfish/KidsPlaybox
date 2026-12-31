@@ -29,15 +29,14 @@ const CX=1090,CY=594;
 const cq=(img,o={})=>({img,x:CX,y:CY,s:1,T:2.6,go:()=>{lst([.3,.8],'quack');},...o});
 BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
 // 1 香香的起司
-{bg:'bg.1',FT:5.4,sk:sk(1322,1000),
+{bg:'bg.1',FT:5.4,
  st:{crow:{img:'cr.perch',x:1205,y:982,s:.92,T:2.4,go:()=>{lst([.3,.8],'quack');lst([1.3],'hop');}},
   cheese:{img:'cheese',x:998,y:958,s:1.3,ts:1.6,T:2.2,go:()=>{lst([.3],'pop');lst([.9],'bell');}},
   basket:{img:'basket',x:852,y:902,s:.82,T:2.4,go:()=>{lst([.3],'wood',300);lst([1.6],'wood',220);}},
   sparrow:{img:'s.sit',x:714,y:908,s:.72,ts:1.2,T:2.4,go:()=>{lst([.3,.6,1.1],'tweet');}}},
  fgo:()=>{lst([.5,1.1],'hop');lst([1.7],'pop');lst([2.2],'tweet');lst([3],'quack');lst([4.4],'win');},
  draw(A){const c=A.e('crow'),h=A.e('cheese'),b=A.e('basket'),p=A.e('sparrow'),f=A.f;
-  sun(A,'su',760,170);cloud(A,'c1',1150,240,.55);bfly(A,'bf',700,560,.55);bird(A,'bd',1270,420,.5);A.seek();
-  A.item('sparrow',{id:m(p,.3,1.8)||m(f,2,3.4)?flap(Math.max(p,f),6,'s.flap','s.chirp'):f>=3.4?'s.chirp':0,dy:-hopA(p,.3,1.5,2,34)-hopA(f,2,3.2,2,30)});
+  sun(A,'su',760,170);cloud(A,'c1',1150,240,.55);bfly(A,'bf',700,560,.55);bird(A,'bd',1270,420,.5);A.item('sparrow',{id:m(p,.3,1.8)||m(f,2,3.4)?flap(Math.max(p,f),6,'s.flap','s.chirp'):f>=3.4?'s.chirp':0,dy:-hopA(p,.3,1.5,2,34)-hopA(f,2,3.2,2,30)});
   A.item('basket',{id:m(b,.3,1.8)?'basket.o':0,dy:-hopA(b,.3,.9,1,18),r:wig(b,1.7,2.2,4,26)});
   const[dx,dy]=path(f,[[.4,0,0],[1.5,-112,-22]]);
   A.item('cheese',{id:m(h,.3,1.9)?'cheese.s':0,dy:-hopA(h,.3,1.3,2,30),k:f>=1.6?.001:1});
@@ -46,15 +45,14 @@ BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
   word(A,'嘎嘎！',1190,650,hump(.3,.6,1.7,2.2,c),48,...blue);word(A,'香香的！',990,760,hump(.5,.8,1.8,2.2,h),44,...gold);
   word(A,'哇，起司！',960,640,hump(1.9,2.2,4.6,5.2,f),56,...gold);}},
 // 2 飛上大樹
-{bg:'bg.2',FT:5.4,sk:sk(905,1000),
+{bg:'bg.2',FT:5.4,
  st:{crow:cq('cr.hold',{go:()=>{lst([.3,.6,.9],'puff');lst([1.4],'quack');}}),
   squirrel:{img:'q.sit',x:768,y:985,s:.92,T:2.4,go:()=>{lst([.3],'squeak');lst([.9],'hop');}},
   shroom:{img:'shroom',x:1240,y:990,s:1.05,ts:1.4,T:2.2,go:()=>{lst([.3],'pop');lst([.9],'blip');}},
   bee:{img:'bee',x:970,y:800,s:.85,ts:1.25,T:2.6,go:()=>{lst([.3,.8,1.3],'blip');}}},
  fgo:()=>{lst([.4,.8,1.2],'puff');lst([1.8],'quack');lst([2.6],'squeak');lst([4.4],'win');},
  draw(A){const c=A.e('crow'),q=A.e('squirrel'),h=A.e('shroom'),b=A.e('bee'),f=A.f;
-  cloud(A,'c1',760,200,.6);cloud(A,'c2',900,370,.4);bird(A,'bd',720,480,.55);A.seek();
-  A.item('crow',{id:m(c,.3,1.8)?flap(c,6,'cr.holdU','cr.holdD'):m(f,.3,2)?flap(f,6,'cr.holdU','cr.holdD'):f>=2?'cr.holdH':0,dy:-hopA(c,.3,1.5,2,30)-hopA(f,.3,2,3,46)});
+  cloud(A,'c1',760,200,.6);cloud(A,'c2',900,370,.4);bird(A,'bd',720,480,.55);A.item('crow',{id:m(c,.3,1.8)?flap(c,6,'cr.holdU','cr.holdD'):m(f,.3,2)?flap(f,6,'cr.holdU','cr.holdD'):f>=2?'cr.holdH':0,dy:-hopA(c,.3,1.5,2,30)-hopA(f,.3,2,3,46)});
   A.item('squirrel',{id:m(q,.3,1.9)||m(f,2.4,4.2)?'q.cheer':0,dy:-hopA(q,.3,1.7,2,50)-hopA(f,2.4,4.2,3,44)});
   A.item('shroom',{id:m(h,.3,1.7)||m(f,3,9)?'shroom.b':0,r:wig(h,.3,1.7,9,11),dy:-hopA(f,3,4,2,26)});
   const circ=(e,a,z,rx,ry)=>m(e,a,z)?[Math.sin((e-a)/(z-a)*6.2832)*rx,-(1-Math.cos((e-a)/(z-a)*6.2832))*ry]:[0,0];
@@ -63,15 +61,14 @@ BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
   word(A,'高高的！',880,380,hump(2,2.3,4.4,5,f),52,...blue);word(A,'好大喔！',790,800,hump(.3,.6,1.8,2.2,q),42,...sage);
   if(A.on('crow'))sparks(A,990,470,f,2.2,5,90);}},
 // 3 狐狸來了
-{bg:'bg.3',FT:6,sk:sk(1330,880,.55),
+{bg:'bg.3',FT:6,
  st:{fox:{img:'fx.stand',x:928,y:986,s:.95,T:2.6,go:()=>{lst([.3],'blow');lst([1.2],'blow');lst([1.9],'hey',500);}},
   butterfly:{img:'bf',x:1210,y:690,s:.85,ts:1.3,T:2.4,go:()=>{lst([.3,.9],'blip');}},
   pot:{img:'fp',x:696,y:992,s:.85,T:2.2,go:()=>{lst([.3],'bell');}},
   leaves:{img:'lv',x:1210,y:964,s:.8,T:2.4,go:()=>{lst([.3],'blow');lst([1.3],'puff');}}},
  fgo:()=>{lst([.5,1.4],'blow');lst([1,1.4,1.8,2.2],'wood',260);lst([3.2],'hey',520);lst([4],'blow');lst([5.2],'win');},
  draw(A){const x=A.e('fox'),b=A.e('butterfly'),p=A.e('pot'),l=A.e('leaves'),f=A.f;
-  A.sc('o1','mu.peek',690,712,.52,{id2:'mu.hide',hop:20,fx:['squeak']});bird(A,'bd',760,330,.6);bird(A,'bd2',1250,260,.5);A.seek();
-  const[fx]=path(f,[[.9,0,0],[2.6,64,0]]),walking=m(f,.9,2.6),sn=m(x,.3,2.3);
+  A.sc('o1','mu.peek',690,712,.52,{id2:'mu.hide',hop:20,fx:['squeak']});bird(A,'bd',760,330,.6);bird(A,'bd2',1250,260,.5);const[fx]=path(f,[[.9,0,0],[2.6,64,0]]),walking=m(f,.9,2.6),sn=m(x,.3,2.3);
   A.item('pot',{id:m(p,.3,1.8)||m(f,4,9)?'fp.n':0,r:wig(p,.3,1.8,7,10)});
   A.item('leaves',{id:m(l,.3,1.8)?'lv.f':0,dy:-hopA(l,.3,1,1,14)});
   A.item('fox',{id:sn?flap(x,2.2,'fx.sniff','fx.sniff2'):m(f,.3,.9)?'fx.sniff':walking?flap(f,5,'fx.walk','fx.walk2'):m(f,2.6,3.8)?'fx.sniff2':f>=3.8?'fx.sniff':0,dx:f<0?0:fx,dy:-(walking?Math.abs(Math.sin(f*7.8))*14:0)-hopA(x,1.8,2.3,1,18)});
@@ -79,29 +76,27 @@ BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
   if(A.on('fox')){const k=m(x,.3,2.3)?x:f;if(k>=0)[0,1,2].forEach(i=>{const t=((k-.3)*.7+i/3)%1;fade(A,Math.sin(t*Math.PI)*hump(.3,.7,4.4,5,k),()=>A.put('steam',lerp(1340,1040,t),740+i*22+Math.sin(t*9)*14,.9,-70));});}
   word(A,'好香喔！',990,600,Math.max(hump(1.2,1.5,2.2,2.6,x),hump(2.7,3,5.4,5.9,f)),54,...gold);word(A,'咕嚕咕嚕',760,660,hump(.3,.6,1,1.3,x),40,...sage);}},
 // 4 抬頭一看
-{bg:'bg.4',FT:5.6,sk:sk(690,1000),
+{bg:'bg.4',FT:5.6,
  st:{crow:cq('cr.hold',{go:()=>{lst([.9],'quack');}}),
   fox:{img:'fx.up',x:808,y:986,s:.93,T:2.6,go:()=>{lst([.3],'hey',600);lst([.9],'hop');}},
   frog:{img:'f.sit',x:1228,y:962,s:.62,ts:1.2,T:2.4,go:()=>{lst([.3],'quack');lst([.8],'hop');}},
   flower:{img:'sf',x:1040,y:996,s:.6,ts:1.2,T:2.4,go:()=>{lst([.3],'bell');}}},
  fgo:()=>{lst([.5],'hey',560);lst([1.6],'gulu');lst([2.6],'tummy');lst([3.6],'quack');lst([4.6],'win');},
  draw(A){const c=A.e('crow'),x=A.e('fox'),g=A.e('frog'),w=A.e('flower'),f=A.f;
-  sun(A,'su',700,135);cloud(A,'c1',950,230,.5);A.seek();
-  A.item('crow',{id:m(c,.3,1)?'cr.holdL':m(c,1,1.8)?'cr.holdQ':m(f,.6,2.6)?'cr.holdL':f>=2.6?'cr.holdH':0,dy:-hopA(c,1,1.8,1,16)-hopA(f,2.8,3.6,2,20)});
+  sun(A,'su',700,135);cloud(A,'c1',950,230,.5);A.item('crow',{id:m(c,.3,1)?'cr.holdL':m(c,1,1.8)?'cr.holdQ':m(f,.6,2.6)?'cr.holdL':f>=2.6?'cr.holdH':0,dy:-hopA(c,1,1.8,1,16)-hopA(f,2.8,3.6,2,20)});
   A.item('flower',{id:m(w,.3,2)||m(f,3,9)?'sf.happy':0,r:wig(w,.3,2,9,7)});
   A.item('frog',{id:m(g,.3,1.9)?'f.jump':m(f,3.4,4.6)?'f.jump':0,dy:-hopA(g,.3,1.9,2,90)-hopA(f,3.4,4.6,1,80)});
   A.item('fox',{id:m(x,.3,2.2)?'fx.point':m(f,.3,1.5)?'fx.point':m(f,1.5,2.5)?'fx.up2':m(f,2.5,4.2)?'fx.rumble':f>=4.2?'fx.up2':0,dy:-hopA(x,.6,1.6,2,32)-hopA(f,.4,1,1,28)});
   word(A,'樹上有起司！',880,640,hump(.5,.8,2,2.4,x),46,...gold);word(A,'好想吃喔！',880,640,hump(.8,1.1,2.4,2.8,f),52,...gold);word(A,'咕嚕……',930,780,hump(2.7,3,4,4.4,f),46,...sage);}},
 // 5 想個好辦法
-{bg:'bg.5',FT:5.6,sk:sk(690,1000),
+{bg:'bg.5',FT:5.6,
  st:{fox:{img:'fx.think',x:850,y:978,s:.95,T:2.6,go:()=>{lst([.3],'hey',380);lst([1.4],'hey',460);}},
   bubble:{img:'bubble',x:1035,y:610,s:.95,T:2.2,go:()=>{lst([.3],'pop');lst([1],'pop');}},
   owl:{img:'owl',x:712,y:448,s:1.05,ts:1.2,T:2.4,go:()=>{lst([.3],'owl');}},
   fish:{img:'fish',x:1218,y:938,s:.9,ts:1.3,T:2.4,go:()=>{lst([.3],'water');lst([1.4],'dip');}}},
  fgo:()=>{lst([.5],'hey',360);lst([1.6],'pop');lst([2.4],'bell');lst([2.6],'laugh');lst([4.6],'win');},
  draw(A){const x=A.e('fox'),b=A.e('bubble'),o=A.e('owl'),h=A.e('fish'),f=A.f;
-  cloud(A,'c1',1180,150,.55);A.sc('df','dfly',1170,720+Math.sin(A.t*2.2)*10,.75,{id2:'dfly2',hop:50,fx:['blip']});A.sc('rd','rd',650,880,.55,{swing:10,fx:['blow']});A.seek();
-  A.item('owl',{id:m(o,.3,2)||m(f,2.6,4.4)?flap(Math.max(o,f),3,'owl.b','owl'):0,dy:-hopA(o,.3,1.4,2,28)});
+  cloud(A,'c1',1180,150,.55);A.sc('df','dfly',1170,720+Math.sin(A.t*2.2)*10,.75,{id2:'dfly2',hop:50,fx:['blip']});A.sc('rd','rd',650,880,.55,{swing:10,fx:['blow']});A.item('owl',{id:m(o,.3,2)||m(f,2.6,4.4)?flap(Math.max(o,f),3,'owl.b','owl'):0,dy:-hopA(o,.3,1.4,2,28)});
   A.item('bubble',{id:m(b,.3,1.8)||m(f,1.4,2.4)?'bubble.b':0,k:1+.12*hump(.3,.7,1.1,1.6,b)+.14*hump(1.4,1.9,2.2,2.8,f),dy:Math.sin(A.t*1.8)*(A.on('bubble')?6:0)});
   const jump=Math.max(0,m(h,.3,1.6)?Math.sin((h-.3)/1.3*Math.PI):0);
   A.item('fish',{id:m(h,.3,1.9)||m(f,3,4.6)?'fish.b':0,dy:-jump*170-hopA(f,3,4.2,1,150),r:m(h,.3,1.6)?lerp(34,-34,(h-.3)/1.3):0});
@@ -109,15 +104,14 @@ BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
   if(A.on('fish'))drops(A,1218,930,h,.3,1.6,70);
   word(A,'嗯……',760,640,Math.max(hump(.3,.6,1.6,2,x),hump(.3,.6,1.8,2.1,f)),46,...sage);word(A,'有了！',800,620,hump(2.3,2.6,5,5.5,f),66,...gold);if(A.on('fox'))sparks(A,860,700,f,2.3,4.4,120);}},
 // 6 好漂亮的羽毛
-{bg:'bg.6',FT:5.6,sk:sk(1010,1000),
+{bg:'bg.6',FT:5.6,
  st:{fox:{img:'fx.praise',x:805,y:986,s:.93,T:2.6,go:()=>{lst([.3],'hey',620);lst([1.2],'hop');}},
   crow:cq('cr.hold'),
   butterfly:{img:'bf',x:760,y:440,s:.8,ts:1.3,T:2.4,go:()=>{lst([.3,.9],'blip');}},
   rose:{img:'rs',x:1215,y:994,s:.85,T:2.4,go:()=>{lst([.3],'bell');}}},
  fgo:()=>{lst([.4],'hey',600);lst([1.6],'bell');lst([2.4],'quack');lst([3],'blow');lst([4.6],'win');},
  draw(A){const x=A.e('fox'),c=A.e('crow'),b=A.e('butterfly'),w=A.e('rose'),f=A.f;
-  cloud(A,'c1',800,190,.6);bird(A,'bd',720,620,.5);A.seek();
-  A.item('rose',{id:m(w,.3,2)||m(f,3,9)?'rs.t':0,r:wig(w,.3,1.8,5,9)});
+  cloud(A,'c1',800,190,.6);bird(A,'bd',720,620,.5);A.item('rose',{id:m(w,.3,2)||m(f,3,9)?'rs.t':0,r:wig(w,.3,1.8,5,9)});
   A.item('crow',{id:m(c,.3,2)?'cr.holdH':m(f,1,2.2)?'cr.holdL':m(f,2.2,3)?'cr.holdQ':f>=3?'cr.holdH':0,k:1+.07*hump(.3,.8,1.8,2.3,c)+.08*hump(3,3.6,4.8,5.4,f),dy:-hopA(c,.3,1.2,1,18)});
   A.item('fox',{id:m(x,.3,2.3)?flap(x,2.4,'fx.praise2','fx.praise'):m(f,.3,3)?flap(f,2.4,'fx.praise','fx.praise2'):f>=3?'fx.praise':0,dy:-hopA(x,.4,1.6,2,20)-hopA(f,.4,2,2,22)});
   const ang=Math.max(0,m(b,.3,2.3)?(b-.3)/2*6.2832:0);
@@ -125,45 +119,42 @@ BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
   if(A.on('crow')){sparks(A,1060,440,c,.3,2.2,110);sparks(A,1070,450,f,3,5.6,140);}
   word(A,'你好漂亮喔！',850,620,Math.max(hump(.3,.6,2,2.4,x),hump(.3,.6,2.2,2.6,f)),50,...gold);word(A,'真的嗎？嘿嘿',1060,270,Math.max(hump(.5,.8,2,2.4,c),hump(2.8,3.1,4.8,5.3,f)),42,...blue);}},
 // 7 好大的翅膀
-{bg:'bg.7',FT:5.8,sk:sk(690,1000),
+{bg:'bg.7',FT:5.8,
  st:{crow:cq('cr.hold',{go:()=>{lst([.3,.8,1.3],'puff');}}),
   fox:{img:'fx.stand',x:815,y:986,s:.93,T:2.6,go:()=>{lst([.3],'hey',580);lst([.9,1.3,1.7],'wood',520);}},
   sparrow:{img:'s.sit',x:1222,y:965,s:.82,ts:1.2,T:2.4,go:()=>{lst([.3,.7],'tweet');}},
   cloud:{img:'cl',x:770,y:310,s:.95,T:2.4,go:()=>{lst([.4],'blow');}}},
  fgo:()=>{lst([.4,.9,1.4,1.9],'puff');lst([2.6,2.9,3.2,3.5],'wood',540);lst([3],'hey',640);lst([5],'win');},
  draw(A){const c=A.e('crow'),x=A.e('fox'),p=A.e('sparrow'),l=A.e('cloud'),f=A.f;
-  sun(A,'su',1250,150);bird(A,'bd',760,480,.55);A.seek();
-  A.item('cloud',{id:m(l,.3,2)||m(f,.4,3)?'cl.b':0,dx:wig(l,.3,2,14,5),k:1+.08*hump(.4,.9,1.6,2.1,l)});
+  sun(A,'su',1250,150);bird(A,'bd',760,480,.55);A.item('cloud',{id:m(l,.3,2)||m(f,.4,3)?'cl.b':0,dx:wig(l,.3,2,14,5),k:1+.08*hump(.4,.9,1.6,2.1,l)});
   A.item('crow',{id:m(c,.3,2.1)?flap(c,4,'cr.holdW','cr.holdD'):m(f,.3,2.6)?flap(f,4,'cr.holdU','cr.holdD'):f>=2.6?'cr.holdW':0,dy:-hopA(c,.3,1.9,3,22)-hopA(f,.3,2.6,4,36)});
   A.item('sparrow',{id:m(p,.3,1.8)?flap(p,6,'s.flap','s.chirp'):m(f,3,5)?'s.chirp':0,r:wig(p,.3,1.8,8,8),dy:-hopA(p,.3,1.2,2,30)});
   A.item('fox',{id:m(x,.3,.9)?'fx.cheer':m(x,.9,2.2)?flap(x,5,'fx.clap','fx.clap2'):m(f,.4,2.6)?'fx.cheer':m(f,2.6,4.6)?flap(f,5,'fx.clap','fx.clap2'):f>=4.6?'fx.cheer':0,dy:-hopA(x,.3,.9,1,30)-hopA(f,.6,2.4,3,26)});
   if(A.on('crow'))lines(A,c,f);
   word(A,'好大的翅膀！',850,640,Math.max(hump(.3,.6,1.9,2.3,x),hump(.4,.7,2.4,2.8,f)),50,...gold);word(A,'看我的！',1090,280,Math.max(hump(.3,.6,1.8,2.2,c),hump(2.9,3.2,5,5.5,f)),46,...blue);}},
 // 8 唱首歌吧
-{bg:'bg.8',FT:5.8,sk:sk(690,1000),
+{bg:'bg.8',FT:5.8,
  st:{fox:{img:'fx.ask',x:805,y:986,s:.93,T:2.6,go:()=>{lst([.3],'hey',520);lst([1.3],'hey',600);}},
   crow:cq('cr.hold',{go:()=>{lst([.5],'hey',300);}}),
   squirrel:{img:'q.sit',x:1232,y:990,s:.85,T:2.4,go:()=>{lst([.3],'squeak');lst([.9],'hop');}},
   stump:{img:'stump',x:1035,y:992,s:.82,T:2.4,go:()=>{lst([.3],'wood',260);lst([.8],'bell');}}},
  fgo:()=>{lst([.4],'hey',520);tune(1.4,[523,659,784]);lst([3],'hey',320);lst([4.8],'win');},
  draw(A){const x=A.e('fox'),c=A.e('crow'),q=A.e('squirrel'),s=A.e('stump'),f=A.f;
-  cloud(A,'c1',760,230,.55);ffly(A,'f1',700,640);ffly(A,'f2',1180,760);A.seek();
-  A.item('stump',{id:m(s,.3,2)||m(f,2,9)?'stump.f':0,r:wig(s,.3,1,3,24)});
+  cloud(A,'c1',760,230,.55);ffly(A,'f1',700,640);ffly(A,'f2',1180,760);A.item('stump',{id:m(s,.3,2)||m(f,2,9)?'stump.f':0,r:wig(s,.3,1,3,24)});
   A.item('squirrel',{id:m(q,.3,1.9)||m(f,4.2,9)?'q.cheer':0,dy:-hopA(q,.3,1.7,2,44)-hopA(f,4.2,5,2,30)});
   A.item('crow',{id:m(c,.3,2)?'cr.holdC':m(f,1,2.6)?'cr.holdQ':f>=2.6?'cr.holdC':0,dy:-hopA(c,.3,.9,1,14)});
   A.item('fox',{id:m(x,.3,1.3)?'fx.bow':m(x,1.3,2.3)?'fx.ask':m(f,.3,1.4)?'fx.bow':m(f,1.4,3)?'fx.ask':f>=3?'fx.listen':0,dy:-hopA(x,1.3,1.8,1,16)});
   if(A.on('fox'))notes(A,800,700,f,3,5.6);if(A.on('crow'))notes(A,940,400,f,2.6,5);
   word(A,'唱歌給我聽嘛！',870,650,Math.max(hump(.3,.6,1.9,2.3,x),hump(.3,.6,2.6,3,f)),46,...gold);word(A,'要唱嗎？',1080,270,Math.max(hump(.3,.6,1.8,2.2,c),hump(3.2,3.5,5,5.6,f)),46,...blue);}},
 // 9 啊——掉下來了
-{bg:'bg.9',FT:5.6,sk:sk(690,1000),
+{bg:'bg.9',FT:5.6,
  st:{crow:cq('cr.hold',{go:()=>{lst([.4,.9],'hey',300);}}),
   fox:{img:'fx.up',x:868,y:986,s:.93,T:2.4,go:()=>{lst([.3],'hey',600);}},
   note:{img:'tune',x:728,y:540,s:1.05,ts:1.2,T:2.4,go:()=>{tune(.3,[523,659,784,659]);}},
   squirrel:{img:'q.sit',x:1232,y:990,s:.85,T:2.4,go:()=>{lst([.3],'squeak');}}},
  fgo:()=>{tune(.5,[392,523]);tune(1.4,[659,784,880]);lst([1.7],'dip');lst([2.5],'pop');lst([3],'laugh');lst([3.6],'hey',300);lst([4.8],'win');},
  draw(A){const c=A.e('crow'),x=A.e('fox'),n=A.e('note'),q=A.e('squirrel'),f=A.f;
-  cloud(A,'c1',1180,250,.5);ffly(A,'f1',676,720);ffly(A,'f2',1150,720);A.seek();
-  A.item('note',{r:wig(n,.3,2,18,8),dy:-hopA(n,.3,2,3,34)+(A.on('note')?Math.sin(A.t*2)*6:0)});
+  cloud(A,'c1',1180,250,.5);ffly(A,'f1',676,720);ffly(A,'f2',1150,720);A.item('note',{r:wig(n,.3,2,18,8),dy:-hopA(n,.3,2,3,34)+(A.on('note')?Math.sin(A.t*2)*6:0)});
   A.item('squirrel',{id:m(q,.3,1.9)||m(f,2,9)?'q.cheer':0,dy:-hopA(q,.3,1.5,2,40)-hopA(f,2.4,3.4,2,40)});
   A.item('crow',{id:m(c,.3,1)?'cr.holdC':m(c,1,1.9)?'cr.holdH':m(f,.3,1)?'cr.holdC':m(f,1,1.6)?'cr.holdH':m(f,1.6,3.4)?'cr.sing2':m(f,3.4,4)?'cr.oh':f>=4?'cr.wow':0,dy:-hopA(f,1.6,2.2,1,20)});
   A.item('fox',{id:m(x,.3,2)?'fx.catch':m(f,.3,1.6)?'fx.listen':m(f,1.6,2.6)?'fx.catch':f>=2.6?'fx.got':0,dy:-hopA(x,.3,1.2,1,20)-hopA(f,2.6,3.4,2,30)});
@@ -172,15 +163,14 @@ BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
   word(A,'啊——',800,420,hump(1.6,1.8,2.8,3.2,f),76,...gold);word(A,'清清喉嚨',1090,270,hump(.3,.6,1.5,1.9,c),40,...blue);
   word(A,'我的起司！',1090,270,hump(3.7,4,5.4,6,f),48,...blue);}},
 // 10 啊嗚一口
-{bg:'bg.10',FT:6,sk:sk(690,1000),
+{bg:'bg.10',FT:6,
  st:{fox:{img:'fx.got',x:840,y:986,s:.95,T:2.6,go:()=>{lst([.3],'yum');lst([1.3],'yum');}},
   crow:cq('cr.wow',{go:()=>{lst([.3,.7],'quack');lst([1],'puff');}}),
   frog:{img:'f.sit',x:1225,y:962,s:.64,ts:1.2,T:2.4,go:()=>{lst([.3],'quack');lst([.8],'hop');}},
   lantern:{img:'lt',x:718,y:404,s:1,ts:1.3,T:2.4,go:()=>{lst([.3],'bell');}}},
  fgo:()=>{lst([.8,1.4],'yum');lst([2.2],'gulu');lst([3.2],'hey',480);lst([4],'hey',300);lst([5.2],'win');},
  draw(A){const x=A.e('fox'),c=A.e('crow'),g=A.e('frog'),l=A.e('lantern'),f=A.f;
-  star(A,'s1',860,250);star(A,'s2',760,200,.8);A.sc('sh','shroom',1040,996,.62,{id2:'shroom.b',hop:20,fx:['pop']});ffly(A,'f1',1140,780);A.seek();
-  A.item('lantern',{id:m(l,.3,2)||m(f,1,9)?'lt.on':0,r:wig(l,.3,2,11,5)});
+  star(A,'s1',860,250);star(A,'s2',760,200,.8);A.sc('sh','shroom',1040,996,.62,{id2:'shroom.b',hop:20,fx:['pop']});ffly(A,'f1',1140,780);A.item('lantern',{id:m(l,.3,2)||m(f,1,9)?'lt.on':0,r:wig(l,.3,2,11,5)});
   A.item('crow',{id:m(c,.3,1.8)?flap(c,6,'cr.wow','cr.oh'):m(f,.3,2.4)?'cr.oh':f>=2.4?'cr.sad':0,dy:-hopA(c,.3,1.2,2,30)});
   A.item('frog',{id:m(g,.3,1.9)||m(f,1.8,3)?'f.jump':0,dy:-hopA(g,.3,1.9,2,90)-hopA(f,1.8,3,1,80)});
   const[fx]=path(f,[[3.6,0,0],[5,-46,0]]);
@@ -189,15 +179,14 @@ BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
   word(A,'啊嗚！',1030,690,Math.max(hump(.3,.5,1.2,1.5,x),hump(.6,.8,1.7,2,f)),60,...gold);word(A,'哎呀！',1090,270,hump(.3,.6,1.6,2,c),52,...blue);
   word(A,'要先想一想喔！',870,640,hump(3,3.3,5.6,6.2,f),48,...gold);}},
 // 11 烏鴉難過了
-{bg:'bg.11',FT:6,dark:1,sk:sk(690,1000),
+{bg:'bg.11',FT:6,dark:1,
  st:{crow:cq('cr.sad',{go:()=>{lst([.4],'blow');}}),
   sparrow:{img:'s.sit',x:730,y:474,s:.8,ts:1.2,T:2.4,go:()=>{lst([.3,.7],'tweet');}},
   squirrel:{img:'q.sit',x:1222,y:990,s:.9,T:2.4,go:()=>{lst([.3],'squeak');lst([.9],'pop');}},
   moon:{img:'mm',x:780,y:250,s:.9,T:2.4,go:()=>{tune(.3,[784,659,523]);}}},
  fgo:()=>{lst([.5],'tweet');lst([1.2],'squeak');lst([2.2],'dip');lst([3.2],'bell');lst([4],'laugh');lst([5.2],'win');},
  draw(A){const c=A.e('crow'),p=A.e('sparrow'),q=A.e('squirrel'),n=A.e('moon'),f=A.f;
-  star(A,'s1',920,180);star(A,'s2',1020,270,.8);ffly(A,'f1',880,760);ffly(A,'f2',1060,850);A.seek();
-  A.item('moon',{id:m(n,.3,2)||m(f,3.6,9)?'mm.w':0,r:wig(n,.3,2,8,5)});
+  star(A,'s1',920,180);star(A,'s2',1020,270,.8);ffly(A,'f1',880,760);ffly(A,'f2',1060,850);A.item('moon',{id:m(n,.3,2)||m(f,3.6,9)?'mm.w':0,r:wig(n,.3,2,8,5)});
   A.item('sparrow',{id:m(p,.3,1.8)?flap(p,7,'s.flap','s.sit'):m(f,.4,1.6)?flap(f,7,'s.flap','s.sit'):m(f,1.6,9)?'s.chirp':0,dy:-hopA(p,.3,1.8,1,70)-hopA(f,.4,1.6,2,40)});
   A.item('squirrel',{id:m(q,.3,2.1)||m(f,1,2.4)?'q.cheer':0,dy:-hopA(q,.3,1.4,2,30)-hopA(f,1,2,2,40)});
   A.item('crow',{id:m(c,.3,2)?'cr.sigh':m(f,1,3)?'cr.peek':m(f,3,4)?'cr.berry':f>=4?'cr.glad':0,dy:-hopA(f,4,5,2,24)});
@@ -207,15 +196,14 @@ BOOK({side:'#dcead8',tray:'#7fa8c4',pages:[
   word(A,'分你吃！',1180,720,Math.max(hump(.5,.8,1.8,2.2,q),hump(1.3,1.6,2.8,3.2,f)),44,...gold);word(A,'謝謝你。',1080,290,hump(4.2,4.5,5.8,6.3,f),48,...blue);
   if(A.on('crow'))hearts(A,1040,450,f,3.6,6);}},
 // 12 先放好再唱
-{bg:'bg.12',FT:6.4,sk:sk(1035,1000),
+{bg:'bg.12',FT:6.4,
  st:{nest:{img:'nest',x:948,y:602,s:.9,T:2.4,go:()=>{lst([.3],'wood',320);lst([1],'bell');}},
   crow:{img:'cr.berry',x:1168,y:CY,s:1,T:2.6,go:()=>{lst([.5],'quack');}},
   fox:{img:'fx.praise',x:805,y:986,s:.93,T:2.6,go:()=>{lst([.3],'hey',620);lst([1,1.4,1.8],'wood',520);}},
   flower:{img:'sf',x:1222,y:996,s:.62,ts:1.2,T:2.4,go:()=>{lst([.3],'bell');}}},
  fgo:()=>{lst([.4],'hey',620);lst([1.6],'pop');tune(2.4,[523,659,784,880,784,1047]);lst([4.4],'laugh');lst([5.6],'win');},
  draw(A){const n=A.e('nest'),c=A.e('crow'),x=A.e('fox'),w=A.e('flower'),f=A.f;
-  sun(A,'su',680,188);bfly(A,'bf',760,450,.55);bird(A,'bd',1000,160,.55);A.seek();
-  const done=A.on('nest')&&f>=1.6;
+  sun(A,'su',680,188);bfly(A,'bf',760,450,.55);bird(A,'bd',1000,160,.55);const done=A.on('nest')&&f>=1.6;
   A.item('nest',{id:done?'nest.b':0,r:wig(n,.3,1.6,7,10),dy:-hopA(n,.3,1,1,14)});
   A.item('flower',{id:m(w,.3,2)||m(f,2.4,9)?'sf.happy':0,r:wig(w,.3,2,9,7)+wig(f,2.6,5,7,5)});
   A.item('crow',{id:m(c,.3,1.9)?'cr.put':m(f,.6,1.6)?'cr.put':m(f,1.6,2.2)?'cr.glad':m(f,2.2,5)?flap(f,2.4,'cr.sing','cr.sing2'):f>=5?'cr.happy':0,dx:f<0?0:path(f,[[.6,0,0],[1.2,-76,0],[1.7,-76,0],[2.3,0,0]])[0],dy:-hopA(f,2.4,5,4,16)});

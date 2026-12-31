@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const cw=(a,b,x,o={},pre='cw_c.')=>Q(pre+a,x,{y:975,s:.66,ts:1.15,a:{p:[pre+b,pre+a],sp:.9,hop:[1,10]},f:{p:[pre+b,pre+a],sp:3,w:[.3,4.8],hop:[3,30,.3,3.4]},snd:[['hey',[.4],330],['hey',[1.2],300]],...o});
 const cr=(a,b,x,o)=>cw(a,b,x,o),fr=(a,b,x,o)=>cw(a,b,x,o,'rcw.'),jk=(a,b,x,o={})=>cw(a,b,x,{s:.64,...o},'jk.'),rj=(a,b,x,o={})=>cw(a,b,x,{s:.64,...o},'rjk.');
@@ -30,7 +30,7 @@ const pls=(x,o={})=>T('plumes',x,{y:975,s:.66,ts:1.3,a:{p:['plumes.b','plumes'],
 const fsh=(x,o={})=>A('fish','fish.j',x,{y:990,s:.6,ts:1.5,a:{p:['fish.j','fish'],sp:1.5,hop:[1,36]},f:{p:['fish.j','fish'],sp:3,w:[.3,5],kf:[[0,0,0],[.8,20,-140],[1.6,40,0],[2.6,20,-100],[3.4,0,0]]},snd:[['blip',[.3,1.8]]],...o});
 const duck=(x,o={})=>A('duck','duck.f',x,{y:995,s:.6,ts:1.4,a:{p:['duck.f','duck'],sp:1.2,hop:[1,12]},f:{p:['duck.f','duck'],sp:4,w:[.3,4.6],hop:[4,18,.3,3.8]},snd:[['hey',[.4],520],['hey',[1.1],470]],...o});
 const berries=(x,o={})=>Q('berry',x,{y:990,s:1.25,ts:1.3,a:{p:['berry','berry.w'],sp:1,hop:[1,10]},f:{p:['berry','berry.w'],sp:6,w:[.3,5],kf:[[0,0,0],[1,70,0],[2.2,-40,0],[3.2,0,0]]},snd:[['note',[.4,1.4],784]],...o});
-KIT({side:'#5a6a8a',tray:'#e8ecf4',seek:['berry','berry.w',.66],pages:[
+KIT({side:'#5a6a8a',tray:'#e8ecf4',pages:[
 P(1315,{crow:cr('think','stand',890),friend:fr('happy','stand',1180),bfly:bfly(),frog:frog(720,{y:990})},[W('早安！',1180,480,1,4),W('唉…',880,520,2.4,5,'blue')]),
 P(700,{pea:pc('stand','happy',1180),crow:cr('wow','stand',815),bird:bird(),bfly:bfly(1230,420)},[W('好漂亮！',830,520,.6,4,'gold'),['spark',1180,800,.4,4,110]]),
 P(700,{pea:pc('open','open',1140,{y:978,s:.66,a:{p:['pc.open'],sp:1,hop:[1,8]},f:{p:['pc.open'],sp:1,w:[.3,5],wig:[5,.3,4.8],hop:[2,24,.3,3]}},'pc.'),crow:cr('sad','stand',790,{s:.56}),bird:bird(),frog:frog(940,{y:992,s:.46})},[W('開屏！',1140,460,.4,3.6,'gold'),['spark',1140,780,.4,4.6,170],['confetti',.6,4]],[['win',[.5]],['note',[2],784]]),

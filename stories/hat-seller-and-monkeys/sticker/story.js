@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const mn=(a,b,x,o={})=>Q('h.'+a,x,{y:975,s:.5,ts:1.2,a:{p:['h.'+b,'h.'+a],sp:.8,hop:[1,8]},f:{p:['h.'+b,'h.'+a],sp:3,w:[.3,4.8],hop:[4,30,.3,3.6]},snd:[['tweet',[.3,.8],620]],...o});
 const mk=(k,a,b,x,o={})=>Q(`m${k}.${a}`,x,{y:652,s:.56,ts:1.2,a:{p:[`m${k}.${b}`,`m${k}.${a}`],sp:.9,hop:[1,10]},f:{p:[`m${k}.${b}`,`m${k}.${a}`],sp:5,w:[.3,4.8],hop:[5,24,.3,4]},snd:[['tweet',[.3,.6,.9],900],['tweet',[1.8,2.1],1100]],...o});
@@ -29,7 +29,7 @@ const L1=762,R1=1190;
 const th=(n,x,o={})=>T(n,x,{y:975,s:.62,ts:1.25,a:{p:[n+'.b',n],sp:1},f:{p:[n+'.b',n],sp:4,w:[.3,4.8]},snd:[['note',[.3,.8,1.3],523]],...o});
 const sk=(x,o={})=>th('hstack',x,{f:{p:['hstack.b','hstack'],sp:4,w:[.3,4.8]},snd:[['note',[.3,.6,.9],523],['note',[1.2],659]],...o});
 const zz=(x,y,o={})=>th('zzz',x,{y,s:.8,a:{p:['zzz.b','zzz'],sp:.8,hop:[.6,10]},f:{p:['zzz.b','zzz'],sp:2,w:[.3,5],kf:[[0,0,0],[2.5,-30,-90],[4,-30,-90],[5,0,0]]},snd:[['note',[.4],196],['note',[1.6],175],['note',[2.8],196]],...o});
-KIT({side:'#5a8a4a',tray:'#eaf4dc',seek:['banana','banana.w',.66],pages:[
+KIT({side:'#5a8a4a',tray:'#eaf4dc',pages:[
 P(1315,{man:mn('stand','joy',830,{a:{p:['h.joy','h.stand'],sp:.5},f:{p:['h.run','h.stand'],sp:5,w:[.3,4.8],kf:[[0,0,0],[2.4,60,0],[4,60,0],[5,0,0]]},snd:[['wood',[.3,.8,1.3,1.8],460]]}),stack:sk(1150,{s:.8}),bird:bird(),bfly:bfly()},[W('出發囉！',975,450,.4,3.6,'gold'),['notes',830,620,.4,4]]),
 P(700,{man:mn('joy','stand',830),stack:sk(1160,{s:.8}),dog:dog(990,{y:990,s:.46}),bird:bird()},[W('好帽子喔！',850,450,.4,4,'red'),['notes',900,640,.4,4.6]]),
 P(1315,{man:mn('sit','look',960,{s:.5,a:{p:['h.sit'],sp:.5},f:{p:['h.sit'],sp:.5,w:[.3,5],wig:[3,.3,4.8]},snd:[['note',[.5],196],['note',[1.8],175]]}),stack:sk(1190,{s:.66}),zzz:zz(780,760),frog:frog(730,{y:990,s:.46})},[W('好睏…',960,480,.4,3.6,'blue')],[['note',[.4],294],['note',[1.2],247],['note',[2],196]]),

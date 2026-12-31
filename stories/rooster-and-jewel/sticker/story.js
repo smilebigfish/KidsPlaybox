@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const rs=(a,b,x,o={})=>Q(a,x,{y:975,s:.86,ts:1.1,a:{p:[b,a],sp:.9,hop:[1,10]},f:{p:[b,a],sp:3,w:[.3,4.8],hop:[3,30,.3,3.4]},snd:[['hey',[.4],520],['hey',[1.2],480]],...o});
 const hen=(a,b,x,o={})=>rs(a,b,x,{s:.7,snd:[['hey',[.4],600],['hey',[.9],640]],...o});
@@ -29,7 +29,7 @@ const gem=(x,o={})=>T('gem',x,{y:965,s:.8,ts:1.4,a:{p:['gem.b','gem'],sp:1.2},f:
 const grn=(x,o={})=>T('grain',x,{y:975,s:.8,ts:1.2,a:{p:['grain.b','grain'],sp:1},f:{p:['grain.b','grain'],sp:6,w:[.3,4]},snd:[['wood',[.3,.5,.7,.9],900]],...o});
 const str=(x,o={})=>T('straw',x,{y:975,s:.85,a:{p:['straw.b','straw'],sp:1},f:{p:['straw.b','straw'],sp:8,w:[.3,4],wig:[5,.3,3]},snd:[['wood',[.3,.6,.9,1.2,1.5],320]],...o});
 const peck=(a,x,o={})=>rs(a+'.peck',a==='rs'?'rs':'hen',x,{f:{p:[a+'.peck',a==='rs'?'rs':'hen'],sp:4,w:[.3,4.8]},snd:[['wood',[.3,.55,.8,1.05,1.3],640]],...o});
-KIT({side:'#9a6a3a',tray:'#f8ecd4',seek:['egg','egg.w',.66],pages:[
+KIT({side:'#9a6a3a',tray:'#f8ecd4',pages:[
 P(1315,{rooster:rs('rs.crow','rs',975,{a:{p:['rs.crow','rs'],sp:.5},f:{p:['rs.crow','rs.flap'],sp:3,w:[.3,4.8],hop:[3,30,.3,3.4]},snd:[['hey',[.3],392],['hey',[.6],523],['note',[.9],784]]}),hen:hen('hen.happy','hen',1215),chicks:chk(760),bird:bird()},[W('喔喔喔！',975,450,.3,4,'red'),['notes',950,640,.5,4]],[['hey',[.3],392],['hey',[.7],523],['note',[1.1],784]]),
 P(700,{rooster:rs('rs.sad','rs',975),chicks:chk(755),hen:hen('hen','hen.wow',1215),bfly:bfly()},[W('咕嚕嚕',975,500,.4,3.4,'blue'),W('肚子餓',760,720,2,5,'gold')],[['note',[.3],131],['note',[.7],117]]),
 P(700,{rooster:rs('rs.walk','rs',975,{a:{p:['rs.walk','rs'],sp:2.4},f:{p:['rs.walk','rs'],sp:6,w:[.3,4.8],kf:[[0,0,0],[1.4,-90,0],[3.4,80,0],[5,0,0]]},snd:[['wood',[.3,.8,1.3,1.8,2.3,2.8],460]]}),frog:frog(1260,{y:992,s:.46}),cat:cat(730,{y:992,s:.46}),bird:bird()},[W('找一找',975,480,.4,3.6,'blue'),['dust',975,970,.4,4]]),

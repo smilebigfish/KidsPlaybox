@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const ol=(k,b,x,o={})=>C('lw',k,b,Math.max(x,800),{s:.74,snd:[['note',[.4],196],['note',[1],175]],...o}),so=(k,b,x,o={})=>C('so',k,b,x,{s:.74,...o}),ht=(k,b,x,o={})=>C('hurt',k,b,x,{s:.74,...o});
 const nb=(k,b,x,o={})=>C('kk',k,b,Math.min(x,1160),{s:.74,snd:[['tweet',[.3,.8],600]],...o});
@@ -28,7 +28,7 @@ const hr=(a,b,x,o={})=>Q(a,x,{y:975,s:.6,ts:1.15,a:{p:[b,a],sp:.8},f:{p:[b,a],sp
 const gal=(n,x,dx,o={})=>hr(n+'.run',n+'.run2',x,{a:{p:[n+'.run2',n+'.run'],sp:3,hop:[1.5,18]},f:{p:[n+'.run',n+'.run2'],sp:7,w:[.3,4.8],hop:[5,30,.3,4.8],kf:[[0,0,0],[2.4,dx,0],[3.6,dx,0],[5.2,0,0]]},snd:[['wood',[.3,.5,.9,1.1,1.5,1.7],260]],...o});
 const du=(x,o={})=>Q('dust',x,{y:905,s:2.2,ts:1.3,a:{p:['dust'],sp:1,hop:[2,12]},f:{p:['dust'],sp:1,w:[.3,5],hop:[5,26,.3,4],wig:[10,.3,4]},snd:[['wood',[.3,.7,1.1],200]],...o});
 const dm=(x,o={})=>T('drum',x,{y:975,s:.62,ts:1.2,a:{p:['drum.b','drum'],sp:1},f:{p:['drum.b','drum'],sp:6,w:[.3,4.8],hop:[6,12,.3,4.8]},snd:[['wood',[.3,.7,1.1,1.9,2.3,2.7],90]],...o});
-KIT({side:'#8a6a3a',tray:'#f8ecd0',seek:['apple','apple.w',.66],pages:[
+KIT({side:'#8a6a3a',tray:'#f8ecd0',pages:[
 P(1315,{old:ol('wave','stand',800),horse:hr('hs1.happy','hs1',1150),son:so('joy','stand',975),bird:bird()},[W('早安！',975,450,.4,3.6,'gold'),['hearts',1060,700,1.4,5]]),
 P(700,{horse:gal('hs1',815,-20),son:so('oh','wave',1160,{f:{p:['so.wave','so.oh'],sp:4,w:[.3,4.6],kf:[[0,0,0],[2.4,-80,0],[4,-80,0],[5,0,0]]},snd:[['hey',[.4],700],['hey',[1.6],660]]}),dust:du(990),bird:bird(1190,430)},[W('回來呀！',1150,460,.5,3.8,'red'),['dust',850,970,.3,4]]),
 P(700,{nb:nb('sad','think',1160),old:ol('think','stand',800),bfly:bfly(),frog:frog(975,{y:992,s:.46})},[W('好可惜',1140,470,.4,2.6,'blue'),W('說不定是好事',850,500,2.4,5,'red')]),

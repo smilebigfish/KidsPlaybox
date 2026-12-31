@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const mn=(k,b,x,o={})=>C('kk',k,b,Math.max(x,818),{s:.84,...o}),fd=(k,b,x,o={})=>C('dd',k,b,x,{s:.84,snd:[['tweet',[.3,.8],760]],...o});
 const th=(n,x,o={})=>T(n,x,{y:975,s:.8,ts:1.2,a:{p:[n+'.b',n],sp:1},f:{p:[n+'.b',n],sp:4,w:[.3,4.8]},snd:[['note',[.3,.8,1.3],523]],...o});
@@ -30,7 +30,7 @@ const fl=(x,y,o={})=>th('flies',x,{y,s:.9,a:{p:['flies.b','flies'],sp:6,hop:[2,1
 const hy=(x,o={})=>th('hay',x,{y:988,s:.8,snd:[['wood',[.3,.8],600]],...o});
 const cow=(a,b,x,o={})=>Q(a,x,{y:975,s:.72,ts:1.15,a:{p:[b,a],sp:.8},f:{p:[b,a],sp:2.4,w:[.3,4.8],hop:[2,14,.3,3]},snd:[['hey',[.4],130],['hey',[1.4],116]],...o});
 const M='cw.cow.moo',N='cw.cow';
-KIT({side:'#4a7a3a',tray:'#eaf4dc',seek:['bell','bell.w',.66],pages:[
+KIT({side:'#4a7a3a',tray:'#eaf4dc',pages:[
 P(1315,{man:mn('joy','stand',800),qin:qn(1000),bird:bird(),bfly:bfly()},[W('叮叮咚',990,480,.4,4,'gold'),['notes',990,760,.4,4.6]]),
 P(700,{man:mn('wave','stand',785),friend:fd('clap','joy',1170),qin:qn(975),music:mu(975,560)},[W('好聽！',1160,480,.8,4.4,'red'),['notes',975,780,.3,5],['hearts',1140,640,1.6,4.8]]),
 P(1315,{cow:cow(N,M,1150),man:mn('point','stand',800),hay:hy(985),bfly:bfly()},[W('哞～',1150,520,.5,3.6,'blue'),['dust',1000,950,.3,2.4]]),

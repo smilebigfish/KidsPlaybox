@@ -67,7 +67,19 @@ description: >-
 
 - 新遊戲：依 `kpb-game-refactor` 拆成 `games/<slug>/{index.html,style.css,main.js[,data.js]}`，再套 [product-rules.md](product-rules.md)
 - 既有遊戲：只改缺口，不重拆已標準化的檔
-- 故事／貼紙書：走單一入口（`stories/sticker.html?id=<slug>` 與 `sticker-books/play.html?id=<slug>`），不產生重複的個別 `index.html`；故事貼紙書共用 `kit.js` 與 `common-sprites.js`，並將封面／`bg.*` 轉存為 `cover.webp`／`bg/*.webp`。
+- 故事／貼紙書：走單一入口（`stories/sticker.html?id=<slug>` 與 `sticker-books/play.html?id=<slug>`），禁止整包原始 HTML 貼進專案。
+  - **157 格式貼紙故事標準指令鏈**：
+    1. `node scripts/split-story-sticker.mjs <src.html> <slug> --dry-run`（確認格式 v3/v2/v1、重名與 `STORY.parent`）
+    2. `node scripts/split-story-sticker.mjs <src.html> <slug>`（拆檔、清 `seek`/`sk`、改寫 `KPBKit.*`、轉 `cover.webp`／`bg/*.webp`、浮點壓縮與 `common-sprites.js` 去重）
+    3. 將印出的物件樣板補入 `src/data/stories.js`（若已有同名 `scroll` 共用 `storyId`）
+    4. `npm run test:smoke -- --filter=<slug> --capture-missing-thumbs`（驗證載入並補拍首頁縮圖）
+    5. 電腦 `1280×800`＋手機 `390×844` 抽查實貼貼紙、無找東西、「給爸媽看」開合捲動不擋左上角返回膠囊
+- **實戰避坑規則（貼紙故事）**：
+  - `USE` 是以頁碼為 key 的物件（非陣列），移除任何精靈必同步清 `USE`，避免 `raster` 報錯。
+  - 故事擴充 `PROP`／視覺 `FX`／`fade` 統一改掛 `KPBKit.*`（避免覆蓋 `engine.js` 音效 `FX`）；若 `KPBKit.FX` 內用到 `m()` 必宣告 `const m=(e,a,b)=>e>=a&&e<b;`。
+  - 一律清除 `STORY.seek`、`seek`/`sk`、`A.seek()`、`A.p.sk` 與無其他引用的 seek 精靈（`validate.mjs` 會強制檢查）。
+  - 若同時有 CSV 與 HTML `note`，保留獨立 `<small>` 的 `note` 並去除 CSV `orig` 尾端重複括號出處備註。
+  - 重複性批次搬運、拆檔、轉圖與檢查優先寫確定性腳本，或派 `kpb-porter`（`flash`）／`kpb-qa`（`flash`/`flash_lite`）子代理處理以節省主模型額度。
 - 只壓未壓過的圖：`npm run media:optimize -- --apply <目標路徑>`
 - 缺縮圖才截 `assets/thumbs/<id>.jpg`
 

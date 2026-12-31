@@ -11,78 +11,78 @@ const frog=(x,o)=>Q('frog',x,{y:1004,s:.62,ts:1.4,a:{p:['frog.p','frog'],hop:[2,
 const sun=(x,y,o)=>Q('sun',x,{y,s:.75,ts:1.2,a:{p:['sun.o','sun'],wig:[10]},f:{p:['sun.o','sun'],sp:1.5,w:[.5,4.8],hop:[3,14,.5,4]},snd:[['note',[.3],880]],...o});
 const flow=(x,o)=>Q('wl.flower',x,{s:.6,ts:1.4,a:{p:['wl.flower.b','wl.flower'],hop:[1,12]},f:{p:['wl.flower.b','wl.flower'],w:[.6,4.6]},snd:[['note',[.3],659]],...o});
 const BACK={y:892,s:.42};
-KIT({side:'#8aa58a',tray:'#b4cc9c',seek:['bug','bug.w',.6],pages:[
+KIT({side:'#8aa58a',tray:'#b4cc9c',pages:[
 // 1 一起吃草
-{bg:'bg.1',sk:[1306],FT:5.6,air:[['cloud',900,170,.55]],
+{bg:'bg.1',FT:5.6,air:[['cloud',900,170,.55]],
  st:{na:graze('na',775),nb:graze('nb',990,{y:930,s:.46}),nc:graze('nc',1205),sun:sun(1220,320)},
  snd:[['wood',[.5,1,1.5,2,2.5,3],260]],fx:[['word','好香喔',990,620,.6,4,'green'],['hearts',990,760,1.4,5]]},
 // 2 偷看
-{bg:'bg.2',sk:[1306,800],FT:5.6,air:[['cloud',900,180,.55]],
+{bg:'bg.2',FT:5.6,air:[['cloud',900,180,.55]],
  st:{lion:lion('peek',1205,{y:990,a:{p:['ln.smile','ln.look'],sp:2},f:{p:['ln.look','ln.peek','ln.smile'],sp:1.2,w:[.4,5]},snd:[['hey',[.3],170]]}),
   na:bull('nar.stand',760,{a:{p:['nar.blink','nar.scare'],sp:2},f:{p:['nar.scare','nar.stand','nar.blink'],sp:1.6,w:[.4,4.8]}}),
   nb:bull('nbr.stand',880,{...BACK,a:{p:['nbr.walk','nbr.walk2'],sp:4,hop:[2,10]},f:{p:['nbr.walk','nbr.walk2'],sp:4,w:[.3,3],kf:[[0,0,0],[1.6,40,0],[3.2,0,0]]}}),
   nc:bull('ncr.stand',960,{y:1000,a:{p:['ncr.blink','ncr.happy'],sp:3,hop:[2,20]}})},
  snd:[['note',[.6],330],['note',[1.4],294]],fx:[['word','嗯？',780,640,.6,3,'gold'],['word','嘿嘿',1200,600,2,4.8,'red']]},
 // 3 牛角排排站
-{bg:'bg.3',sk:[694,790],FT:6,
+{bg:'bg.3',FT:6,
  st:{lion:prowl(1200,70),
   na:bull('nar.stand',760,{a:{p:['nar.brave','nar.brave2'],sp:3,hop:[2,16]},f:{p:['nar.brave','nar.brave2'],sp:2.4,w:[.4,5],kf:[[0,0,0],[2.2,60,0],[3.4,60,0],[5,0,0]]},snd:[['wood',[.3,.7],150]]}),
   nb:bull('nbr.stand',890,{...BACK,a:{p:['nbr.mad','nbr.mad2'],sp:3},f:{p:['nbr.mad','nbr.mad2'],sp:3,w:[.4,4.8]},snd:[['hey',[.3],150]]}),
   nc:bull('ncr.stand',955,{y:1002,a:{p:['ncr.brave2','ncr.brave'],sp:3,hop:[2,16]},f:{p:['ncr.brave','ncr.brave2'],sp:2.4,w:[.4,5],kf:[[0,0,0],[2.2,60,0],[3.4,60,0],[5,0,0]]}})},
  snd:[['hey',[.5],180],['wood',[2,2.3,2.6],150]],fx:[['word','吼！',1180,600,.3,2.4,'red'],['word','不怕你',850,560,2,4.8,'blue'],['dust',900,990,2,4]]},
 // 4 獅子跑走
-{bg:'bg.4',sk:[1306],FT:6,
+{bg:'bg.4',FT:6,
  st:{lion:lion('lie',1200,{a:{p:['ln.sneeze1','ln.lie'],sp:1.4},f:{p:['ln.lie','ln.sleep'],sp:1,w:[.4,5]},snd:[['note',[.3],147]]}),
   na:bull('na.stand',765,{a:{p:['na.happy2','na.happy'],sp:3,hop:[2,50]},f:{p:['na.happy','na.happy2'],sp:3,w:[.3,5],hop:[6,30,.3,5]}}),
   nb:bull('nb.stand',945,{y:940,s:.48,a:{p:['nb.happy','nb.happy2'],sp:4,hop:[3,30]},f:{p:['nb.happy','nb.happy2'],sp:4,w:[.3,5],hop:[7,24,.3,5]},snd:[['note',[.3,.6,.9],1318]]}),
   bird:bird(1000,480,{f:{p:['bird.f','bird'],sp:6,w:[.3,5],kf:[[0,0,0],[1.3,200,-60],[2.8,0,-120],[4,-200,-40],[5.2,0,0]]}})},
  snd:[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],1046]],fx:[['word','贏了！',870,600,.5,4,'gold'],['notes',850,780,.5,4.8]]},
 // 5 壞主意
-{bg:'bg.5',sk:[1306],FT:5.6,air:[['cloud',900,200,.55]],
+{bg:'bg.5',FT:5.6,air:[['cloud',900,200,.55]],
  st:{lion:lion('chin',1010,{s:.56,a:{p:['ln.chin2','ln.chin'],sp:2},f:{seq:[[0,'ln.chin'],[1.6,'ln.chin2'],[3,'ln.smile']],end:5.4,hop:[1,20,3,3.8]},snd:[['note',[.3],220],['note',[1],207]]}),
   frog:frog(760,{y:990}),bird:bird(1250,996),bfly:bfly(780,500)},
  snd:[['note',[1],220],['note',[1.8],208],['note',[2.6],196],['note',[3.4],440]],fx:[['word','嗯…',1100,520,.5,2.8,'blue'],['word','嘿嘿嘿',1010,520,3,5.2,'red']]},
 // 6 悄悄話
-{bg:'bg.6',sk:[1306,800],FT:6,
+{bg:'bg.6',FT:6,
  st:{lion:lion('smile',1180,{a:{p:['ln.laugh','ln.smile'],sp:3},f:{p:['ln.smile','ln.look','ln.laugh'],sp:1.6,w:[.4,4.8]},snd:[['note',[.3],233]]}),
   na:bull('nar.stand',900,{a:{p:['na.think','nar.blink'],sp:2},f:{seq:[[0,'na.think'],[2,'na.scare'],[3.2,'na.mad']],end:5.4},snd:[['note',[.3],294]]}),
   nb:graze('nb',765,{...BACK}),bfly:bfly(780,480)},
  snd:[['wood',[.6,1,1.4],500],['hey',[3.2],160]],fx:[['word','偷偷說…',1110,560,.5,3,'blue'],['word','什麼！',890,620,3.2,5.4,'red']]},
 // 7 吵架
-{bg:'bg.7',sk:[694],FT:6,
+{bg:'bg.7',FT:6,
  st:{na:bull('nar.mad',775,{a:{p:['nar.mad2','nar.mad'],sp:4,hop:[2,20]},f:{p:['nar.mad','nar.mad2'],sp:4,w:[.3,5],wig:[3,.3,4.8]},snd:[['hey',[.3],230]]}),
   nb:bull('nb.mad',1000,{y:920,s:.48,a:{p:['nb.mad2','nb.mad'],sp:4,hop:[3,16]},f:{p:['nb.mad2','nb.mad'],sp:4,w:[.3,5],wig:[3,.3,4.8]},snd:[['hey',[.3],180]]}),
   nc:bull('nc.mad',1210,{a:{p:['nc.mad2','nc.mad'],sp:4,hop:[2,20]},f:{p:['nc.mad','nc.mad2'],sp:4,w:[.3,5],wig:[3,.3,4.8]},snd:[['hey',[.3],260]]}),
   frog:frog(995,{s:.55})},
  snd:[['hey',[.4],220],['hey',[1],180],['hey',[1.6],260],['wood',[2.4,2.8],120]],fx:[['word','哼！',775,610,.4,3,'red'],['word','哼！',1205,610,1,3.6,'red'],['dust',1000,990,.5,4]]},
 // 8 各走各的
-{bg:'bg.8',sk:[694],FT:6.2,
+{bg:'bg.8',FT:6.2,
  st:{na:bull('na.sad',765,{a:{p:['na.huff','na.sad'],sp:1.4},f:{seq:[[0,'na.walk'],[.5,'na.walk2'],[1,'na.walk'],[1.5,'na.sad']],end:5.4,kf:[[0,0,0],[1.5,-50,0],[4,-50,0],[5.4,0,0]]},snd:[['note',[.3],262]]}),
   nb:bull('nbr.sad',1225,{a:{p:['nbr.walk','nbr.walk2'],sp:4,kf:[[0,0,0],[1,30,0],[2.2,0,0]]},f:{seq:[[0,'nbr.walk'],[.5,'nbr.walk2'],[1,'nbr.walk'],[1.5,'nbr.sad']],end:5.4,kf:[[0,0,0],[1.5,50,0],[4,50,0],[5.4,0,0]]},snd:[['note',[.3],220]]}),
   nc:bull('nc.sad',1000,{y:890,s:.42,a:{p:['nc.sad','nc.think'],sp:1.4},f:{p:['nc.sad','nc.blink'],sp:1,w:[.4,5]},snd:[['note',[.3],196]]}),
   bird:bird(1000,560)},
  snd:[['note',[.6],392],['note',[1.4],330],['note',[2.2],262]],fx:[['word','呼～',1000,450,.8,4,'blue']]},
 // 9 獅子來了
-{bg:'bg.9',sk:[694,790],FT:6,
+{bg:'bg.9',FT:6,
  st:{lion:prowl(1195,110),
   na:bull('nar.scare',815,{a:{p:['nar.stand','nar.scare'],sp:5,wig:[4]},f:{p:['nar.scare','nar.blink'],sp:2,w:[.4,4.8],wig:[4,.3,4.6],kf:[[0,0,0],[2,-60,0],[4,-60,0],[5.2,0,0]]},snd:[['note',[.3],330]]}),
   frog:frog(730,{s:.55}),bird:bird(960,500,{f:{p:['bird.f','bird'],sp:7,w:[.3,5],kf:[[0,0,0],[1,160,-70],[2,-120,-40],[3,140,30],[4,-90,-60],[5.2,0,0]]}})},
  snd:[['wood',[.5,1.2,1.9,2.6,3.3],110]],fx:[['word','危險！',960,620,.8,3.6,'red']]},
 // 10 大聲喊
-{bg:'bg.10',sk:[1306,800],FT:6,
+{bg:'bg.10',FT:6,
  st:{na:bull('nar.stand',790,{a:{p:['nar.call','nar.stand'],sp:3},f:{p:['nar.call','nar.scare','nar.call'],sp:1.8,w:[.3,5],hop:[3,20,.3,4]},snd:[['hey',[.3],170],['hey',[.9],170]]}),
   bird:bird(930,520,{f:{p:['bird.f','bird'],sp:7,w:[.3,5],kf:[[0,0,0],[1.6,-190,-120],[2.6,-330,-170],[4.2,-190,-120],[5.2,0,0]]}}),
   lion:prowl(1200,50),flower:flow(995,{y:1006,s:.5})},
  snd:[['hey',[.4],160],['hey',[1.4],180],['hey',[2.4],200],['tweet',[1.8,2.2]]],fx:[['word','哞——！',820,620,.3,3.8,'gold'],['notes',900,700,.3,4]]},
 // 11 朋友回來
-{bg:'bg.11',sk:[694,790],FT:6,
+{bg:'bg.11',FT:6,
  st:{nb:bull('nbr.run',745,{y:1002,s:.48,a:{p:['nbr.run','nbr.run2'],sp:5,hop:[3,14]},f:{p:['nbr.run','nbr.run2'],sp:5,w:[.2,2.4],kf:[[0,0,0],[.2,-220,0],[2.4,0,0]]},snd:[['wood',[.3,.5,.7,.9],130]]}),
   nc:bull('ncr.run',965,{y:1002,s:.48,a:{p:['ncr.run','ncr.run2'],sp:5,hop:[3,14]},f:{p:['ncr.run','ncr.run2'],sp:5,w:[.2,2.4],kf:[[0,0,0],[.2,-260,0],[2.4,0,0]]},snd:[['wood',[.4,.6,.8,1],120]]}),
   na:bull('nar.brave',870,{y:890,s:.44,a:{p:['nar.brave2','nar.brave'],sp:3},f:{p:['nar.brave2','nar.brave'],sp:3,w:[2,5]},snd:[['hey',[.3],190]]}),
   lion:lion('sit',1220,{s:.44,a:{p:['ln.sneeze2','ln.sneeze1'],sp:3,hop:[1,40]},f:{seq:[[0,'ln.sit'],[2.2,'ln.sneeze2'],[3.2,'ln.walkA'],[3.45,'ln.walkB'],[3.7,'ln.walkA'],[3.95,'ln.walkB'],[4.2,'ln.sit']],end:5.4,hop:[1,70,2.2,3],kf:[[0,0,0],[3.1,0,0],[3.9,60,0],[4.6,60,0],[5.4,0,0]]},snd:[['hey',[.3],420]]})},
  snd:[['wood',[.3,.5,.7,.9,1.1,1.3],120],['hey',[2.3],420],['note',[3.6],784]],fx:[['dust',800,990,.3,2.8],['word','我們來了！',850,540,.6,3.2,'gold'],['word','哇！',1220,580,2.3,4.6,'red']]},
 // 12 和好
-{bg:'bg.12',sk:[694],FT:6.2,air:[['cloud',900,170,.55]],
+{bg:'bg.12',FT:6.2,air:[['cloud',900,170,.55]],
  dec:[{img:'lnr.walkA',x:1285,y:780,s:.2,f:{p:['lnr.walkB','lnr.walkA'],sp:3,w:[.3,4.4],kf:[[0,0,0],[3,60,-6],[4.4,60,-6],[5.4,0,0]]}}],
  st:{na:graze('na',770),nb:bull('nb.stand',990,{y:935,s:.48,a:{p:['nb.happy','nb.happy2'],sp:4,hop:[3,30]},snd:[['note',[.3,.6,.9],1318]]}),nc:bull('nc.stand',1200),bird:bird(990,520,{f:{p:['bird.f','bird'],sp:6,w:[.3,5],kf:[[0,0,0],[1.3,-200,-60],[2.8,0,-120],[4,200,-40],[5.2,0,0]]}})},
  snd:[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]],fx:[['confetti',.5,5.8],['hearts',990,760,1,5],['word','和好了',990,440,1.4,4.8,'green']]}]});

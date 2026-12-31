@@ -20,13 +20,13 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const af=(k,b,x,o={})=>C('af',k,b,x,{s:.66,...o}),ld=(k,b,x,o={})=>C('ld',k,b,x,{s:.66,snd:[['hey',[.4],200],['hey',[1.2],180]],...o}),v1=(k,b,x,o={})=>C('v1',k,b,x,{s:.62,...o}),v2=(k,b,x,o={})=>C('v2',k,b,x,{s:.62,...o});
 const dk=(x,o={})=>Q('d.std',x,{y:975,s:.6,ts:1.15,a:{p:['d.walkA','d.std'],sp:.6,hop:[1,8]},f:{p:['d.walkA','d.walkB'],sp:4,w:[.3,4],hop:[3,18,.3,3.6]},snd:[['hey',[.4],520],['hey',[.7],330],['hey',[1.6],520],['hey',[1.9],330]],...o});
 const th=(n,x,o={})=>T(n,x,{y:975,s:.62,ts:1.25,a:{p:[n+'.b',n],sp:1},f:{p:[n+'.b',n],sp:4,w:[.3,4.8]},snd:[['note',[.3,.8,1.3],1047]],...o});
 const pl=(x,o={})=>th('pile',x,{s:.62,f:{p:['pile.b','pile'],sp:4,w:[.3,5]},snd:[['note',[.3,.45,.6,.75],1319],['win',[1.4]]],...o}),ho=(x,o={})=>th('hole',x,{y:985,...o}),sv=(x,o={})=>th('sieve',x,{y:970,f:{p:['sieve.b','sieve'],sp:7,w:[.3,4.8],wig:[5,.3,4.6]},snd:[['wood',[.3,.6,.9,1.2,1.5,1.8],420]],...o}),bg_=(x,o={})=>th('bag',x,{f:{p:['bag.b','bag'],sp:3,w:[.3,4.8],hop:[3,26,.3,3]},...o}),cn_=(x,o={})=>th('can',x,{f:{p:['can.b','can'],sp:3,w:[.3,4.6],wig:[12,.3,4.4]},snd:[['blip',[.4,.8,1.2,1.6,2]]],...o});
-KIT({side:'#b8843a',tray:'#fbf0d0',seek:['date','date.w',.66],pages:[
+KIT({side:'#b8843a',tray:'#fbf0d0',pages:[
 P(1315,{af:af('wave','stand',815),donkey:dk(1160),bird:bird(),bfly:bfly()},[W('你好呀！',830,450,.4,3.6,'red'),['notes',1160,640,.6,4]]),
 P(700,{af:af('bow','stand',800,{f:{p:['af.bow','af.stand'],sp:1.4,w:[.3,5]}}),sieve:sv(985),donkey:dk(1185,{s:.52,f:{p:['d.std','d.walkA'],sp:1,w:[.4,4.8]}}),frog:frog(1270,{y:992,s:.46})},[W('沙沙沙',985,640,.3,4.4,'gold'),['dust',985,960,.4,4.4],['spark',985,880,.6,4.4,90]]),
 P(1315,{lord:ld('point','stand',1175),af:af('joy','stand',815),hole:ho(985),bird:bird(800,400)},[W('你在幹嘛？',1140,440,.3,3,'blue'),W('種金子！',830,420,2.4,5,'gold')]),

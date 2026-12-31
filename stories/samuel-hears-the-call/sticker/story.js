@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const sm=(k,b,x,o)=>C('sm',k,b,x,{s:.46,y:950,...o}),el=(k,b,x,o)=>C('el',k,b,x,o),hn=(k,b,x,o)=>C('hn',k,b,x,o);
 const zz=[['note',[.5],196],['note',[1.5],175],['note',[2.5],196]],CALL=[['note',[.3],784],['note',[.7],659],['note',[1.6],784],['note',[2],659]];
@@ -30,7 +30,7 @@ const lamp=(x,o={})=>T('lamp',x,{y:972,s:.7,a:{p:['lamp.b','lamp'],sp:3},f:{p:['
 const light=(x,y,o={})=>T('light',x,{y,s:.85,a:{p:['light.b','light'],sp:1.4,hop:[1,12]},f:{p:['light.b','light'],sp:2.4,w:[.3,5]},snd:CALL,...o});
 const door=(x,o={})=>T('door',x,{y:935,s:.72,a:{p:['door','door.b'],sp:.6},f:{seq:[[0,'door'],[.5,'door.b'],[4.6,'door']],end:5},snd:[['wood',[.5,.8],240]],...o});
 const owl=(x=790,y=440,o={})=>T('owl',x,{y,s:.8,a:{p:['owl.b','owl'],sp:1},f:{p:['owl.b','owl'],sp:3,w:[.3,5],hop:[3,30,.3,3]},snd:[['note',[.3,.8],330],['note',[1.8,2.3],294]],...o});
-KIT({side:'#5a5484',tray:'#e8dcf0',seek:['star','star.w',.6],pages:[
+KIT({side:'#5a5484',tray:'#e8dcf0',pages:[
 P(1315,{mom:hn('hold','stand',790),boy:sm('joy','wave',985,{s:.42}),bird:bird(),sheep:sheep(1225,{y:975})},[['hearts',890,700,1,5],W('謝謝神',790,480)]),
 P(1315,{mom:hn('wave','wave2',775),boy:sm('bow','stand',965),eli:el('wave','stand',1180),lamp:lamp(1295,{y:995,s:.55})},[W('好好幫忙',775,480,.4,4,'red'),W('我教你',1180,480,1.8,5,'blue')]),
 P(700,{cot:cot(955,{y:975}),elbed:elbed(1215,{y:905,s:.55}),lamp:lamp(745,{y:965}),owl:owl()},[W('晚安',985,500,.4,4,'blue'),['notes',1200,760,1,4.6]],zz),

@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const j=(k,b,x,o)=>C('j',k,b,x,{snd:[['note',[.3,.8],523],['note',[1.3],659]],...o}),pe=(k,b,x,o)=>C('pe',k,b,x,o),an=(k,b,x,o)=>C('an',k,b,x,o),jm=(k,b,x,o)=>C('jm',k,b,x,o),lady=(k,b,x,o)=>C('lady',k,b,x,o);
 const boat=(x,o={})=>T('boat',x,{y:975,s:.72,a:{p:['boat.b','boat'],sp:1.2,wig:[2]},f:{p:['boat.b','boat'],sp:2,w:[.3,5],kf:[[0,0,0],[2.4,44,0],[4.8,0,0]]},snd:[['blip',[.4,1,1.6,2.2]]],...o});
@@ -28,7 +28,7 @@ const netE=(x,o={})=>T('netE',x,{s:.9,a:{p:['netE.b','netE'],sp:1.4},f:{p:['netE
 const basket=(x,o={})=>T('basket',x,{s:.74,a:{p:['basket.b','basket'],sp:2},f:{p:['basket.b','basket'],sp:5,w:[.3,5]},snd:[['blip',[.3,.7,1.1]]],...o});
 const fsh=(x,o={})=>A('fish','fish.j',x,{y:980,s:.68,ts:1.4,a:{p:['fish.j','fish'],sp:1.5,hop:[1,40]},f:{p:['fish.j','fish'],sp:3,w:[.3,5],kf:[[0,0,0],[.8,-40,-150],[1.6,-80,0],[2.6,-40,-120],[3.4,0,0]]},snd:[['blip',[.3,1.8]]],...o});
 const splash=(x,o={})=>T('splash',x,{y:980,s:.72,a:{p:['splash.b','splash'],sp:2.4},f:{p:['splash.b','splash'],sp:6,w:[.3,5],hop:[3,18,.3,3]},snd:[['blip',[.3,.45,.6,.9,1.2]]],...o});
-KIT({side:'#3a7a8a',tray:'#e0f0f0',seek:['shell','shell.w',.66],pages:[
+KIT({side:'#3a7a8a',tray:'#e0f0f0',pages:[
 P(1315,{jesus:j('wave','stand',975),lady:lady('clap','stand',785),andrew:an('point','stand',1185),bird:bird()},[W('早安',975,480,.4,3.6),['notes',975,640,1,4.5]]),
 P(700,{peter:pe('sad','think',965),net:netE(785,{y:962,s:.8}),andrew:an('think','sad',1180,{f:{p:['an.sad','an.think'],sp:1.4,w:[.4,4.8]}}),cat:cat(1295,{y:1000,s:.34})},[W('唉…',965,480,.4,3,'blue'),W('好睏',1180,480,2,4.8,'blue')],[['note',[.5],330],['note',[1.3],262]]),
 P(1315,{boat:boat(825,{y:960,s:.62}),jesus:j('point','point2',1035),peter:pe('clap','bow',1200),lady:lady('stand','clap',1290,{y:1000,s:.34})},[W('借你的船',1035,480,.4,4),['drops',800,920,.6,4]]),

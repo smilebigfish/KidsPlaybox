@@ -20,14 +20,14 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const j=(k,b,x,o)=>C('j',k,b,x,{snd:[['note',[.3,.8],523],['note',[1.3],659]],...o}),a=(k,b,x,o)=>C('a',k,b,x,o),b=(k,bb,x,o)=>C('b',k,bb,x,o),man=(k,bb,x,o)=>C('c',k,bb,x,o),lady=(k,bb,x,o)=>C('lady',k,bb,x,o),sickm=(k,bb,x,o)=>C('m',k,bb,x,o),scr=(k,bb,x,o)=>C('sc',k,bb,x,o);
 const bed=(x,o={})=>T('bed',x,{y:978,s:.66,a:{p:['bed.b','bed'],sp:.9},f:{p:['bed.b','bed'],sp:1.6,w:[.3,5],hop:[1,14,1,2]},snd:[['note',[.4],392],['note',[1.4],523]],...o});
 const carry=(x,o={})=>T('carry',x,{y:955,s:.72,a:{p:['carry.b','carry'],sp:2,hop:[2,14]},f:{p:['carry.b','carry'],sp:4,w:[.3,5],kf:[[0,0,0],[2.4,44,0],[4.8,0,0]]},snd:[['wood',[.3,.8,1.3,1.8,2.3,2.8],200]],...o});
 const roll=(x,o={})=>T('roll',x,{y:975,s:.8,...o});
 const PARTY=[['note',[.3,.9,1.5,2.1],523],['note',[.6,1.2,1.8],659],['win',[2.6]]];
-KIT({side:'#a86a48',tray:'#f4e4c4',seek:['key','key.w',.66],pages:[
+KIT({side:'#a86a48',tray:'#f4e4c4',pages:[
 P(1315,{jesus:j('wave','stand',975),man:man('clap','stand',1190),lady:lady('clap','stand',785),bird:bird()},[W('聽我說',975,480,.4,3.6),['notes',975,640,1,4.5]]),
 P(1315,{bed:bed(985),a:a('point','stand',1190),b:b('point','point2',780),cat:cat(1290,{y:1000,s:.34})},[W('我們幫你',1190,480,.6,4,'blue'),['hearts',985,780,1.6,5]]),
 P(700,{carry:carry(985),dog:dog(760,{y:1000,s:.34}),bird:bird(),bfly:bfly()},[W('嘿咻！',985,480,.3,4.4),['dust',985,950,.3,4.6]]),

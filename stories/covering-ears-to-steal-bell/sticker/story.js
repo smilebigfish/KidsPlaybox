@@ -12,69 +12,69 @@ const frog=(x,o)=>Q('frog',x,{y:968,s:.6,ts:1.4,a:{p:['frog.p','frog'],hop:[2,30
 const bell=(o={})=>Q('bell',1232,{y:812,s:.55,ts:1.2,a:{p:['bell.l','bell','bell.r','bell'],sp:7,w:[.1,2]},f:{p:['bell.l','bell','bell.r','bell'],sp:7,w:[.2,4.8]},snd:[['note',[.2,.5,.8,1.1],1318]],...o});
 const RING=[['note',[.3,.7,1.1,1.5,1.9,2.3],1318],['note',[.5,.9,1.3,1.7,2.1],1567]];
 const walkers=(x)=>Q('dm.walk',x,{s:.54,a:{p:['dm.walk','dm.walk2'],sp:4,hop:[4,8],kf:[[0,0,0],[.9,-50,0],[2.2,0,0]]},f:{p:['dm.walk','dm.walk2'],sp:4,w:[.3,4.8],kf:[[0,0,0],[1.4,-100,0],[3.4,90,0],[5,0,0]]},snd:[['wood',[.3,.8,1.3],240]]});
-KIT({side:'#8aa868',tray:'#e8d4a4',seek:['ling','ling.w',.66],pages:[
+KIT({side:'#8aa868',tray:'#e8d4a4',pages:[
 // 1 熱鬧小鎮
-{bg:'bg.1',sk:[694,800],FT:5.6,air:[['cloud',900,170,.55]],
+{bg:'bg.1',FT:5.6,air:[['cloud',900,170,.55]],
  st:{dai:walkers(975),uncle:uncle('std',1210),kid:kid('std',830),dog:dog(750,{y:975,s:.46})},
  snd:[['note',[.5],523],['note',[1],659],['note',[1.5],784]],fx:[['word','早安！',1000,500,.6,4,'gold']]},
 // 2 亮亮的鈴鐺
-{bg:'bg.2',sk:[694],FT:6,
+{bg:'bg.2',FT:6,
  st:{bell:bell(),dai:dai('point',960,{a:{p:['dm.point2','dm.point'],sp:2},f:{p:['dm.point','dm.point2','dm.joy'],sp:1.6,w:[.4,5]}}),bird:bird(770,470),cat:cat(760)},
  snd:[['note',[.6],1046],['note',[1.2],1318],['note',[1.8],1567]],fx:[['spark',1232,720,.3,5,110],['word','亮晶晶',1150,490,.6,4,'gold']]},
 // 3 好想要
-{bg:'bg.3',sk:[694],FT:5.6,
+{bg:'bg.3',FT:5.6,
  st:{dai:dai('think',965,{a:{p:['dm.think','dm.stand'],sp:1.4},f:{seq:[[0,'dm.think'],[1.6,'dm.stand'],[2.4,'dm.think'],[3.6,'dm.point']],end:5.4},snd:[['note',[.3],330]]}),
   bell:bell({a:{p:['bell.l','bell','bell.r','bell'],sp:2,w:[.2,2]},snd:[['note',[.3],988]]}),dog:dog(780,{a:{wig:[14,.2,1.8]},f:{wig:[10,.4,4.6]},snd:[['hey',[.3],380]]}),bfly:bfly(780,500)},
  snd:[['note',[1],330],['note',[2],294],['note',[3],330]],fx:[['word','好想要…',965,520,.6,4.6,'blue']]},
 // 4 叮噹響
-{bg:'bg.4',sk:[694,800],FT:6,
+{bg:'bg.4',FT:6,
  st:{dai:dai('pull',1060,{a:{p:['dm.pull2','dm.pull'],sp:3},f:{seq:[[0,'dm.pull'],[.8,'dm.pull2'],[1.6,'dm.pull'],[2.4,'dm.oh']],end:5.4,hop:[1,40,2.4,3.2]},snd:[['wood',[.3,.9],260]]}),
   bell:bell({snd:RING}),bird:bird(780,520),cat:cat(790)},
  snd:RING.concat([['hey',[2.6],600]]),fx:[['word','叮噹叮噹！',1100,520,.5,4.8,'red'],['spark',1232,720,.3,5,150],['notes',1180,640,.3,5]]},
 // 5 好主意
-{bg:'bg.5',sk:[694],FT:5.8,
+{bg:'bg.5',FT:5.8,
  st:{dai:dai('ears2',960,{a:{p:['dm.ears','dm.ears2'],sp:2,wig:[5]},f:{seq:[[0,'dm.think'],[1,'dm.joy'],[2,'dm.ears'],[3.4,'dm.ears2']],end:5.4},snd:[['note',[.3],784]]}),
   bell:bell(),dog:dog(755),frog:frog(1150,{y:970})},
  snd:RING,fx:[['word','好主意！',960,500,1,3.4,'gold'],['notes',1180,640,.3,5]]},
 // 6 聽不到了
-{bg:'bg.6',sk:[694,800],FT:6,
+{bg:'bg.6',FT:6,
  st:{dai:dai('ears2',965,{a:{p:['dm.ears','dm.ears2'],sp:3,wig:[6]},f:{p:['dm.ears','dm.ears2'],sp:2,w:[.3,5],wig:[5,.3,5]},snd:[['note',[.3],659]]}),
   bell:bell({f:{p:['bell.l','bell','bell.r','bell'],sp:11,w:[.2,5.2]}}),bird:bird(780,500),cat:cat(775,{a:{wig:[16,.2,1.8],hop:[2,26]}})},
  snd:RING.concat([['note',[2.8,3.2,3.6,4],1760]]),fx:[['word','叮噹！',1150,480,.3,5,'red'],['word','叮噹！',830,400,1.6,5,'red'],['notes',1180,640,.3,5.4],['notes',830,640,1.4,5.4]]},
 // 7 誰在響
-{bg:'bg.7',sk:[1306,800],FT:6,air:[['cloud',880,180,.55]],
+{bg:'bg.7',FT:6,air:[['cloud',880,180,.55]],
  st:{uncle:Q('ms.d.std',1215,{s:.53,a:{p:['ms.d.stomp','ms.d.stomp2'],sp:4,hop:[3,14],kf:[[0,0,0],[.9,-40,0],[2.2,0,0]]},f:{p:['ms.d.stomp','ms.d.stomp2'],sp:4,w:[.2,3],kf:[[0,0,0],[.2,110,0],[3,0,0]]},snd:[['wood',[.3,.6,.9,1.2],160]]}),
   kid:kid('std',755,{a:{p:['ms.k.wow','ms.k.std'],sp:2,hop:[2,44]},f:{p:['ms.k.wow','ms.k.ask'],sp:2,w:[.3,4.8]}}),
   dog:dog(862,{y:978,s:.45,f:{kf:[[0,0,0],[1.4,60,0],[3,-30,0],[4.4,0,0]],hop:[8,22,.3,4.6]}}),
   dai:dai('ears',1045,{y:985,a:{p:['dm.ears2','dm.ears'],sp:2},f:{p:['dm.ears','dm.ears2'],sp:2,w:[.4,5]},snd:[['note',[.3],523]]})},
  snd:[['note',[.3,.7,1.1,1.5],1318],['hey',[1.8],420],['hey',[2.2],520]],fx:[['word','在這裡！',830,620,.6,3.4,'gold'],['notes',1000,600,.3,5],['dust',1215,990,.3,2.6]]},
 // 8 拍拍肩
-{bg:'bg.8',sk:[694],FT:6,
+{bg:'bg.8',FT:6,
  st:{dai:dai('oh',935,{a:{p:['dm.oh','dm.stand'],sp:3,hop:[1,50]},f:{seq:[[0,'dm.oh'],[1.6,'dm.sad'],[3.4,'dm.sad2']],end:5.4,hop:[1,40,.2,1]},snd:[['hey',[.3],700]]}),
   uncle:uncle('think',1075,{y:992,s:.5,a:{p:['ms.d.think2','ms.d.think'],sp:2},f:{p:['ms.d.think','ms.d.think2'],sp:1.6,w:[.4,4.8]},snd:[['note',[.3],262]]}),
   kid:kid('ask',760,{a:{p:['ms.k.wow','ms.k.ask'],sp:3,hop:[2,30]},snd:[['note',[.3],880]]}),
   bell:bell({y:790,a:{p:['bell.l','bell','bell.r','bell'],sp:3,w:[.2,1.6]},snd:[['note',[.3],988]]})},
  snd:[['hey',[.3],500],['note',[1.8],330],['note',[2.6],294]],fx:[['word','咦！',935,520,.3,2.4,'red'],['word','都聽到囉',940,460,2.6,5.2,'blue']]},
 // 9 試試看
-{bg:'bg.9',sk:[1306,800],FT:6.2,air:[['cloud',850,160,.55]],
+{bg:'bg.9',FT:6.2,air:[['cloud',850,160,.55]],
  st:{kid:Q('ms.k.std',760,{s:.46,ts:1.2,a:{p:['ms.k.sad','ms.k.ask'],sp:2,wig:[5]},f:{seq:[[0,'ms.k.ask'],[1.2,'ms.k.sad'],[3.4,'ms.k.joy']],end:5.4},snd:[['note',[.3],523]]}),
   uncle:uncle('wave',1220),bell:bell({x:1050,y:700,s:.52,f:{p:['bell.l','bell','bell.r','bell'],sp:7,w:[.2,4.8]}}),
   dai:dai('think',955,{a:{p:['dm.think','dm.oh'],sp:2},f:{seq:[[0,'dm.ears'],[2,'dm.think'],[3.2,'dm.joy']],end:5.4,hop:[2,30,3.2,4.6]}})},
  snd:RING.concat([['note',[3.4],1046]]),fx:[['notes',1050,560,.3,4],['word','原來如此！',955,470,3,5.4,'gold']]},
 // 10 對不起
-{bg:'bg.10',sk:[694],FT:6,
+{bg:'bg.10',FT:6,
  st:{dai:dai('bow',820,{a:{p:['dm.sad','dm.bow'],sp:2},f:{seq:[[0,'dm.stand'],[.8,'dm.bow'],[2.6,'dm.stand'],[3.4,'dm.joy']],end:5.4},snd:[['note',[.3],392]]}),
   uncle:uncle('nod',1045,{a:{p:['ms.d.wave','ms.d.nod'],sp:3},f:{seq:[[0,'ms.d.nod'],[1.8,'ms.d.clap'],[2.1,'ms.d.clap2'],[2.4,'ms.d.clap'],[2.7,'ms.d.clap2'],[3,'ms.d.wave']],end:5.4}}),
   bell:bell({a:{p:['bell.l','bell','bell.r','bell'],sp:4,w:[.2,2]},snd:[['note',[.3,.8],1318]]}),cat:cat(945,{y:978,s:.44})},
  snd:[['note',[.8],523],['note',[1.6],659],['note',[2.4],784]],fx:[['word','對不起',820,520,.8,3,'blue'],['hearts',930,660,2,5.2]]},
 // 11 一起搖鈴
-{bg:'bg.11',sk:[694],FT:6.2,
+{bg:'bg.11',FT:6.2,
  st:{dai:dai('joy',1090,{y:990,s:.5,a:{p:['dm.joy2','dm.joy'],sp:4,hop:[3,30]},f:{p:['dm.joy2','dm.joy'],sp:4,w:[.3,5],hop:[7,24,.3,5]}}),
   uncle:uncle('clap',930,{a:{p:['ms.d.clap','ms.d.clap2'],sp:5},f:{p:['ms.d.clap','ms.d.clap2'],sp:5,w:[.3,5]}}),
   bell:bell({snd:RING}),kid:kid('joy',775)},
  snd:RING,fx:[['confetti',.3,5.8],['notes',1180,640,.3,5],['word','叮噹～',1180,500,.6,4.8,'gold']]},
 // 12 晚安
-{bg:'bg.12',sk:[694],FT:6,
+{bg:'bg.12',FT:6,
  st:{dai:dai('wave',975,{a:{p:['dm.wave2','dm.wave'],sp:3},f:{p:['dm.wave2','dm.wave'],sp:2,w:[.4,4.8]},snd:[['note',[.3],523]]}),
   dog:dog(790,{a:{wig:[10,.2,1.8]},f:{wig:[7,.4,4.6]},snd:[['hey',[.3],380]]}),
   moon:Q('ln.moon',800,{y:330,s:.8,ts:1.2,a:{p:['ln.moon.o','ln.moon'],wig:[12]},f:{p:['ln.moon.o','ln.moon'],sp:1.2,w:[.6,5]},snd:[['note',[.3],523]]}),

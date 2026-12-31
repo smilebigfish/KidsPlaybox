@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const om=(k,b,x,o={})=>C('om',k,b,x,{s:.64,...o}),ow=(k,b,x,o={})=>C('ow',k,b,x,{s:.64,snd:[['hey',[.4],520],['hey',[1.2],480]],...o}),rich=(p,k,b,x,o={})=>C(p,k,b,x,{s:.66,snd:[['note',[.4],523],['note',[.9],659]],...o});
 const th=(n,x,o={})=>T(n,x,{y:975,s:.66,ts:1.25,a:{p:[n+'.b',n],sp:1},f:{p:[n+'.b',n],sp:4,w:[.3,4.8]},snd:[['note',[.3,.8,1.3],784]],...o});
@@ -28,7 +28,7 @@ const gf=(n,x,y,o={})=>Q(n,x,{y,s:.66,ts:1.3,a:{p:[n+'.b',n],sp:2,hop:[1,18]},f:
 const fsh=(x,o={})=>A('fish','fish.j',x,{y:985,s:.7,ts:1.4,a:{p:['fish.j','fish'],sp:1.5,hop:[1,36]},f:{p:['fish.j','fish'],sp:3,w:[.3,5],kf:[[0,0,0],[.8,-20,-130],[1.6,-40,0],[2.6,-20,-90],[3.4,0,0]]},snd:[['blip',[.3,1.8]]],...o});
 const nt=(n,x,o={})=>th(n,x,{s:.8,f:{p:[n+'.b',n],sp:8,w:[.3,4.6],hop:[5,26,.3,4],wig:[5,.3,4.4]},snd:[['blip',[.3,.7,1.1,1.5]]],...o});
 const wv=(x,o={})=>th('wave',x,{s:.7,a:{p:['wave.b','wave'],sp:1.4},f:{p:['wave.b','wave'],sp:5,w:[.3,4.8],kf:[[0,0,0],[1.2,-70,-20],[2.4,0,0],[3.6,-70,-20],[4.8,0,0]]},snd:[['wood',[.3,.5,.7,2.7,2.9],90]],...o});
-KIT({side:'#3a7a9a',tray:'#e4f4fa',seek:['shell','shell.w',.66],pages:[
+KIT({side:'#3a7a9a',tray:'#e4f4fa',pages:[
 P(1315,{man:om('wave','stand',810),wife:ow('wave','wave2',1175),tub:th('tubx',990),bird:bird()},[W('早安！',990,460,.4,3.6,'gold'),['drops',990,940,1,4.6]]),
 P(700,{man:om('joy','hold',810,{f:{p:['om.hold','om.joy'],sp:2.4,w:[.3,4.8]}}),net:nt('net',990),fish:fsh(1215),bfly:bfly()},[W('撒網！',830,470,.3,2.6,'red'),W('空空的',990,720,2.6,5,'blue'),['drops',990,880,.4,3]],[['wood',[.3,.6],300],['note',[2.8],262]]),
 P(1315,{netg:nt('netg',995,{s:.9}),man:om('oh','stand',800),bird:bird(),frog:frog(1255,{y:992,s:.46})},[W('金魚！',995,620,.4,3,'gold'),W('咦？',820,470,1.4,4.4,'blue'),['spark',995,860,.4,4.8,140]],[['note',[.3,.6,.9],1319]]),

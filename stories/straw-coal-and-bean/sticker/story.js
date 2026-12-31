@@ -4,7 +4,6 @@ const wig=(e,a,b,n,h)=>e>a&&e<b?Math.sin((e-a)/(b-a)*Math.PI*n)*h:0;
 const fade=(A,a,f)=>{if(a<=.01)return;A.c.save();A.c.globalAlpha*=clamp(a);f();A.c.restore();};
 const seq=(...l)=>()=>l.forEach(([t,...a])=>later(t,()=>play(...a)));
 const S=(img,x,y,s,go,o={})=>({img,x,y,s,go,T:2.6,...o});
-const SK=(x,y,s=.55)=>({img:'btn',hap:'btn.h',x,y,s,keep:1});
 const clouds=(A,list)=>list.forEach(([n,x,y,s])=>A.sc(n,'cloud',x+Math.sin(A.t*.12+y)*22,y,s,{hop:10,fx:['puff']}));
 const tapped=(n,d=1.2)=>(now-(fix[n]??-9))<d;
 // 演到一半往上飄的東西
@@ -16,13 +15,12 @@ const leafFall=(A,key,x,y)=>{if(!tapped(key,1.4))return;const k=(now-fix[key])/1
 const ripple=(A,key,x,y,s=1)=>{if(!tapped(key))return;const k=(now-fix[key])/1.2;fade(A,1-k,()=>A.put('ring',x,y,s*(.6+k)));};
 BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
 // 1 煮豆子
-{bg:'bg.1',FT:8.4,sk:SK(1102,444),
+{bg:'bg.1',FT:8.4,
  st:{granny:S('granny',1244,975,.74,seq([.3,'hey',340],[1.1,'hey',380])),pot:S('pot',880,662,.78,seq([.3,'clank'],[1,'clank'],[1.4,'puff'])),fire:S('fire',880,892,.6,seq([.3,'puff'],[1,'blow'])),bundle:S('bundle',1052,974,.8,seq([.3,'wood',420],[.8,'wood',460],[1.3,'wood',420]))},
  fgo:()=>{play('hey',340);later(1.2,()=>play('page'));later(2.1,()=>play('blow'));[2.8,3.3,3.8,4.3,4.8].forEach((t,i)=>later(t,()=>play('note',660+i*60)));later(5.6,()=>play('clank'));later(6.4,()=>play('pop'));later(7.2,()=>play('hop'));},
  draw(A){const g=A.e('granny'),p=A.e('pot'),r=A.e('fire'),b=A.e('bundle'),f=A.f;
   A.sc('pan','pan',1352,96,1.05,{swing:18,fx:['clank'],say:'鍋子叮叮噹。'});
   A.sc('bd','birdie',1196,444,.72,{id2:'birdie.b',hop:26,fx:['tweet'],say:'窗邊的小鳥啾啾叫。'});
-  A.seek();
   const open=f>=2.4&&f<5.6;
   A.item('pot',{id:open?'pot.b':m(p,.3,.8)||m(p,1.1,1.6)?'pot.a':m(p,1.6,2)?'pot.b':0,dy:-hopA(p,.3,2,3,8)});
   if(p>0)rise(A,p-.2,'steam',880,540,.45,3,.45);
@@ -40,12 +38,11 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
    if(!toss(A,f,6.4,.7,[880,860],[928,988],150,'lump',.62,360)&&f>=7.1)A.put('lump',928,988,.62);
    if(f>=7.1&&f<8.1){fade(A,1-(f-7.1),()=>A.put('dust',928,972,.4+(f-7.1)*.3));}}}},
 // 2 跳出來了
-{bg:'bg.2',FT:7,sk:SK(1092,668),
+{bg:'bg.2',FT:7,
  st:{pot:S('pot',766,624,.72,seq([.3,'gulu',3],[1,'clank'],[1.6,'clank'])),bean:S('bean',752,978,.72,seq([.3,'hop'],[1.2,'puff'])),straw:S('straw',950,982,.66,seq([.3,'wood',560],[1,'wood',620],[1.6,'wood',560])),coal:S('coal.hot',1182,978,.7,seq([.3,'hop'],[1,'pop'],[1.6,'hop']))},
  fgo:()=>{play('hey',420);later(.8,()=>play('hey',520));later(1.6,()=>play('hop'));later(2.2,()=>play('hop'));later(2.8,()=>play('hop'));later(4,()=>play('bell'));later(4.8,()=>play('laugh'));},
  draw(A){const p=A.e('pot'),b=A.e('bean'),s=A.e('straw'),c=A.e('coal'),f=A.f;
   A.sc('br','broom',1318,908,.9,{swing:9,fx:['wood',300],say:'掃帚搖一搖。'});A.sc('bk','bucket',1232,832,.78,{hop:14,fx:['water'],say:'水桶裡的水晃呀晃。'});
-  A.seek();
   A.item('pot',{id:m(p,.3,.8)||m(p,1.2,1.7)?'pot.a':m(p,.8,1.2)||m(p,1.7,2.2)?'pot.b':0,dx:wig(p,.2,2.4,8,5)});
   if(p>0)rise(A,p-.2,'steam',766,500,.45,3,.45);
   const go=f>=1.4?ss(1.4,3.4,f):0,hop=f>=1.4&&f<4.4?Math.abs(Math.sin((f-1.4)*Math.PI*1.4))*44:0;
@@ -56,13 +53,12 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   for(const[id,x,y,to,i0,i1,i2]of who)A.q(id).after=f>=3.4&&A.on(id)?()=>({img:i2,x:to,y}):null;
   if(f>=4&&A.on('bean')){[[880,720],[1010,690]].forEach(([x,y],i)=>{const k=clamp((f-4-i*.4)*1.6);if(k>0)A.put('heart',x,y-k*40,(.5+.4*k));});}}},
 // 3 一起去旅行
-{bg:'bg.3',FT:8,sk:SK(1294,862),
+{bg:'bg.3',FT:8,
  st:{sign:S('sign',1270,768,.76,seq([.3,'wood',300],[.9,'wood',340],[1.5,'wood',300]),{ts:1}),bean:S('bean.pack',744,988,.62,seq([.3,'blip'],[1,'hop'])),straw:S('straw.hat',932,988,.62,seq([.3,'pop'],[1.4,'wood',520])),coal:S('coal.flag',1100,988,.62,seq([.3,'note',660],[1,'note',880]))},
  fgo:()=>{play('hey',520);[.9,1.5,2.1,2.7,3.3,3.9].forEach((t,i)=>later(t,()=>play('wood',300+(i%2)*60)));later(4.8,()=>play('hey',660));later(5.6,()=>play('hey',740));later(6.6,()=>play('win'));},
  draw(A){const g=A.e('sign'),b=A.e('bean'),s=A.e('straw'),c=A.e('coal'),f=A.f;
   clouds(A,[['c1',820,170,.62],['c2',1190,250,.5]]);
   A.sc('fl','bloom',1335,985,.75,{id2:'bloom2',hop:14,fx:['note',740],say:'路邊的花點點頭。'});
-  A.seek();
   A.item('sign',{id:m(g,.3,.8)||m(g,1.3,1.8)?'sign.a':m(g,.8,1.3)||m(g,1.8,2.2)?'sign.b':0});
   // 沿著小路走遠，走到了回頭揮手
   const W=[['coal',1100,988,1134,628,'coal.flag','coal.flag3','coal.flag2',.3],['straw',932,988,1064,650,'straw.hat','straw.hat2','straw.hat.w',.55],['bean',744,988,988,674,'bean.pack','bean.pack2','bean.pack.w',.8]];
@@ -73,14 +69,13 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
    else if(id==='straw')A.item(id,{id:m(s,.3,.9)?'straw.hat2':m(s,1.3,2)?'straw.hat.w':0,dy:-hopA(s,.3,1.2,1,50)});
    else A.item(id,{id:m(c,.3,2.2)?(Math.sin(c*8)>0?'coal.flag2':'coal.flag3'):0,dy:-hopA(c,.3,2.2,3,14)});}}},
 // 4 小溪沒有橋
-{bg:'bg.4',FT:7,sk:SK(1298,886),
+{bg:'bg.4',FT:7,
  st:{bridge:S('bridge',1000,834,.8,seq([.3,'creak'],[1.2,'creak']),{ts:1}),coal:S('coal.hot',728,756,.56,seq([.3,'hop'],[1,'hop'],[1.4,'hey',420])),bean:S('bean',722,990,.62,seq([.3,'blip'],[1.3,'blip'])),frog:S('frog',1010,988,.62,seq([.3,'owl'],[1.3,'quack']),{ts:1})},
  fgo:()=>{play('creak');later(1,()=>play('hop'));later(2.2,()=>play('wood',240));later(2.8,()=>play('hey',520));later(3.6,()=>play('quack'));later(4.6,()=>play('win'));},
  draw(A){const b=A.e('bridge'),c=A.e('coal'),n=A.e('bean'),r=A.e('frog'),f=A.f;
   clouds(A,[['c1',830,150,.5],['c2',1220,230,.42]]);
   A.hit('water',880,860,250,90,['water'],'溪水嘩啦嘩啦。');ripple(A,'water',1008,900,1.1);
   A.sc('rd','reed',1322,812,.66,{swing:15,fx:['creak'],say:'蘆葦沙沙響。'});
-  A.seek();
   const on=f>=2;
   A.item('bridge',{id:m(b,.3,2.2)?(Math.sin(b*9)>0?'bridge.a':'bridge.b'):on?'bridge.brace':f>=.3?'bridge.a':0});
   const q=A.q('coal');q.after=null;
@@ -92,14 +87,13 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   A.item('frog',{id:m(r,.3,.9)||m(r,1.3,1.9)?'frog.croak':f>=3.4&&f<6?(Math.sin(f*7)>0?'frog.croak':'frog.sit'):0,dy:-hopA(r,.9,1.3,1,30)});
   if(r>.2)rise(A,r-.2,'note',1070,880,.45,2,.6);}},
 // 5 噗通
-{bg:'bg.5',FT:9.4,say:'水聲嘩啦啦，小煤炭不敢走了！',endAt:4.2,sk:SK(1326,604),
+{bg:'bg.5',FT:9.4,say:'水聲嘩啦啦，小煤炭不敢走了！',endAt:4.2,
  st:{coal:S('coal.scared',1000,688,.6,seq([.3,'tummy',1],[1.2,'blip'])),bean:S('bean.wave',732,990,.62,seq([.3,'hey',520],[1,'hey',600])),fish:S('fish',916,978,.8,seq([.4,'dip'],[1.5,'water']),{ts:1.1}),duck:S('duck',1226,966,.7,seq([.3,'quack'],[1.3,'quack']),{ts:1})},
  fgo:()=>{play('water');later(.7,()=>play('tummy',1));later(1.6,()=>play('creak'));later(2.4,()=>play('creak'));later(3.5,()=>{play('dip');play('water');});later(4.4,()=>play('blow'));later(5.6,()=>play('pop'));later(6.8,()=>play('laugh'));},
  draw(A){const c=A.e('coal'),b=A.e('bean'),h=A.e('fish'),d=A.e('duck'),f=A.f;
   clouds(A,[['c1',840,130,.5],['c2',1210,220,.42]]);
   A.hit('water',840,780,320,100,['water'],'溪水嘩啦嘩啦。');ripple(A,'water',1000,860,1.2);
   A.sc('rd','reed',668,706,.6,{swing:15,fx:['creak'],say:'蘆葦沙沙響。'});
-  A.seek();
   const BS=1.22,fall=f>=3.3?ss(3.3,4,f):0,bob=f>=4?Math.sin(A.t*2.2)*5:0;
   const sag=f<1.6?0:f<2.2?12:f<2.8?34:56;
   if(f<0){A.put('bridge',1000,764,BS);}
@@ -120,13 +114,12 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(m(h,1.7,2.4)){fade(A,1-(h-1.7)/.7,()=>A.put('ring',916,972,.5+(h-1.7)*.6));}
   A.item('duck',{id:m(d,.3,.8)||m(d,1.3,1.8)?'duck.a':m(d,.8,1.3)||m(d,1.8,2.3)?'duck.b':0,r:wig(d,.3,2.3,4,5)});}},
 // 6 笑到裂開
-{bg:'bg.6',FT:7.6,sk:SK(746,702),
+{bg:'bg.6',FT:7.6,
  st:{bean:S('bean.laugh',900,980,.82,seq([.3,'laugh'],[1.2,'laugh'])),raft:S('raft',1216,930,.55,seq([.3,'water'],[1.3,'hey',420]),{ts:1}),frog:S('frog.sit',1046,724,.55,seq([.3,'quack'],[1.1,'hop']),{ts:1}),puff:S('puff',720,988,.68,seq([.3,'blow'],[1.6,'blip']))},
  fgo:()=>{play('laugh');later(1,()=>play('laugh'));later(2,()=>play('laugh'));later(3.4,()=>{play('pop');});later(4.2,()=>play('hey',300));later(5,()=>play('quack'));},
  draw(A){const b=A.e('bean'),r=A.e('raft'),g=A.e('frog'),p=A.e('puff'),f=A.f;
   clouds(A,[['c1',1000,130,.5],['c2',1280,260,.42]]);
   A.hit('lv',690,300,240,190,['puff'],'大樹的葉子沙沙響。');leafFall(A,'lv',810,420);A.sc('fl','bloom',1052,994,.66,{id2:'bloom2',hop:14,fx:['note',740],say:'小花搖一搖。'});
-  A.seek();
   const popped=f>=3.4;
   A.item('frog',{id:m(g,.3,2)?'frog.laugh':f>=.4&&f<3.4?'frog.laugh':popped&&f<5.6?'frog':popped?'frog.croak':0,dy:-hopA(g,.3,1.8,2,34)});
   A.item('raft',{id:m(r,.3,1.3)?'raft.a':m(r,1.3,2.2)?'raft.b':f>=.3&&f<3.4?'raft.a':popped&&f<6?'raft.look':0,r:wig(r,.2,2.4,4,4),dy:wig(r,.2,2.4,6,7)});
@@ -137,13 +130,12 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   A.item('bean',{id:popped?(f<4.4?'bean.pop':f<5.8?'bean.crack2':'bean.crack'):lg?(Math.sin(f*(8+f*2))>0?'bean.laugh2':'bean.laugh'):m(b,.3,2.2)?(Math.sin(b*10)>0?'bean.laugh2':'bean.laugh'):0,r:lg?Math.sin(f*11)*(3+f*2):wig(b,.3,2.2,6,9),dy:-(lg?Math.abs(Math.sin(f*7))*(6+f*6):hopA(b,.3,2.2,4,20)),k:lg?1+ss(1,3.4,f)*.08:1});
   if(f>=3.4&&f<4.8&&A.on('bean')){const k=(f-3.4)/1.4;fade(A,1-k,()=>{[[-130,-190],[130,-200],[-150,-80],[150,-90]].forEach(([x,y],i)=>A.put('spark',900+x*(.7+k*.4),980+y*(.8+k*.3),.8,i*30+k*90));});}}},
 // 7 好心的裁縫
-{bg:'bg.7',FT:10.5,sk:SK(700,662),
+{bg:'bg.7',FT:10.5,
  st:{tailor:S('tailor',1220,982,.8,seq([.3,'hey',200],[1.2,'hey',230])),bean:S('bean.crack',862,980,.8,seq([.3,'hey',420],[1.3,'blip'])),spool:S('spool',1010,736,.68,seq([.3,'wood',500],[.8,'wood',560],[1.3,'wood',500]),{ts:1.2}),sewbox:S('sewbox',716,988,.57,seq([.3,'creak'],[1.7,'wood',300]),{ts:1.1})},
  fgo:()=>{play('hey',220);later(1,()=>play('hop'));[1.9,2.8,3.7,4.6,5.5].forEach((t,i)=>later(t,()=>play('note',620+i*70)));later(6.8,()=>play('win'));later(7.6,()=>play('hop'));later(8.2,()=>play('hop'));},
  draw(A){const t=A.e('tailor'),b=A.e('bean'),s=A.e('spool'),x=A.e('sewbox'),f=A.f;
   clouds(A,[['c1',800,160,.55],['c2',1230,200,.45]]);
   A.sc('cl','cloth',950,386,1,{swing:13,fx:['puff'],say:'晾著的布飄呀飄。'});A.sc('bd','birdie',1122,362,.75,{id2:'birdie.b',hop:30,fx:['tweet'],say:'樹枝上的小鳥啾啾叫。'});
-  A.seek();
   // 麥稈和小煤炭在後面的草地上曬太陽，縫好了一起歡呼
   A.hit('rest',820,520,160,150,['hey',520],'麥稈和小煤炭在曬太陽。');A.put(f>=6.6?'straw.sun.joy':'straw.sun',862,666,.36);A.put(f>=6.6?'coal.dry.hug':'coal.dry',936,668,.38);
   A.item('sewbox',{id:m(x,.3,2)||(f>=.8&&f<1.9)?'sewbox.open':0,dy:-hopA(x,2,2.4,1,10)});
@@ -160,13 +152,12 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(sewing&&f>=1.6&&A.on('tailor')&&A.on('bean')){const tip=pose==='tailor.sew.a'?[1142,838]:pose==='tailor.sew'?[1120,854]:[1085,815];const c=A.c;c.save();c.strokeStyle='#241c22';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(tip[0],tip[1]);c.quadraticCurveTo((tip[0]+1006)/2,Math.max(tip[1],930)+44,1006,912+n*8);c.stroke();c.restore();}
   if(done&&f<8.6){const k=(f-6.6)/2;fade(A,Math.sin(clamp(k)*Math.PI),()=>{[[900,760],[1110,740],[880,900]].forEach(([x,y],i)=>A.put('spark',x,y-k*40,.7,i*30+k*120));});}}},
 // 8 一條黑線
-{bg:'bg.8',FT:9,sk:SK(1302,674),
+{bg:'bg.8',FT:9,
  st:{bean:S('bean.seam',760,982,.7,seq([.3,'hey',520],[1.2,'hey',600])),straw:S('straw.sun',986,988,.62,seq([.3,'blow'],[1.4,'wood',520])),coal:S('coal.dry',1214,982,.72,seq([.3,'hop'],[1.2,'laugh'])),pod:S('pod',1000,566,.8,seq([.3,'pop'],[1.8,'wood',420]),{ts:1})},
  fgo:()=>{play('pop');[1,1.4,1.8,2.2,2.6,3].forEach((t,i)=>later(t,()=>play('note',660+i*70)));later(4,()=>play('win'));later(5,()=>play('laugh'));later(6,()=>play('bell'));},
  draw(A){const b=A.e('bean'),s=A.e('straw'),c=A.e('coal'),p=A.e('pod'),f=A.f;
   A.hit('sun',1130,230,140,140,['bell'],'太陽暖呼呼的。');if(tapped('sun')){const k=(now-fix.sun)/1.2;A.put('spark',1100-k*30,240-k*30,.9,k*90);A.put('spark',1300+k*30,280,.7,-k*90);}
   A.hit('lv',870,320,110,170,['puff'],'豆架上的葉子沙沙響。');leafFall(A,'lv',910,370);
-  A.seek();
   A.item('pod',{id:m(p,.3,2.2)||f>=.4?'pod.open':0,r:wig(p,.2,2.4,4,9)});
   if(m(p,.5,2)){fade(A,Math.sin((p-.5)/1.5*Math.PI),()=>A.put('spark',1000,420,.8,p*90));}
   A.q('pod').after=f>=.4&&A.on('pod')?()=>({img:'pod.open'}):null;

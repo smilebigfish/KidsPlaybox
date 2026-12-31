@@ -20,13 +20,13 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const ja=(k,b,x,o)=>C('ja',k,b,x,o),jo=(k,b,x,o)=>C('jo',k,b,x,{s:.5,...o}),jc=(k,b,x,o)=>C('jc',k,b,x,{s:.5,...o}),b1=(k,b,x,o)=>C('b1',k,b,x,o),b2=(k,b,x,o)=>C('b2',k,b,x,o),ph=(k,b,x,o)=>C('ph',k,b,x,o),jr=(k,b,x,o)=>C('jr',k,b,x,o);
 const bell=(x=0)=>['bell','bell.w',.66];
 const camel=(x,o)=>T('camel',x,{s:.85,a:{p:['camel.b','camel'],sp:2},f:{p:['camel.b','camel'],sp:5,w:[.3,4.8],kf:[[0,0,0],[2.4,36,0],[4.8,0,0]]},snd:[['wood',[.3,.7,1.1,1.5,1.9],150],['note',[2.4],880]],...o});
 const sack=(x,o)=>T('sack',x,{s:.66,...o}),wheat=(x,o)=>T('w3',x,{s:.72,...o}),cow=(x,o)=>A('cw.cow','cw.cow.moo',x,{s:.62,snd:[['note',[.3],165],['note',[.9],147]],...o});
-KIT({side:'#a86a48',tray:'#f4e4c4',seek:['bell','bell.w',.66],pages:[
+KIT({side:'#a86a48',tray:'#f4e4c4',pages:[
 P(1315,{dad:ja('wave','wave2',960),joseph:jo('joy','stand',1160),sheep:sheep(775),bird:bird()},[W('約瑟！',960,480),['hearts',1060,640,1,4.8]]),
 P(1315,{dad:ja('hold','stand',960),joseph:jc('joy','wave',1150,{a:{p:['jc.wave','jc.joy'],sp:3,hop:[2,30]},f:{p:['jc.wave','jc.joy'],sp:4,w:[.3,5],hop:[5,26,.3,4.8]}}),coat:T('coat',775,{s:.8,snd:[['note',[.3,.6,.9,1.2],1175]]}),dog:dog(1280)},[W('給你！',960,480),['spark',1150,780,.6,5,130],['spark',775,820,1,5,110]]),
 P(1315,{bro1:b1('sad','think',790,{f:{p:['b1.think','b1.sad'],sp:2,w:[.4,4.8]}}),bro2:b2('think','point',1180),joseph:jc('oh','stand',985),cat:cat(1295)},[W('哼！',790,480,.4,3,'red'),W('不公平',1180,480,1.6,4.8,'blue')],[['note',[.5],294],['note',[1.3],262]]),

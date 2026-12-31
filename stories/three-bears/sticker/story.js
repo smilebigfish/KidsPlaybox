@@ -5,7 +5,6 @@ const alt=(t,a,b,s=9)=>Math.sin(t*s)>0?a:b;
 const fade=(A,a,f)=>{if(a<=.01)return;A.c.save();A.c.globalAlpha*=clamp(a);f();A.c.restore();};
 const seq=(...l)=>()=>l.forEach(([t,...a])=>later(t,()=>play(...a)));
 const S=(img,x,y,s,go,o={})=>({img,x,y,s,go,T:2.6,...o});
-const SK=(x,y,s=.55)=>({img:'btn',hap:'btn.h',x,y,s,keep:1});
 const clouds=(A,list)=>list.forEach(([n,x,y,s])=>A.sc(n,'cloud',x+Math.sin(A.t*.12+y)*18,y,s,{hop:10,fx:['puff'],say:'雲朵軟綿綿。'}));
 const tapped=(n,d=1.2)=>(now-(fix[n]??-9))<d;
 const leafFall=(A,key,x,y)=>{if(!tapped(key,1.4))return;const k=(now-fix[key])/1.4;[[-70,0],[10,30],[80,-10]].forEach(([dx,dy],i)=>fade(A,Math.sin(k*Math.PI),()=>A.put('leaf',x+dx+Math.sin(k*7+i*2)*24,y+dy+k*170,1,Math.sin(k*6+i)*60)));};
@@ -31,13 +30,12 @@ const clock=A=>{A.put('pend',1300,276,.9,A.t?Math.sin(now*3)*16:0);A.hit('clock'
 const lampAt=A=>{const on=tapped('lamp',2.4);A.sc('lamp',on?'lamp.on':'lamp',1300,600,.8,{hop:6,fx:['note',880],say:'小燈亮了。'});};
 BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
 // 1 熊熊的家
-{bg:'bg.1',FT:7.4,sk:SK(1322,796),
+{bg:'bg.1',FT:7.4,
  st:{papa:S('papa',760,980,.74,seq([.3,'hey',220],[1,'hey',250])),mama:S('mama',930,984,.72,seq([.3,'hey',360],[1.2,'blip'])),baby:S('baby',1085,986,.72,seq([.3,'hop'],[1.2,'hop'])),honey:S('honey',1243,952,.9,seq([.3,'wood',500],[1.6,'wood',420]),{ts:1.2})},
  fgo:()=>{play('hey',220);later(1.6,()=>play('hey',360));later(2.9,()=>play('hey',560));later(4.4,()=>play('laugh'));later(5.4,()=>play('win'));},
  draw(A){const f=A.f;
   A.sc('bd','birdie',900,368,.75,{id2:'birdie.b',hop:30,fx:['tweet'],say:'屋頂上的小鳥啾啾叫。'});
   A.sc('fl','bloom',1345,920,.72,{id2:'bloom2',hop:14,fx:['note',740],say:'花圃的花點點頭。'});
-  A.seek();
   const jumpAll=f>=4.5&&f<6.4?Math.abs(Math.sin((f-4.5)*Math.PI*1.3))*42:0;
   who(A,'papa',e=>({id:m(e,.3,2.2)?alt(e,'papa.wave','papa.wave2'):0}),f=>({img:m(f,.3,1.5)?alt(f,'papa.wave','papa.wave2'):f>=4.4?'papa.hug':'papa',y:980-jumpAll}));
   who(A,'mama',e=>({id:m(e,.3,2.2)?alt(e,'mama.spin','mama.spin2',6):0,r:wig(e,.3,2.2,4,4)}),f=>({img:m(f,1.6,2.8)?'mama.wave':f>=4.4?'mama.hug':'mama',y:984-jumpAll}));
@@ -46,7 +44,7 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(open>.4)rise(A,open-.4,'heart',1243,840,.5,3,.3,90);
   if(f>=4.6&&f<7)[[830,640],[1010,620],[1180,700]].forEach(([x,y],i)=>pop(A,f,4.6+i*.25,6.8,'heart',x,y-(f-4.6)*14,.8));}},
 // 2 煮麥片粥
-{bg:'bg.2',FT:8.2,sk:SK(1098,407,.5),
+{bg:'bg.2',FT:8.2,
  st:{mama:S('mama.ladle',744,956,.74,seq([.3,'wood',300],[.9,'gulu',3],[1.8,'wood',340]),{ts:1}),
   bowlL:S('bowlL',902,874,.8,seq([.3,'wood',240],[1.2,'wood',260]),{ts:1,grp:'b'}),bowlM:S('bowlM',1086,874,.8,seq([.3,'wood',420],[1,'hop']),{ts:1,grp:'b'}),bowlS:S('bowlS',1240,874,.8,seq([.3,'hop'],[.9,'wood',720]),{ts:1,grp:'b'})},
  gap:230,fgo:()=>{[1,2.4,3.8].forEach((t,i)=>later(t,()=>play('gulu',3)));later(5,()=>play('blow'));later(6.2,()=>play('hey',400));},
@@ -54,7 +52,6 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   A.sc('pan','pan',724,98,.9,{swing:18,fx:['clank'],say:'平底鍋叮叮噹。'});
   A.sc('pot',tapped('pot')?alt(A.t,'pot','pot.a',10):'pot',1268,620,.72,{hop:14,fx:['gulu',4],say:'鍋子咕嘟咕嘟。'});
   if(tapped('pot',1.6))rise(A,now-fix.pot,'steam',1268,520,.42,3,.25,110);
-  A.seek();
   const T={bowlL:1,bowlM:2.4,bowlS:3.8},full=id=>f>=T[id]+.8;
   who(A,'mama',e=>({id:m(e,.3,2.2)?alt(e,'mama.ladle.up','mama.ladle',7):0}),f=>({img:(m(f,.5,1)||m(f,1.9,2.4)||m(f,3.3,3.8))?'mama.ladle.up':(m(f,1,1.9)||m(f,2.4,3.3)||m(f,3.8,4.7))?'mama.ladle.pour':f>=5.4?'mama.ladle.up':'mama.ladle'}));
   A.put('table.a',0,0,1);
@@ -65,7 +62,7 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
    const e=A.e(id);if(e>=0&&!(f>=0))rise(A,e-.2,'spark',x,760,.45,3,.3,70,40);}
   if(f>=5.4&&f<7.6)[[940,640],[1100,640]].forEach(([x,y],i)=>pop(A,f,5.4+i*.4,7.6,'bang',x,y,.8));}},
 // 3 去散步
-{bg:'bg.3',FT:9,sk:SK(742,912),
+{bg:'bg.3',FT:9,
  st:{papa:S('papa.cane',1012,988,.72,seq([.3,'wood',200],[1,'wood',200],[1.7,'wood',200])),mama:S('mama.basket',1180,990,.68,seq([.3,'blip'],[1.2,'blip'])),baby:S('baby.reach',846,990,.72,seq([.3,'hop'],[1,'hop'],[1.6,'hop'])),fly:S('fly',1294,782,.66,seq([.3,'tweet'],[1.6,'blip']),{ts:1.2})},
  fgo:()=>{[1,1.5,2,2.5,3,3.5].forEach((t,i)=>later(t,()=>play('wood',300+(i%2)*60)));later(4.6,()=>play('creak'));later(6,()=>play('hey',420));later(7,()=>play('hey',560));},
  draw(A){const f=A.f;
@@ -74,7 +71,6 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   // 小屋的門：結尾被風吹開一條縫
   const open=f>=4.4?ss(4.4,5.6,f):0;if(open>0){A.put('doorway',737,790,.62);A.put('door',737,790,.62,0,.62,.62*(1-open*.45));}
   A.sc('fl','bloom',1296,922,1,{id2:'bloom2',hop:8,fx:['note',740],say:'高高的花點點頭。'});
-  A.seek();
   const go=(id,t0,a,b,i0,i1,i2,act)=>who(A,id,act,f=>{const w=W2(f,t0,3.4,a,b,i0,i1,14,8);if(f>=t0+3.8&&f<t0+6.2)w.img=alt(f,i2,i0,6);return w;});
   go('mama',1.3,[1180,990,.68],[1262,712,.38],'mama.basket','mama.basket2','mama.basket.back',e=>({id:m(e,.3,2)?alt(e,'mama.basket2','mama.basket'):0,r:wig(e,.3,2,4,4)}));
   go('papa',1,[1012,988,.72],[1168,724,.4],'papa.cane','papa.cane2','papa.cane.back',e=>({id:m(e,.3,2.2)?alt(e,'papa.cane2','papa.cane'):0}));
@@ -82,7 +78,7 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   who(A,'fly',e=>{const k=clamp(e/2.2),a=k*Math.PI*2;return e<2.2?{id:alt(e,'fly','fly.b',22),dx:-Math.sin(a)*90*ss(0,.4,e),dy:-(1-Math.cos(a))*70}:{};},null);
   }},
 // 4 金髮妹妹
-{bg:'bg.4',FT:9.6,sk:SK(1318,992,.55),
+{bg:'bg.4',FT:9.6,
  st:{girl:S('girl.basket',752,992,.72,seq([.4,'blow'],[1.4,'hey',600])),flower:S('flower',918,984,.72,seq([.3,'note',660],[.8,'note',880]),{ts:1}),bunny:S('bunny',1058,972,.72,seq([.3,'hop'],[1.2,'hop'])),bird:S('birdie',1292,802,.8,seq([.3,'tweet'],[1.3,'tweet']),{ts:1.3})},
  fgo:()=>{play('blow');later(2.8,()=>play('hop'));later(3.6,()=>play('hop'));[5.2,5.7,6.2].forEach(t=>later(t,()=>play('wood',220)));later(7.2,()=>play('creak'));later(8.8,()=>play('page'));},
  draw(A){const f=A.f;
@@ -91,7 +87,6 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   A.hit('lv',600,520,180,200,['puff'],'樹葉沙沙響。');leafFall(A,'lv',700,560);
   // 門：先開一條縫，敲完門打開
   const open=A.on('girl')&&f>=6.9?ss(6.9,7.7,f):0;A.put('door',1131,834,.72,0,.72,.72*lerp(.72,.22,open));
-  A.seek();
   // 香味從窗戶飄過來
   if(f>=0&&f<2.6)for(let i=0;i<3;i++){const k=(f-i*.5)/1.5;if(k>0&&k<1)fade(A,Math.sin(k*Math.PI)*1.5,()=>A.put('wisp',lerp(1058,800,k),lerp(720,700,k)-Math.sin(k*Math.PI)*60,.55,-70));}
   who(A,'flower',e=>({id:m(e,.3,2)?alt(e,'flower.a','flower.b',8):0}),null);
@@ -105,14 +100,13 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
    const w=W2(f,7.7,1.3,[1074,950,.6],[1188,838,.36],'girl.basket','girl.basket.q',12,10);return w;});
   if(A.on('girl')){[5.2,5.7,6.2].forEach((t,i)=>pop(A,f,t,t+.45,'spark',1122+i*8,780-i*26,.55));pop(A,f,6.5,7,'quest',1070,700,.8);}}},
 // 5 喝喝看
-{bg:'bg.5',FT:10,sk:SK(1102,522,.5),
+{bg:'bg.5',FT:10,
  st:{girl:S('girl.sp',752,932,.74,seq([.3,'hey',600],[1.2,'blip'])),
   bowlL:S('bowlL.full',902,874,.8,seq([.3,'blow'],[1.2,'blow']),{ts:1,grp:'b'}),bowlM:S('bowlM.full',1086,874,.8,seq([.3,'note',1320],[.7,'note',1560]),{ts:1,grp:'b'}),bowlS:S('bowlS.full',1240,874,.8,seq([.3,'yum'],[1.4,'bell']),{ts:1,grp:'b'})},
  gap:230,fgo:()=>{later(.9,()=>play('yum'));later(1.6,()=>play('hey',800));later(3.5,()=>play('yum'));later(4.2,()=>play('tummy',0));later(5.9,()=>play('yum'));later(6.9,()=>play('yum'));later(8,()=>play('laugh'));},
  draw(A){const f=A.f;
   A.sc('pan','pan',724,98,.9,{swing:18,fx:['clank'],say:'平底鍋叮叮噹。'});
   A.sc('bd','birdie',930,406,.6,{id2:'birdie.b',hop:30,fx:['tweet'],say:'窗外的小鳥啾啾叫。'});
-  A.seek();
   who(A,'girl',e=>({id:m(e,.3,2.2)?alt(e,'girl.sp.l','girl.sp.r',5):0}),f=>{
    const go=(t0,d,a,b)=>W2(f,t0,d,[a,932,.74],[b,932,.74],'girl.sp','girl.sp.r',12,10);
    if(f<.9)return go(0,.9,752,774);
@@ -136,12 +130,11 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
    if(m(f,4,5.2))rise(A,f-4,'frost',1076,716,.9,4,.2,90,36);
    if(f>=6.6&&f<9.6)rise(A,f-6.6,'heart',1150,700,.7,4,.4,130,44);}}},
 // 6 坐坐看
-{bg:'bg.6',FT:10.4,sk:SK(1032,530,.5),
+{bg:'bg.6',FT:10.4,
  st:{chairL:S('chairL',766,988,.78,seq([.3,'wood',200],[.9,'wood',200]),{grp:'c',ts:1}),chairM:S('chairM',954,990,.76,seq([.3,'puff'],[1.4,'blip']),{grp:'c',ts:1}),chairS:S('chairS',1118,990,.76,seq([.3,'creak'],[1.3,'creak']),{grp:'c',ts:1.12}),girl:S('girl.stand',1264,992,.68,seq([.3,'hey',560],[1.3,'hop']))},
  gap:230,fgo:()=>{later(.6,()=>play('hop'));later(1.4,()=>play('wood',160));later(2.8,()=>play('hop'));later(3.6,()=>play('puff'));later(5,()=>play('hop'));later(5.8,()=>play('bell'));later(7,()=>play('creak'));later(7.4,()=>{play('wood',130);play('rattle');});later(8.6,()=>play('hey',300));},
  draw(A){const f=A.f;
   hearth(A);clock(A);
-  A.seek();
   const brk=A.on('girl')&&f>=7.2;
   who(A,'chairL',e=>({r:wig(e,.3,1.4,4,4)}),null);
   who(A,'chairM',e=>({id:m(e,.3,.9)||m(e,1.4,1.9)?'chairM.sink':0,sy:1-hopA(e,.3,2,2,.06)}),f=>A.on('girl')&&m(f,3.4,5)?{img:'chairM.sink'}:null);
@@ -161,13 +154,12 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(A.on('girl')){pop(A,f,1.6,2.8,'bang',830,640,.9);pop(A,f,3.9,5,'quest',1010,690,.9);pop(A,f,6,6.9,'heart',1150,700,.8);
    if(m(f,7.2,8)){pop(A,f,7.2,8,'crack',1020,950,.8);pop(A,f,7.25,8,'crack',1228,940,.6);rise(A,f-7.3,'dust',1118,1000,.42,3,.1,40,90);}}}},
 // 7 睡睡看
-{bg:'bg.7',FT:10.4,sk:SK(1092,424,.5),
+{bg:'bg.7',FT:10.4,
  st:{bedL:S('bedL',758,948,.82,seq([.3,'wood',200],[.8,'wood',200]),{grp:'d',ts:1}),bedM:S('bedM',964,948,.82,seq([.3,'puff'],[1.3,'puff']),{grp:'d',ts:1}),bedS:S('bedS',1142,948,.82,seq([.3,'page'],[1.4,'page']),{grp:'d',ts:1.12}),girl:S('girl.yawn',1284,988,.66,seq([.4,'blow'],[1.6,'blow']))},
  gap:230,fgo:()=>{later(.8,()=>play('hop'));later(1.8,()=>play('wood',160));later(3,()=>play('hop'));later(3.8,()=>play('puff'));later(5,()=>play('hop'));[6.6,8,9.4].forEach(t=>later(t,()=>play('blow')));},
  draw(A){const f=A.f;
   clouds(A,[['c1',984,288,.42]]);
   lampAt(A);
-  A.seek();
   const inS=A.on('girl')&&f>=5.8;
   who(A,'bedL',e=>({id:m(e,.3,.7)||m(e,.9,1.3)?'bedL.pat':0,sy:1-hopA(e,.3,1.3,2,.03)}),f=>A.on('girl')&&m(f,1.8,3)?{img:'bedL.hard'}:null);
   who(A,'bedM',e=>({id:m(e,.3,1)||m(e,1.3,2)?'bedM.puff':0}),f=>A.on('girl')&&m(f,3.8,5)?{img:'bedM.puff'}:null);
@@ -185,13 +177,12 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(A.on('girl')){pop(A,f,2,3,'bang',820,640,.9);pop(A,f,4,5,'quest',1030,690,.9);
    if(f>=6.4){const t=(f-6.4)%2.6;if(f<10.4)rise(A,t,'zed',1180,780,.9,3,.45,150,34);else{fade(A,.95,()=>{A.put('zed',1176,772,.6);A.put('zed',1208,726,.8);A.put('zed',1242,676,1);});}}}}},
 // 8 熊熊回家
-{bg:'bg.8',FT:8,sk:SK(1180,408,.5),
+{bg:'bg.8',FT:8,
  st:{papa:S('papa.gasp',774,962,.74,seq([.3,'hey',200],[1,'hey',180])),mama:S('mama.gasp',944,962,.72,seq([.3,'hey',360],[1,'hey',320])),baby:S('baby.cry',1264,986,.74,seq([.3,'squeak'],[1.3,'squeak'])),bowl0:S('bowlS.done',1112,902,.8,seq([.3,'wood',640],[1,'wood',500]),{ts:1.5})},
  fgo:()=>{play('hey',180);later(2,()=>play('hey',340));later(3.9,()=>play('squeak'));later(4.5,()=>play('squeak'));later(6,()=>play('tummy',1));},
  draw(A){const f=A.f;
   clouds(A,[['c1',962,250,.42]]);
   A.sc('pot',tapped('pot')?alt(A.t,'pot','pot.a',10):'pot',1268,620,.72,{hop:14,fx:['clank'],say:'鍋子空空響。'});
-  A.seek();
   who(A,'papa',e=>({id:m(e,.3,2)?alt(e,'papa.ask','papa.gasp',6):0,dy:-hopA(e,.3,1,1,40)}),f=>({img:m(f,.3,1.9)?alt(f,'papa.ask','papa.gasp',6):f>=3.9?'papa.point':'papa.gasp',y:962-hopA(f,.1,.7,1,40)}));
   who(A,'mama',e=>({id:m(e,.3,2)?alt(e,'mama.ask','mama.gasp',6):0,r:wig(e,.3,2,6,3)}),f=>({img:m(f,2,3.7)?alt(f,'mama.ask','mama.gasp',6):'mama.gasp',y:962-hopA(f,1.9,2.5,1,40)}));
   A.put('table.b',0,0,1);
@@ -202,7 +193,7 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(A.on('mama'))pop(A,f,2,3.7,'quest',900,640,1);
   if(A.on('baby')){pop(A,f,3.9,5.8,'bang',1310,740,.8);if(f>=5.8&&f<8)rise(A,f-5.8,'porr',1230,850,.5,2,.5,-90,60);}}},
 // 9 誰坐過
-{bg:'bg.9',FT:8,sk:SK(668,1000,.55),
+{bg:'bg.9',FT:8,
  st:{papa:S('papa.point',858,986,.72,seq([.3,'hey',200],[1.2,'wood',240])),mama:S('mama.cush',1006,986,.72,seq([.3,'puff'],[1,'puff'])),baby:S('baby.leg',1140,986,.72,seq([.3,'squeak'],[1.2,'wood',420])),broken:S('chairS.broken',1272,980,.64,seq([.3,'creak'],[.9,'wood',160]),{ts:1.3})},
  fgo:()=>{play('hey',200);later(1.4,()=>play('hey',340));later(2.8,()=>play('squeak'));later(4.6,()=>play('blip'));later(5.6,()=>play('note',660));later(6.4,()=>play('win'));},
  draw(A){const f=A.f;
@@ -210,7 +201,6 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   for(const[n,x]of[['cd1',980],['cd2',1160]]){A.hit(n,x-40,420,80,110,['note',990],'蠟燭亮晶晶。');if(tapped(n))rise(A,now-fix[n],'spark',x,440,.5,3,.2,90,34);}
   A.sc('cl','chairL.messy',726,934,.7,{hop:8,fx:['wood',200],say:'大椅子的坐墊歪了。'});
   A.put('chairM.flat',1000,928,.7);
-  A.seek();
   who(A,'papa',e=>({id:m(e,.3,2)?alt(e,'papa.look','papa.point',5):0}),f=>({img:m(f,.3,2.4)?alt(f,'papa.point','papa.tilt',3):f>=2.8?'papa.tilt':'papa.point'}));
   const k=ss(3.2,4.2,f);
   who(A,'mama',e=>({id:m(e,.3,2)?alt(e,'mama.cush.pat','mama.cush',8):0}),f=>f<3.2?{img:m(f,1.4,2.8)?'mama.cush.pat':'mama.cush'}:f<4.2?{img:'mama.cush',x:lerp(1006,1034,k),dy:0}:{img:f<6?alt(f,'mama.pat.cush2','mama.pat.cush',6):'mama.pat.cush',x:1034});
@@ -219,14 +209,13 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(A.on('papa'))pop(A,f,.4,2.4,'quest',760,600,1);
   if(A.on('baby')&&A.on('mama'))rise(A,f-5.2,'heart',1100,760,.6,4,.35,130,40);}},
 // 10 床上有人
-{bg:'bg.10',FT:8.4,sk:SK(902,424,.5),
+{bg:'bg.10',FT:8.4,
  st:{papa:S('papa.tilt',750,988,.72,seq([.3,'hey',200],[1.3,'hey',220])),mama:S('mama.shh',908,988,.7,seq([.4,'blow'])),baby:S('baby.point',1062,988,.7,seq([.3,'hop'],[.9,'hey',620])),sleep:S('sleep',1262,978,.98,seq([.3,'blow'],[1.6,'blow']),{ts:1.1})},
  fgo:()=>{play('hey',640);later(.6,()=>play('hey',720));later(2.2,()=>play('blip'));later(3,()=>play('hey',560));later(3.6,()=>play('hey',220));},
  draw(A){const f=A.f;
   clouds(A,[['c1',984,288,.42]]);
   lampAt(A);
   A.put('bedL.messy',752,890,.72);A.put('bedM.messy',950,890,.72);
-  A.seek();
   who(A,'papa',e=>({id:m(e,.3,2)?alt(e,'papa.look','papa.tilt',4):0}),f=>f>=3.2?{img:f<5?'papa.gasp':'papa.tilt'}:null);
   who(A,'mama',e=>({r:wig(e,.3,1.8,2,5),dy:-hopA(e,.3,1,1,16)}),f=>f>=3.2?{img:f<5.6?'mama.gasp':'mama.shh'}:null);
   who(A,'baby',e=>({id:m(e,.3,1.8)?'baby.point.jump':0,dy:-hopA(e,.3,1.8,2,50)}),f=>({img:m(f,.2,2.2)?'baby.point.jump':f>=3.2&&f<5?'baby.wave':'baby.point',y:988-hopA(f,.2,2.2,3,46)}));
@@ -236,13 +225,12 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(A.on('baby'))pop(A,f,.4,2.4,'bang',1120,700,1);
   if(up)pop(A,f,3,4.6,'quest',1290,700,1);}},
 // 11 跑回家
-{bg:'bg.11',FT:10,sk:SK(694,966),
+{bg:'bg.11',FT:10,
  st:{hay:S('hay',1122,988,.78,seq([.3,'puff'],[1.2,'puff']),{ts:1}),girl:S('girl.sit',1126,722,.68,seq([.3,'hey',640],[1,'hey',700]),{ts:1}),baby:S('win.baby',964,642,.74,seq([.3,'hey',620],[1.3,'hey',700])),both:S('win.both',762,642,.7,seq([.3,'hey',260],[1,'hey',360]),{ts:1})},
  fgo:()=>{play('hey',720);later(1.4,()=>play('hop'));later(2.2,()=>play('puff'));[3.4,3.8,4.2,4.6,5,5.4].forEach((t,i)=>later(t,()=>play('wood',300+(i%2)*60)));later(4,()=>play('hey',620));later(6.4,()=>play('hey',660));},
  draw(A){const f=A.f;
   A.hit('lv',1400,560,200,220,['puff'],'森林的樹沙沙響。');leafFall(A,'lv',1340,540);A.hit('lv2',1240,520,130,100,['puff'],'森林的樹沙沙響。');leafFall(A,'lv2',1310,520);
   A.sc('fl','bloom',668,912,.7,{id2:'bloom2',hop:14,fx:['note',740],say:'花圃的花點點頭。'});
-  A.seek();
   who(A,'both',e=>({id:m(e,.3,2.2)?'win.both.look':0,dy:-hopA(e,.3,1.2,1,14)}),f=>({img:f>=6?alt(f,'win.both.wave','win.both',5):f>=.6?'win.both.look':'win.both'}));
   who(A,'baby',e=>({id:m(e,.3,2.2)?alt(e,'win.baby.wave','win.baby.wave2'):0}),f=>({img:f>=3.2&&f<8?alt(f,'win.baby.wave','win.baby.wave2',8):'win.baby'}));
   const landed=A.on('girl')&&f>=2.2&&f<3.2;
@@ -259,13 +247,12 @@ BOOK({side:'#ead7b6',tray:'#9fcbe6',pages:[
   if(A.on('hay')&&m(f,2.2,3))rise(A,f-2.2,'dust',1122,960,.45,3,.05,70,90);
   if(A.on('girl'))pop(A,f,.4,1.4,'bang',1180,560,.9);}},
 // 12 說對不起
-{bg:'bg.12',FT:9,sk:SK(1148,806,.5),
+{bg:'bg.12',FT:9,
  st:{girl:S('girl.honey',1258,987,.7,seq([.3,'hey',560],[1.3,'hey',420])),mama:S('mama.pot',752,988,.72,seq([.3,'puff'],[1.2,'clank'])),papa:S('papa.hammer',914,988,.72,seq([.6,'wood',300],[1.2,'wood',300],[1.8,'wood',300])),sit:S('sit',1096,988,.74,seq([.3,'laugh'],[1.4,'hop']))},
  fgo:()=>{play('hey',520);[2.6,3.2,3.8].forEach(t=>later(t,()=>play('wood',300)));later(4.6,()=>play('bell'));later(5.4,()=>play('laugh'));later(6.6,()=>play('win'));},
  draw(A){const f=A.f;
   A.hit('vase',1150,556,96,90,['note',740],'桌上的小花香香的。');if(tapped('vase'))rise(A,now-fix.vase,'heart',1196,560,.45,3,.2,90,34);
   A.hit('bt',760,160,520,110,['bell'],'彩旗飄呀飄。');if(tapped('bt',1.4))rise(A,now-fix.bt,'spark',1020,250,.6,5,.12,60,110);
-  A.seek();
   const happy=f>=5,j=f>=5&&f<7.6?Math.abs(Math.sin((f-5)*Math.PI*1.2))*34:0;
   who(A,'mama',e=>({id:m(e,.3,2.2)?'mama.pot.up':0,dy:-hopA(e,.3,1.2,1,20)}),f=>happy?{img:'mama.pot.up',y:988-j}:null);
   const e=A.e('mama');if(e>=0)rise(A,e-.3,'steam',752,760,.4,3,.35,120,20);

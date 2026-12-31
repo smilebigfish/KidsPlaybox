@@ -20,14 +20,14 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const tg=(a,b,x,o={})=>Q(a,x,{y:975,s:.6,ts:1.1,a:{p:[b,a],sp:.8,hop:[1,10]},f:{p:[b,a],sp:3,w:[.3,4.8],hop:[3,24,.3,3.4]},snd:[['hey',[.4],130],['hey',[1.4],116]],...o});
 const fx=(a,b,x,o={})=>Q(a,x,{y:975,s:.5,ts:1.2,a:{p:[b,a],sp:.9,hop:[1,10]},f:{p:[b,a],sp:3,w:[.3,4.8],hop:[4,30,.3,4]},snd:[['tweet',[.4,.9],900]],...o});
 const lv=(x,o={})=>T('leaves',x,{y:985,s:.7,a:{p:['leaves.b','leaves'],sp:1},f:{p:['leaves.b','leaves'],sp:6,w:[.3,4.8]},snd:[['wood',[.3,.6,.9,1.2],320]],...o});
 const sw=(x,o={})=>Q('straw',x,{y:990,s:1.3,ts:1.3,a:{p:['straw','straw.w'],sp:1,hop:[1,10]},f:{p:['straw','straw.w'],sp:6,w:[.3,5],kf:[[0,0,0],[1,60,0],[2.2,-40,0],[3.2,0,0]]},snd:[['note',[.4,1.4],784]],...o});
 const de=(x,o={})=>Q('de.wow',x,{y:975,s:.6,ts:1.1,a:{p:['de','de.wow'],sp:1},f:{p:['de.run','de.run2'],sp:8,w:[.3,4],hop:[6,30,.3,4],kf:[[0,0,0],[2,-60,0],[4,-60,0],[5,0,0]]},snd:[['wood',[.3,.55,.8,1.05,1.3],300]],...o});
-KIT({side:'#3a6a3a',tray:'#eaf4dc',seek:['straw','straw.w',.66],pages:[
+KIT({side:'#3a6a3a',tray:'#eaf4dc',pages:[
 P(1315,{tiger:tg('tg','tg.happy',1100,{f:{p:['tg.wow','tg.happy'],sp:2,w:[.3,4.6],hop:[3,30,.3,3.4]},snd:[['hey',[.3,.9],120],['hey',[1.6],105]]}),bird:bird(),bfly:bfly(),frog:frog(750,{y:990,s:.46})},[W('吼！',1100,470,.3,3,'red'),['dust',1100,970,.4,3]],[['hey',[.3],110],['hey',[1],100]]),
 P(700,{tiger:tg('tg.point','tg',1150),fox:fx('fx.ask','fx',820,{f:{p:['fx.ask','fx.shy'],sp:4,w:[.3,4.6],hop:[3,60,.3,2.4]},snd:[['hey',[.3],900]]}),leaves:lv(975),bird:bird()},[W('抓到了！',1120,450,.4,3.2,'red'),W('哎呀！',830,560,1.4,4.4,'blue'),['dust',950,960,.3,3]]),
 P(700,{fox:fx('fx.think','fx',820,{f:{p:['fx.think','fx.yay'],sp:.4,w:[2.6,5]},snd:[['note',[.5],330],['note',[1.3],392],['note',[2.8],784]]}),tiger:tg('tg.happy','tg',1140),frog:frog(975,{y:992,s:.46}),bfly:bfly(1230,400)},[W('嗯…',820,520,.4,2.6,'blue'),W('有了！',820,480,2.8,5.2,'red'),['spark',820,620,2.6,5,110]]),

@@ -146,8 +146,9 @@
     for (const [n, ts, f] of s || []) for (const t of ts) later(t, () => play(n, f));
   };
 
+  window.KPBKit = { PROP, FX, fade };
+
   window.KIT = function KIT(S) {
-    const sk = S.seek;
     BOOK({
       side: S.side,
       tray: S.tray,
@@ -172,7 +173,6 @@
         return {
           bg: P.bg,
           FT: P.FT || 6,
-          sk: { img: sk[0], hap: sk[1], x: P.sk[0], y: P.sk[1] ?? 1004, s: sk[2] },
           st,
           fgo: () => playAll((P.snd || []).concat([['win', [5]]])),
           draw(A) {
@@ -188,7 +188,6 @@
               A.sc(i, n, x + mv[0], y + mv[1], s || d, o);
             }
             for (const d of P.dec || []) if (!d.front) one(A, d, f);
-            A.seek();
             for (const [id, o] of Object.entries(P.st)) {
               const e = A.e(id);
               const fr = frame(o.a, e) || frame(o.f, f);

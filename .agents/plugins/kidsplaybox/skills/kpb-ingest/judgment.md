@@ -7,11 +7,32 @@
 | 類型 | 特徵 | 去處 |
 | --- | --- | --- |
 | `game` | 可玩的單檔或 `games/<slug>/` | 對上既有 `theme` × `quadrant`；有 `@media print` 就標 `printable: true` |
-| `story` / `sticker` | 含 `SPR`、`STORY`、`BOOK` | `stories/<slug>/sticker/`，對上既有 `kind` 與同名 `storyId` |
+| `story` / `sticker` | 含 `SPR`、`STORY`、`BOOK` 或 `KIT`（157 格式含 `STORY.parent`） | 跑 `scripts/split-story-sticker.mjs` 拆至 `stories/<slug>/sticker/`，走 `stories/sticker.html?id=<slug>` |
 | `story` / `scroll` | 內嵌 Three.js 與 `window.__IMG` | `stories/<slug>/scroll/`，維持單檔並掛 `back-pill.js` |
 | `sticker-book` | 含 `allStickers`、`SYMBOLS` 與貼紙／背景資產 | `sticker-books/<slug>/`，接入 `shared/engines/sticker-book/` |
 
 `theme`、`quadrant`、`kind`、`format` 以 `src/data/taxonomy.js` 為準。
+
+## 貼紙故事單檔版本判定與整合策略（157 格式規則）
+
+未來貼入新單檔 HTML 時，先用 `node scripts/split-story-sticker.mjs <src.html> <slug> --dry-run` 判斷格式：
+
+| 版本指紋 | 判斷條件 | 整合動作 |
+| --- | --- | --- |
+| **v3（157 格式，標準）** | 含 `function KIT(` 且含 `STORY.parent` | 直接沿用 `STORY.parent`（`orig`/`adapt`/`tip[,note]`）、移除 `seek`/`sk`、剝除重複 `KIT`、轉 WebP、零 CSV 依賴 |
+| **v2（61–155 格式）** | 含 `function KIT(` 但無 `STORY.parent` | 同上拆檔，並停下補齊 `STORY.parent`（由 CSV 或使用者提供） |
+| **v1（1–60 格式）** | 無 `function KIT(`、直接呼叫 `BOOK({` | 同上拆檔清 `seek`/`sk`/`A.seek()`，並補齊 `STORY.parent` |
+
+**重名與衝突判定**：
+- `src/data/stories.js` 已有同名 `scroll`：沿用該長卷的 `storyId` 與 `kind` 串接。
+- `src/data/stories.js` 已有同名 `sticker`：屬覆寫更新，勿重複新增目錄項目。
+- 單檔內含 `shared/engines/story-sticker/` 尚無的新 UI 或互動元件：觸發 New-Type Gate，先評估抽取共用模組。
+
+**`kind` 快速歸類準則**：
+- 成語、中國民間故事、歷史典故 → `folk`
+- 伊索寓言、動物／哲理寓言 → `fable`
+- 世界童話（格林、安徒生、歐洲民間） → `world`
+- 聖經故事 → `bible`
 
 ## New-Type Gate
 

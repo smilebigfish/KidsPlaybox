@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const de=(v,x,o={})=>Q(v,x,{y:975,s:.86,ts:1.1,a:{p:[v,v.startsWith('r')?'rde.happy':'de.happy'],sp:.8,hop:[1,10]},f:{p:['de.happy','de'],sp:2,w:[.3,4.8],hop:[2,18,.3,3]},snd:[['note',[.3],523],['note',[.8],659]],...o});
 const run=(v,x,dx,o={})=>Q(v,x,{y:975,s:.8,ts:1.1,a:{p:['rde.run','rde.run2'],sp:3,hop:[1.5,20]},f:{p:['rde.run','rde.run2'],sp:8,w:[.3,4.8],hop:[6,30,.3,4.8],kf:[[0,0,0],[2.4,dx,0],[3.6,dx,0],[5.2,0,0]]},snd:[['wood',[.3,.55,.8,1.05,1.3,1.55],300]],...o});
@@ -30,7 +30,7 @@ const dust=(x,o={})=>Q('dust',x,{y:945,s:2.1,ts:1.3,a:{p:['dust'],sp:1,hop:[2,14
 const br=(x,y,o={})=>T('branch',x,{y,s:.8,a:{p:['branch.b','branch'],sp:1.4},f:{p:['branch.b','branch'],sp:8,w:[.3,4]},snd:[['wood',[.4,1,1.6],160]],...o});
 const fsh=(x,o={})=>A('fish','fish.j',x,{y:990,s:.6,ts:1.5,a:{p:['fish.j','fish'],sp:1.5,hop:[1,36]},f:{p:['fish.j','fish'],sp:3,w:[.3,5],kf:[[0,0,0],[.8,20,-140],[1.6,40,0],[2.6,20,-100],[3.4,0,0]]},snd:[['blip',[.3,1.8]]],...o});
 const duck=(x,o={})=>A('duck','duck.f',x,{y:995,s:.6,ts:1.4,a:{p:['duck.f','duck'],sp:1.2,hop:[1,12]},f:{p:['duck.f','duck'],sp:4,w:[.3,4.6],hop:[4,18,.3,3.8]},snd:[['hey',[.4],520],['hey',[1.1],470]],...o});
-KIT({side:'#7a6a3a',tray:'#f4ecd4',seek:['petal','petal.w',.66],pages:[
+KIT({side:'#7a6a3a',tray:'#f4ecd4',pages:[
 P(700,{deer:de('de',985,{f:{p:['de.happy','de'],sp:2,w:[.3,4.8],kf:[[0,0,0],[1.6,-40,0],[3.4,30,0],[5,0,0]]}}),bird:bird(),bfly:bfly(),frog:frog(760,{y:988})},[W('早安！',985,520,.4,3.6),['notes',985,640,1,4.5]]),
 P(1315,{deer:de('de.drink',1060,{a:{p:['de.drink','de'],sp:.6},f:{p:['de.drink','de'],sp:1,w:[.3,5]},snd:[['blip',[.4,.9,1.4,1.9]]]}),fish:fsh(720),duck:duck(1290),bird:bird()},[W('咕嚕',860,780,.4,3.6,'blue'),['drops',900,920,.4,4]]),
 P(700,{mirror:mir(820),deer:de('de.drink',1150,{s:.8,a:{p:['de.drink','de.wow'],sp:.5},f:{p:['de.drink','de.wow'],sp:1.4,w:[.3,5]},snd:[['note',[.5],784],['note',[1.4],988]]}),bfly:bfly(),frog:frog(1300,{y:990})},[W('咦？',985,560,.6,3.6,'blue'),['spark',820,930,.5,4,110]],[['note',[.3,.8],1047]]),

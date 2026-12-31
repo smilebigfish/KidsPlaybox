@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const ln=(a,b,o={},x=985)=>Q('ln.'+a,x,{y:975,s:.56,ts:1.1,a:{p:['ln.'+b,'ln.'+a],sp:1.2},f:{p:['ln.'+b,'ln.'+a],sp:2.4,w:[.4,4.8]},snd:[['note',[.3],165],['note',[.8],147]],...o});
 const mo=(v,x,y,o={})=>Q(v,x,{y,s:1,ts:1.2,a:{p:[v+'.b',v],sp:8,hop:[2,22]},f:{p:[v+'.b',v],sp:12,w:[.3,5],kf:[[0,0,0],[1,-70,-60],[2,60,-20],[3,-40,40],[4,40,-40],[5,0,0]]},snd:[['note',[.3,.45,.6,.75],988],['note',[1.8,1.95,2.1],1047]],...o});
@@ -28,7 +28,7 @@ const buzz=(x,y,o={})=>T('buzz',x,{y,s:.9,a:{p:['buzz.b','buzz'],sp:5,hop:[2,14]
 const web=(x,o={})=>T('web',x,{y:965,s:1.05,ts:1.05,a:{p:['web.b','web'],sp:1},f:{p:['web.b','web'],sp:3,w:[.3,5],wig:[3,.3,4]},snd:[['note',[.4,1.2],1319]],...o});
 const spider=(x,y,o={})=>T('spider',x,{y,s:.8,a:{p:['spider.b','spider'],sp:2,hop:[1,20]},f:{p:['spider.b','spider'],sp:6,w:[.3,5],kf:[[0,0,0],[.3,0,-200],[2,0,0],[5,0,0]]},snd:[['wood',[.5,.8,1.1,1.4],700]],...o});
 const sn=[['note',[.3],131],['note',[1.3],117],['note',[2.3],131]];
-KIT({side:'#6a8a4a',tray:'#eef0d0',seek:['paw','paw.w',.66],pages:[
+KIT({side:'#6a8a4a',tray:'#eef0d0',pages:[
 P(1315,{lion:ln('sleep','snore',{s:.62,a:{p:['ln.snore','ln.sleep'],sp:.7},snd:sn}),bird:bird(),bfly:bfly(),frog:frog(1290,{y:988})},[W('呼嚕呼嚕',985,620,.4,4.6,'blue')],sn),
 P(1315,{lion:ln('peek','sleep',{f:{seq:[[0,'ln.sleep'],[1.4,'ln.peek'],[2.6,'ln.sneeze1'],[3.2,'ln.sneeze2'],[4,'ln.peek']],end:5.2},snd:[['hey',[3.2],180]]}),mos:mo('rmo',790,620),buzz:buzz(1190,560),cat:cat(1285,{y:990,s:.46})},[W('嗡嗡嗡',800,450,.4,4,'blue'),W('嗯？',985,520,2,4.8)]),
 P(700,{mos:mo('rmo',790,800,{s:1.1,f:{p:['rmo.b','rmo'],sp:10,w:[.3,5],hop:[4,30,.3,4.8]}}),lion:ln('chin','sit',{s:.56},1160),bird:bird(),frog:frog(985,{y:988,s:.46})},[W('我不怕你！',790,560,.4,3,'red'),W('走開！',1160,450,2.4,5,'gold')],[['note',[.3],988],['note',[1],147]]),

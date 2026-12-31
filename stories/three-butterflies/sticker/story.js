@@ -20,7 +20,7 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const bf=(n,x,y,o={},a='',b='.b')=>Q(n+a,x,{y,s:.72,ts:1.15,a:{p:[n+b,n+a],sp:2,hop:[1,22]},f:{p:[n+b,n+a],sp:8,w:[.3,4.8],kf:[[0,0,0],[1,40,-60],[2,-30,-30],[3,30,-70],[4,-20,-20],[5,0,0]]},snd:[['note',[.3,.8],784],['note',[1.3],988]],...o});
 const hp=(n,x,y,o={})=>bf(n,x,y,o,'.happy'),sd=(n,x,y,o={})=>bf(n,x,y,{a:{p:[n+'.sad.b',n+'.sad'],sp:1.4,hop:[1,8]},f:{p:[n+'.sad.b',n+'.sad'],sp:6,w:[.3,4.6],wig:[8,.3,4.4]},snd:[['note',[.4],330],['note',[1.2],294]],...o},'.sad');
@@ -28,7 +28,7 @@ const fw=(n,x,o={},a='')=>Q(n+a,x,{y:975,s:.74,ts:1.1,a:{p:[n+(a==='.no'?'.no.b'
 const sf=(x,y,o={})=>Q('sunf',x,{y,s:.8,a:{p:['sunf.b','sunf'],sp:1},f:{p:['sunf.b','sunf'],sp:3,w:[.3,5],hop:[2,20,.3,3]},snd:[['win',[.4]]],...o});
 const cd=(x,y,o={})=>T('rcloud',x,{y,s:.85,a:{p:['rcloud.b','rcloud'],sp:2,hop:[1,10]},f:{p:['rcloud.b','rcloud'],sp:8,w:[.3,4.8],kf:[[0,0,0],[1.5,-60,0],[3,60,0],[4.6,0,0]]},snd:[['blip',[.3,.6,.9,1.2,1.5]]],...o});
 const R='rb',Y='yb',W3='wb';
-KIT({side:'#4a8a5a',tray:'#eef8e0',seek:['bud','bud.w',.66],pages:[
+KIT({side:'#4a8a5a',tray:'#eef8e0',pages:[
 P(1315,{red:hp(R,790,820),yellow:hp(Y,985,550),white:hp(W3,1175,830),frog:frog(985,{y:992})},[W('飛呀飛',985,400,.4,4,'gold'),['notes',985,780,.4,4.6]]),
 P(700,{red:hp(R,810,700),yellow:hp(Y,1000,580),white:hp(W3,1165,790),bird:bird()},[W('來追我！',820,440,.3,3,'red'),['hearts',990,780,1.6,5]]),
 P(1315,{cloud:cd(985,450),red:bf(R,800,820),yellow:bf(Y,1175,820),frog:frog(985,{y:992})},[W('轟隆隆',985,580,.5,3.6,'blue'),['drops',985,500,.6,5]],[['wood',[.3,.5,.7],90],['blip',[1.4,1.8,2.2]]]),

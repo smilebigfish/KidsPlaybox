@@ -10,69 +10,69 @@ const bird=(x,y,o)=>Q('bird',x,{y,s:.66,ts:1.3,a:{p:['bird.f','bird'],sp:5,hop:[
 const sun=(x,y,o)=>Q('sun',x,{y,s:.72,ts:1.2,a:{p:['sun.o','sun'],wig:[10]},f:{p:['sun.o','sun'],sp:1.5,w:[.5,4.8],hop:[3,14,.5,4]},snd:[['note',[.3],880]],...o});
 const sideways=(d=110)=>[[0,0,0],[1.3,-d,0],[3.2,d,0],[4.8,0,0]];
 const steps=[['wood',[.3,.55,.8,1.05,1.3],420]];
-KIT({side:'#6fa8b8',tray:'#a8d4dc',seek:['pearl','pearl.w',.62],pages:[
+KIT({side:'#6fa8b8',tray:'#a8d4dc',pages:[
 // 1 沙灘早晨
-{bg:'bg.1',sk:[694],FT:5.6,
+{bg:'bg.1',FT:5.6,
  st:{kid:kid('stand',930),mom:mom('stand',1180),sun:sun(800,330),conch:conch(785)},
  snd:[['note',[.5],523],['note',[1],659],['note',[1.5],784]],fx:[['word','早安！',1000,520,.6,4,'gold']]},
 // 2 橫著走
-{bg:'bg.2',sk:[694,790],FT:6,air:[['cloud',900,180,.55]],
+{bg:'bg.2',FT:6,air:[['cloud',900,180,.55]],
  st:{kid:kid('walk',975,{a:{p:['cr.walk','cr.walk2'],sp:5,kf:[[0,0,0],[.7,-60,0],[1.6,60,0],[2.2,0,0]]},f:{p:['cr.walk','cr.walk2'],sp:5,w:[.3,4.8],kf:sideways(130)},snd:steps}),
   star:star(1255),turtle:turtle(730),bird:bird(1230,520)},
  snd:steps,fx:[['word','喀喀喀',975,700,.5,4,'red'],['dust',975,990,.5,4.6]]},
 // 3 直直走呀
-{bg:'bg.3',sk:[1306],FT:5.6,
+{bg:'bg.3',FT:5.6,
  st:{mom:mom('point',805,{a:{p:['mm.point2','mm.point'],sp:3},f:{p:['mm.point','mm.point2','mm.stand'],sp:1.6,w:[.4,4.8]},snd:[['hey',[.3],500]]}),
   kid:kid('ask',1190,{a:{p:['cr.stand','cr.ask'],sp:2},f:{seq:[[0,'cr.ask'],[1.4,'cr.blink'],[2.4,'cr.ask'],[3.4,'cr.up']],end:5.4,hop:[2,26,3.4,4.8]},snd:[['note',[.3],440]]}),
   conch:conch(995),bird:bird(770,520)},
  snd:[['note',[1],523],['note',[2],659]],fx:[['word','直直走',850,560,.5,3.6,'blue'],['word','嗯？',1190,620,1.6,4,'gold']]},
 // 4 試試看
-{bg:'bg.4',sk:[694,800],FT:6,
+{bg:'bg.4',FT:6,
  st:{kid:kid('try',1000,{a:{p:['cr.try2','cr.try'],sp:4,hop:[3,20]},f:{seq:[[0,'cr.try'],[.6,'cr.try2'],[1.2,'cr.try'],[1.8,'cr.try2'],[2.4,'cr.walk'],[2.8,'cr.walk2'],[3.2,'cr.walk'],[3.6,'cr.walk2'],[4,'cr.sad']],end:5.4,kf:[[0,0,0],[2.2,0,0],[3.8,90,0],[4.8,90,0],[5.4,0,0]]},snd:[['wood',[.3,.9,1.5],200]]}),
   turtle:turtle(750),star:star(1235),sun:sun(1240,320)},
  snd:[['wood',[.5,1,1.5,2],200],['note',[3],330]],fx:[['word','嘿咻！',1000,640,.4,3,'gold'],['dust',1000,990,.4,3]]},
 // 5 再一次
-{bg:'bg.5',sk:[1306,1002],FT:6,air:[['cloud',900,180,.55]],
+{bg:'bg.5',FT:6,air:[['cloud',900,180,.55]],
  st:{kid:kid('trip',985,{a:{p:['cr.trip2','cr.trip'],sp:4},f:{seq:[[0,'cr.walk'],[.8,'cr.trip'],[1.8,'cr.trip2'],[2.8,'cr.trip'],[3.8,'cr.sad']],end:5.4,hop:[1,60,.6,1.4]},snd:[['wood',[.8],120],['hey',[1],400]]}),
   fish:fish(755,{y:935}),star:star(1225),bird:bird(775,520)},
  snd:[['wood',[.9],120],['note',[2],294]],fx:[['word','咕咚',985,620,.8,3.6,'blue'],['dust',985,990,.8,2.6]]},
 // 6 翻肚肚
-{bg:'bg.6',sk:[1306,800],FT:6,
+{bg:'bg.6',FT:6,
  st:{kid:kid('flip',990,{a:{p:['cr.flip2','cr.flip'],sp:5},f:{seq:[[0,'cr.flip2'],[.5,'cr.flip'],[1,'cr.flip2'],[1.5,'cr.flip'],[2,'cr.flip2'],[2.6,'cr.trip'],[3.2,'cr.up']],end:5.4,hop:[1,150,2.4,3.4]},snd:[['blip',[.3,.6,.9,1.2]]]}),
   turtle:turtle(755,{f:{p:['turtle.w','turtle'],sp:3,w:[.4,3],kf:[[0,0,0],[2.2,70,0],[3.4,0,0],[5.4,0,0]]}}),conch:conch(1185),fish:fish(1275,{y:905,s:.6})},
  snd:[['blip',[.5,1,1.5]],['note',[3.2],784],['note',[3.6],1046]],fx:[['word','哇！',990,620,.3,2.4,'red'],['spark',990,840,3.2,5.4,130]]},
 // 7 媽媽示範
-{bg:'bg.7',sk:[694],FT:5.6,
+{bg:'bg.7',FT:5.6,
  st:{kid:kid('ask',800,{a:{p:['cr.blink','cr.ask'],sp:3,hop:[2,24]},f:{p:['cr.ask','cr.blink','cr.clap'],sp:1.8,w:[.4,4.8]},snd:[['note',[.3],659]]}),
   mom:mom('stand',1185,{a:{p:['mm.laugh','mm.stand'],sp:3},f:{p:['mm.wave','mm.wave2'],sp:3,w:[.4,4.8]},snd:[['note',[.3],392]]}),
   star:star(995,{y:1004,s:.55}),bird:bird(1240,500,{f:{p:['bird.f','bird'],sp:6,w:[.3,5],kf:[[0,0,0],[1.3,-240,-70],[2.8,-440,0],[4,-200,60],[5.2,0,0]]}})},
  snd:[['note',[.6],523],['note',[1.2],659],['note',[1.8],784]],fx:[['word','看好囉',1150,560,.6,4,'green']]},
 // 8 咦
-{bg:'bg.8',sk:[1306],FT:6.2,air:[['cloud',920,200,.55]],
+{bg:'bg.8',FT:6.2,air:[['cloud',920,200,.55]],
  st:{mom:mom('walk',1020,{a:{p:['mm.walk','mm.walk2'],sp:4,kf:[[0,0,0],[.7,-50,0],[1.6,50,0],[2.2,0,0]]},f:{p:['mm.walk','mm.walk2'],sp:4,w:[.3,5],kf:[[0,0,0],[1.6,-100,0],[3.6,130,0],[5.2,0,0]]},snd:steps}),
   kid:kid('point',760,{a:{p:['cr.point2','cr.point'],sp:3},f:{p:['cr.point','cr.point2','cr.ask'],sp:1.6,w:[1.6,5]},snd:[['hey',[.3],640]]}),
   turtle:turtle(1260,{f:{p:['turtle.w','turtle'],sp:2,w:[.6,4.8]}}),sun:sun(800,330)},
  snd:[['wood',[.3,.6,.9,1.2,1.5,1.8,2.1,2.4],420],['hey',[3],700]],fx:[['word','咦？',760,620,2.4,5,'gold'],['dust',1020,990,.5,4.8]]},
 // 9 媽媽也跌
-{bg:'bg.9',sk:[694],FT:6,
+{bg:'bg.9',FT:6,
  st:{mom:mom('trip',1000,{a:{p:['mm.trip2','mm.trip'],sp:4},f:{seq:[[0,'mm.try'],[.7,'mm.try2'],[1.4,'mm.trip'],[2.4,'mm.trip2'],[3.4,'mm.trip'],[4.2,'mm.stand']],end:5.4,hop:[1,50,1.2,2]},snd:[['wood',[1.4],110],['hey',[1.6],360]]}),
   kid:kid('up',765,{a:{p:['cr.up','cr.ask'],sp:4,hop:[2,60]},f:{p:['cr.ask','cr.up'],sp:2,w:[1.4,4.8],hop:[2,40,1.4,2.8]},snd:[['hey',[.3],700]]}),
   fish:fish(1260,{y:935}),conch:conch(1185,{y:1004,s:.55})},
  snd:[['wood',[1],110],['note',[2.4],262]],fx:[['word','哎呀！',1000,570,1.2,4,'red'],['dust',1000,990,1.3,3.2],['drops',1000,940,1.3,3]]},
 // 10 笑哈哈
-{bg:'bg.10',sk:[1306,800],FT:6,
+{bg:'bg.10',FT:6,
  st:{mom:mom('laugh',1185,{a:{p:['mm.laugh2','mm.laugh'],sp:4,hop:[3,20]},f:{p:['mm.laugh2','mm.laugh'],sp:4,w:[.3,5],hop:[6,20,.3,5]},snd:[['laugh',[.3]]]}),
   kid:kid('laugh',800,{a:{p:['cr.laugh2','cr.laugh'],sp:4,hop:[3,30]},f:{p:['cr.laugh2','cr.laugh'],sp:4,w:[.3,5],hop:[6,30,.3,5]},snd:[['laugh',[.3]]]}),
   star:star(995,{y:1004,s:.55}),bird:bird(780,500)},
  snd:[['laugh',[.4,1.6,2.8]]],fx:[['word','哈哈哈',1000,640,.4,4.6,'gold'],['hearts',1000,800,1.4,5.2]]},
 // 11 各走各的
-{bg:'bg.11',sk:[1306],FT:6,air:[['cloud',880,190,.55]],
+{bg:'bg.11',FT:6,air:[['cloud',880,190,.55]],
  st:{kid:kid('walk',990,{a:{p:['cr.walk','cr.walk2'],sp:5,kf:[[0,0,0],[.7,-50,0],[1.6,50,0],[2.2,0,0]]},f:{p:['cr.walk','cr.walk2'],sp:5,w:[.3,4.8],kf:sideways(100)},snd:steps}),
   turtle:turtle(750),fish:fish(1240,{y:940,f:{p:['fish.j','fish'],sp:2,w:[.4,4.8],kf:[[0,0,0],[1.2,-100,-30],[2.6,0,-10],[4,60,-40],[5.2,0,0]]}}),
   bird:bird(1230,520,{f:{p:['bird.f','bird'],sp:6,w:[.3,5],kf:[[0,0,0],[1.3,-220,-90],[2.8,-440,0],[4,-200,70],[5.2,0,0]]}})},
  snd:[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],1046]],fx:[['word','都很棒',1000,520,1,4.8,'green'],['spark',1000,700,1,5,260]]},
 // 12 橫著跳舞
-{bg:'bg.12',sk:[694,800],FT:6.2,
+{bg:'bg.12',FT:6.2,
  st:{mom:mom('up',1175,{a:{p:['mm.wave','mm.up'],sp:3,kf:[[0,0,0],[.7,-40,0],[1.6,40,0],[2.2,0,0]]},f:{p:['mm.walk','mm.up','mm.walk2','mm.clap'],sp:3,w:[.3,5.2],kf:sideways(-80),hop:[8,24,.3,5.2]},snd:[['note',[.3],523]]}),
   kid:kid('up',815,{a:{p:['cr.wave','cr.up'],sp:3,hop:[2,30]},f:{p:['cr.walk','cr.up','cr.walk2','cr.clap'],sp:3,w:[.3,5.2],kf:sideways(-80),hop:[8,30,.3,5.2]},snd:[['note',[.3],659]]}),
   star:star(995,{y:1006,s:.55,f:{p:['star.f','star'],sp:3,w:[.4,4.8],kf:[[0,0,0,1,0],[1.6,0,-60,1.1,180],[3.2,0,0,1,360],[5.2,0,0,1,360]]}}),

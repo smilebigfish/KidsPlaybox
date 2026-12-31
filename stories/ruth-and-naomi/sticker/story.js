@@ -20,14 +20,14 @@ const sun=(x,y,o={})=>Q('sun',x,{y,s:.9,ts:1.15,a:{p:['sun.o','sun'],sp:2},f:{p:
 const W=(t,x,y=500,a=.4,b=4,c='gold')=>['word',t,x,y,a,b,c];
 const END=[['note',[.5],523],['note',[1],659],['note',[1.5],784],['note',[2],659],['note',[2.5],784],['note',[3],1046]];
 // 一頁：P(背景, 聲音點x, 貼紙, 特效, 結尾聲音)
-let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),sk:[sk,985],FT:6,st,fx,snd});
+let PN=0;const P=(sk,st,fx=[],snd=[['note',[.5],523],['note',[1.2],659],['note',[1.9],784]])=>({bg:'bg.'+(++PN),FT:6,st,fx,snd});
 //h
 const ru=(k,b,x,o)=>C('ru',k,b,x,o),na=(k,b,x,o)=>C('na',k,b,x,o),bz=(k,b,x,o)=>C('bz',k,b,x,o),wk=(k,b,x,o)=>C('wk',k,b,x,o);
 const wheat=(x,o={})=>T('w6',x,{s:.62,y:975,...o}),basket=(x,o={})=>T('basket',x,{s:.7,...o}),bundle=(x,o={})=>T('bundle',x,{s:.72,...o});
 const walk=(p,x,o={})=>WK(p,x,{a:{p:[p+'.walk2',p+'.walk'],sp:3,hop:[2,14]},f:{p:[p+'.walk2',p+'.walk'],sp:5,w:[.3,4.8],kf:[[0,0,0],[2.4,44,0],[4.8,0,0]]},...o});
 const gather=(x,o={})=>ru('bow','stand',x,{f:{p:['ru.stand','ru.bow'],sp:1.6,w:[.3,5]},snd:[['blip',[.6,1.8,3,4.2]]],...o});
 const heart=(x,y)=>Q('heart',x,{y,s:1.4,ts:1.3,a:{hop:[2,30],wig:[10]},f:{hop:[5,40,.3,4.8],wig:[14,.3,4.8]},snd:[['note',[.3,.7,1.1],784]]});
-KIT({side:'#a8804a',tray:'#f4e8c4',seek:['flower','flower.w',.6],pages:[
+KIT({side:'#a8804a',tray:'#f4e8c4',pages:[
 P(700,{naomi:na('sad','sad2',950),ruth:ru('hold','think',1160),cat:cat(1295,{y:1000,s:.34}),bird:bird()},[W('別難過',1160,480,1.4,4.6,'blue'),['drops',950,640,.4,3]],[['note',[.5],330],['note',[1.2],294],['note',[2],392]]),
 P(700,{ruth:ru('clap','stand',1155),naomi:na('oh','stand',830),bundle:bundle(990,{y:995,s:.56}),heart:heart(990,520)},[W('我也去',1155,420,.4,4.4,'red'),['hearts',990,700,1,5]]),
 P(1315,{ruth:walk('ru',950),naomi:walk('na',1160,{s:.52}),bundle:bundle(765),bfly:bfly()},[W('走呀走',950,480,.4,4.4),['dust',1050,940,.3,4.6]]),

@@ -10,7 +10,6 @@ const hearts=(A,x,y,t,a,b)=>{if(!m(t,a,b))return;for(let i=0;i<4;i++){const k=((
 const later_=(t,n,...a)=>later(t,()=>play(n,...a));
 const lst=(t,n,...a)=>t.forEach(x=>later_(x,n,...a));
 const gold=['#4a2a24','#ffe39a'],blue=['#fffaf0','#2a7ab8'],green=['#fffaf0','#3f8a4a'],red=['#fffaf0','#c8502e'];
-const SN=(x,y,s=.55)=>({img:'snail',hap:'snail.h',x,y,s});
 const cloud=(A,n,x,y,s)=>A.sc(n,'cloud',x+Math.sin(A.t*.12+x)*12,y,s,{hop:20,fx:['puff']});
 const butterfly=(A,n,x,y)=>A.sc(n,'bfly',x+Math.sin(A.t*.7+x)*16,y+Math.sin(A.t*1.6+x)*9,.55,{id2:'bfly.b',hop:30,fx:['pop']});
 const rain=(A,n,a)=>{if(thumb||a<=0)return;const c=A.c,t=A.t;c.save();c.globalAlpha*=a*.6;c.strokeStyle='#e4f2fc';c.lineWidth=4;c.lineCap='round';c.beginPath();for(let i=0;i<n;i++){const x=600+(i*137.5)%820,y=((i*233.3+t*620)%1100)-60;c.moveTo(x,y);c.lineTo(x-9,y+30);}c.stroke();c.restore();};
@@ -18,30 +17,28 @@ const rain=(A,n,a)=>{if(thumb||a<=0)return;const c=A.c,t=A.t;c.save();c.globalAl
 const one3=(e,p)=>m(e,.2,.8)?p+'.0':m(e,.8,1.4)?p+'.1':m(e,1.4,2)?p+'.2':0;
 BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
 // 1 挪亞聽神的話
-{bg:'bg.1',FT:6,sk:SN(1180,770),
+{bg:'bg.1',FT:6,
  st:{noah:{img:'n.std',x:988,y:975,s:.66,T:2.4,go:()=>{lst([.3,.9],'hey',220);}},
   wife:{img:'w.jar',x:765,y:965,s:.62,T:2.4,go:()=>{later_(.3,'blip');later_(1.1,'water');}},
   sons:{img:'sons',x:1204,y:975,s:.5,T:2.4,go:()=>{lst([.3,.9,1.5],'hop');}},
   light:{img:'light',x:830,y:262,s:.95,T:2.4,go:()=>{lst([.3,.55,.8],'bell');}}},
  fgo:()=>{lst([.3,.9,1.5],'bell');later_(2,'note',520);later_(2.4,'note',660);later_(2.8,'note',780);later_(5,'win');},
  draw(A){const n=A.e('noah'),w=A.e('wife'),s=A.e('sons'),l=A.e('light'),f=A.f;cloud(A,'c1',1250,190,.9);
-  A.sc('tn','tent',704,690,.6,{swing:5,fx:['puff']});A.sc('fl','fl',1304,696,.75,{swing:14,fx:['pop']});butterfly(A,'bf',690,560);A.seek();
-  const g=f>0?hump(.5,1.6,5,5.9,f):0;if(g>0)fade(A,g,()=>A.put('ark.ghost',1004,520,.82*(.9+.1*ss(.5,2,f))));
+  A.sc('tn','tent',704,690,.6,{swing:5,fx:['puff']});A.sc('fl','fl',1304,696,.75,{swing:14,fx:['pop']});butterfly(A,'bf',690,560);const g=f>0?hump(.5,1.6,5,5.9,f):0;if(g>0)fade(A,g,()=>A.put('ark.ghost',1004,520,.82*(.9+.1*ss(.5,2,f))));
   A.item('light',{id:m(l,.2,2)?alt(l,3,'light.b','light'):f>0&&f<5.6?alt(f,2,'light.b','light'):0,r:wig(l,.2,2,4,5),k:1+.08*arc(.3,1.8,l)});
   A.item('wife',{id:m(w,.2,1.9)?'w.jar2':f>.5?'w.jar2':0,r:wig(w,.3,1.8,5,9)});
   A.item('sons',{id:one3(s,'sons')||(f>1?'sons.all':0),dy:-hopA(f,1,2.2,2,24)});
   A.item('noah',{id:m(n,.2,1.9)?alt(n,3,'n.up','n.up2'):f>.4?'n.up':0});
   sparks(A,1000,360,f,1,4.5,220);word(A,'造一隻方舟吧',1000,640,hump(2.2,2.6,4.6,5.2,f),50,...gold);}},
 // 2 大家造方舟
-{bg:'bg.2',FT:6.2,sk:SN(690,985),
+{bg:'bg.2',FT:6.2,
  st:{noah:{img:'n.board',x:872,y:985,s:.66,T:2.4,go:()=>{lst([.3,1],'heave');}},
   shem:{img:'s.ham2',x:728,y:714,s:.6,T:2.4,go:()=>{lst([.35,.85,1.35],'wood',300);}},
   ham:{img:'h.saw',x:1120,y:985,s:.64,T:2.4,go:()=>{lst([.3,.6,.9,1.2,1.5],'rattle');}},
   japheth:{img:'j.paint',x:1274,y:714,s:.6,T:2.4,go:()=>{lst([.3,.8,1.3],'blow');}}},
  fgo:()=>{lst([.3,1,1.7,2.4,3.1],'wood',240);later_(3.8,'hey',440);later_(5,'win');},
  draw(A){const n=A.e('noah'),s=A.e('shem'),h=A.e('ham'),j=A.e('japheth'),f=A.f;cloud(A,'c1',860,170,.9);
-  A.sc('bd','bird',1120,300,.6,{id2:'bird.f',hop:36,fx:['tweet']});A.sc('lg','logs',672,900,.62,{swing:6,fx:['wood']});A.seek();
-  // 船板一塊一塊滑上去
+  A.sc('bd','bird',1120,300,.6,{id2:'bird.f',hop:36,fx:['tweet']});A.sc('lg','logs',672,900,.62,{swing:6,fx:['wood']});// 船板一塊一塊滑上去
   // 只鋪兩座鷹架中間，閃和雅弗腳下的平台不會被蓋住
   for(let i=0;i<5;i++){const t=f>0?ss(.3+i*.6,1.1+i*.6,f):0;if(t>0)fade(A,t*3,()=>A.put('boardL',1000+(1-t)*(i%2?260:-260),790-i*68,1.02));}
   A.item('shem',{id:m(s,.2,1.9)?alt(s,4,'s.ham','s.ham2'):m(f,.3,3.8)?alt(f,3,'s.ham','s.ham2'):f>=3.8?'s.yay':0});
@@ -52,7 +49,7 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   if(m(s,.3,1.9))sparks(A,780,640,s,.3,1.9,40);
   word(A,'叩叩叩！',760,420,hump(.6,.9,2,2.4,f),48,...red);word(A,'鋸鋸鋸！',1220,420,hump(1.8,2.1,3.2,3.6,f),48,...blue);word(A,'做好了！',1000,330,hump(4,4.3,5.4,5.9,f),56,...green);}},
 // 3 搬食物上船
-{bg:'bg.3',FT:6,sk:SN(1300,615,.5),
+{bg:'bg.3',FT:6,
  st:{wife:{img:'w.bread',x:760,y:952,s:.62,T:2.4,go:()=>{lst([.3,.9],'hop');}},
   wives:{img:'wives',x:1208,y:952,s:.5,T:2.4,go:()=>{lst([.3,.9,1.5],'hey',440);}},
   grain:{img:'grain',x:974,y:954,s:.66,T:2.2,go:()=>{lst([.3,.7],'rattle');}},
@@ -61,15 +58,14 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
  fgo:()=>{lst([.4,1,1.6],'bell');lst([2.2,2.5,2.8,3.1,3.4],'wood',300);later_(5,'win');},
  draw(A){const w=A.e('wife'),ws=A.e('wives'),g=A.e('grain'),h=A.e('hay'),r=A.e('fruit'),f=A.f;
   const lit=(n,x,y,i)=>A.sc(n,f>.4+i*.6?'lamp.b':'lamp',x,y,.9,{id2:'lamp.b',swing:14,fx:['bell']});
-  lit('l1',880,226,0);lit('l2',1120,226,1);A.sc('pt','pots',1108,620,.62,{swing:6,fx:['clank']});A.seek();
-  A.item('fruit',{id:m(r,.2,.5)||m(r,.8,1.1)||m(r,1.4,1.7)?'fruit.up':0,dy:-hopA(f,2,3.6,3,18)});
+  lit('l1',880,226,0);lit('l2',1120,226,1);A.sc('pt','pots',1108,620,.62,{swing:6,fx:['clank']});A.item('fruit',{id:m(r,.2,.5)||m(r,.8,1.1)||m(r,1.4,1.7)?'fruit.up':0,dy:-hopA(f,2,3.6,3,18)});
   A.item('hay',{id:m(h,.2,.8)||m(h,1.1,1.7)?'hay.b':0,sy:1-.06*arc(.8,1.1,h)});
   A.item('grain',{id:m(g,.2,.9)?'grain.pop':0,dy:-hopA(g,.2,1.4,3,26)-hopA(f,2.2,3.4,2,22)});
   A.item('wife',{id:m(w,.2,1.9)?alt(w,2,'w.bread2','w.bread'):m(f,.4,5)?alt(f,2,'w.bread2','w.bread'):0,dy:-hopA(w,.3,1.4,2,18)});
   A.item('wives',{id:m(ws,.2,2)?alt(ws,2.4,'wives.a','wives.b'):m(f,2,5.4)?'wives.yay':0,dy:-hopA(f,2,4,4,16)});
   word(A,'上層、中層、下層',1000,450,hump(.6,1,3,3.5,f),46,...gold);word(A,'都裝好了！',1000,460,hump(3.8,4.1,5.4,5.9,f),52,...green);}},
 // 4 動物來了
-{bg:'bg.4',FT:6.4,sk:SN(940,702,.45),
+{bg:'bg.4',FT:6.4,
  st:{lions:{img:'lions',x:828,y:992,s:.46,T:2.4,go:()=>{lst([.4,1.2],'heave');later_(.5,'hey',120);}},
   elephants:{img:'eles',x:1202,y:838,s:.48,T:2.4,go:()=>{later_(.4,'hey',190);later_(1.1,'water');}},
   giraffes:{img:'girs',x:768,y:824,s:.48,T:2.4,go:()=>{lst([.5,1.1],'note',420);}},
@@ -77,8 +73,7 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   doves:{img:'doves',x:1226,y:330,s:.6,T:2.4,go:()=>{lst([.3,.9,1.5],'owl');}}},
  fgo:()=>{lst([.3,.9,1.5,2.1,2.7,3.3],'wood',260);later_(3.8,'tweet');later_(5,'win');},
  draw(A){const l=A.e('lions'),el_=A.e('elephants'),g=A.e('giraffes'),r=A.e('rabbits'),d=A.e('doves'),f=A.f;cloud(A,'c1',830,150,.85);
-  butterfly(A,'bf',690,560);A.sc('fl','fl.o',1012,804,.55,{swing:14,fx:['pop']});A.seek();
-  const step=(a,dir)=>({dx:dir*46*hump(a,a+.9,3.8,4.6,f),dy:-hopA(f,a,a+1.8,4,20)});
+  butterfly(A,'bf',690,560);A.sc('fl','fl.o',1012,804,.55,{swing:14,fx:['pop']});const step=(a,dir)=>({dx:dir*46*hump(a,a+.9,3.8,4.6,f),dy:-hopA(f,a,a+1.8,4,20)});
   const g_=step(.3,1),e_=step(.8,-1),l_=step(1.3,1),r_=step(1.8,-1);
   A.item('giraffes',{id:m(g,.2,.5)?'girs.mid':m(g,.5,1.7)?'girs.kiss':m(g,1.7,2)?'girs.mid':f>.3?'girs.joy':0,...g_});
   A.item('elephants',{id:m(el_,.2,1.9)?alt(el_,2,'eles.up','eles.up2'):m(f,.8,4.6)?alt(f,3,'eles.step','eles'):f>=4.6?'eles.up':0,...e_});
@@ -89,15 +84,14 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   if(m(l,.4,1.9))word(A,'吼～',830,790,hump(.4,.6,1.5,1.9,l),48,...gold);
   word(A,'一對、一對，走上船',1000,470,hump(1.2,1.6,4.4,5,f),46,...blue);}},
 // 5 神關上門
-{bg:'bg.5',FT:6.6,sk:SN(1290,640,.5),
+{bg:'bg.5',FT:6.6,
  st:{sheep:{img:'flock',x:772,y:970,s:.55,T:2.4,go:()=>{lst([.3,.8],'hey',520);later_(1.3,'hey',600);}},
   turtles:{img:'turts',x:985,y:990,s:.66,ts:1.1,T:2.4,go:()=>{lst([.4,1.1],'wood',200);}},
   family:{img:'couple',x:1222,y:962,s:.5,T:2.4,go:()=>{lst([.3,.9],'hey',300);}},
   door:{img:'door.open',x:1000,y:800,s:1,T:2.2,go:()=>{lst([.3,.8],'creak');}}},
  fgo:()=>{lst([.3,.8,1.3,1.8],'wood',300);later_(3,'creak');later_(4.2,'dong');later_(4.4,'dong');later_(5.6,'win');},
  draw(A){const s=A.e('sheep'),t=A.e('turtles'),c_=A.e('family'),d=A.e('door'),f=A.f;
-  cloud(A,'c1',780,110,1);A.sc('sh','shrub',668,848,.6,{swing:6,fx:['puff']});A.seek();
-  const shut=f>=4,mid=m(f,3,4);
+  cloud(A,'c1',780,110,1);A.sc('sh','shrub',668,848,.6,{swing:6,fx:['puff']});const shut=f>=4,mid=m(f,3,4);
   A.item('door',{id:shut?'door.shut':mid?'door.mid':0,r:wig(d,.2,1.6,1.4,10)});
   if(f>=4&&!thumb)fade(A,hump(4,4.5,5.8,6.6,f)*.9+(f>6?.25:0),()=>A.put('door.glow',1000,800));
   // 大家走進門：往門口走、變小、進到門裡
@@ -108,7 +102,7 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   if(!T1.gone||f<0)A.item('turtles',{id:m(t,.2,1.9)?alt(t,3,'turts.a','turts.b'):m(f,.3,3)?alt(f,4,'turts.a','turts.b'):0,dx:T1.dx+wig(t,.2,1.9,4,8)-(m(t,.2,1.9)?40*hump(.2,.9,1.3,1.9,t):0),dy:T1.dy,k:T1.k});
   word(A,'快進來喔',1000,470,hump(.5,.8,2.4,2.8,f),48,...gold);word(A,'神把門關上了',1000,430,hump(4.3,4.6,5.8,6.4,f),50,...blue);}},
 // 6 下大雨了
-{bg:'bg.6',FT:6.8,sk:SN(1286,940,.55),
+{bg:'bg.6',FT:6.8,
  st:{ark:{img:'ark',x:1000,y:860,s:.84,T:2.2,go:()=>{later_(.3,'creak');}},
   cloud:{img:'dcloud',x:860,y:215,s:.92,T:2.4,go:()=>{later_(.4,'dong');}},
   rain:{img:'rain',x:1236,y:310,s:.82,T:2.4,go:()=>{later_(.2,'water');}},
@@ -120,7 +114,6 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   const wy=f>0?lerp(1090,728,ss(.4,4.6,f)):1090,lift=Math.min(0,wy+28-860);
   A.item('ark',{r:wig(a,.2,1.8,2,7)+(f>2.5?Math.sin(A.t*1.3)*1.4:0),dy:lift});
   if(wy<1060){A.put('sea.b',1000+Math.sin(A.t*.8)*26,wy);A.put('sea',1000-Math.sin(A.t*.6)*30,wy+52);}
-  A.seek();
   A.item('cloud',{id:0,k:1+.1*arc(.2,.8,c_)+.08*arc(.9,1.6,c_),dx:wig(c_,.2,1.8,8,6)});
   if(m(c_,.5,1)||m(c_,1.2,1.5))A.put('bolt',870,352,1);
   A.item('rain',{id:m(r,.2,2.2)?['rain','rain.b','rain.big'][Math.floor(r*5)%3]:f>0?['rain','rain.b','rain.big'][Math.floor(f*4)%3]:0,k:1+.06*arc(.3,1.8,r)});
@@ -128,7 +121,7 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   if(!thumb&&m(c_,.5,.62)){const c=A.c;c.save();c.globalAlpha=.22;c.fillStyle='#ffffff';c.fillRect(0,0,2000,1010);c.restore();}
   word(A,'四十天、四十夜',1000,470,hump(1.4,1.8,4,4.5,f),50,...blue);word(A,'方舟浮起來了！',1000,420,hump(4.8,5.1,6.2,6.7,f),50,...gold);}},
 // 7 水上漂啊漂
-{bg:'bg.7',FT:6.6,sk:SN(1108,760,.45),
+{bg:'bg.7',FT:6.6,
  st:{ark:{img:'ark.f',x:990,y:800,s:.86,T:2.4,go:()=>{later_(.3,'creak');later_(1,'hey',420);}},
   sun:{img:'sun',x:752,y:240,s:.9,T:2.4,go:()=>{lst([.3,.55,.8],'bell');}},
   moon:{img:'moon',x:1248,y:240,s:.86,T:2.4,go:()=>{lst([.4,.9],'owl');}},
@@ -145,13 +138,12 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   const bob=Math.sin(A.t*1.2)*6,rk=Math.sin(A.t*.9)*1.6+wig(a,.2,2,3,5);
   A.item('ark',{id:m(a,.2,2)?alt(a,2.5,'ark.f2','ark.f3'):f>0?alt(Math.min(f,5.8),1.6,'ark.f3','ark.f2'):0,r:rk,dy:bob});
   A.put('sea.b',1000+Math.sin(A.t*.8)*30,806);A.put('sea',1000-Math.sin(A.t*.55)*36,878);
-  A.seek();
   const j=m(fi,.2,1.6)?(fi-.2)/1.4:f>0?clamp((f-4.4)/1.2):0;
   A.item('fish',{id:j>0&&j<1?'fish.j':0,dy:-Math.sin(clamp(j)*Math.PI)*170,dx:-Math.sin(clamp(j)*Math.PI)*60,r:j>0&&j<1?lerp(20,-50,j):0});
   if(m(fi,1.4,2.1))bits(A,1246,930,fi,1.4,2.1);
   word(A,'一天、兩天、好多天',1000,448,hump(1,1.4,4.4,5,f),46,...gold);}},
 // 8 風來了
-{bg:'bg.8',FT:6.8,sk:SN(1250,880,.5),
+{bg:'bg.8',FT:6.8,
  st:{wind:{img:'wind',x:862,y:250,s:.95,T:2.4,go:()=>{later_(.3,'blow');later_(.9,'blow');}},
   ark:{img:'ark',x:872,y:752,s:.55,T:2.2,go:()=>{later_(.4,'creak');}},
   peak:{img:'ararat',x:1150,y:912,s:.92,T:2.2,go:()=>{lst([.3,.6,.9],'dip');}},
@@ -168,10 +160,9 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   const sail=f>0?ss(1.2,4.3,f):0,ax=lerp(872,1131,sail),ay=lerp(752,766,sail)+Math.sin(A.t*1.3)*5*(1-sail);
   if(f<0||sail<.99){if(sail<.9)A.put('ripple',ax-120,ay+8,1),A.put('ripple',ax+130,ay+14,.9);}
   A.item('ark',{r:wig(a,.2,1.8,6,8)+(sail>0&&sail<1?Math.sin(f*4)*3:0)+(m(w,.3,2)?3*arc(.3,2,w):0),dx:ax-872,dy:ay-752,});
-  A.seek();
   word(A,'呼～呼～',920,420,hump(.4,.8,2,2.5,f),54,...blue);word(A,'水退了一些',1000,450,hump(2.6,2.9,3.9,4.3,f),48,...green);word(A,'方舟停在山上',1000,440,hump(4.6,4.9,6.2,6.7,f),50,...gold);}},
 // 9 烏鴉和鴿子
-{bg:'bg.9',FT:6.8,sk:SN(690,772,.5),
+{bg:'bg.9',FT:6.8,
  st:{noah:{img:'nb.std',x:1064,y:638,s:.9,T:2.4,go:()=>{later_(.4,'hey',220);}},
   raven:{img:'rv',x:750,y:554,s:1.05,T:2.4,after:()=>({x:702,y:262,s:.7}),go:()=>{lst([.3,1.3],'quack');}},
   dove:{img:'dv',x:1248,y:792,s:1.05,T:2.4,go:()=>{lst([.3,.9,1.5],'owl');}},
@@ -181,7 +172,6 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   cloud(A,'c1',760,230,.8);A.sc('rp','coil',716,690,.7,{swing:18,fx:['creak']});A.sc('wv','ripple',850,972,.8,{hop:26,fx:['water']});
   A.item('pane',{id:m(pn,.35,1)?'pane.half':0});
   A.item('noah',{id:m(n,.2,1.9)?alt(n,1.6,'nb.look','nb.look2'):m(f,.3,2.6)?'nb.look':m(f,2.6,4.6)?'nb.look2':f>=4.6?'nb.hand':0});
-  A.seek();
   // 烏鴉飛出去、飛過來飛過去，再回到木架
   const loop=(e,a,b,rx,ry)=>{const k=clamp((e-a)/(b-a));return{dx:Math.sin(k*Math.PI*4)*rx*Math.sin(k*Math.PI),dy:-Math.sin(k*Math.PI)*ry,k};};
   // 經文 8:7：烏鴉飛出去後一直飛來飛去，不回木架
@@ -196,7 +186,7 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   A.item('dove',{id,dx,dy});
   word(A,'嘎！嘎！',760,260,hump(.4,.7,1.8,2.2,f),48,...gold);word(A,'都是水，沒地方停',1000,752,hump(2.6,2.9,4,4.4,f),46,...blue);word(A,'回來啦',900,700,hump(4.8,5.1,6.2,6.7,f),50,...green);}},
 // 10 橄欖葉子
-{bg:'bg.10',FT:7.4,sk:SN(960,940,.5),
+{bg:'bg.10',FT:7.4,
  st:{tree:{img:'olive',x:782,y:874,s:.8,T:2.2,go:()=>{lst([.3,.6,.9],'puff');}},
   noah:{img:'nb.std',x:1246,y:688,s:.66,ts:1.1,T:2.4,go:()=>{lst([.3,.9],'hey',220);}},
   dove:{img:'dv.d',x:1004,y:404,s:1.05,T:2.4,go:()=>{lst([.3,.9,1.5],'owl');}},
@@ -208,7 +198,6 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   A.item('dusk',{dy:(m(s,.2,2.2)?46*hump(.2,1,1.4,2.2,s):0)+(f>0?(f<5.6?110*hump(4.2,5,5.2,5.8,f):0):0),r:wig(s,.2,2,4,4)});
   A.item('tree',{id:m(t,.2,1.9)||m(f,1.4,2.2)?alt(m(f,1.4,2.2)?f:t,6,'olive.a','olive.b'):0});
   A.item('noah',{id:m(n,.2,1.9)?alt(n,3,'nb.wave','nb.wave2'):m(f,2.8,4.4)?'nb.hand':f>=6?'nb.wave':0});
-  A.seek();
   let dx=0,dy=0,id=0,k_=1;
   if(m(d,.2,2.2)){const k=(d-.2)/2;dx=Math.sin(k*Math.PI*2)*70;dy=-Math.sin(k*Math.PI*2)*50;id=alt(d,7,'dv.u','dv.d');}
   if(f>0){const leg=(x0,y0,x1,y1,a,b,lift=70)=>{const k=ss(a,b,f);dx=lerp(x0,x1,k)-1004;dy=lerp(y0,y1,k)-404-Math.sin(k*Math.PI)*lift;};
@@ -219,7 +208,7 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   A.item('dove',{id,dx,dy,k:k_});
   word(A,'橄欖葉！',1010,480,hump(2.8,3.1,4,4.4,f),52,...green);word(A,'過了七天……',1000,330,hump(4.5,4.8,5.6,5.9,f),46,...blue);word(A,'這次牠不回來了',1000,420,hump(6,6.3,7,7.4,f),46,...gold);}},
 // 11 走出方舟
-{bg:'bg.11',FT:6.4,sk:SN(1262,985,.5),
+{bg:'bg.11',FT:6.4,
  st:{family:{img:'family',x:1014,y:962,s:.5,T:2.4,go:()=>{lst([.3,.8,1.3],'hop');}},
   lions:{img:'lions',x:784,y:820,s:.44,T:2.6,go:()=>{lst([.5,1.4],'heave');}},
   elephants:{img:'eles',x:1220,y:806,s:.45,T:2.4,go:()=>{lst([.3,.7,1.1],'wood',120);later_(1.4,'hey',190);}},
@@ -233,10 +222,9 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   A.item('elephants',{id:m(el_,.2,1.9)?alt(el_,3,'eles.step','eles.up'):m(f,1.3,3)?alt(f,3,'eles.step','eles'):f>=3?'eles.up2':0,dy:-hopA(el_,.2,1.4,3,20)-hopA(f,1.3,3,3,20),dx:out(1.3,1).dx});
   A.item('family',{id:m(fm,.2,1.9)?'family.yay':f>.3?'family.yay':0,dy:-hopA(fm,.3,1.5,3,30)-hopA(f,.3,2,4,28)});
   A.item('rabbits',{id:m(r,.2,1.9)?alt(r,3,'rabs.a','rabs.b'):m(f,2,4)?alt(f,3,'rabs.a','rabs.b'):0,dy:-hopA(r,.2,1.8,4,24),dx:out(2,-1,20).dx+wig(r,.2,1.8,14,4)});
-  A.seek();
   word(A,'地乾了！',1000,450,hump(.4,.8,2.4,2.9,f),56,...green);word(A,'大家出來囉',1000,430,hump(3.2,3.5,5.4,5.9,f),50,...gold);}},
 // 12 天上的彩虹
-{bg:'bg.12',FT:7,sk:SN(1300,842,.5),
+{bg:'bg.12',FT:7,
  st:{altar:{img:'altar',x:778,y:962,s:.82,T:2.4,go:()=>{lst([.3,.7,1.1],'wood',200);later_(1.4,'puff');}},
   family:{img:'kneel',x:1118,y:986,s:.54,T:2.4,go:()=>{later_(.4,'note',440);later_(1,'note',520);}},
   rainbow:{img:'rainbow',x:984,y:440,s:1,T:2.6,go:()=>{[523,587,659,698,784,880,988].forEach((n,i)=>later_(.3+i*.24,'note',n));}},
@@ -253,7 +241,6 @@ BOOK({side:'#e6dcc4',tray:'#7fb0d2',pages:[
   A.item('altar',{id:lay_?(al<.55?'altar.1':al<.9?'altar.2':0):0,sy:1-.05*(arc(.5,.7,al)+arc(.85,1.05,al)+arc(1.25,1.45,al))});
   if(A.on('altar')&&!thumb){const g=f>0?1:hump(1.4,1.6,1.9,2.3,al);if(g>0){fade(A,g,()=>A.put('flame',778,884,.62+.06*Math.sin(A.t*9)));for(let i=0;i<3;i++){const k=(A.t*.34+i/3)%1;fade(A,Math.sin(k*Math.PI)*.85*g,()=>A.put('puff',790+Math.sin(k*5)*20,830-k*190,.6+k*.6));}}}
   A.item('family',{id:m(fm,.2,1.9)?alt(fm,1.6,'kneel.bow','kneel.up'):m(f,.2,1.6)?'kneel.bow':f>=1.6?'kneel.up':0});
-  A.seek();
   if(f>=3.5)hearts(A,1110,820,f,3.5,6.4);
   word(A,'彩虹是約定的記號',1000,560,hump(2.2,2.6,5.6,6.4,f),48,...red);}}
 ]});}
