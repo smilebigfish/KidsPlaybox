@@ -1,10 +1,15 @@
 /* KidsPlaybox 主題貼紙書共用引擎（所有 14 本貼紙書共用） */
+const BASE=window.__KPB_SB_BASE||'';
+const assetUrl=p=>/^(?:https?:|data:|\/)/.test(p)?p:BASE+p;
 const DATA=window.STICKER_BOOK_DATA;
 const allStickers=Object.freeze(DATA.stickers);
 const pages=Object.freeze(Array.from({length:DATA.pageCount},(_,i)=>allStickers.filter(s=>s.page===i)));
 const stickerMap=new Map(allStickers.map(s=>[s.id,s]));
-const SYMBOLS=DATA.symbols;function symbolDefs(){return SYMBOLS}
-const BACKGROUNDS=DATA.backgrounds;function background(){return BACKGROUNDS.map((bg,i)=>`<image href="${bg}" x="${i*2048}" y="0" width="2048" height="1152" preserveAspectRatio="none" pointer-events="none"/>`).join("")}
+function symbolDefs(){
+ if(DATA.symbols)return DATA.symbols;
+ return '<defs>'+allStickers.map(s=>`<symbol id="${s.id}-photo" viewBox="0 0 ${s.w} ${s.h}" overflow="visible"><image width="${s.w}" height="${s.h}" href="${assetUrl('assets/stickers/'+s.id+'.webp')}" preserveAspectRatio="none"/></symbol><symbol id="${s.id}-photo-ghost" viewBox="0 0 ${s.w} ${s.h}" overflow="visible"><image width="${s.w}" height="${s.h}" href="${assetUrl('assets/silhouettes/'+s.id+'.webp')}" preserveAspectRatio="none"/></symbol>`).join('')+'</defs>';
+}
+const BACKGROUNDS=DATA.backgrounds;function background(){return BACKGROUNDS.map((bg,i)=>`<image href="${assetUrl(bg)}" x="${i*2048}" y="0" width="2048" height="1152" preserveAspectRatio="none" pointer-events="none"/>`).join("")}
 function sticker(id,w,h,kind="normal"){const key=id+(kind==="ghost"?"-photo-ghost":"-photo");return `<g class="sticker-geometry"><use href="#${key}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/></g>`}
 const $=id=>document.getElementById(id),workspace=document.querySelector('.workspace'),scene=$('scene'),tray=$('stickers'),layer=$('drag-layer');
 const NS='http://www.w3.org/2000/svg',KEY=DATA.storageKey,SNAP=136;

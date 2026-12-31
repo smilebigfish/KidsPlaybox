@@ -67,7 +67,7 @@ description: >-
 
 - 新遊戲：依 `kpb-game-refactor` 拆成 `games/<slug>/{index.html,style.css,main.js[,data.js]}`，再套 [product-rules.md](product-rules.md)
 - 既有遊戲：只改缺口，不重拆已標準化的檔
-- 故事／貼紙書：維持既有拆檔與引擎接線
+- 故事／貼紙書：走單一入口（`stories/sticker.html?id=<slug>` 與 `sticker-books/play.html?id=<slug>`），不產生重複的個別 `index.html`；故事貼紙書共用 `kit.js` 與 `common-sprites.js`，並將封面／`bg.*` 轉存為 `cover.webp`／`bg/*.webp`。
 - 只壓未壓過的圖：`npm run media:optimize -- --apply <目標路徑>`
 - 缺縮圖才截 `assets/thumbs/<id>.jpg`
 

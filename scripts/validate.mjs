@@ -35,6 +35,9 @@ async function main() {
 
   const seenIds = new Set();
   const seenHrefs = new Set();
+  const seenDiskPages = new Set();
+  const catalogStickerStories = new Set();
+  const catalogStickerBooks = new Set();
   const thumbsDir = path.join(ROOT, 'assets', 'thumbs');
   const existingThumbs = new Set(
     fs.existsSync(thumbsDir)
@@ -63,9 +66,36 @@ async function main() {
         errors.push(`[${item.id}] Duplicate href: ${item.href}`);
       }
       seenHrefs.add(item.href);
-      const target = path.join(ROOT, item.href);
+      const [hrefPath, hrefQuery = ''] = item.href.split('?');
+      seenDiskPages.add(hrefPath);
+      const target = path.join(ROOT, hrefPath);
       if (!fs.existsSync(target)) {
-        errors.push(`[${item.id}] Missing target file: ${item.href}`);
+        errors.push(`[${item.id}] Missing target file: ${hrefPath}`);
+      }
+      if (hrefPath === 'stories/sticker.html') {
+        const sid = new URLSearchParams(hrefQuery).get('id') || '';
+        if (!/^[a-z0-9-]+$/.test(sid)) {
+          errors.push(`[${item.id}] Invalid sticker story query id: ${sid}`);
+        } else {
+          catalogStickerStories.add(sid);
+          for (const reqFile of ['sprites.js', 'story.js', 'cover.webp']) {
+            const p = path.join(ROOT, 'stories', sid, 'sticker', reqFile);
+            if (!fs.existsSync(p)) {
+              errors.push(`[${item.id}] Missing stories/${sid}/sticker/${reqFile}`);
+            }
+          }
+        }
+      } else if (hrefPath === 'sticker-books/play.html') {
+        const sbid = new URLSearchParams(hrefQuery).get('id') || '';
+        if (!/^[a-z0-9-]+$/.test(sbid)) {
+          errors.push(`[${item.id}] Invalid sticker-book query id: ${sbid}`);
+        } else {
+          catalogStickerBooks.add(sbid);
+          const p = path.join(ROOT, 'sticker-books', sbid, 'data.js');
+          if (!fs.existsSync(p)) {
+            errors.push(`[${item.id}] Missing sticker-books/${sbid}/data.js`);
+          }
+        }
       }
     }
     if (!existingThumbs.has(item.id)) {
@@ -96,13 +126,33 @@ async function main() {
     .filter(Boolean)
     .flatMap((dir) => walkIndexHtml(path.join(ROOT, dir)));
   for (const page of diskPages) {
-    if (!seenHrefs.has(page)) {
+    if (!seenDiskPages.has(page)) {
       warnings.push(`Unlisted sub-page on disk: ${page}`);
     }
   }
 
+  const storiesDir = path.join(ROOT, 'stories');
+  if (fs.existsSync(storiesDir)) {
+    for (const entry of fs.readdirSync(storiesDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (fs.existsSync(path.join(storiesDir, entry.name, 'sticker')) && !catalogStickerStories.has(entry.name)) {
+        warnings.push(`Orphan sticker story directory: stories/${entry.name}/sticker`);
+      }
+    }
+  }
+  const sbDir = path.join(ROOT, 'sticker-books');
+  if (fs.existsSync(sbDir)) {
+    for (const entry of fs.readdirSync(sbDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (!catalogStickerBooks.has(entry.name)) {
+        warnings.push(`Orphan sticker-book directory: sticker-books/${entry.name}`);
+      }
+    }
+  }
+
   // Guardrail: forbid runtime Tailwind Play CDN, external Three.js CDNs, missing back-pill, raw localStorage, and >300KB game JS
-  for (const page of ['index.html', ...diskPages]) {
+  const viewerPages = ['stories/sticker.html', 'sticker-books/play.html'].filter((p) => fs.existsSync(path.join(ROOT, p)));
+  for (const page of ['index.html', ...viewerPages, ...diskPages]) {
     const content = fs.readFileSync(path.join(ROOT, page), 'utf-8');
     if (content.includes('cdn.tailwindcss.com')) {
       errors.push(`[${page}] Forbidden runtime CDN: cdn.tailwindcss.com`);

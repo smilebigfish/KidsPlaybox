@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>互動貼紙故事｜小小遊樂箱</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/engines/story-sticker/engine.css">
+</head>
+<body>
+<canvas id="cv" tabindex="0" role="img" aria-label="貼紙書。把下面的貼紙拖到畫面上同樣形狀的影子，或先點貼紙再點影子"></canvas>
+<footer><h1><span id="title"></span><span id="cnt"></span></h1><p id="line" aria-live="polite"></p>
+<div class="row"><button id="pre" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>上一頁</span></button><button id="say" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span>唸</span></button><button id="again" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.500-5.300M5 4v4h4"/></svg><span>重貼</span></button><button id="lst" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>目錄</span></button><button id="snd" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 9q2 3 0 6M19 7q3.500 5 0 10"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg><span>聲音</span></button><button id="nxt" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><span>下一頁</span></button></div></footer>
+<section id="cover" aria-label="封面"><img id="cover-art" alt="" aria-hidden="true"><div class="ct"><div><h2 id="cover-h2"></h2><p id="cover-p"></p></div><div><button class="big" id="start" type="button">開始</button><button class="big b" id="cl" type="button">目錄</button></div></div></section>
+<section id="list" aria-label="目錄" hidden><header><p id="got"></p><button id="cov" type="button">封面</button><button id="x" type="button">回到書裡</button></header><div id="grid"></div></section>
+<script src="../shared/engines/story-sticker/common-sprites.js"></script>
+<script src="../shared/engines/story-sticker/engine.js"></script>
+<script src="../shared/engines/story-sticker/kit.js"></script>
+<script>
+(() => {
+  const id = new URLSearchParams(location.search).get('id') || '';
+  const showError = (msg) => {
+    document.getElementById('cover-art').hidden = true;
+    document.getElementById('cover-h2').textContent = '找不到故事';
+    document.getElementById('cover-p').textContent = msg;
+    const btns = document.querySelector('#cover .ct > div:last-child');
+    if (btns) {
+      btns.innerHTML = '<a class="big" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">回遊樂箱</a>';
+    }
+  };
+  if (!/^[a-z0-9-]+$/.test(id)) {
+    showError('網址缺少有效的故事編號。');
+    return;
+  }
+  const base = `${id}/sticker/`;
+  window.__KPB_STORY_BASE = base;
+  document.getElementById('cover-art').src = `${base}cover.webp`;
+
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error(`Failed to load ${src}`));
+    document.body.appendChild(s);
+  });
+
+  loadScript(`${base}sprites.js`)
+    .then(() => {
+      if (typeof window.__kpbMergeCommonSprites === 'function') window.__kpbMergeCommonSprites();
+      const cov = (typeof STORY === 'object' && STORY && STORY.cover) || null;
+      const h2 = document.getElementById('cover-h2');
+      const p = document.getElementById('cover-p');
+      if (cov) {
+        if (cov.title) document.title = cov.title;
+        if (cov.n != null) h2.style.setProperty('--n', String(cov.n));
+        if (cov.h2 != null) h2.innerHTML = cov.h2;
+        if (cov.sub != null) p.innerHTML = cov.sub;
+      } else {
+        h2.textContent = id;
+      }
+      return loadScript(`${base}story.js`);
+    })
+    .catch((err) => {
+      console.error(err);
+      showError('無法載入這本貼紙故事，請回首頁重試。');
+    });
+})();
+</script>
+<script src="../shared/shell/back-pill.js" defer></script>
+</body>
+</html>

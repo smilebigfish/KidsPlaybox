@@ -12,19 +12,21 @@
 - `shared/utils/storage.js`：`localStorage` 命名空間與無痕模式防護封裝（`kpb:<slug>:` 前綴）。
 - `shared/vendor/`：本地離線版第三方函式庫（`three.r128.min.js`、`OrbitControls.r128.js`、`three.prism.min.js`、`three-0.170/`），禁止重複內嵌或混用外部 CDN。
 - `shared/engines/`：
-  - `sticker-book/`：14 本主題貼紙書共用引擎。
-  - `story-sticker/`：60 篇互動貼紙故事共用引擎。
+  - `sticker-book/`：14 本主題貼紙書共用引擎（搭配單一入口 `sticker-books/play.html?id=<slug>`）。
+  - `story-sticker/`：100 篇互動貼紙故事共用引擎（`engine.js`、`engine.css`、`kit.js` 宣告式執行期、`common-sprites.js` 共用精靈池，搭配單一入口 `stories/sticker.html?id=<slug>`）。
 - `games/<slug>/`：標準模組結構 `index.html` + `style.css` + `main.js`（選配 `data.js` 放題庫/關卡）。
-- `stories/<slug>/sticker/`：`index.html`（殼層）+ `sprites.js`（SVG 圖庫）+ `story.js`（故事腳本）。
+- `stories/sticker.html`：互動貼紙故事單一閱讀器入口（以 `?id=<slug>` 載入對應資料）。
+- `stories/<slug>/sticker/`：`sprites.js`（精簡後前景 SVG 圖庫 + `STORY.cover` metadata + `bg/*.webp` 引用）+ `story.js`（故事腳本）+ `cover.webp`（封面圖）+ `bg/*.webp`（各頁背景圖）。
 - `stories/<slug>/scroll/`：外部打包 3D 長卷產物，維持單檔並掛載 `back-pill.js`。
-- `sticker-books/<slug>/`：`index.html`（殼層）+ `data.js` + `assets/`（扁平 ID 檔名，`stickers/*.webp`、`silhouettes/*.webp`、`backgrounds/*.jpg`）。
+- `sticker-books/play.html`：主題貼紙書單一閱讀器入口（以 `?id=<slug>` 載入對應資料）。
+- `sticker-books/<slug>/`：`data.js`（不含冗餘 `symbols`）+ `assets/`（扁平 ID 檔名，`stickers/*.webp`、`silhouettes/*.webp`、`backgrounds/*.jpg`、`font/StickerLabelTC.otf`）。
 - `_inbox/`：待收錄新內容的收件匣。
 
 ## 2. 圖片與媒體規範（只壓未壓過的圖）
 
 - **執行壓縮**：未壓縮 PNG（32-bit RGBA `color_type=6` 或 `color_type=4`）一律執行 `npm run media:optimize -- --apply <目標路徑>`，透過 `cwebp -q 85 -alpha_q 90` 轉為 `.webp`。
 - **禁止二次重壓**：已壓縮的 `.jpg`、`.webp`、indexed `.png`（`color_type=3`）與既有 `assets/thumbs/*.jpg` 一律跳過不重壓。
-- **向量圖與圖庫**：故事貼紙書的 `SPR` 為純向量 SVG 字串，不進行點陣壓縮，拆至 `sprites.js` 即可。
+- **向量圖與圖庫**：故事貼紙書的前景 `SPR` 為純向量 SVG 字串（做浮點精度壓縮並與 `common-sprites.js` 精準去重）；靜態封面與 2000×1000 全景 `bg.*` 圖層則渲染為 `cover.webp` / `bg/*.webp`。
 
 ## 3. 新內容收錄與「新類型閘門」（New-Type Gate）
 
