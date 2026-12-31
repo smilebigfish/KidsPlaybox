@@ -3,3 +3,5 @@ node_modules/
 _inbox/*
 !_inbox/.gitkeep
 *.log
+.impeccable/
+.playwright-mcp/

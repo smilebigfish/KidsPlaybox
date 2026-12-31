@@ -6,7 +6,7 @@ description: >-
 
 # kpb-ingest：分類、規劃、重構與產品規則
 
-先讀 [judgment.md](judgment.md) 做分類與閘門，遊戲再讀 [product-rules.md](product-rules.md)。拆檔細節交給 `kpb-game-refactor`。遵守根目錄 `AGENTS.md`。
+先讀 [judgment.md](judgment.md) 做分類與閘門，遊戲再讀 [product-rules.md](product-rules.md) 與 [game-refactor.md](game-refactor.md)。遵守根目錄 `AGENTS.md`。
 
 ## 何時啟動
 
@@ -65,7 +65,7 @@ description: >-
 
 ### 5. 實作
 
-- 新遊戲：依 `kpb-game-refactor` 拆成 `games/<slug>/{index.html,style.css,main.js[,data.js]}`，再套 [product-rules.md](product-rules.md)
+- 新遊戲：依 [game-refactor.md](game-refactor.md) 拆成 `games/<slug>/{index.html,style.css,main.js[,data.js]}`，再套 [product-rules.md](product-rules.md)
 - 既有遊戲：只改缺口，不重拆已標準化的檔
 - 故事／貼紙書：走單一入口（`stories/sticker.html?id=<slug>` 與 `sticker-books/play.html?id=<slug>`），禁止整包原始 HTML 貼進專案。
   - **157 格式貼紙故事標準指令鏈**：
@@ -105,11 +105,11 @@ description: >-
 1. 改**這一份**技能與其 reference，不要另開新技能
 2. 把更正寫成下次可直接執行的規則
 3. 若更正會改到 `AGENTS.md` 的收錄閘門，一併改那一段
-4. 若更正會取代 `kpb-game-refactor` 或違反 always-on hook，先停下來問
+4. 若更正會違反 always-on hook，先停下來問
 
 ## 既有拆檔與驗收
 
-- 遊戲拆檔：`kpb-game-refactor`
-- 批次拆檔可派 `kpb-porter`，每批 4～6 款
+- 遊戲拆檔：[game-refactor.md](game-refactor.md)
+- 批次拆檔與匯入可派 `kpb-porter`，每批 4～6 款
 - 校驗與縮圖可派 `kpb-qa`
 - 主代理負責閘門、產品規則、共用引擎、超過 2,500 行的複雜檔

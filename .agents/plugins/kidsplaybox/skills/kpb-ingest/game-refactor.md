@@ -1,16 +1,12 @@
----
-name: kpb-game-refactor
-description: >-
-  將 KidsPlaybox 的單檔 HTML 遊戲拆分為標準 Zero-Build 模組目錄（index.html + style.css + main.js，選配 data.js），同時保留原功能、接上本地 Three.js、back-pill 返回膠囊與安全 localStorage。
----
+# 遊戲單檔拆分與共用模組規範
 
-# kpb-game-refactor：單檔遊戲拆分規範
+將 KidsPlaybox 的單檔 HTML 遊戲拆分為標準 Zero-Build 模組目錄（`index.html` + `style.css` + `main.js`，選配 `data.js`），同時保留原功能、接上本地 Three.js、共用音效／難度模組、`back-pill` 返回膠囊與安全 `localStorage`。
 
 ## 目標目錄結構
 
 ```text
 games/<slug>/
-├── index.html    # 純 HTML 骨架（含 <link rel="stylesheet" href="style.css">、<script type="module" src="main.js">、back-pill.js）
+├── index.html    # 純 HTML 骨架（含 style.css、共用模組、main.js、back-pill.js）
 ├── style.css     # 原本 <style> 區塊內容
 ├── main.js       # 原本 <script> 遊戲邏輯（若使用全域 Three.js，維持 classic script 載入順序，避免 module 作用域問題）
 └── data.js       # （選配）獨立大型關卡陣列/題庫（>5KB）
@@ -30,7 +26,8 @@ games/<slug>/
    - 在 `</body>` 前插入 `<script src="../../shared/shell/back-pill.js" defer></script>`。
 4. **不可破壞原本行為與列印樣式**：
    - 原有 `@media print` 完整保留在 `style.css`。
-   - 所有相對資源路徑與 `localStorage` 讀取向下相容。
+   - 所有相對資源路徑與 `localStorage` 讀取向下相容，新遊戲統一改用 `KPBStorage('<slug>')`。
+
 ## 共用遊戲模組（新遊戲優先使用）
 
 新增或大幅改版遊戲時，**優先引用共用模組**，避免重複實作 `AudioContext` 解鎖、難度狀態與 `localStorage` 讀寫。既有穩定遊戲維持原樣，待日後修 bug 或擴充時再漸進替換。
@@ -59,4 +56,5 @@ const diffState = window.KPBDiffPicker.createState({
 ```
 
 ## 驗證
-- 每次拆分後執行 `node scripts/smoke-test.mjs --filter=games/<slug>/` 確認 0 error、0 404。
+
+- 每次拆分後執行 `npm run test:smoke -- --filter=games/<slug>/` 確認 0 error、0 local 404。
