@@ -31,5 +31,32 @@ games/<slug>/
 4. **不可破壞原本行為與列印樣式**：
    - 原有 `@media print` 完整保留在 `style.css`。
    - 所有相對資源路徑與 `localStorage` 讀取向下相容。
-5. **驗證**：
-   - 每次拆分後執行 `node scripts/smoke-test.mjs --filter=games/<slug>/` 確認 0 error、0 404。
+## 共用遊戲模組（新遊戲優先使用）
+
+新增或大幅改版遊戲時，**優先引用共用模組**，避免重複實作 `AudioContext` 解鎖、難度狀態與 `localStorage` 讀寫。既有穩定遊戲維持原樣，待日後修 bug 或擴充時再漸進替換。
+
+`index.html` 建議載入順序：
+
+```html
+<script src="../../shared/utils/storage.js"></script>
+<script src="../../shared/shell/diff-picker.js"></script>
+<script src="../../shared/game/audio.js"></script>
+<script src="main.js" defer></script>
+<script src="../../shared/shell/back-pill.js" defer></script>
+```
+
+`main.js` 精簡接線：
+
+```js
+const diffState = window.KPBDiffPicker.createState({
+  slug: '<slug>',
+  trigger: '#diff-pill',
+  onChange: () => startRound(),
+});
+// 讀取目前難度：diffState.get()（預設 'easy'）
+// 播放音效：window.KPBGameAudio.play('ok' | 'wrong' | 'tap' | 'pick' | 'pop' | 'flip' | 'win')
+// 靜音按鈕：window.KPBGameAudio.bindMuteButton('#mute-btn', { storageSlug: '<slug>' });
+```
+
+## 驗證
+- 每次拆分後執行 `node scripts/smoke-test.mjs --filter=games/<slug>/` 確認 0 error、0 404。

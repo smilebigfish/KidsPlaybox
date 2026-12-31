@@ -19,9 +19,20 @@
 ```html
 <script src="../../shared/utils/storage.js"></script>
 <script src="../../shared/shell/diff-picker.js"></script>
+<script src="../../shared/game/audio.js"></script>
 ```
 
-遊戲裡：
+新遊戲推薦使用 `createState()`（自動處理預設 `easy`、`KPBStorage` 讀寫、提示文字與 `aria-label`、`mount`）：
+
+```js
+const diffState = window.KPBDiffPicker.createState({
+  slug: '<slug>',
+  trigger: '#diff-pill',
+  onChange: (next) => { /* 重開一題 */ }
+});
+```
+
+既有遊戲可沿用 `mount()`：
 
 ```js
 window.KPBDiffPicker?.mount({
@@ -29,6 +40,8 @@ window.KPBDiffPicker?.mount({
   setDiff: (key) => { /* 寫入難度、存檔、重開一題 */ }
 });
 ```
+
+音效優先使用 `window.KPBGameAudio`（自動綁定首次手勢解鎖、背景靜音保護、`play('tap'|'pick'|'ok'|'wrong'|'pop'|'flip'|'win')`、`tone`/`chord`/`noise` 與 `bindMuteButton`）。
 
 提示區塊加上可點的 `aria-label`，例如「目前難度簡單，點一下選擇難度」。畫布遊戲也要能點到同一塊提示。
 

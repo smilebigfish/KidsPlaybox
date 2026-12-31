@@ -77,6 +77,80 @@
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
   }
 
+  const VALID = new Set(['easy', 'normal', 'hard']);
+
+  function createState({
+    slug = '',
+    defaultDiff = 'easy',
+    key = 'diff',
+    trigger = null,
+    onChange = null,
+    formatTrigger = null,
+  } = {}) {
+    const safeDefault = VALID.has(defaultDiff) ? defaultDiff : 'easy';
+    const store = slug && typeof window.KPBStorage === 'function' ? window.KPBStorage(slug) : null;
+    const saved = store ? store.get(key) : null;
+    let diff = VALID.has(saved) ? saved : safeDefault;
+
+    const triggerEl = typeof trigger === 'string' ? document.querySelector(trigger) : trigger;
+
+    function label(d = diff) {
+      return LABELS[d] || LABELS.easy;
+    }
+
+    function syncTrigger() {
+      if (!triggerEl) return;
+      const text = label(diff);
+      triggerEl.setAttribute('aria-label', `目前難度${text}，點一下選擇難度`);
+      if (typeof formatTrigger === 'function') {
+        formatTrigger(triggerEl, diff, text);
+      } else {
+        triggerEl.textContent = text;
+      }
+    }
+
+    function set(next, { silent = false } = {}) {
+      if (!VALID.has(next)) return diff;
+      const prev = diff;
+      diff = next;
+      store?.set(key, next);
+      syncTrigger();
+      paint();
+      if (!silent && next !== prev && typeof onChange === 'function') {
+        onChange(next, prev);
+      }
+      return diff;
+    }
+
+    window.KPBDiffPicker.mount({
+      getDiff: () => diff,
+      setDiff: (d) => set(d),
+    });
+
+    if (triggerEl) {
+      if (triggerEl.tagName !== 'BUTTON') {
+        if (!triggerEl.hasAttribute('role')) triggerEl.setAttribute('role', 'button');
+        if (!triggerEl.hasAttribute('tabindex')) triggerEl.setAttribute('tabindex', '0');
+        triggerEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      }
+      triggerEl.addEventListener('click', () => open());
+      syncTrigger();
+    }
+
+    return {
+      get: () => diff,
+      set,
+      label,
+      open,
+      syncTrigger,
+    };
+  }
+
   window.KPBDiffPicker = {
     labels: LABELS,
     mount(options) {
@@ -84,6 +158,7 @@
       ensure();
       paint();
     },
+    createState,
     open,
     close,
     refresh: paint,
